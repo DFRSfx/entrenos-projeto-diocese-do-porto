@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { NAVIGATION_ITEMS, INSTITUTIONAL_INFO } from '@/data/siteContent'
-import { HeartHandshake, MapPin, PhoneCall, AlertCircle, Church } from '@lucide/vue'
+import { HeartHandshake, MapPin, AlertCircle } from '@lucide/vue'
+import logoGjs from '@/assets/grupodejovens.png'
 
 const currentYear = new Date().getFullYear()
 </script>
@@ -19,8 +20,8 @@ const currentYear = new Date().getFullYear()
               </div>
               <span class="brand-name">EntreNós</span>
               <span class="lockup-sep">+</span>
-              <div class="gjs-badge-mini" aria-hidden="true">
-                <Church :size="16" />
+              <div class="gjs-badge-mini">
+                <img :src="logoGjs" alt="Logótipo do Grupo de Jovens de Sermonde" class="gjs-footer-img" />
               </div>
             </div>
             <p class="gjs-label">Grupo de Jovens de Sermonde</p>
@@ -150,15 +151,20 @@ const currentYear = new Date().getFullYear()
 }
 
 .gjs-badge-mini {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-sm);
-  background-color: #2e1065;
-  border: 1px solid #581c87;
-  color: #e9d5ff;
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.gjs-footer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .gjs-label {

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { Menu, X, HeartHandshake, Church } from '@lucide/vue'
+import { Menu, X, HeartHandshake } from '@lucide/vue'
+import logoGjs from '@/assets/grupodejovens.png'
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
@@ -61,9 +62,12 @@ const closeMobileMenu = () => {
 
           <!-- Logo 2: Grupo de Jovens de Sermonde -->
           <div class="brand-item brand-gjs">
-            <div class="logo-box-gjs" aria-hidden="true">
-              <!-- Insígnia do Grupo de Jovens de Sermonde -->
-              <Church :size="22" />
+            <div class="logo-box-gjs">
+              <img
+                :src="logoGjs"
+                alt="Logótipo do Grupo de Jovens de Sermonde"
+                class="gjs-logo-img"
+              />
             </div>
             <div class="brand-titles gjs-titles">
               <span class="gjs-name">Grupo de Jovens</span>
@@ -294,16 +298,22 @@ const closeMobileMenu = () => {
 }
 
 .logo-box-gjs {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-md);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  color: var(--color-brand);
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
+}
+
+.gjs-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .gjs-titles {
