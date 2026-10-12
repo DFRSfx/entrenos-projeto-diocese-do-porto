@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { NAVIGATION_ITEMS, INSTITUTIONAL_INFO } from '@/data/siteContent'
-import { HeartHandshake, MapPin, AlertCircle } from '@lucide/vue'
+import { NAVIGATION_ITEMS } from '@/data/siteContent'
+import {
+  HeartHandshake,
+  MapPin,
+  AlertCircle,
+  Plus,
+  PhoneCall,
+  ExternalLink,
+  ShieldAlert
+} from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
 
 const currentYear = new Date().getFullYear()
@@ -10,8 +18,9 @@ const currentYear = new Date().getFullYear()
 <template>
   <footer class="site-footer">
     <div class="container footer-container">
+      <!-- Grelha Principal do Footer -->
       <div class="footer-grid">
-        <!-- Coluna 1: Sobre a Iniciativa e Junção Paroquial -->
+        <!-- Coluna 1: Branding e Identidade Local -->
         <div class="footer-col brand-col">
           <div class="footer-brand-lockup">
             <div class="footer-logos">
@@ -19,17 +28,24 @@ const currentYear = new Date().getFullYear()
                 <HeartHandshake :size="18" />
               </div>
               <span class="brand-name">EntreNós</span>
-              <span class="lockup-sep">+</span>
+
+              <div class="brand-plus-badge" aria-hidden="true">
+                <Plus :size="12" stroke-width="3" />
+              </div>
+
               <div class="gjs-badge-mini">
-                <img :src="logoGjs" alt="Logótipo do Grupo de Jovens de Sermonde" class="gjs-footer-img" />
+                <img
+                  :src="logoGjs"
+                  alt="Logótipo do Grupo de Jovens de Sermonde"
+                  class="gjs-footer-img"
+                />
               </div>
             </div>
             <p class="gjs-label">Grupo de Jovens de Sermonde</p>
           </div>
 
           <p class="brand-desc">
-            Rede de proximidade e voluntariado entre jovens e seniores em Sermonde.
-            Promovido pelo Grupo de Jovens da Paróquia de São Pedro de Sermonde.
+            Rede de proximidade e voluntariado intergeracional entre jovens e seniores. Uma iniciativa promovida pela Paróquia de São Pedro de Sermonde.
           </p>
 
           <div class="location-info">
@@ -48,44 +64,47 @@ const currentYear = new Date().getFullYear()
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/pedir-apoio" class="footer-link">
+              <RouterLink to="/pedir-apoio" class="footer-link highlight-link">
                 Pedir Apoio
               </RouterLink>
             </li>
             <li>
               <RouterLink to="/demo" class="footer-link demo-highlight">
-                Área de Demonstração (Piloto)
+                Ver Demonstração do Piloto
               </RouterLink>
             </li>
           </ul>
         </div>
 
-        <!-- Coluna 3: Enquadramento e Socorro -->
+        <!-- Coluna 3: Enquadramento e Linhas Nacionais de Socorro -->
         <div class="footer-col notice-col">
           <h2 class="footer-title">Enquadramento Oficial</h2>
           <p class="footer-note">
             Candidatura à 4.ª edição do concurso de ideias <em>"Atreve-te a Sonhar!"</em> do Secretariado Diocesano da Pastoral da Juventude (SDPJ Porto).
           </p>
 
+          <!-- Caixa de Apoio Urgente / Emergência -->
           <div class="emergency-box">
             <div class="emergency-head">
-              <AlertCircle :size="16" class="emergency-icon" aria-hidden="true" />
+              <ShieldAlert :size="18" class="emergency-icon" aria-hidden="true" />
               <strong>Linhas Nacionais de Socorro</strong>
             </div>
-            <p class="emergency-numbers">
-              Emergência: <strong>112</strong> · SNS 24: <strong>808 24 24 24</strong> · Emergência Social: <strong>144</strong>
-            </p>
+            <div class="emergency-pills">
+              <span class="emergency-pill">112 <span>Emergência</span></span>
+              <span class="emergency-pill">808 24 24 24 <span>SNS 24</span></span>
+              <span class="emergency-pill">144 <span>Emergência Social</span></span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Barra Inferior de Direitos e Isenção -->
+      <!-- Rodapé Inferior (Direitos e Isenção) -->
       <div class="footer-bottom">
         <p class="copyright-text">
           © {{ currentYear }} EntreNós · Paróquia de São Pedro de Sermonde · Diocese do Porto.
         </p>
         <p class="disclaimer-text">
-          Protótipo demonstrativo para apresentação ao júri do concurso diocesano. Não recolhe dados reais de munícipes.
+          Protótipo demonstrativo desenvolvido para apresentação ao júri do concurso diocesano. Não recolhe nem armazena dados reais.
         </p>
       </div>
     </div>
@@ -93,28 +112,40 @@ const currentYear = new Date().getFullYear()
 </template>
 
 <style scoped>
+/* ==========================================================================
+   Base do Rodapé
+   ========================================================================== */
 .site-footer {
-  background-color: #170c24;
+  background-color: #1a0b2e; /* Roxo Profundo */
   color: #c4b5fd;
-  padding: 4rem 0 2.5rem 0;
+  padding: 4.5rem 0 2.5rem 0;
   border-top: 1px solid #2e1065;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid #2e1065;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1.5fr;
+    grid-template-columns: 1.4fr 1fr 1.4fr;
     gap: 3.5rem;
   }
 }
 
+/* ==========================================================================
+   Coluna 1: Marca & Localização
+   ========================================================================== */
 .footer-brand-lockup {
   margin-bottom: 1rem;
 }
@@ -123,42 +154,52 @@ const currentYear = new Date().getFullYear()
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
 }
 
 .brand-logo-mini {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-brand-light);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+  flex-shrink: 0;
 }
 
 .brand-name {
   font-size: 1.35rem;
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
-.lockup-sep {
-  color: #a78bfa;
-  font-size: 1.1rem;
+.brand-plus-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #c084fc;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .gjs-badge-mini {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .gjs-footer-img {
@@ -169,15 +210,15 @@ const currentYear = new Date().getFullYear()
 
 .gjs-label {
   font-size: 0.8125rem;
-  color: #d8b4fe;
+  color: #ddd6fe;
   font-weight: 600;
   margin: 0;
 }
 
 .brand-desc {
-  font-size: 0.885rem;
+  font-size: 0.9rem;
   color: #c4b5fd;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 1.25rem;
 }
 
@@ -194,14 +235,16 @@ const currentYear = new Date().getFullYear()
   flex-shrink: 0;
 }
 
-/* Links */
+/* ==========================================================================
+   Coluna 2: Links
+   ========================================================================== */
 .footer-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 800;
   color: #ffffff;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
 }
 
 .footer-list {
@@ -210,26 +253,36 @@ const currentYear = new Date().getFullYear()
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .footer-link {
   color: #c4b5fd;
-  font-size: 0.9rem;
+  font-size: 0.925rem;
+  font-weight: 500;
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: all 0.15s ease;
+  display: inline-block;
 }
 
 .footer-link:hover {
   color: #ffffff;
+  transform: translateX(3px);
+}
+
+.footer-link.highlight-link {
+  color: #fef08a;
+  font-weight: 700;
 }
 
 .footer-link.demo-highlight {
-  color: #e879f9;
+  color: #c084fc;
   font-weight: 600;
 }
 
-/* Aviso e Emergência */
+/* ==========================================================================
+   Coluna 3: Emergência & Aviso Legal
+   ========================================================================== */
 .footer-note {
   font-size: 0.885rem;
   color: #c4b5fd;
@@ -239,45 +292,63 @@ const currentYear = new Date().getFullYear()
 
 .footer-note em {
   color: #fef08a;
+  font-style: normal;
+  font-weight: 600;
 }
 
 .emergency-box {
-  background-color: #24143a;
-  border-radius: var(--radius-sm);
-  padding: 0.85rem 1rem;
-  border: 1px solid #4c1d95;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
 }
 
 .emergency-head {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   font-size: 0.8125rem;
-  color: #f5f3ff;
-  margin-bottom: 0.35rem;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
 }
 
 .emergency-icon {
-  color: #fbbf24;
+  color: #facc15;
 }
 
-.emergency-numbers {
-  font-size: 0.8125rem;
-  color: #ddd6fe;
-  margin: 0;
-  line-height: 1.4;
+.emergency-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.emergency-numbers strong {
+.emergency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: rgba(255, 255, 255, 0.08);
   color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Rodapé Inferior */
+.emergency-pill span {
+  font-size: 0.7rem;
+  color: #ddd6fe;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Rodapé Inferior
+   ========================================================================== */
 .footer-bottom {
-  padding-top: 1.5rem;
+  padding-top: 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
   align-items: flex-start;
 }
 
@@ -293,12 +364,13 @@ const currentYear = new Date().getFullYear()
   font-size: 0.8125rem;
   color: #a78bfa;
   margin: 0;
+  font-weight: 500;
 }
 
 .disclaimer-text {
   font-size: 0.75rem;
   color: #8b5cf6;
   margin: 0;
-  max-width: 600px;
+  max-width: 580px;
 }
 </style>

@@ -1,58 +1,46 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
+import { HOW_IT_WORKS_STEPS } from '@/data/siteContent'
 import { ArrowRight } from '@lucide/vue'
-
-const steps = [
-  {
-    num: 1,
-    title: '1. Pedido ou Sinalização',
-    desc: 'O próprio idoso, um familiar ou vizinho entra em contacto com a paróquia para solicitar companhia ou apoio no telemóvel.'
-  },
-  {
-    num: 2,
-    title: '2. Avaliação pela Paróquia',
-    desc: 'A equipa responsável confirma o pedido e organiza a melhor forma de responder com segurança e respeito pela privacidade.'
-  },
-  {
-    num: 3,
-    title: '3. Encontro em Dupla',
-    desc: 'Dois jovens voluntários realizam as visitas ou sessões no espaço paroquial, sempre de forma amigável e acompanhada.'
-  },
-  {
-    num: 4,
-    title: '4. Acompanhamento Regular',
-    desc: 'Mantemos contactos regulares para acompanhar a evolução, garantir o bem-estar e fortalecer os laços de amizade.'
-  }
-]
 </script>
 
 <template>
-  <section class="how-it-works-section" aria-labelledby="steps-heading">
+  <section class="how-section" aria-labelledby="how-heading">
     <div class="container">
       <SectionTitle
-        id="steps-heading"
-        kicker="Passo a Passo"
-        title="Como funciona o apoio em 4 passos simples"
-        subtitle="Um processo direto, seguro e pensado para que qualquer pessoa idosa ou família se sinta confortável e apoiada."
+        id="how-heading"
+        kicker="Passo a Passo da Proximidade"
+        title="Como nasce e se desenvolve cada encontro"
+        subtitle="Um processo transparente em quatro momentos simples, desenhado para criar laços de confiança duradouros entre as gerações."
       />
 
-      <div class="steps-grid">
-        <div
-          v-for="step in steps"
-          :key="step.num"
-          class="card-clean step-card"
+      <!-- Roteiro Sequencial Editorial com Numerais Romanos / Grandes Numerais -->
+      <div class="timeline-roadmap">
+        <article
+          v-for="(step, index) in HOW_IT_WORKS_STEPS"
+          :key="step.number"
+          class="roadmap-step"
         >
-          <div class="step-badge">Passo {{ step.num }}</div>
-          <h3 class="step-title">{{ step.title }}</h3>
-          <p class="step-text">{{ step.desc }}</p>
-        </div>
+          <div class="step-numeral-col">
+            <span class="step-large-num">{{ String(index + 1).padStart(2, '0') }}</span>
+            <div v-if="index < HOW_IT_WORKS_STEPS.length - 1" class="step-connector" aria-hidden="true"></div>
+          </div>
+
+          <div class="step-content-col">
+            <h3 class="step-title">{{ step.title }}</h3>
+            <p class="step-desc">{{ step.description }}</p>
+          </div>
+        </article>
       </div>
 
-      <div class="steps-footer">
+      <div class="how-footer-cta">
+        <p class="how-cta-desc">
+          Quer saber como são preparadas as duplas de jovens e como é feito o acompanhamento das famílias?
+        </p>
         <RouterLink to="/como-funciona" class="btn btn-secondary">
-          <span>Ver mais detalhes sobre o processo</span>
-          <ArrowRight :size="16" aria-hidden="true" />
+          <span>Ver Metodologia Completa e Guiões</span>
+          <ArrowRight :size="15" aria-hidden="true" />
         </RouterLink>
       </div>
     </div>
@@ -60,66 +48,108 @@ const steps = [
 </template>
 
 <style scoped>
-.how-it-works-section {
-  padding: 5.5rem 0;
+.how-section {
+  padding: 6.5rem 0;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
-.steps-grid {
+.timeline-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 3.5rem;
+  max-width: 900px;
+}
+
+.roadmap-step {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
-  margin-bottom: 2.5rem;
+  grid-template-columns: 80px 1fr;
+  gap: 2rem;
+  position: relative;
+  padding-bottom: 3rem;
 }
 
 @media (min-width: 640px) {
-  .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .roadmap-step {
+    grid-template-columns: 100px 1fr;
+    gap: 3rem;
   }
 }
 
-@media (min-width: 1024px) {
-  .steps-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.roadmap-step:last-child {
+  padding-bottom: 0;
 }
 
-.step-card {
+.step-numeral-col {
   display: flex;
   flex-direction: column;
-  padding: 2rem 1.75rem;
+  align-items: center;
 }
 
-.step-badge {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.75rem;
+.step-large-num {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
   font-weight: 700;
   color: var(--color-brand);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: 1rem;
+  line-height: 1;
+  background-color: var(--color-bg);
+  padding: 0 0.5rem;
+  z-index: 1;
+}
+
+.step-connector {
+  width: 2px;
+  flex-grow: 1;
+  background-color: var(--color-brand-border);
+  margin-top: 0.5rem;
+}
+
+.step-content-col {
+  padding-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .step-title {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 0.65rem;
-  line-height: 1.3;
-}
-
-.step-text {
-  font-size: 0.925rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
   margin: 0;
 }
 
-.steps-footer {
+.step-desc {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Rodapé de Ação */
+.how-footer-cta {
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
   display: flex;
-  justify-content: flex-start;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .how-footer-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.how-cta-desc {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  font-weight: 500;
+  margin: 0;
 }
 </style>

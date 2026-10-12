@@ -1,34 +1,37 @@
 @import "tailwindcss";
 
 @theme {
+  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --color-brand: #4c1d95;
   --color-brand-dark: #3b0764;
   --color-brand-light: #6b21a8;
   --color-brand-subtle: #f5f3ff;
-  --color-brand-border: #ddd6fe;
+  --color-brand-border: #e9d5ff;
 }
 
 :root {
   /* Identidade Roxo Nobre / Diocesano + Branco Puro */
-  --color-brand: #4c1d95;          /* Roxo Principal */
-  --color-brand-dark: #3b0764;     /* Roxo Escuro */
-  --color-brand-light: #6b21a8;    /* Roxo Médio Vibrante */
-  --color-brand-subtle: #f5f3ff;   /* Lavanda Muito Suave */
-  --color-brand-border: #ddd6fe;   /* Borda Lavanda */
+  --color-brand: #4c1d95;          /* Roxo Principal Nobre */
+  --color-brand-dark: #3b0764;     /* Roxo Profundo */
+  --color-brand-light: #6b21a8;    /* Roxo Médio */
+  --color-brand-subtle: #f5f3ff;   /* Fundo Lavanda Quase Branco */
+  --color-brand-border: #ddd6fe;   /* Borda Lavanda Sutil */
 
-  --color-accent: #9f1239;         /* Carmim Sóbrio Pontual */
+  --color-accent: #9f1239;         /* Carmim Sóbrio */
   --color-accent-subtle: #fff1f2;
 
-  --color-bg: #ffffff;             /* Fundo Principal: Branco Puro */
-  --color-bg-alt: #fafafa;         /* Fundo Secundário: Cinza/Neutro Suave */
+  --color-bg: #ffffff;             /* Fundo Primário: Branco Puro Sólido */
+  --color-bg-alt: #fcfcfd;         /* Fundo Secundário: Neutro Sólido */
+  --color-bg-warm: #faf7f2;        /* Fundo Editorial Acolhedor */
   --color-surface: #ffffff;
 
-  --color-text: #111827;           /* Quase Preto: Máxima Legibilidade */
-  --color-text-muted: #4b5563;     /* Cinza Neutro Legível */
-  --color-text-light: #6b7280;     /* Cinza de Apoio */
+  --color-text: #0f172a;           /* Slate 900: Máximo Contraste WCAG AAA */
+  --color-text-muted: #334155;     /* Slate 700: Legibilidade Perfeita */
+  --color-text-light: #64748b;     /* Slate 500: Apoio & Metadados */
 
-  --color-border: #e5e7eb;         /* Linhas subtis e limpas */
+  --color-border: #e2e8f0;         /* Linhas nítidas de 1px */
+  --color-border-subtle: rgba(15, 23, 42, 0.08);
   --color-border-hover: #cbd5e1;
 
   --color-success: #15803d;
@@ -39,21 +42,24 @@
   --color-warning-bg: #fffbeb;
   --color-warning-border: #fde68a;
 
-  /* Tipografia: Plus Jakarta Sans em todo o website */
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Tipografia com Contraste Editorial e Humano */
+  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Espaçamentos e Geometria Simples */
+  /* Geometria Precisa e Sóbria */
+  --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
 
-  /* Sombras Naturais e Leves */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  /* Sombras Quase Impercetíveis (Zero Efeitos Vidro ou Borrões Artificiais) */
+  --shadow-subtle: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
 
   /* Acessibilidade */
-  --focus-ring: 0 0 0 3px rgba(107, 33, 168, 0.35);
+  --focus-ring: 0 0 0 3px rgba(76, 29, 149, 0.25);
   --touch-target-min: 44px;
 }
 
@@ -86,40 +92,48 @@ body {
 
 /* Indicador de Foco Acessível (WCAG AA/AAA) */
 :focus-visible {
-  outline: 2px solid var(--color-brand-light);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
-/* Títulos Naturais e Alinhados à Esquerda */
-h1, h2, h3, h4, h5, h6 {
+/* Títulos Editoriais com Forte Contraste e Elegância Humana */
+h1, h2 {
+  font-family: var(--font-serif);
   color: var(--color-text);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   text-align: left;
 }
 
 h1 {
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
-  letter-spacing: -0.025em;
-  font-weight: 800;
+  font-size: clamp(2.35rem, 4vw, 3.25rem);
 }
 
 h2 {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  letter-spacing: -0.015em;
+  font-size: clamp(1.75rem, 2.75vw, 2.35rem);
   margin-bottom: 0.75rem;
 }
 
+h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+}
+
 h3 {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
   margin-bottom: 0.5rem;
 }
 
 p {
-  color: var(--color-text);
-  line-height: 1.65;
+  color: var(--color-text-muted);
+  line-height: 1.7;
   text-align: left;
+  font-size: 1rem;
 }
 
 /* Links */
@@ -131,53 +145,57 @@ a {
 }
 
 a:hover {
-  color: var(--color-brand-light);
+  color: var(--color-brand-dark);
 }
 
-/* Content Container */
+/* Content Container com Escalas Amplas e Alinhamento Puro */
 .container {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1180px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
 }
 
 @media (min-width: 768px) {
   .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
-/* Botões Profissionais */
+/* Botões Sólidos e Precisos — Zero Gradientes Neon ou Efeitos Artificiais */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-height: var(--touch-target-min);
-  padding: 0.7rem 1.4rem;
+  padding: 0.75rem 1.5rem;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
   line-height: 1.2;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn:disabled,
 .btn[aria-disabled='true'] {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
   pointer-events: none;
 }
 
-/* Botão Primário: Roxo */
+/* Botão Primário: Roxo Sólido de Alta Distinção */
 .btn-primary {
   background-color: var(--color-brand);
   color: #ffffff !important;
@@ -186,43 +204,122 @@ a:hover {
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--color-brand-dark);
+  border-color: #2e1065;
   text-decoration: none;
 }
 
-/* Botão Secundário */
+/* Botão Secundário: Branco Sólido com Borda Fina de 1px */
 .btn-secondary {
   background-color: #ffffff;
-  color: var(--color-brand) !important;
+  color: var(--color-text) !important;
   border-color: var(--color-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--color-bg-alt);
   border-color: var(--color-border-hover);
+  color: var(--color-brand) !important;
   text-decoration: none;
 }
 
-/* Badges e Etiquetas Limpas */
+/* Botão Terciário / Sutil */
+.btn-subtle {
+  background-color: transparent;
+  color: var(--color-brand) !important;
+  border-color: transparent;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.btn-subtle:hover:not(:disabled) {
+  background-color: var(--color-brand-subtle);
+  text-decoration: none;
+}
+
+/* Etiquetas e Badges Editoriais */
 .badge-clean {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   background-color: var(--color-brand-subtle);
   color: var(--color-brand);
   font-size: 0.8125rem;
   font-weight: 700;
-  padding: 0.3rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-brand-border);
+  letter-spacing: 0.01em;
 }
 
-/* Cartões Base com Espaço Generoso */
+/* Containers de Mídia Estruturados com Imagens Reais e Semânticas */
+.editorial-figure {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.editorial-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.editorial-caption {
+  padding: 1rem 1.25rem;
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.editorial-caption-meta {
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+/* Cartões Base com Espaçamentos Assimétricos e Fundos Sólidos Puros */
 .card-clean {
   background-color: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-sm);
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-clean:hover {
+  border-color: #cbd5e1;
+}
+
+/* Listas Limpas */
+.clean-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.clean-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--color-text);
+  line-height: 1.6;
+  text-align: left;
 }
 
 /* Acessibilidade: Leitores de Ecrã */
@@ -236,25 +333,6 @@ a:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
-}
-
-/* Listas Limpas */
-.clean-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.clean-list-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  color: var(--color-text);
-  line-height: 1.55;
-  text-align: left;
 }
 
 /* Acessibilidade: Movimento Reduzido */

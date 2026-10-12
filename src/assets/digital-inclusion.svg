@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" fill="none" role="img" aria-label="Voluntária jovem explicando pacientemente como fazer uma videochamada familiar num smartphone a um senhor idoso">
+  <title>Apoio Prático Digital e Familiar</title>
+  <defs>
+    <linearGradient id="roomGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf7f2"/>
+      <stop offset="100%" stop-color="#ede3d5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo: Sala de estar familiar calorosa e acolhedora -->
+  <rect width="800" height="520" fill="url(#roomGrad)"/>
+
+  <!-- Janela com cortina de linho suave e vista para árvores de Sermonde -->
+  <rect x="520" y="60" width="220" height="240" rx="4" fill="#d9e6eb" stroke="#d1c7b7" stroke-width="6"/>
+  <line x1="630" y1="60" x2="630" y2="300" stroke="#d1c7b7" stroke-width="4"/>
+  <line x1="520" y1="180" x2="740" y2="180" stroke="#d1c7b7" stroke-width="4"/>
+  <!-- Ramos e folhagem suave fora da janela -->
+  <path d="M540,140 Q570,110 610,130 Q650,90 690,120" stroke="#71876b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M570,190 Q620,160 670,180" stroke="#899f82" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Mesa de madeira de pinho tradicional onde apoiam o telemóvel -->
+  <path d="M0,380 L800,380 L800,520 L0,520 Z" fill="#b08b68"/>
+  <line x1="0" y1="380" x2="800" y2="380" stroke="#8c6a49" stroke-width="8"/>
+  <!-- Toalha de mesa de renda bordada tradicional do Norte -->
+  <path d="M60,380 Q100,430 140,380 Q180,430 220,380 Q260,430 300,380 Q340,430 380,380 Q420,430 460,380 Q500,430 540,380 Q580,430 620,380 Q660,430 700,380 Q740,430 780,380" fill="#fdfbf7" opacity="0.85"/>
+
+  <!-- Chávena de chá de faiança com pires -->
+  <ellipse cx="160" cy="440" rx="28" ry="10" fill="#ded7cd"/>
+  <path d="M142,425 C142,445 178,445 178,425 Z" fill="#ffffff" stroke="#c4b5a0" stroke-width="2"/>
+  <path d="M178,428 C186,428 188,438 178,442" stroke="#c4b5a0" stroke-width="2.5" fill="none"/>
+  <!-- Vapor subtil do chá quente -->
+  <path d="M156,415 Q153,405 158,395" stroke="#a89a88" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <path d="M164,418 Q167,408 163,398" stroke="#a89a88" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Figura 1: Senhor Idoso (Sr. António, sentado à esquerda) -->
+  <g id="senhor-idoso">
+    <!-- Cabelo e cabeça -->
+    <ellipse cx="280" cy="210" rx="20" ry="22" fill="#e5e7eb"/>
+    <ellipse cx="284" cy="218" rx="17" ry="19" fill="#fbd2b3"/>
+    <!-- Óculos de leitura -->
+    <rect x="290" y="214" width="14" height="10" rx="2" stroke="#374151" stroke-width="1.5" fill="none"/>
+    <path d="M285,218 L290,218" stroke="#374151" stroke-width="1.5"/>
+    <!-- Olhar concentrado e contente -->
+    <ellipse cx="297" cy="219" rx="2" ry="2" fill="#1f2937"/>
+    <path d="M292,230 Q298,234 304,230" stroke="#991b1b" stroke-width="1.6" fill="none"/>
+    <!-- Casaco de fato de lã / agasalho bordô sóbrio -->
+    <path d="M245,245 C230,270 220,330 222,395 L335,395 C338,330 330,270 315,245 Z" fill="#581c2f"/>
+    <!-- Camisa aos quadrados por dentro -->
+    <path d="M272,246 L284,275 L296,246" fill="#f8fafc"/>
+    <!-- Braço sobre a mesa a apontar para o ecrã com entusiasmo -->
+    <path d="M305,290 C340,310 380,345 400,368" stroke="#581c2f" stroke-width="22" stroke-linecap="round"/>
+    <ellipse cx="406" cy="372" rx="9" ry="8" fill="#fbd2b3"/>
+  </g>
+
+  <!-- Figura 2: Jovem Voluntária (Inês, sentada à direita a apoiar pacientemente) -->
+  <g id="jovem-voluntaria">
+    <!-- Cabelo apanhado em rabo de cavalo castanho -->
+    <ellipse cx="485" cy="180" rx="14" ry="16" fill="#3b2314"/>
+    <path d="M465,195 C450,190 440,210 442,225" stroke="#3b2314" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <!-- Rosto jovem virado para o ecrã e para o senhor -->
+    <ellipse cx="475" cy="205" rx="16" ry="18" fill="#fbcda8"/>
+    <ellipse cx="468" cy="202" rx="2.5" ry="3" fill="#1f2937"/>
+    <path d="M464,217 Q472,222 478,217" stroke="#b45309" stroke-width="1.8" fill="none"/>
+    <!-- Camisola Roxo Diocesano da Pastoral da Juventude / Sermonde -->
+    <path d="M440,230 C420,260 415,320 418,395 L525,395 C530,320 520,260 500,230 Z" fill="#4c1d95"/>
+    <!-- Braço a segurar o telemóvel com segurança -->
+    <path d="M440,275 C425,305 425,340 435,365" stroke="#4c1d95" stroke-width="18" stroke-linecap="round"/>
+    <ellipse cx="438" cy="372" rx="9" ry="8" fill="#fbcda8"/>
+  </g>
+
+  <!-- Smartphone no centro da mesa com Videochamada Ativa com a Família -->
+  <!-- Base do suporte de mesa -->
+  <rect x="410" y="340" width="38" height="68" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <!-- Ecrã com luminosidade clara -->
+  <rect x="413" y="344" width="32" height="60" rx="4" fill="#38bdf8"/>
+  <!-- Rostos dos netos na videochamada (sorrindo) -->
+  <circle cx="429" cy="362" r="7" fill="#fed7aa"/>
+  <circle cx="427" cy="360" r="1" fill="#0f172a"/>
+  <circle cx="431" cy="360" r="1" fill="#0f172a"/>
+  <path d="M427,364 Q429,366 431,364" stroke="#0f172a" stroke-width="0.8" fill="none"/>
+  <!-- Botão verde de chamada ativa -->
+  <circle cx="429" cy="392" r="4" fill="#22c55e"/>
+
+  <!-- Balão de diálogo ou legenda sutil: "Olha o avô!" -->
+  <g transform="translate(370, 275)">
+    <rect width="120" height="34" rx="17" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <polygon points="420,309 428,322 434,309" fill="#ffffff"/>
+    <circle cx="390" cy="292" r="4" fill="#22c55e"/>
+    <text x="400" y="296" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Família em direto</text>
+  </g>
+</svg>

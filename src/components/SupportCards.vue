@@ -1,23 +1,42 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
-import { SUPPORT_TYPES } from '@/data/siteContent'
 import {
   MessageCircle,
   Users,
   Smartphone,
   PhoneCall,
   BookOpen,
-  Sparkles
+  Sparkles,
+  CheckCircle2
 } from '@lucide/vue'
+import digitalImg from '@/assets/digital-inclusion.svg'
 
-const iconMap: Record<string, unknown> = {
-  MessageCircle,
-  Users,
-  Smartphone,
-  PhoneCall,
-  BookOpen,
-  Sparkles
-}
+const activities = [
+  {
+    title: 'Conversa e Escuta Ativa',
+    tag: 'Presencial · 1 a 2 horas',
+    desc: 'Visitas regulares ao domicílio em duplas de jovens para ouvir memórias, partilhar o dia e quebrar o silêncio da casa.',
+    icon: MessageCircle
+  },
+  {
+    title: 'Caminhadas de Proximidade',
+    tag: 'Ar Livre · Fim de Semana',
+    desc: 'Passeios calmos pelo centro cívico ou adro da Igreja de Sermonde para apanhar ar fresco e conversar.',
+    icon: Users
+  },
+  {
+    title: 'Videochamadas com a Família',
+    tag: 'Ligação Afetiva',
+    desc: 'Apoio aos seniores para falarem com filhos e netos emigrados ou residentes noutros concelhos.',
+    icon: PhoneCall
+  },
+  {
+    title: 'Registo de Memórias e Tradições',
+    tag: 'Património Humano',
+    desc: 'Recolha voluntária de saberes, receitas antigas e episódios históricos de Sermonde contados na primeira pessoa.',
+    icon: Sparkles
+  }
+]
 </script>
 
 <template>
@@ -25,23 +44,75 @@ const iconMap: Record<string, unknown> = {
     <div class="container">
       <SectionTitle
         id="support-heading"
-        kicker="O Que Fazem os Voluntários"
-        title="Atividades práticas de apoio"
-        subtitle="Ações simples de proximidade humana e entreajuda, sem complexidade nem burocracia."
+        kicker="Apoio Prático e Humano"
+        title="O que fazem os voluntários no dia a dia"
+        subtitle="Atividades simples, sem burocracia e orientadas para as necessidades reais de quem vive sozinho."
       />
 
-      <div class="activities-grid">
-        <article
-          v-for="item in SUPPORT_TYPES"
-          :key="item.title"
-          class="card-clean activity-card"
-        >
-          <div class="activity-icon-box">
-            <component :is="iconMap[item.icon]" :size="22" class="activity-icon" aria-hidden="true" />
+      <div class="support-bento">
+        <!-- Coluna de Destaque com Container Estruturado de Mídia Real -->
+        <article class="bento-featured">
+          <figure class="editorial-figure bento-figure">
+            <img
+              :src="digitalImg"
+              alt="Voluntária jovem explicando pacientemente como fazer uma videochamada familiar num smartphone a um senhor idoso"
+              class="editorial-img"
+              width="800"
+              height="520"
+              loading="lazy"
+            />
+            <figcaption class="editorial-caption">
+              <div>
+                <strong>Apoio Prático no Telemóvel</strong>
+                <p class="caption-text">Aprender sem pressas: videochamadas, mensagens e fotografias da família.</p>
+              </div>
+              <span class="editorial-caption-meta">Sessão Paroquial</span>
+            </figcaption>
+          </figure>
+
+          <div class="featured-content">
+            <h3 class="featured-title">Literacia Digital com Paciência e Carinho</h3>
+            <p class="featured-desc">
+              Não se trata de ensinar informática complexa, mas de devolver a autonomia aos seniores: atender uma chamada sem medo, carregar na fotografia dos netos ou ver o boletim paroquial no ecrã.
+            </p>
+
+            <ul class="featured-checklist">
+              <li>
+                <CheckCircle2 :size="15" class="check-icon" aria-hidden="true" />
+                <span>Configurar contactos de emergência e familiares com foto</span>
+              </li>
+              <li>
+                <CheckCircle2 :size="15" class="check-icon" aria-hidden="true" />
+                <span>Aumentar o tamanho das letras no telemóvel para leitura confortável</span>
+              </li>
+              <li>
+                <CheckCircle2 :size="15" class="check-icon" aria-hidden="true" />
+                <span>Sessões individuais ou no espaço paroquial aos fins de semana</span>
+              </li>
+            </ul>
           </div>
-          <h3 class="activity-title">{{ item.title }}</h3>
-          <p class="activity-desc">{{ item.description }}</p>
         </article>
+
+        <!-- Coluna Lateral: Lista Estruturada de Ações de Proximidade -->
+        <div class="bento-list">
+          <article
+            v-for="item in activities"
+            :key="item.title"
+            class="bento-list-card"
+          >
+            <div class="card-icon-box" aria-hidden="true">
+              <component :is="item.icon" :size="20" />
+            </div>
+
+            <div class="card-body">
+              <div class="card-top-meta">
+                <h4 class="card-title">{{ item.title }}</h4>
+                <span class="card-tag">{{ item.tag }}</span>
+              </div>
+              <p class="card-desc">{{ item.desc }}</p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -49,38 +120,115 @@ const iconMap: Record<string, unknown> = {
 
 <style scoped>
 .support-section {
-  padding: 5.5rem 0;
-  background-color: var(--color-bg-alt);
+  padding: 6.5rem 0;
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
-.activities-grid {
+.support-bento {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
-}
-
-@media (min-width: 640px) {
-  .activities-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  gap: 2.5rem;
 }
 
 @media (min-width: 1024px) {
-  .activities-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .support-bento {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+    align-items: start;
   }
 }
 
-.activity-card {
+/* Coluna em Destaque */
+.bento-featured {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
   display: flex;
   flex-direction: column;
+}
+
+.bento-figure {
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+.caption-text {
+  font-size: 0.775rem;
+  color: var(--color-text-muted);
+  margin: 0.15rem 0 0 0;
+}
+
+.featured-content {
   padding: 2.25rem 2rem;
 }
 
-.activity-icon-box {
-  width: 46px;
-  height: 46px;
+.featured-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+}
+
+.featured-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.featured-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.featured-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.885rem;
+  color: var(--color-text);
+}
+
+.check-icon {
+  color: var(--color-brand);
+  flex-shrink: 0;
+}
+
+/* Coluna Lateral */
+.bento-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bento-list-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.15s ease;
+}
+
+.bento-list-card:hover {
+  border-color: #cbd5e1;
+}
+
+.card-icon-box {
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-md);
   background-color: var(--color-brand-subtle);
   border: 1px solid var(--color-brand-border);
@@ -88,20 +236,44 @@ const iconMap: Record<string, unknown> = {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.25rem;
+  flex-shrink: 0;
 }
 
-.activity-title {
-  font-size: 1.15rem;
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex-grow: 1;
+}
+
+.card-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-title {
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 0.5rem;
+  margin: 0;
 }
 
-.activity-desc {
-  font-size: 0.925rem;
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-xs);
+}
+
+.card-desc {
+  font-size: 0.885rem;
   color: var(--color-text-muted);
-  line-height: 1.6;
+  line-height: 1.55;
   margin: 0;
 }
 </style>
