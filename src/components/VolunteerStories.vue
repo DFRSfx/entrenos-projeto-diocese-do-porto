@@ -1,102 +1,116 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
 import {
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
-  Heart
+  Heart,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-vue-next'
 
-interface Story {
+import photoSofia from '@/assets/testimonials/sofia.jpg'
+import photoLeonor from '@/assets/testimonials/leonor.jpg'
+import photoCristina from '@/assets/testimonials/cristina.jpg'
+import photoTiago from '@/assets/testimonials/tiago.jpg'
+import photoMaria from '@/assets/testimonials/maria.jpg'
+
+interface Testimonial {
   id: number
   quote: string
   author: string
-  role: string
-  location: string
-  avatarInitial: string
-  avatarBg: string
+  photo: string
 }
 
-const stories: Story[] = [
+const testimonials: Testimonial[] = [
   {
     id: 1,
-    quote: 'Ajudar a D. Maria a fazer uma videochamada para ver o neto que está em França foi dos momentos mais marcantes do meu ano. Em meia hora, ganhei uma amiga para a vida inteira.',
-    author: 'Inês Silva',
-    role: 'Voluntária · 17 anos',
-    location: 'Sermonde',
-    avatarInitial: 'IS',
-    avatarBg: '#4c1d95'
+    quote: 'Enquanto voluntários, deparamo-nos com pessoas nas mais diversas situações de fragilidade e que nos dão verdadeiras lições de vida e de como enfrentar e resistir à adversidade. E invariavelmente, em cada um desses encontros, recebo sempre mais do que dou.',
+    author: 'Sofia Pedrosa',
+    photo: photoSofia
   },
   {
     id: 2,
-    quote: 'Dedico duas horas ao sábado. Conversamos, damos um pequeno passeio pelo adro e oiço histórias de como era a nossa terra antigamente. Aprendo tanto com eles quanto eles comigo.',
-    author: 'Tiago Rocha',
-    role: 'Voluntário · 19 anos',
-    location: 'Sermonde',
-    avatarInitial: 'TR',
-    avatarBg: '#0f766e'
+    quote: 'Ajudar os outros sempre foi um princípio bastante vinculado na minha vida. Desde muito pequenina que transformei esta determinação numa atividade recorrente — o voluntariado. Saber que uma tarde de sábado devolve o sorriso à D. Maria dá um sentido pleno à nossa juventude.',
+    author: 'Leonor Oliveira',
+    photo: photoLeonor
   },
   {
     id: 3,
-    quote: 'Muitos idosos passam a semana inteira à espera do sábado. Saber que a nossa presença lhes devolve a vontade de sorrir dá um sentido muito prático e vivo à nossa juventude.',
-    author: 'Beatriz Moreira',
-    role: 'Apoio Digital & Familiar · 18 anos',
-    location: 'Sermonde',
-    avatarInitial: 'BM',
-    avatarBg: '#9f1239'
+    quote: 'O meu envolvimento com o projeto EntreNós é total. O mais importante é a relação genuína que criamos com os seniores de Sermonde e como podemos ser uma referência e um abraço amigo para quem passa dias inteiros em silêncio.',
+    author: 'Cristina Costa',
+    photo: photoCristina
   },
   {
     id: 4,
-    quote: 'Antes passava dias sem falar com ninguém a não ser a televisão. Agora, ao sábado à tarde, sei que tenho quem me venha ouvir e ajudar com as mensagens dos meus netos.',
-    author: 'D. Maria Antónia',
-    role: 'Sénior Acompanhada · 76 anos',
-    location: 'Sermonde',
-    avatarInitial: 'MA',
-    avatarBg: '#6d28d9'
+    quote: 'Dedico duas horas ao sábado. Conversamos, damos um pequeno passeio pelo adro da igreja e ajudo no telemóvel a falar com a família. Descobri que a solidão se combate com gestos simples e presença constante.',
+    author: 'Tiago Rocha',
+    photo: photoTiago
   },
   {
     id: 5,
-    quote: 'Ter os jovens da nossa paróquia a visitar a minha mãe trouxe-nos uma paz imensa. Ela aguarda ansiosa cada visita e ganhou novo ânimo no dia a dia.',
-    author: 'Carlos Ferreira',
-    role: 'Familiar · Filho de Sénior',
-    location: 'Vila Nova de Gaia',
-    avatarInitial: 'CF',
-    avatarBg: '#1e3a8a'
+    quote: 'Antes passava a semana inteira calada a olhar para a janela. Agora tenho os jovens da nossa paróquia que vêm cá a casa com tanto carinho e paciência. Sinto que voltei a fazer parte da vida da nossa terra.',
+    author: 'D. Maria Antónia',
+    photo: photoMaria
   }
 ]
 
-// Controlo do Carousel
-const currentIndex = ref(0)
-const totalSlides = stories.length
+// Controlo do carrossel (3 páginas/estados para os 3 dots como na referência)
+const activeDot = ref(0)
+const totalDots = 3
+const sliderTrackRef = ref<HTMLElement | null>(null)
 
-const nextSlide = () => {
-  currentIndex.value = (currentIndex.value + 1) % totalSlides
+const goToDot = (index: number) => {
+  activeDot.value = index
+  if (sliderTrackRef.value) {
+    const maxScroll = sliderTrackRef.value.scrollWidth - sliderTrackRef.value.clientWidth
+    const targetScroll = (maxScroll / (totalDots - 1)) * index
+    sliderTrackRef.value.scrollTo({
+      left: targetScroll,
+      behavior: 'smooth'
+    })
+  }
 }
 
-const prevSlide = () => {
-  currentIndex.value = (currentIndex.value - 1 + totalSlides) % totalSlides
+const scrollPrev = () => {
+  if (activeDot.value > 0) {
+    goToDot(activeDot.value - 1)
+  } else {
+    goToDot(totalDots - 1)
+  }
 }
 
-const goToSlide = (index: number) => {
-  currentIndex.value = index
+const scrollNext = () => {
+  if (activeDot.value < totalDots - 1) {
+    goToDot(activeDot.value + 1)
+  } else {
+    goToDot(0)
+  }
 }
 
-// Auto-play suave com pausa ao focar/hover
-let autoplayInterval: ReturnType<typeof setInterval> | null = null
+const onScroll = () => {
+  if (!sliderTrackRef.value) return
+  const { scrollLeft, scrollWidth, clientWidth } = sliderTrackRef.value
+  const maxScroll = scrollWidth - clientWidth
+  if (maxScroll <= 0) return
+  const ratio = scrollLeft / maxScroll
+  activeDot.value = Math.min(totalDots - 1, Math.max(0, Math.round(ratio * (totalDots - 1))))
+}
+
+// Auto-play subtil a cada 8s
+let autoplayTimer: ReturnType<typeof setInterval> | null = null
 
 const startAutoplay = () => {
   stopAutoplay()
-  autoplayInterval = setInterval(() => {
-    nextSlide()
-  }, 7000)
+  autoplayTimer = setInterval(() => {
+    scrollNext()
+  }, 8000)
 }
 
 const stopAutoplay = () => {
-  if (autoplayInterval) {
-    clearInterval(autoplayInterval)
-    autoplayInterval = null
+  if (autoplayTimer) {
+    clearInterval(autoplayTimer)
+    autoplayTimer = null
   }
 }
 
@@ -111,97 +125,97 @@ onUnmounted(() => {
 
 <template>
   <section
-    class="volunteers-section"
-    aria-labelledby="volunteers-heading"
+    class="testimonials-section"
+    aria-labelledby="testimonials-heading"
     @mouseenter="stopAutoplay"
     @mouseleave="startAutoplay"
   >
-    <div class="container">
-      <SectionTitle
-        id="volunteers-heading"
-        kicker="Vozes da Comunidade"
-        title="O testemunho de quem escolhe estar presente"
-        subtitle="A experiência direta dos jovens voluntários e dos seniores de Sermonde numa corrente de afeto e proximidade."
-      />
+    <div class="testimonials-header-wrap">
+      <div class="container">
+        <SectionTitle
+          id="testimonials-heading"
+          kicker="Vozes da Comunidade"
+          title="O testemunho de quem escolhe estar presente"
+          subtitle="A experiência direta dos jovens voluntários e dos seniores de Sermonde numa corrente de afeto e proximidade."
+        />
+      </div>
+    </div>
 
-      <!-- Carousel de Testemunhos Inspirado no Serve the City (Clear & Editorial) -->
-      <div class="carousel-wrapper">
-        <!-- Botão Anterior -->
-        <button
-          type="button"
-          class="carousel-nav-btn prev-btn"
-          aria-label="Testemunho anterior"
-          @click="prevSlide"
+    <!-- Fita Contínua do Carrossel (Estilo Serve the City: Sem caixas, fundo limpo, peeking lateral) -->
+    <div class="testimonials-rail-wrapper">
+      <!-- Botão Anterior Discreto -->
+      <button
+        type="button"
+        class="rail-arrow-btn arrow-prev"
+        aria-label="Testemunhos anteriores"
+        @click="scrollPrev"
+      >
+        <ChevronLeft :size="24" />
+      </button>
+
+      <!-- Scroll Track com Overflow Suave -->
+      <div
+        ref="sliderTrackRef"
+        class="testimonials-track"
+        @scroll="onScroll"
+      >
+        <div
+          v-for="item in testimonials"
+          :key="item.id"
+          class="testimonial-item"
         >
-          <ChevronLeft :size="22" />
-        </button>
-
-        <!-- Pista do Carousel -->
-        <div class="carousel-viewport">
-          <div
-            class="carousel-track"
-            :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
-          >
-            <div
-              v-for="story in stories"
-              :key="story.id"
-              class="carousel-slide"
-            >
-              <article class="clear-testimonial-card">
-                <!-- Avatar Circular no Topo -->
-                <div
-                  class="testimonial-avatar"
-                  :style="{ backgroundColor: story.avatarBg }"
-                  aria-hidden="true"
-                >
-                  <span>{{ story.avatarInitial }}</span>
-                </div>
-
-                <!-- Citação Limpa com Aspas Tipográficas -->
-                <blockquote class="testimonial-quote">
-                  “ {{ story.quote }} ”
-                </blockquote>
-
-                <!-- Autor com Travessão Característico -->
-                <footer class="testimonial-author">
-                  <span class="author-dash">—</span>
-                  <div class="author-info">
-                    <strong class="author-name">{{ story.author }}</strong>
-                    <span class="author-meta">{{ story.role }} · {{ story.location }}</span>
-                  </div>
-                </footer>
-              </article>
-            </div>
+          <!-- Fotografia Circular Real -->
+          <div class="author-photo-wrapper">
+            <img
+              :src="item.photo"
+              :alt="`Fotografia de ${item.author}`"
+              class="author-photo"
+              loading="lazy"
+              width="86"
+              height="86"
+            />
           </div>
+
+          <!-- Citação Editorial Limpa com Aspas -->
+          <blockquote class="testimonial-quote">
+            “ {{ item.quote }} ”
+          </blockquote>
+
+          <!-- Nome do Autor com Travessão -->
+          <cite class="testimonial-author">
+            — {{ item.author }}
+          </cite>
         </div>
-
-        <!-- Botão Seguinte -->
-        <button
-          type="button"
-          class="carousel-nav-btn next-btn"
-          aria-label="Próximo testemunho"
-          @click="nextSlide"
-        >
-          <ChevronRight :size="22" />
-        </button>
       </div>
 
-      <!-- Indicadores de Pontos (Dots de Paginação) -->
-      <div class="carousel-dots" role="tablist" aria-label="Navegação de testemunhos">
-        <button
-          v-for="(_, index) in stories"
-          :key="index"
-          type="button"
-          class="carousel-dot"
-          :class="{ active: currentIndex === index }"
-          :aria-label="`Ir para testemunho ${index + 1}`"
-          :aria-selected="currentIndex === index"
-          role="tab"
-          @click="goToSlide(index)"
-        ></button>
-      </div>
+      <!-- Botão Seguinte Discreto -->
+      <button
+        type="button"
+        class="rail-arrow-btn arrow-next"
+        aria-label="Próximos testemunhos"
+        @click="scrollNext"
+      >
+        <ChevronRight :size="24" />
+      </button>
+    </div>
 
-      <!-- Faixa Sóbria e Limpa de Inscrição -->
+    <!-- Indicadores de Pontos (Dots: 3 pontos minimalistas como na referência) -->
+    <div class="carousel-dots-container" role="tablist" aria-label="Paginação dos testemunhos">
+      <button
+        v-for="(_, index) in totalDots"
+        :key="index"
+        type="button"
+        class="carousel-dot"
+        :class="{ active: activeDot === index }"
+        :aria-label="`Ver grupo de testemunhos ${index + 1}`"
+        :aria-selected="activeDot === index"
+        role="tab"
+        @click="goToDot(index)"
+      ></button>
+    </div>
+
+    <!-- Faixa Sóbria e Limpa de Inscrição -->
+    <div class="container">
       <div class="volunteer-invitation">
         <div class="invitation-text">
           <div class="invitation-badge">
@@ -224,187 +238,194 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.volunteers-section {
-  padding: 4rem 0 4.5rem 0;
-  background-color: var(--color-bg-alt);
+/* ==========================================================================
+   Secção de Testemunhos "Clear" — Inspirada no Serve the City
+   ========================================================================== */
+.testimonials-section {
+  padding: 4.5rem 0 5rem 0;
+  background-color: #ffffff; /* Fundo limpo puro sem caixas */
   border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+  position: relative;
 }
 
 @media (min-width: 768px) {
-  .volunteers-section {
-    padding: 6.5rem 0;
+  .testimonials-section {
+    padding: 6.5rem 0 6rem 0;
   }
 }
 
-/* Estrutura do Carousel */
-.carousel-wrapper {
+.testimonials-header-wrap {
+  margin-bottom: 1.5rem;
+}
+
+/* Fita Contínua do Carrossel */
+.testimonials-rail-wrapper {
   position: relative;
-  max-width: 860px;
+  width: 100%;
+  max-width: 1600px;
   margin: 0 auto;
+}
+
+.testimonials-track {
   display: flex;
-  align-items: center;
+  gap: 2.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 1.5rem 1.5rem 2rem 1.5rem;
+  scrollbar-width: none; /* Oculta barra nativa no Firefox */
+  -ms-overflow-style: none; /* IE e Edge */
 }
 
-.carousel-viewport {
-  width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
+.testimonials-track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  width: 100%;
+@media (min-width: 768px) {
+  .testimonials-track {
+    gap: 3.5rem;
+    padding: 1.5rem 3rem 2.5rem 3rem;
+  }
 }
 
-.carousel-slide {
-  min-width: 100%;
-  box-sizing: border-box;
-  padding: 0.5rem;
+@media (min-width: 1200px) {
+  .testimonials-track {
+    gap: 4.5rem;
+    padding: 1.5rem 5rem 2.5rem 5rem;
+  }
 }
 
-/* Card Minimalista "Clear" — Inspirado no Serve the City */
-.clear-testimonial-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: 2.5rem 1.75rem 2.25rem 1.75rem;
-  box-shadow: var(--shadow-card);
+/* Item de Testemunho Individual (Sem moldura, texto puro centrado) */
+.testimonial-item {
+  flex: 0 0 88%;
+  max-width: 88%;
+  scroll-snap-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  min-height: 280px;
-  justify-content: center;
 }
 
 @media (min-width: 640px) {
-  .clear-testimonial-card {
-    padding: 3.5rem 3.5rem 3rem 3.5rem;
-    min-height: 290px;
+  .testimonial-item {
+    flex: 0 0 45%;
+    max-width: 45%;
   }
 }
 
-.testimonial-avatar {
-  width: 58px;
-  height: 58px;
-  border-radius: var(--radius-full);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 1.15rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-  border: 3px solid #ffffff;
+@media (min-width: 1024px) {
+  .testimonial-item {
+    flex: 0 0 29.5%; /* Exatamente 3 visíveis + peeking nas bordas como na foto */
+    max-width: 29.5%;
+  }
 }
 
+/* Fotografia Circular Real */
+.author-photo-wrapper {
+  width: 86px;
+  height: 86px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+  border: 3px solid #ffffff;
+  background-color: var(--color-bg-alt);
+  flex-shrink: 0;
+}
+
+.author-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Citação Tipográfica */
 .testimonial-quote {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 500;
+  font-size: 0.95rem;
+  font-weight: 400;
   line-height: 1.75;
-  color: var(--color-text);
-  margin: 0 0 1.75rem 0;
-  max-width: 680px;
+  color: #334155;
+  margin: 0 0 1.5rem 0;
+  max-width: 420px;
+  font-style: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .testimonial-quote {
+    font-size: 0.965rem;
+    line-height: 1.72;
+    min-height: 140px; /* Alinhamento uniforme dos nomes */
+  }
+}
+
+/* Assinatura do Autor com Travessão */
+.testimonial-author {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
   font-style: normal;
 }
 
-@media (min-width: 640px) {
-  .testimonial-quote {
-    font-size: 1.18rem;
-    line-height: 1.7;
-  }
-}
-
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  justify-content: center;
-}
-
-.author-dash {
-  color: var(--color-brand);
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-
-.author-info {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: center;
-}
-
-.author-name {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--color-text);
-}
-
-.author-meta {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
-
-/* Botões de Navegação do Carousel */
-.carousel-nav-btn {
+/* Botões de Navegação nas Bordas (Discretos e acessíveis) */
+.rail-arrow-btn {
   display: none;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
   width: 44px;
   height: 44px;
   border-radius: var(--radius-full);
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--color-border);
   color: var(--color-text);
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   z-index: 10;
-  box-shadow: var(--shadow-subtle);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.15s ease;
 }
 
-@media (min-width: 860px) {
-  .carousel-nav-btn {
+@media (min-width: 1024px) {
+  .rail-arrow-btn {
     display: flex;
   }
 }
 
-.carousel-nav-btn:hover {
-  background-color: var(--color-brand-subtle);
-  border-color: var(--color-brand-border);
+.rail-arrow-btn:hover {
+  background-color: #ffffff;
   color: var(--color-brand);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
-.prev-btn {
-  left: -22px;
+.arrow-prev {
+  left: 1.25rem;
 }
 
-.next-btn {
-  right: -22px;
+.arrow-next {
+  right: 1.25rem;
 }
 
-/* Indicadores de Pontos (Dots) */
-.carousel-dots {
+/* Indicadores de Pontos (Dots: 3 círculos minimalistas como na referência) */
+.carousel-dots-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  margin: 1.75rem 0 3.5rem 0;
+  gap: 0.55rem;
+  margin: 1rem 0 3.75rem 0;
 }
 
 .carousel-dot {
-  width: 10px;
-  height: 10px;
+  width: 7px;
+  height: 7px;
   border-radius: var(--radius-full);
   background-color: #cbd5e1;
   border: none;
@@ -414,14 +435,14 @@ onUnmounted(() => {
 }
 
 .carousel-dot.active {
-  background-color: var(--color-brand);
-  width: 26px;
+  background-color: #64748b; /* Cinzento sutil e elegante como no Serve the City */
+  transform: scale(1.3);
 }
 
-/* Faixa de Inscrição */
+/* Faixa de Inscrição no Final */
 .volunteer-invitation {
-  background-color: #ffffff;
-  border: 1px solid var(--color-brand-border);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-brand);
   border-radius: var(--radius-lg);
   padding: 1.75rem 1.25rem;
