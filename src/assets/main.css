@@ -1,0 +1,19 @@
+:root {
+  --color-primary: #5b2a86;
+  --color-secondary: #7b3fa1;
+  --color-accent: #d64f8b;
+  --color-accent-subtle: #f8e7f0;
+  --color-bg: #fcfafd;
+  --color-text: #25192d;
+  --color-text-muted: #625a68;
+  --color-success: #31735c;
+  --color-border: #eadde9;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
