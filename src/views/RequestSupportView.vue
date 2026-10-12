@@ -10,78 +10,89 @@ import {
   Lock,
   HeartHandshake,
   ShieldCheck,
-  Info
+  Info,
+  CheckCircle2
 } from '@lucide/vue'
 
 const channels = [
   {
+    num: 'CANAL 01',
     icon: Church,
-    title: 'Presencialmente na Paróquia de Sermonde',
-    desc: 'No cartório ou junto da equipa pastoral e catequese, num ambiente sereno, confidencial e acolhedor.'
+    title: 'Atendimento Presencial na Paróquia de Sermonde',
+    desc: 'No cartório paroquial ou junto da equipa pastoral e catequese, num ambiente sereno, de total discrição e acolhimento humano.'
   },
   {
+    num: 'CANAL 02',
     icon: Users2,
-    title: 'Através de familiares, cuidadores ou vizinhos',
-    desc: 'Familiares ou vizinhos atentos podem sinalizar uma pessoa idosa que beneficiaria de companhia ou apoio digital.'
+    title: 'Sinalização por Familiares, Cuidadores ou Vizinhos',
+    desc: 'Familiares ou vizinhos atentos que identifiquem uma pessoa idosa em situação de isolamento ou com desejo de aprender no telemóvel.'
   },
   {
+    num: 'CANAL 03',
     icon: Building2,
-    title: 'Articulação social e conferências vicentinas',
-    desc: 'Encaminhamento realizado pelas instituições locais de solidariedade social que já conhecem a realidade vicinal.'
+    title: 'Articulação Social e Conferências Vicentinas',
+    desc: 'Encaminhamento institucional coordenado pelas instituições locais de solidariedade social que já conhecem a realidade familiar da freguesia.'
   },
   {
+    num: 'CANAL 04',
     icon: PhoneCall,
-    title: 'Contacto telefónico institucional',
-    desc: 'Linha direta de atendimento coordenada pelo adulto de referência e pela instituição parceira local.'
+    title: 'Contacto Telefónico Paroquial',
+    desc: 'Linha direta de atendimento coordenada pelo adulto de referência e pela instituição parceira de Sermonde.'
   }
 ]
 </script>
 
 <template>
   <div class="request-support-page">
-    <!-- Header Banner -->
+    <!-- Header Institucional -->
     <section class="page-hero">
       <div class="container">
-        <span class="badge-pill">Canais de Acesso</span>
+        <div class="hero-kicker-row">
+          <span class="badge-pill">Circuito de Acolhimento</span>
+          <span class="kicker-sep" aria-hidden="true">|</span>
+          <span class="kicker-sub">Paróquia de Sermonde · Diocese do Porto</span>
+        </div>
         <h1 class="page-title">Pedir apoio deve ser simples e seguro.</h1>
         <p class="page-intro">
-          No futuro, os pedidos poderão ser apresentados presencialmente, por telefone, por familiares ou através
-          de entidades locais. Cada situação será criteriosamente analisada por uma entidade de referência antes de qualquer atividade.
+          Na fase operacional do projeto, os pedidos e sinalizações serão acolhidos presencialmente,
+          por via telefónica, através de familiares ou por intermédio das entidades locais.
+          Cada situação é avaliada com discrição por uma equipa responsável antes de qualquer intervenção.
         </p>
       </div>
     </section>
 
-    <!-- Channels Grid -->
+    <!-- Canais Institucionais -->
     <section class="channels-section">
       <div class="container">
         <SectionTitle
-          kicker="Como chegará o apoio"
+          kicker="Vias de Comunicação"
           title="Canais futuros de sinalização e acolhimento"
-          subtitle="Privilegiamos o contacto direto, a palavra falada e a proximidade humana em vez de formulários burocráticos."
+          subtitle="Privilegiamos o contacto direto, a palavra falada e a proximidade humana em vez de formulários burocráticos ou impessoais."
         />
 
         <div class="channels-grid">
-          <div
+          <article
             v-for="ch in channels"
             :key="ch.title"
-            class="card-base channel-card"
+            class="channel-card"
           >
-            <div class="channel-icon-box" aria-hidden="true">
-              <component :is="ch.icon" :size="24" />
+            <div class="channel-card-head">
+              <span class="channel-code">{{ ch.num }}</span>
+              <component :is="ch.icon" :size="18" class="channel-icon" aria-hidden="true" />
             </div>
             <h3 class="channel-title">{{ ch.title }}</h3>
             <p class="channel-desc">{{ ch.desc }}</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Current State Simulation Card -->
+    <!-- Estado Atual Demonstrativo -->
     <section class="state-notice-section">
       <div class="container">
         <div class="state-card">
           <div class="state-badge-row">
-            <span class="badge-pill">Website Demonstrativo</span>
+            <span class="badge-pill">Fase de Concurso — Demonstração</span>
           </div>
 
           <h2 class="state-title">Pedidos de apoio durante a candidatura</h2>
@@ -91,21 +102,21 @@ const channels = [
             a parceria social e a equipa de acompanhamento não estão formalmente homologadas no terreno.
           </p>
 
-          <!-- Form Visual Placeholder (Disabled) -->
+          <!-- Formulário Demonstrativo Bloqueado -->
           <div class="disabled-request-box">
             <div class="box-note">
-              <Lock :size="20" class="note-icon" aria-hidden="true" />
+              <Lock :size="16" class="note-icon" aria-hidden="true" />
               <span>Formulário de sinalização inativo durante a fase de protótipo</span>
             </div>
 
             <div class="form-preview-grid">
               <div class="preview-field">
-                <span class="preview-label">Tipo de apoio pretendido (exemplo)</span>
-                <span class="preview-value">Conversa, telemóvel ou caminhada</span>
+                <span class="preview-label">Tipo de apoio pretendido (exemplo ilustrativo)</span>
+                <span class="preview-value">Conversa, telemóvel ou caminhada no centro de Sermonde</span>
               </div>
               <div class="preview-field">
-                <span class="preview-label">Localização (exemplo)</span>
-                <span class="preview-value">Sermonde (S. Pedro)</span>
+                <span class="preview-label">Localização (exemplo ilustrativo)</span>
+                <span class="preview-value">Sermonde (S. Pedro), Vila Nova de Gaia</span>
               </div>
             </div>
 
@@ -129,12 +140,12 @@ const channels = [
       </div>
     </section>
 
-    <!-- Emergency Boundary Callout -->
+    <!-- Linhas de Emergência e Limites Oficiais -->
     <section class="emergency-notice-section">
       <div class="container">
         <div class="emergency-alert-card">
           <div class="alert-icon-box" aria-hidden="true">
-            <AlertTriangle :size="30" />
+            <AlertTriangle :size="24" />
           </div>
           <div class="alert-content">
             <h2 class="alert-heading">Precisa de apoio urgente de saúde ou emergência?</h2>
@@ -170,38 +181,59 @@ const channels = [
 }
 
 .page-hero {
-  background: radial-gradient(circle at 10% 20%, rgba(248, 231, 240, 0.6) 0%, transparent 60%),
-              radial-gradient(circle at 90% 80%, rgba(243, 235, 248, 0.7) 0%, transparent 60%);
-  padding: 4rem 0 3.5rem 0;
+  background-color: #ffffff;
+  padding: 3.5rem 0 3rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.kicker-sep {
+  color: var(--color-border);
+}
+
+.kicker-sub {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .page-title {
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 600;
   color: var(--color-primary-dark);
-  margin-top: 1rem;
-  margin-bottom: 1.25rem;
-  line-height: 1.15;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
 }
 
 .page-intro {
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  color: var(--color-text);
-  max-width: 800px;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: var(--color-text-muted);
+  max-width: 820px;
   margin-bottom: 0;
-  line-height: 1.6;
+  line-height: 1.68;
 }
 
 .channels-section {
-  padding: 5rem 0;
+  padding: 4.5rem 0;
   background-color: var(--color-bg);
 }
 
 .channels-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 640px) {
@@ -211,83 +243,98 @@ const channels = [
 }
 
 .channel-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
 }
 
-.channel-icon-box {
+.channel-card-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background-color: var(--color-primary-subtle);
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.channel-code {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.channel-icon {
   color: var(--color-primary);
-  margin-bottom: 1.25rem;
 }
 
 .channel-title {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.channel-desc {
+  font-size: 0.885rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Estado da Candidatura */
+.state-notice-section {
+  padding: 3rem 0;
+  background-color: #ffffff;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.state-card {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.state-badge-row {
+  margin-bottom: 0.85rem;
+}
+
+.state-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
   color: var(--color-primary-dark);
   margin-bottom: 0.65rem;
 }
 
-.channel-desc {
+.state-text {
   font-size: 0.95rem;
   color: var(--color-text-muted);
-  line-height: 1.55;
-  margin: 0;
-}
-
-.state-notice-section {
-  padding: 2rem 0 4rem 0;
-}
-
-.state-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 3rem 2.25rem;
-  max-width: 900px;
-  margin: 0 auto;
-  box-shadow: var(--shadow-sm);
-}
-
-.state-badge-row {
-  margin-bottom: 1rem;
-}
-
-.state-title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.75rem;
-}
-
-.state-text {
-  font-size: 1.05rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 2rem;
 }
 
 .disabled-request-box {
   background-color: var(--color-bg);
   border: 1px dashed var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .box-note {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  font-size: 0.9rem;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--color-text-muted);
 }
@@ -309,9 +356,9 @@ const channels = [
 }
 
 .preview-field {
-  background-color: var(--color-surface);
+  background-color: #ffffff;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
@@ -319,7 +366,8 @@ const channels = [
 }
 
 .preview-label {
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--color-text-light);
@@ -327,7 +375,7 @@ const channels = [
 }
 
 .preview-value {
-  font-size: 0.95rem;
+  font-size: 0.885rem;
   color: var(--color-text-muted);
   font-style: italic;
 }
@@ -339,19 +387,22 @@ const channels = [
   gap: 1rem;
 }
 
+/* Emergência */
 .emergency-notice-section {
-  padding: 1rem 0 3rem 0;
+  padding: 4.5rem 0 2rem 0;
+  background-color: var(--color-bg);
 }
 
 .emergency-alert-card {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  background-color: var(--color-warning-bg);
-  border: 2px solid var(--color-warning-border);
-  border-radius: var(--radius-md);
-  padding: 2.25rem;
-  max-width: 900px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-gold-border);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-xs);
+  padding: 2.25rem 2rem;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -363,15 +414,9 @@ const channels = [
 }
 
 .alert-icon-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background-color: #fdead3;
-  color: var(--color-warning);
+  color: var(--color-gold);
   flex-shrink: 0;
+  margin-top: 0.25rem;
 }
 
 .alert-content {
@@ -379,16 +424,17 @@ const channels = [
 }
 
 .alert-heading {
+  font-family: var(--font-serif);
   font-size: 1.35rem;
-  font-weight: 800;
-  color: #784400;
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.35rem;
 }
 
 .alert-desc {
-  font-size: 1rem;
-  color: #553303;
-  line-height: 1.55;
+  font-size: 0.925rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
   margin-bottom: 1.5rem;
 }
 
@@ -399,27 +445,28 @@ const channels = [
 }
 
 .contact-box {
-  background-color: #ffffff;
-  border: 1px solid var(--color-warning-border);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 1.25rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 0.65rem 1.25rem;
   display: flex;
   flex-direction: column;
   min-width: 160px;
 }
 
 .c-title {
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #784400;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
   font-weight: 700;
 }
 
 .c-val {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #25192d;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
 }
 </style>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertCircle, ShieldCheck } from '@lucide/vue'
+import { ShieldCheck, Info } from '@lucide/vue'
 
 interface Props {
   title?: string
@@ -8,9 +8,9 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  title: 'Demonstração — dados fictícios',
+  title: 'Declaração Institucional — Ambiente Exclusivo de Simulação',
   message:
-    'Esta área exemplifica como uma futura ferramenta de organização poderá funcionar. Não contém dados reais, não permite inscrições e não representa uma plataforma operacional.',
+    'Esta área exemplifica a futura grelha de coordenação comunitária do projeto. Não contém dados reais de pessoas, não efetua registos externos nem constitui uma plataforma operacional ativa.',
   compact: false
 })
 </script>
@@ -20,17 +20,17 @@ withDefaults(defineProps<Props>(), {
     class="demo-disclaimer"
     :class="{ 'is-compact': compact }"
     role="region"
-    aria-label="Aviso de protótipo de demonstração"
+    aria-label="Aviso institucional de ambiente demonstrativo"
   >
     <div class="disclaimer-icon-wrapper" aria-hidden="true">
-      <AlertCircle :size="24" class="alert-icon" />
+      <Info :size="20" class="info-icon" />
     </div>
     <div class="disclaimer-content">
       <div class="disclaimer-title-row">
         <h2 class="disclaimer-heading">{{ title }}</h2>
         <span class="safe-badge">
-          <ShieldCheck :size="14" aria-hidden="true" />
-          <span>Privacidade Garantida</span>
+          <ShieldCheck :size="13" aria-hidden="true" />
+          <span>Salvaguarda e RGPD</span>
         </span>
       </div>
       <p class="disclaimer-body">{{ message }}</p>
@@ -43,11 +43,11 @@ withDefaults(defineProps<Props>(), {
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;
-  background-color: var(--color-warning-bg);
-  border: 2px solid var(--color-warning-border);
-  border-radius: var(--radius-md);
+  background-color: var(--color-gold-bg);
+  border: 1px solid var(--color-gold-border);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-xs);
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 4px 12px rgba(154, 91, 0, 0.08);
   margin-bottom: 2rem;
 }
 
@@ -60,17 +60,18 @@ withDefaults(defineProps<Props>(), {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background-color: #fdead3;
-  color: var(--color-warning);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-xs);
+  background-color: #ffffff;
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-gold);
   flex-shrink: 0;
 }
 
 .is-compact .disclaimer-icon-wrapper {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
 }
 
 .disclaimer-content {
@@ -87,11 +88,12 @@ withDefaults(defineProps<Props>(), {
 }
 
 .disclaimer-heading {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 800;
-  color: #784400;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #5c4412;
   margin: 0;
+  letter-spacing: -0.01em;
 }
 
 .safe-badge {
@@ -101,16 +103,18 @@ withDefaults(defineProps<Props>(), {
   background-color: #ffffff;
   color: var(--color-success);
   border: 1px solid var(--color-success-border);
-  border-radius: var(--radius-full);
-  padding: 0.2rem 0.6rem;
-  font-size: 0.75rem;
+  border-radius: var(--radius-xs);
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .disclaimer-body {
   margin: 0;
-  color: #553303;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  color: #4f3b15;
+  font-size: 0.885rem;
+  line-height: 1.55;
 }
 </style>

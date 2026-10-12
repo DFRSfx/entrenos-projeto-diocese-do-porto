@@ -11,73 +11,84 @@ import {
   ShieldCheck,
   Leaf,
   FileCheck2,
-  ExternalLink
+  ExternalLink,
+  BookOpen
 } from '@lucide/vue'
 
 const values = [
   {
+    num: '01',
     icon: Heart,
-    title: 'Presença e Escuta',
-    desc: 'Acreditamos que o dom mais precioso que um jovem pode oferecer a uma pessoa idosa é a atenção plena, a escuta carinhosa e o tempo partilhado.'
+    title: 'Presença, Escuta e Afeto',
+    desc: 'O dom mais precioso que um jovem pode oferecer a uma pessoa idosa é a atenção plena, a escuta carinhosa e o tempo partilhado sem pressa.'
   },
   {
+    num: '02',
     icon: Users,
-    title: 'Encontro Intergeracional',
-    desc: 'Construir pontes entre gerações: os jovens trazem energia e literacia digital; os mais velhos transmitem sabedoria de vida, identidade e memória.'
+    title: 'Comunhão Intergeracional',
+    desc: 'Construir pontes vivas: os jovens trazem energia e literacia digital prática; os seniores transmitem sabedoria de vida, identidade e memória paroquial.'
   },
   {
+    num: '03',
     icon: Compass,
     title: 'Inclusão Digital Compassiva',
-    desc: 'A tecnologia é um instrumento facilitador e nunca um fim em si mesma. O foco está sempre na dignidade e na aproximação das pessoas.'
+    desc: 'A tecnologia é um instrumento facilitador e nunca um fim. O foco permanece inalterável na dignidade, no bem-estar e na aproximação entre pessoas.'
   },
   {
+    num: '04',
     icon: ShieldCheck,
-    title: 'Segurança e Salvaguarda',
-    desc: 'Protegemos rigorosamente os nossos jovens e os nossos seniores através de acompanhamento adulto, consentimentos formais e regras claras.'
+    title: 'Salvaguarda e Responsabilidade',
+    desc: 'Proteção escrupulosa de jovens e seniores através de acompanhamento adulto qualificado, autorizações expressas e limites operacionais claros.'
   },
   {
+    num: '05',
     icon: Leaf,
-    title: 'Ecologia Integral',
-    desc: 'Inspirados na Encíclica Laudato Si’ do Papa Francisco, combatemos a cultura do descarte humano e promovemos o cuidado fraterno pelos mais frágeis.'
+    title: 'Ecologia Humana e Fraternidade',
+    desc: 'Inspirados na Encíclica Laudato Si’ do Papa Francisco, combatemos a cultura do descartável e afirmamos que nenhuma pessoa idosa pode ser esquecida.'
   }
 ]
 
 const identityFields = [
-  { label: 'Iniciativa', value: 'Projeto EntreNós' },
-  { label: 'Grupo Promotor', value: 'Grupo de Jovens de Sermonde' },
-  { label: 'Paróquia', value: 'Paróquia de Sermonde (São Pedro)' },
-  { label: 'Localidade', value: 'Sermonde, Vila Nova de Gaia, Diocese do Porto' },
-  { label: 'Contexto Oficial', value: 'Concurso de Ideias "Atreve-te a Sonhar!" — 4.ª Edição' },
-  { label: 'Entidade Organizadora', value: 'Secretariado Diocesano da Pastoral da Juventude (SDPJ Porto)' },
-  { label: 'Adulto de Referência', value: 'A indicar na ficha final de submissão do concurso' },
-  { label: 'Entidade Parceira', value: 'Em articulação local (instituição social / conferência vicentina)' }
+  { label: 'Denominação do Projeto', value: 'Projeto EntreNós' },
+  { label: 'Entidade Promotora', value: 'Grupo de Jovens de Sermonde' },
+  { label: 'Enquadramento Paroquial', value: 'Paróquia de São Pedro de Sermonde' },
+  { label: 'Circunscrição Diocesana', value: 'Diocese do Porto (Vila Nova de Gaia)' },
+  { label: 'Contexto e Finalidade', value: '4.ª Edição do Concurso de Ideias "Atreve-te a Sonhar!"' },
+  { label: 'Organização do Concurso', value: 'Secretariado Diocesano da Pastoral da Juventude (SDPJ Porto)' },
+  { label: 'Adulto de Referência', value: 'A indicar formalmente na ficha de submissão do concurso' },
+  { label: 'Articulação Comunitária', value: 'Em articulação com a rede vicinal e social de Sermonde' }
 ]
 </script>
 
 <template>
   <div class="about-page">
-    <!-- Header Banner -->
+    <!-- Header Institucional -->
     <section class="page-hero">
       <div class="container">
-        <span class="badge-pill">Identidade & Missão</span>
+        <div class="hero-kicker-row">
+          <span class="badge-pill">Memória Descritiva</span>
+          <span class="kicker-sep" aria-hidden="true">|</span>
+          <span class="kicker-sub">Diocese do Porto · Comunidade de Sermonde</span>
+        </div>
         <h1 class="page-title">Um projeto que nasce em Sermonde.</h1>
         <p class="page-intro">
-          O <strong>EntreNós</strong> é uma proposta do Grupo de Jovens de Sermonde, da Paróquia de Sermonde (São Pedro),
-          criada no âmbito da 4.ª edição do concurso de ideias <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
+          O <strong>EntreNós</strong> é uma iniciativa intergeracional concebida pelo <strong>Grupo de Jovens de Sermonde</strong>,
+          da <strong>Paróquia de São Pedro de Sermonde</strong>, no âmbito da 4.ª edição do concurso de ideias
+          <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
         </p>
       </div>
     </section>
 
-    <!-- Institutional Identity Sheet -->
+    <!-- Ficha de Enquadramento Institucional -->
     <section class="identity-section">
       <div class="container">
-        <div class="identity-card card-base">
+        <div class="identity-card">
           <div class="identity-header">
             <div class="identity-icon-box" aria-hidden="true">
-              <Church :size="28" />
+              <Church :size="24" />
             </div>
             <div>
-              <span class="badge-pill">Ficha do Projeto</span>
+              <span class="badge-pill">Ficha Técnica da Candidatura</span>
               <h2 class="identity-heading">Enquadramento Institucional e Comunitário</h2>
             </div>
           </div>
@@ -96,57 +107,56 @@ const identityFields = [
       </div>
     </section>
 
-    <!-- Values Grid -->
+    <!-- Princípios e Valores Fundamentais -->
     <section class="values-section">
       <div class="container">
         <SectionTitle
-          kicker="O que nos move"
+          kicker="Doutrina Social e Princípios"
           title="Valores e princípios fundamentais"
           subtitle="O espírito evangélico de proximidade vicinal e serviço comunitário traduzido em ação prática."
         />
 
         <div class="values-grid">
-          <div
+          <article
             v-for="val in values"
             :key="val.title"
-            class="card-base value-card"
+            class="value-card"
           >
-            <div class="value-icon-box" aria-hidden="true">
-              <component :is="val.icon" :size="24" />
+            <div class="value-card-head">
+              <span class="value-index">{{ val.num }}</span>
+              <component :is="val.icon" :size="18" class="value-icon" aria-hidden="true" />
             </div>
             <h3 class="value-title">{{ val.title }}</h3>
             <p class="value-desc">{{ val.desc }}</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Context of the Competition -->
+    <!-- Contexto do Concurso "Atreve-te a Sonhar!" -->
     <section class="competition-section">
       <div class="container">
-        <div class="contest-box">
-          <div class="contest-icon-box" aria-hidden="true">
-            <Award :size="36" />
+        <div class="contest-formal-card">
+          <div class="contest-head-row">
+            <Award :size="24" class="contest-icon" aria-hidden="true" />
+            <span class="contest-kicker">Secretariado Diocesano da Pastoral da Juventude · Porto</span>
           </div>
 
-          <div class="contest-content">
-            <span class="badge-pill">Diocese do Porto</span>
-            <h2 class="contest-title">Concurso de Ideias "Atreve-te a Sonhar!"</h2>
-            <p class="contest-text">
-              Promovido pelo Secretariado Diocesano da Pastoral da Juventude da Diocese do Porto,
-              o concurso desafia os jovens a apresentarem propostas concretas de transformação evangélica,
-              solidária e ecológica nas suas paróquias. O EntreNós traduz este sonho na freguesia de Sermonde,
-              unindo a juventude aos mais velhos para que ninguém fique para trás.
-            </p>
+          <h2 class="contest-title">4.ª Edição do Concurso "Atreve-te a Sonhar!"</h2>
+          <p class="contest-text">
+            O concurso desafia as comunidades juvenis da Diocese do Porto a conceberem projetos
+            de intervenção pastoral, social e ecológica que dêem testemunho de fé e cidadania ativa.
+            O <strong>EntreNós</strong> materializa esse sonho em Sermonde: uma resposta concreta que
+            coloca os jovens ao serviço dos mais velhos, combatendo a solidão e criando raízes que unem gerações.
+          </p>
 
-            <div class="contest-actions">
-              <RouterLink to="/impacto" class="btn btn-primary">
-                Ver metas e impacto esperado
-              </RouterLink>
-              <RouterLink to="/demo" class="btn btn-secondary">
-                Ver protótipo funcional
-              </RouterLink>
-            </div>
+          <div class="contest-actions">
+            <RouterLink to="/impacto" class="btn btn-primary">
+              Consultar metas e indicadores do piloto
+            </RouterLink>
+            <RouterLink to="/demo" class="btn btn-secondary">
+              Aceder ao ambiente de demonstração
+            </RouterLink>
           </div>
         </div>
       </div>
@@ -160,64 +170,85 @@ const identityFields = [
 }
 
 .page-hero {
-  background: radial-gradient(circle at 10% 20%, rgba(248, 231, 240, 0.6) 0%, transparent 60%),
-              radial-gradient(circle at 90% 80%, rgba(243, 235, 248, 0.7) 0%, transparent 60%);
-  padding: 4rem 0 3.5rem 0;
+  background-color: #ffffff;
+  padding: 3.5rem 0 3rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.kicker-sep {
+  color: var(--color-border);
+}
+
+.kicker-sub {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .page-title {
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 600;
   color: var(--color-primary-dark);
-  margin-top: 1rem;
-  margin-bottom: 1.25rem;
-  line-height: 1.15;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
 }
 
 .page-intro {
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  color: var(--color-text);
-  max-width: 800px;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: var(--color-text-muted);
+  max-width: 820px;
   margin-bottom: 0;
-  line-height: 1.6;
+  line-height: 1.68;
 }
 
 .identity-section {
-  padding: 4rem 0 2rem 0;
+  padding: 4.5rem 0;
   background-color: var(--color-bg);
 }
 
 .identity-card {
-  max-width: 950px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 2.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .identity-header {
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .identity-icon-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background-color: var(--color-primary-subtle);
   color: var(--color-primary);
   flex-shrink: 0;
+  margin-top: 0.2rem;
 }
 
 .identity-heading {
+  font-family: var(--font-serif);
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-primary-dark);
   margin-top: 0.35rem;
   margin-bottom: 0;
@@ -236,33 +267,35 @@ const identityFields = [
 }
 
 .identity-field-item {
-  background-color: var(--color-surface-subtle);
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 1rem 1.25rem;
+  border-radius: var(--radius-xs);
+  padding: 0.95rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .field-label {
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--color-text-light);
 }
 
 .field-val {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   font-weight: 600;
   color: var(--color-primary-dark);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
+/* Princípios */
 .values-section {
-  padding: 5rem 0;
-  background-color: var(--color-surface);
+  padding: 4.5rem 0;
+  background-color: #ffffff;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -270,7 +303,7 @@ const identityFields = [
 .values-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 640px) {
@@ -286,89 +319,99 @@ const identityFields = [
 }
 
 .value-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.5rem 1.4rem;
   display: flex;
   flex-direction: column;
 }
 
-.value-icon-box {
+.value-card-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background-color: var(--color-accent-subtle);
-  color: var(--color-accent-dark);
-  margin-bottom: 1.25rem;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.value-index {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.value-icon {
+  color: var(--color-primary);
 }
 
 .value-title {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
   color: var(--color-primary-dark);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
 }
 
 .value-desc {
-  font-size: 0.95rem;
+  font-size: 0.885rem;
   color: var(--color-text-muted);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 
+/* Concurso */
 .competition-section {
-  padding: 4rem 0 2rem 0;
+  padding: 4.5rem 0 2rem 0;
   background-color: var(--color-bg);
 }
 
-.contest-box {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  background: linear-gradient(135deg, var(--color-primary-dark) 0%, #3f194e 100%);
-  color: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 3rem 2.5rem;
-  max-width: 950px;
+.contest-formal-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-gold-border);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-xs);
+  padding: 2.75rem 2.25rem;
+  max-width: 960px;
   margin: 0 auto;
+  box-shadow: var(--shadow-sm);
 }
 
-@media (min-width: 768px) {
-  .contest-box {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-}
-
-.contest-icon-box {
-  display: flex;
+.contest-head-row {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #ffccd5;
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.contest-content {
-  flex: 1;
-}
-
-.contest-title {
-  color: #ffffff;
-  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-  font-weight: 800;
-  margin-top: 0.65rem;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
+.contest-icon {
+  color: var(--color-gold);
+}
+
+.contest-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #634a17;
+}
+
+.contest-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.85rem;
+}
+
 .contest-text {
-  color: #ede7f2;
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.68;
   margin-bottom: 2rem;
 }
 

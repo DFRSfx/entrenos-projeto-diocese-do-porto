@@ -7,7 +7,8 @@ import {
   ShieldCheck,
   HeartHandshake,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  FileCheck
 } from '@lucide/vue'
 
 const iconMap: Record<string, unknown> = {
@@ -23,38 +24,37 @@ const iconMap: Record<string, unknown> = {
     <div class="container">
       <SectionTitle
         id="steps-heading"
-        kicker="Percurso de Proximidade"
-        title="Uma resposta simples, baseada em relações humanas."
-        subtitle="Quatro etapas claras para assegurar que cada gesto é acolhido, validado e acompanhado com responsabilidade."
+        kicker="Metodologia e Procedimentos"
+        title="Protocolo de proximidade em 4 etapas"
+        subtitle="Cada ação é orientada por um circuito rigoroso de salvaguarda, validação pastoral e acompanhamento contínuo em Sermonde."
         align="center"
       />
 
-      <div class="steps-container">
+      <div class="protocol-steps-grid">
         <div
           v-for="step in HOW_IT_WORKS_STEPS"
           :key="step.step"
-          class="step-card"
+          class="protocol-step-card"
         >
-          <div class="step-badge">
-            <span class="step-num">Passo {{ step.step }}</span>
+          <div class="step-top-header">
+            <span class="step-index-label">Fase 0{{ step.step }}</span>
+            <span class="step-verification-pill">
+              <FileCheck :size="13" aria-hidden="true" />
+              <span>Verificado</span>
+            </span>
           </div>
 
-          <div class="step-icon-wrapper" aria-hidden="true">
-            <component
-              :is="iconMap[step.iconName || 'Sparkles']"
-              :size="26"
-            />
+          <div class="step-body">
+            <h3 class="step-title">{{ step.title }}</h3>
+            <p class="step-text">{{ step.description }}</p>
           </div>
-
-          <h3 class="step-title">{{ step.title }}</h3>
-          <p class="step-text">{{ step.description }}</p>
         </div>
       </div>
 
       <div class="steps-cta-row">
-        <RouterLink to="/como-funciona" class="btn btn-primary">
-          <span>Ver percurso detalhado e tipos de apoio</span>
-          <ArrowRight :size="18" aria-hidden="true" />
+        <RouterLink to="/como-funciona" class="btn btn-secondary">
+          <span>Consultar percurso operacional detalhado</span>
+          <ArrowRight :size="16" aria-hidden="true" />
         </RouterLink>
       </div>
     </div>
@@ -63,92 +63,83 @@ const iconMap: Record<string, unknown> = {
 
 <style scoped>
 .how-it-works-section {
-  padding: 5rem 0;
-  background-color: var(--color-surface);
-  border-top: 1px solid var(--color-border);
+  padding: 4.5rem 0;
+  background-color: #ffffff;
   border-bottom: 1px solid var(--color-border);
 }
 
-.steps-container {
+.protocol-steps-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  margin-top: 1rem;
   margin-bottom: 2.5rem;
 }
 
 @media (min-width: 640px) {
-  .steps-container {
+  .protocol-steps-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .steps-container {
+  .protocol-steps-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-.step-card {
-  position: relative;
+.protocol-step-card {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2rem 1.5rem 1.75rem 1.5rem;
+  border-radius: var(--radius-xs);
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.step-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-md);
-}
-
-.step-badge {
-  position: absolute;
-  top: -12px;
-  left: 1.5rem;
-}
-
-.step-num {
-  display: inline-block;
-  background-color: var(--color-primary);
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-full);
-}
-
-.step-icon-wrapper {
+.step-top-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background-color: var(--color-accent-subtle);
-  color: var(--color-accent);
-  margin-top: 0.5rem;
+  justify-content: space-between;
   margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.step-index-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.step-verification-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-xs);
 }
 
 .step-title {
-  font-size: 1.3rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
   color: var(--color-primary-dark);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.35;
 }
 
 .step-text {
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--color-text-muted);
   margin: 0;
 }

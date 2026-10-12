@@ -1,36 +1,42 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import {
-  HeartCrack,
-  WifiOff,
+  FileText,
   UserX,
-  Compass
+  WifiOff,
+  HeartCrack,
+  Compass,
+  Quote
 } from '@lucide/vue'
 
-const challenges = [
+const diagnosticAreas = [
   {
+    num: '01',
     icon: UserX,
-    title: 'Solidão e Isolamento',
+    title: 'Solidão e Isolamento na Freguesia',
     description:
-      'Pessoas idosas que vivem sozinhas e passam dias inteiros sem contacto ou conversa com vizinhos ou familiares.'
+      'Em muitas habitações de Sermonde vivem pessoas idosas com reduzida ou nula interação diária. Dias inteiros sem diálogo aumentam a deterioração cognitiva e a sensação de esquecimento.'
   },
   {
+    num: '02',
     icon: WifiOff,
-    title: 'Exclusão Digital e Barreiras',
+    title: 'Fosso Digital e Perda de Autonomia',
     description:
-      'Dificuldades em utilizar o telemóvel, aceder a serviços públicos essenciais, saúde ou contactar familiares distantes.'
+      'A transição para serviços públicos digitais e a dependência de smartphones geram desamparo. Tarefas simples como marcar uma consulta ou ver fotografias dos netos tornam-se barreiras instransponíveis.'
   },
   {
+    num: '03',
     icon: HeartCrack,
-    title: 'Pobreza Relacional',
+    title: 'Pobreza Relacional Silenciosa',
     description:
-      'A pobreza não é apenas económica: traduz-se também na ausência de laços comunitários e de redes de proximidade.'
+      'A vulnerabilidade não se esgota nas carências económicas materiais. A pobreza de vínculos fraternos é uma das formas mais dolorosas de marginalização contemporânea.'
   },
   {
+    num: '04',
     icon: Compass,
-    title: 'Vontade Jovem por Canalizar',
+    title: 'Mobilização da Juventude Paroquial',
     description:
-      'Jovens que querem ajudar a sua comunidade mas precisam de um enquadramento organizado, seguro e com adultos de referência.'
+      'Existe uma generosa disponibilidade no Grupo de Jovens de Sermonde para servir a comunidade. Torna-se indispensável providenciar um quadro organizado, seguro e com adultos de referência.'
   }
 ]
 </script>
@@ -40,32 +46,42 @@ const challenges = [
     <div class="container">
       <SectionTitle
         id="problem-heading"
-        kicker="Porque é necessário?"
-        title="A solidão pode afastar pessoas da comunidade."
-        subtitle="O isolamento relacional e a exclusão digital retiram autonomia e bem-estar. O EntreNós nasce para reconstruir pontes de proximidade em Sermonde."
+        kicker="Diagnóstico Territorial e Social"
+        title="O imperativo da proximidade na nossa comunidade"
+        subtitle="A análise das necessidades locais de Sermonde evidencia que o combate ao isolamento e à exclusão digital requer presença humana e compromisso organizado."
       />
 
-      <div class="challenges-grid">
-        <div
-          v-for="item in challenges"
+      <!-- Grelha de Diagnóstico Estruturado -->
+      <div class="diagnostic-grid">
+        <article
+          v-for="item in diagnosticAreas"
           :key="item.title"
-          class="card-base challenge-card"
+          class="diagnostic-card"
         >
-          <div class="challenge-icon-box" aria-hidden="true">
-            <component :is="item.icon" :size="24" />
+          <div class="diagnostic-card-header">
+            <span class="diagnostic-index">{{ item.num }}</span>
+            <component :is="item.icon" :size="20" class="diagnostic-icon" aria-hidden="true" />
           </div>
-          <h3 class="challenge-title">{{ item.title }}</h3>
-          <p class="challenge-desc">{{ item.description }}</p>
-        </div>
+          <h3 class="diagnostic-title">{{ item.title }}</h3>
+          <p class="diagnostic-desc">{{ item.description }}</p>
+        </article>
       </div>
 
-      <div class="manifesto-card">
-        <div class="manifesto-quote-mark" aria-hidden="true">“</div>
-        <p class="manifesto-text">
-          O <strong>EntreNós</strong> acredita que nenhuma pessoa deve sentir que está sozinha
-          na sua própria comunidade. Queremos responder à pobreza relacional e de acesso,
-          sem substituir as instituições sociais, mas reforçando o carinho vicinal.
-        </p>
+      <!-- Citação Pastoral / Doutrina Social -->
+      <div class="doctrinal-quote-box">
+        <div class="quote-icon-col" aria-hidden="true">
+          <Quote :size="28" />
+        </div>
+        <div class="quote-content-col">
+          <blockquote class="doctrinal-quote">
+            "A solidão dos idosos é uma das pobrezas mais graves da sociedade atual.
+            Cada comunidade paroquial é chamada a ser um oásis de proximidade onde nenhuma pessoa
+            seja descartada nem esquecida pelo ritmo acelerado dos tempos."
+          </blockquote>
+          <cite class="doctrinal-source">
+            — Inspirado na reflexão da Igreja e no magistério pastoral sobre a solidariedade intergeracional
+          </cite>
+        </div>
       </div>
     </div>
   </section>
@@ -75,92 +91,117 @@ const challenges = [
 .problem-section {
   padding: 4.5rem 0;
   background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.challenges-grid {
+.diagnostic-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.75rem;
 }
 
 @media (min-width: 640px) {
-  .challenges-grid {
+  .diagnostic-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .challenges-grid {
+  .diagnostic-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-.challenge-card {
+.diagnostic-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  border-top: 4px solid var(--color-primary-light);
 }
 
-.challenge-icon-box {
+.diagnostic-card-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-primary-subtle);
-  color: var(--color-primary);
+  justify-content: space-between;
   margin-bottom: 1.25rem;
 }
 
-.challenge-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 0.65rem;
-  color: var(--color-primary-dark);
-}
-
-.challenge-desc {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  line-height: 1.55;
-  margin-bottom: 0;
-}
-
-.manifesto-card {
-  position: relative;
-  background: linear-gradient(
-    135deg,
-    var(--color-primary-subtle),
-    var(--color-accent-subtle)
-  );
-  border: 1px solid var(--color-accent-border);
-  border-radius: var(--radius-md);
-  padding: 2.25rem 2.5rem;
-  margin-top: 1rem;
-}
-
-.manifesto-quote-mark {
-  font-family: var(--font-display);
-  font-size: 5rem;
-  line-height: 1;
-  position: absolute;
-  top: -10px;
-  left: 20px;
+.diagnostic-index {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
   color: var(--color-accent);
-  opacity: 0.2;
+  letter-spacing: 0.05em;
 }
 
-.manifesto-text {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+.diagnostic-icon {
+  color: var(--color-primary);
+}
+
+.diagnostic-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
   font-weight: 600;
   color: var(--color-primary-dark);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.diagnostic-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
-  max-width: 900px;
+}
+
+/* Caixa de Citação Doutrinária */
+.doctrinal-quote-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-xs);
+  padding: 2rem 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .doctrinal-quote-box {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.quote-icon-col {
+  color: var(--color-gold);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.quote-content-col {
+  flex: 1;
+}
+
+.doctrinal-quote {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-primary-dark);
+  line-height: 1.65;
+  margin: 0 0 0.85rem 0;
+}
+
+.doctrinal-source {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-style: normal;
+  color: var(--color-text-light);
+  font-weight: 600;
 }
 </style>

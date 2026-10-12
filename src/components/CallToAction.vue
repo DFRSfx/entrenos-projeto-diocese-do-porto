@@ -1,40 +1,38 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { HeartHandshake, ArrowRight, Info } from '@lucide/vue'
+import { Church, ArrowRight, Eye, BookOpen } from '@lucide/vue'
 </script>
 
 <template>
   <section class="cta-section" aria-labelledby="cta-heading">
     <div class="container">
-      <div class="cta-banner">
-        <div class="cta-icon-wrapper" aria-hidden="true">
-          <HeartHandshake :size="36" />
+      <div class="cta-formal-card">
+        <div class="cta-header-line">
+          <Church :size="20" class="cta-church-icon" aria-hidden="true" />
+          <span class="cta-kicker">Diocese do Porto · Comunidade de Sermonde</span>
         </div>
 
-        <h2 id="cta-heading" class="cta-title">
-          Uma comunidade mais próxima começa com um gesto simples.
+        <h2 id="cta-heading" class="cta-heading">
+          Construir uma paróquia onde ninguém caminha sozinho.
         </h2>
 
         <p class="cta-description">
-          O EntreNós pretende transformar tempo disponível em presença, conhecimento em ajuda
-          e tecnologia em proximidade real entre gerações em Sermonde.
+          O projeto <strong>EntreNós</strong> representa a esperança de jovens empenhados em revitalizar
+          a proximidade humana, valorizar a memória dos seniores e responder com responsabilidade e fé aos desafios
+          do nosso tempo. Acompanhe a nossa proposta e conheça a simulação do projeto.
         </p>
 
-        <div class="cta-buttons">
-          <RouterLink to="/participar" class="btn btn-primary cta-btn">
-            <span>Quero participar</span>
-            <ArrowRight :size="18" aria-hidden="true" />
+        <div class="cta-actions">
+          <RouterLink to="/sobre" class="btn btn-primary cta-btn">
+            <BookOpen :size="16" aria-hidden="true" />
+            <span>Memória Descritiva do Projeto</span>
           </RouterLink>
 
-          <RouterLink to="/sobre" class="btn btn-subtle cta-btn">
-            <Info :size="18" aria-hidden="true" />
-            <span>Saber mais sobre o projeto</span>
+          <RouterLink to="/demo" class="btn btn-secondary cta-btn">
+            <Eye :size="16" aria-hidden="true" />
+            <span>Consultar Grelha Demonstrativa</span>
           </RouterLink>
         </div>
-
-        <p class="cta-disclaimer">
-          Fase de candidatura ao Concurso "Atreve-te a Sonhar!" · Inscrições operacionais abertas após validação institucional.
-        </p>
       </div>
     </div>
   </section>
@@ -42,86 +40,69 @@ import { HeartHandshake, ArrowRight, Info } from '@lucide/vue'
 
 <style scoped>
 .cta-section {
-  padding: 5rem 0 3.5rem 0;
+  padding: 4.5rem 0 2rem 0;
   background-color: var(--color-bg);
 }
 
-.cta-banner {
-  background: linear-gradient(135deg, var(--color-primary-dark) 0%, #35154f 100%);
-  color: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 3.5rem 2rem;
+.cta-formal-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 3rem 2.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sm);
   text-align: center;
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
+}
+
+.cta-header-line {
+  display: inline-flex;
   align-items: center;
-  position: relative;
-  overflow: hidden;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
 }
 
-.cta-banner::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 79, 139, 0.3) 0%, transparent 70%);
-  pointer-events: none;
+.cta-church-icon {
+  color: var(--color-primary);
 }
 
-.cta-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #ffccd5;
-  margin-bottom: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.cta-title {
-  color: #ffffff;
-  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-  max-width: 760px;
-  letter-spacing: -0.02em;
+.cta-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .cta-description {
-  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-  color: #ede7f2;
-  line-height: 1.6;
-  max-width: 680px;
-  margin-bottom: 2.25rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 720px;
+  margin: 0 auto 2.25rem auto;
 }
 
-.cta-buttons {
+.cta-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 1rem;
-  margin-bottom: 2rem;
 }
 
 .cta-btn {
-  font-size: 1.05rem;
-  padding: 0.85rem 1.85rem;
-}
-
-.cta-disclaimer {
-  font-size: 0.85rem;
-  color: #cfc2d8;
-  margin: 0;
-  max-width: 600px;
-  line-height: 1.5;
+  padding: 0.75rem 1.6rem;
+  font-size: 0.95rem;
 }
 </style>

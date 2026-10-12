@@ -25,23 +25,24 @@ const iconMap: Record<string, unknown> = {
     <div class="container">
       <SectionTitle
         id="support-heading"
-        kicker="Mais do que tecnologia"
-        title="A tecnologia apoia. As pessoas fazem a diferença."
-        subtitle="No projeto-piloto, a componente digital serve unicamente para organizar pedidos, voluntários e atividades. Não substitui a conversa, a visita, a escuta ou o cuidado de proximidade."
+        kicker="Modalidades de Intervenção"
+        title="Atividades enquadradas no projeto-piloto"
+        subtitle="O apoio vicinal centra-se em ações relacionais e pedagógicas simples, excluindo expressamente quaisquer atos clínicos ou transações financeiras."
       />
 
-      <div class="support-grid">
-        <div
-          v-for="item in SUPPORT_TYPES"
+      <div class="modalities-table-grid">
+        <article
+          v-for="(item, index) in SUPPORT_TYPES"
           :key="item.title"
-          class="card-base support-card"
+          class="modality-card"
         >
-          <div class="support-icon-box" aria-hidden="true">
-            <component :is="iconMap[item.icon]" :size="24" />
+          <div class="modality-code-row">
+            <span class="modality-code">MOD-0{{ index + 1 }}</span>
+            <component :is="iconMap[item.icon]" :size="18" class="modality-icon" aria-hidden="true" />
           </div>
-          <h3 class="support-card-title">{{ item.title }}</h3>
-          <p class="support-card-desc">{{ item.description }}</p>
-        </div>
+          <h3 class="modality-title">{{ item.title }}</h3>
+          <p class="modality-desc">{{ item.description }}</p>
+        </article>
       </div>
     </div>
   </section>
@@ -51,55 +52,70 @@ const iconMap: Record<string, unknown> = {
 .support-section {
   padding: 4.5rem 0;
   background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.support-grid {
+.modalities-table-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
 @media (min-width: 640px) {
-  .support-grid {
+  .modalities-table-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .support-grid {
+  .modalities-table-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.support-card {
+.modality-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
-.support-icon-box {
+.modality-code-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background-color: var(--color-primary-subtle);
-  color: var(--color-primary);
-  margin-bottom: 1.25rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--color-border);
 }
 
-.support-card-title {
-  font-size: 1.2rem;
+.modality-code {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+}
+
+.modality-icon {
+  color: var(--color-primary);
+}
+
+.modality-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
   color: var(--color-primary-dark);
   margin-bottom: 0.65rem;
+  line-height: 1.35;
 }
 
-.support-card-desc {
-  font-size: 0.95rem;
+.modality-desc {
+  font-size: 0.9rem;
   color: var(--color-text-muted);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 </style>

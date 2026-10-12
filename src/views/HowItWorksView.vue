@@ -13,7 +13,8 @@ import {
   PhoneCall,
   BookOpen,
   AlertTriangle,
-  ArrowRight
+  ArrowRight,
+  FileCheck2
 } from '@lucide/vue'
 
 const iconMap: Record<string, unknown> = {
@@ -35,19 +36,19 @@ const detailedSteps = [
     description:
       'A sinalização de uma necessidade de apoio de proximidade é feita de modo discreto e respeitoso: pela própria pessoa idosa, por um familiar, por um vizinho atento ou por uma instituição comunitária ou paroquial.',
     points: [
-      'Acolhimento empático sem estigmatização',
+      'Acolhimento empático sem qualquer estigmatização',
       'Compreensão do que a pessoa realmente deseja (conversar, passear ou aprender no telemóvel)',
-      'Sem registo público ou exposição da privacidade'
+      'Sem registo público ou exposição indevida da privacidade'
     ],
     icon: 'Search'
   },
   {
     step: 2,
-    title: 'Validar com a entidade de referência',
+    title: 'Validar com a entidade de referência e coordenação',
     description:
       'Antes de qualquer interação, o pedido é criteriosamente analisado pela entidade parceira ou adulto de referência da paróquia, garantindo que a resposta do EntreNós é segura e adequada àquela pessoa.',
     points: [
-      'Triagem de adequação: situações de emergência ou saúde são de imediato reencaminhadas',
+      'Triagem de adequação: situações de emergência ou saúde são de imediato reencaminhadas para as vias oficiais',
       'Definição do formato ideal (em grupo, dupla de voluntários ou chamada telefónica)',
       'Consentimento informado e planeamento seguro'
     ],
@@ -55,13 +56,13 @@ const detailedSteps = [
   },
   {
     step: 3,
-    title: 'Aproximar jovens e seniores com afeto',
+    title: 'Aproximar jovens e seniores com afeto e responsabilidade',
     description:
-      'Voluntários com orientação prévia iniciam os momentos de proximidade. O foco está na partilha recíproca: a juventude traz energia e literacia digital; os mais velhos partilham sabedoria e memórias.',
+      'Voluntários com formação prévia iniciam os momentos de proximidade. O foco está na partilha recíproca: a juventude traz energia e literacia digital; os mais velhos partilham sabedoria e memórias.',
     points: [
-      'Menores sempre acompanhados ou em duplas/grupos com supervisão',
-      'Atividades práticas e divertidas no ritmo da pessoa',
-      'Respeito absoluto pelos limites e espaço de cada um'
+      'Menores de idade sempre acompanhados ou em duplas supervisionadas',
+      'Atividades práticas e compassivas no ritmo natural da pessoa',
+      'Respeito absoluto pelos limites e espaço de cada lar'
     ],
     icon: 'HeartHandshake'
   },
@@ -71,9 +72,9 @@ const detailedSteps = [
     description:
       'O percurso não termina no primeiro contacto. A equipa do projeto e a entidade de referência mantêm monitorização contínua das atividades, garantindo satisfação, bem-estar e melhoria contínua.',
     points: [
-      'Registo de presenças e momentos de contacto em reuniões de equipa',
+      'Registo interno de presenças e momentos de contacto em reuniões regulares de equipa',
       'Espaço de reflexão e apoio emocional para os voluntários',
-      'Avaliação de impacto no bem-estar e sentimento de pertença'
+      'Avaliação de impacto no sentimento de pertença e diminuição do isolamento'
     ],
     icon: 'Sparkles'
   }
@@ -82,14 +83,19 @@ const detailedSteps = [
 
 <template>
   <div class="how-it-works-page">
-    <!-- Header Banner -->
+    <!-- Header Institucional -->
     <section class="page-hero">
       <div class="container">
-        <span class="badge-pill">Percurso de proximidade</span>
+        <div class="hero-kicker-row">
+          <span class="badge-pill">Metodologia Operacional</span>
+          <span class="kicker-sep" aria-hidden="true">|</span>
+          <span class="kicker-sub">Paróquia de Sermonde · Diocese do Porto</span>
+        </div>
         <h1 class="page-title">Proximidade organizada, apoio acompanhado.</h1>
         <p class="page-intro">
-          O EntreNós foi pensado para começar de forma pequena, segura e realista em Sermonde.
-          A nossa prioridade é criar relações sólidas de confiança, sempre com a orientação de uma entidade local de referência.
+          O <strong>EntreNós</strong> assenta num modelo estruturado de intervenção em Sermonde.
+          A nossa prioridade é a criação de relações sólidas de confiança e afeto,
+          sempre sob a supervisão de uma entidade local de referência e de adultos responsáveis.
         </p>
       </div>
     </section>
@@ -98,84 +104,80 @@ const detailedSteps = [
     <section class="steps-detail-section">
       <div class="container">
         <SectionTitle
-          kicker="As 4 Fases do Acompanhamento"
-          title="Como transformamos boas intenções em impacto seguro"
-          subtitle="Cada passo foi desenhado para assegurar salvaguarda, transparência e acolhimento humano autêntico."
+          kicker="Circuito Protocolar"
+          title="O percurso passo a passo"
+          subtitle="Cada situação percorre quatro fases indispensáveis para assegurar a tranquilidade das famílias e dos participantes."
         />
 
         <div class="steps-flow">
-          <article
-            v-for="item in detailedSteps"
-            :key="item.step"
+          <div
+            v-for="st in detailedSteps"
+            :key="st.step"
             class="step-flow-item"
           >
             <div class="flow-marker-col">
-              <div class="flow-number">Passo {{ item.step }}</div>
-              <div class="flow-line" aria-hidden="true"></div>
+              <div class="flow-number">0{{ st.step }}</div>
+              <div v-if="st.step < 4" class="flow-line"></div>
             </div>
 
-            <div class="flow-body card-base">
-              <div class="flow-icon-title">
-                <div class="step-icon-box" aria-hidden="true">
-                  <component :is="iconMap[item.icon]" :size="26" />
-                </div>
-                <div>
-                  <span class="step-label">Etapa {{ item.step }}</span>
-                  <h2 class="flow-heading">{{ item.title }}</h2>
-                </div>
+            <div class="flow-card">
+              <div class="flow-card-head">
+                <span class="phase-tag">Fase 0{{ st.step }}</span>
+                <h2 class="flow-step-title">{{ st.title }}</h2>
               </div>
+              <p class="flow-step-desc">{{ st.description }}</p>
 
-              <p class="flow-desc">{{ item.description }}</p>
-
-              <div class="flow-points">
-                <h3 class="points-heading">Garantias deste passo:</h3>
-                <ul class="points-list">
-                  <li v-for="point in item.points" :key="point">
-                    <span class="point-bullet">✓</span>
-                    <span>{{ point }}</span>
+              <div class="flow-points-box">
+                <span class="points-label">Garantias e Procedimentos da Fase:</span>
+                <ul class="flow-points-list">
+                  <li v-for="pt in st.points" :key="pt">
+                    <FileCheck2 :size="15" class="pt-icon" aria-hidden="true" />
+                    <span>{{ pt }}</span>
                   </li>
                 </ul>
               </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Support Modalities -->
-    <section class="modalities-section">
+    <!-- Support Types Overview -->
+    <section class="support-types-section">
       <div class="container">
         <SectionTitle
-          kicker="Tipos de apoio previstos"
-          title="Atividades práticas planeadas para o piloto"
-          subtitle="Apoios simples e calorosos pensados para quebrar a solidão e aproximar gerações no dia a dia."
+          kicker="Tipologias de Encontro"
+          title="Que tipo de apoio o projeto prevê?"
+          subtitle="Apoios simples e calorosos centrados no diálogo, no acompanhamento amigável e na inclusão digital."
         />
 
-        <div class="modalities-grid">
+        <div class="support-grid">
           <div
-            v-for="item in SUPPORT_TYPES"
-            :key="item.title"
-            class="card-base modality-card"
+            v-for="(st, idx) in SUPPORT_TYPES"
+            :key="st.title"
+            class="support-card"
           >
-            <div class="modality-icon-box" aria-hidden="true">
-              <component :is="iconMap[item.icon]" :size="24" />
+            <div class="support-card-head">
+              <span class="support-code">MOD-0{{ idx + 1 }}</span>
+              <component :is="iconMap[st.icon]" :size="18" class="support-icon" aria-hidden="true" />
             </div>
-            <h3 class="modality-title">{{ item.title }}</h3>
-            <p class="modality-desc">{{ item.description }}</p>
+            <h3 class="support-title">{{ st.title }}</h3>
+            <p class="support-desc">{{ st.description }}</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Critical Notice & Boundaries -->
-    <section class="boundaries-section">
+    <!-- Boundary Callout -->
+    <section class="boundary-section">
       <div class="container">
-        <div class="boundary-card">
+        <div class="boundary-callout">
           <div class="boundary-icon-box" aria-hidden="true">
-            <AlertTriangle :size="32" />
+            <AlertTriangle :size="26" />
           </div>
           <div class="boundary-content">
-            <h2 class="boundary-title">Nota importante sobre os limites do projeto</h2>
+            <span class="badge-pill">Fronteiras de Atuação</span>
+            <h2 class="boundary-title">O que o EntreNós não faz</h2>
             <p class="boundary-text">
               O <strong>EntreNós</strong> não substitui cuidados de saúde, apoio social profissional,
               proteção civil ou serviços de emergência médica. Sempre que for identificada uma situação
@@ -188,7 +190,7 @@ const detailedSteps = [
               </RouterLink>
               <RouterLink to="/participar" class="btn btn-primary">
                 Como os jovens podem participar
-                <ArrowRight :size="18" aria-hidden="true" />
+                <ArrowRight :size="16" aria-hidden="true" />
               </RouterLink>
             </div>
           </div>
@@ -204,31 +206,52 @@ const detailedSteps = [
 }
 
 .page-hero {
-  background: radial-gradient(circle at 10% 20%, rgba(248, 231, 240, 0.6) 0%, transparent 60%),
-              radial-gradient(circle at 90% 80%, rgba(243, 235, 248, 0.7) 0%, transparent 60%);
-  padding: 4rem 0 3.5rem 0;
+  background-color: #ffffff;
+  padding: 3.5rem 0 3rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.kicker-sep {
+  color: var(--color-border);
+}
+
+.kicker-sub {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .page-title {
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 600;
   color: var(--color-primary-dark);
-  margin-top: 1rem;
-  margin-bottom: 1.25rem;
-  line-height: 1.15;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
 }
 
 .page-intro {
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  color: var(--color-text);
-  max-width: 780px;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: var(--color-text-muted);
+  max-width: 820px;
   margin-bottom: 0;
-  line-height: 1.6;
+  line-height: 1.68;
 }
 
 .steps-detail-section {
-  padding: 5rem 0;
+  padding: 4.5rem 0;
   background-color: var(--color-bg);
 }
 
@@ -255,200 +278,208 @@ const detailedSteps = [
 .flow-number {
   background-color: var(--color-primary);
   color: #ffffff;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 800;
   font-size: 0.8125rem;
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-full);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-}
-
-.flow-line {
-  width: 2px;
-  background-color: var(--color-border);
-  flex: 1;
-  margin-top: 0.75rem;
-}
-
-.flow-body {
-  flex: 1;
-  border-left: 4px solid var(--color-accent);
-}
-
-.flow-icon-title {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1rem;
-}
-
-.step-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background-color: var(--color-accent-subtle);
-  color: var(--color-accent-dark);
-  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-sm);
 }
 
-.step-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-accent-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  display: block;
+.flow-line {
+  flex: 1;
+  width: 2px;
+  background-color: var(--color-border);
+  margin: 0.5rem 0;
 }
 
-.flow-heading {
-  font-size: 1.35rem;
+.flow-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 2rem;
+  flex: 1;
+  box-shadow: var(--shadow-sm);
+}
+
+.flow-card-head {
+  margin-bottom: 0.75rem;
+}
+
+.phase-tag {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 800;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.flow-step-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
   color: var(--color-primary-dark);
   margin: 0;
   line-height: 1.3;
 }
 
-.flow-desc {
-  font-size: 1.05rem;
-  color: var(--color-text);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+.flow-step-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
 }
 
-.flow-points {
-  background-color: var(--color-surface-subtle);
-  border-radius: var(--radius-sm);
-  padding: 1.25rem;
+.flow-points-box {
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 1rem 1.25rem;
 }
 
-.points-heading {
-  font-size: 0.9rem;
+.points-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.05em;
+  color: var(--color-text-light);
+  margin-bottom: 0.65rem;
 }
 
-.points-list {
+.flow-points-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
-.points-list li {
+.flow-points-list li {
   display: flex;
   align-items: baseline;
   gap: 0.65rem;
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
+  font-size: 0.885rem;
+  color: var(--color-text);
+  line-height: 1.5;
 }
 
-.point-bullet {
+.pt-icon {
   color: var(--color-success);
-  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
 }
 
-.modalities-section {
-  padding: 5rem 0;
-  background-color: var(--color-surface);
+/* Support Types */
+.support-types-section {
+  padding: 4.5rem 0;
+  background-color: #ffffff;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
 
-.modalities-grid {
+.support-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 640px) {
-  .modalities-grid {
+  .support-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .modalities-grid {
+  .support-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.modality-card {
+.support-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
-.modality-icon-box {
+.support-card-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background-color: var(--color-primary-subtle);
-  color: var(--color-primary);
-  margin-bottom: 1.25rem;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--color-border);
 }
 
-.modality-title {
-  font-size: 1.2rem;
+.support-code {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.65rem;
+  color: var(--color-accent);
 }
 
-.modality-desc {
-  font-size: 0.95rem;
+.support-icon {
+  color: var(--color-primary);
+}
+
+.support-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.45rem;
+}
+
+.support-desc {
+  font-size: 0.885rem;
   color: var(--color-text-muted);
   line-height: 1.55;
   margin: 0;
 }
 
-.boundaries-section {
-  padding: 5rem 0 3rem 0;
+/* Boundary Section */
+.boundary-section {
+  padding: 4.5rem 0 2rem 0;
   background-color: var(--color-bg);
 }
 
-.boundary-card {
+.boundary-callout {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-  background-color: var(--color-warning-bg);
-  border: 2px solid var(--color-warning-border);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  max-width: 950px;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-gold-border);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-xs);
+  padding: 2.25rem 2rem;
+  max-width: 900px;
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
-  .boundary-card {
+  .boundary-callout {
     flex-direction: row;
     align-items: flex-start;
   }
 }
 
 .boundary-icon-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
-  background-color: #fdead3;
-  color: var(--color-warning);
+  color: var(--color-gold);
   flex-shrink: 0;
+  margin-top: 0.25rem;
 }
 
 .boundary-content {
@@ -456,34 +487,24 @@ const detailedSteps = [
 }
 
 .boundary-title {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #784400;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-top: 0.65rem;
   margin-bottom: 0.75rem;
 }
 
 .boundary-text {
-  font-size: 1.05rem;
-  color: #553303;
-  line-height: 1.6;
-  margin-bottom: 1.75rem;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
 }
 
 .boundary-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 1rem;
-}
-
-@media (max-width: 640px) {
-  .step-flow-item {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .flow-line {
-    display: none;
-  }
 }
 </style>

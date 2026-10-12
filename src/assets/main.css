@@ -1,52 +1,57 @@
 :root {
-  /* Brand Palette (docs/06-identidade-visual.md) */
-  --color-primary: #5b2a86;
-  --color-primary-dark: #441d65;
-  --color-primary-light: #7b3fa1;
-  --color-primary-subtle: #f3ebf8;
+  /* Paleta Institucional Diocesana (Diocese do Porto · Sermonde) */
+  --color-primary: #4a1e6d;
+  --color-primary-dark: #2d1045;
+  --color-primary-light: #6a2f9c;
+  --color-primary-subtle: #f5eef8;
 
-  --color-accent: #c43878;
-  --color-accent-bright: #d64f8b;
-  --color-accent-dark: #a92261;
-  --color-accent-subtle: #f8e7f0;
-  --color-accent-border: #f0cadc;
+  --color-accent: #9e2a5b;
+  --color-accent-dark: #7a1d44;
+  --color-accent-subtle: #faf0f5;
+  --color-accent-border: #e8ccd9;
 
-  --color-bg: #fcfafd;
+  --color-gold: #8c671a;
+  --color-gold-bg: #fcf9f2;
+  --color-gold-border: #e6d8ba;
+
+  --color-bg: #fbf9f6;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f8f4f9;
+  --color-surface-subtle: #f4efe9;
 
-  --color-text: #25192d;
-  --color-text-muted: #5e5465;
-  --color-text-light: #7a7082;
+  --color-text: #211624;
+  --color-text-muted: #574d5b;
+  --color-text-light: #786f7b;
 
-  --color-border: #eadde9;
-  --color-border-subtle: #f2e9f1;
+  --color-border: #e5ded6;
+  --color-border-subtle: #eee7e0;
 
-  --color-success: #276951;
-  --color-success-bg: #eaf6f0;
-  --color-success-border: #bfe3d1;
+  --color-success: #1f5f47;
+  --color-success-bg: #edf6f2;
+  --color-success-border: #c3e2d4;
 
-  --color-warning: #854b00;
-  --color-warning-bg: #fff8eb;
-  --color-warning-border: #fedd9e;
+  --color-warning: #7a4600;
+  --color-warning-bg: #fff9ee;
+  --color-warning-border: #f8dfaa;
 
-  /* Typography */
+  /* Tipografia: Serifa Editorial Institucional + Sans Ultra-legível */
+  --font-serif: 'Lora', 'Georgia', 'Times New Roman', serif;
   --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  /* Elevation */
-  --shadow-sm: 0 2px 6px rgba(91, 42, 134, 0.04);
-  --shadow-md: 0 8px 24px rgba(91, 42, 134, 0.08);
-  --shadow-lg: 0 16px 36px rgba(91, 42, 134, 0.12);
+  /* Elevações Sóbrias (sem sombras neon de IA) */
+  --shadow-sm: 0 1px 3px rgba(33, 22, 36, 0.05);
+  --shadow-md: 0 4px 16px rgba(33, 22, 36, 0.07);
+  --shadow-lg: 0 10px 28px rgba(33, 22, 36, 0.09);
 
-  /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  /* Geometria e Raios Rigorosos */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-full: 9999px;
 
-  /* Focus & Accessibility */
-  --focus-ring: 0 0 0 3px rgba(196, 56, 120, 0.45);
+  /* Acessibilidade & Alvos de Toque */
+  --focus-ring: 0 0 0 3px rgba(158, 42, 91, 0.35);
   --touch-target-min: 44px;
 }
 
@@ -62,7 +67,7 @@ html {
   font-family: var(--font-body);
   color: var(--color-text);
   background-color: var(--color-bg);
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
@@ -72,52 +77,60 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--color-bg);
 }
 
-/* Accessibility: Enhanced Focus indicators */
+/* Acessibilidade: Indicador de Foco Rigoroso */
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
-/* Typography styles */
+/* Tipografia Institucional */
 h1,
 h2,
 h3,
-h4,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
 h5,
 h6 {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   color: var(--color-primary-dark);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 p {
   color: var(--color-text);
-  line-height: 1.6;
+  line-height: 1.68;
 }
 
 a {
   color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 0.15s ease, opacity 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 a:hover {
   color: var(--color-accent);
 }
 
-/* Container */
+/* Content Container */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1160px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 @media (min-width: 768px) {
@@ -127,94 +140,103 @@ a:hover {
   }
 }
 
-/* Standard Buttons with min 44px touch targets */
+/* Botões Institucionais Sóbrios */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--touch-target-min);
-  padding: 0.65rem 1.4rem;
+  padding: 0.65rem 1.35rem;
   border-radius: var(--radius-sm);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 0.925rem;
+  font-weight: 600;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
   line-height: 1;
 }
 
 .btn:disabled,
 .btn[aria-disabled='true'] {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
   pointer-events: none;
 }
 
 .btn-primary {
-  background-color: var(--color-accent);
+  background-color: var(--color-primary);
   color: #ffffff !important;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--color-accent-dark);
-  box-shadow: 0 4px 12px rgba(169, 34, 97, 0.28);
+  background-color: var(--color-primary-dark);
 }
 
 .btn-secondary {
-  background-color: transparent;
-  color: var(--color-primary) !important;
-  border-color: var(--color-primary);
+  background-color: #ffffff;
+  color: var(--color-primary-dark) !important;
+  border-color: var(--color-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--color-primary-subtle);
-  color: var(--color-primary-dark) !important;
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-primary);
 }
 
 .btn-subtle {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.1);
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .btn-subtle:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
-/* Badges & Pills */
+/* Selos e Etiquetas Institucionais (Kickers / Badges) */
 .badge-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background-color: var(--color-accent-subtle);
-  color: var(--color-accent-dark);
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
+  background-color: #ffffff;
+  color: var(--color-primary-dark);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-accent-border);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
 }
 
-/* Card base */
+.badge-gold {
+  background-color: var(--color-gold-bg);
+  color: var(--color-gold);
+  border-color: var(--color-gold-border);
+}
+
+/* Cartões Base Documentais */
 .card-base {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.75rem;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-base:hover {
+  border-color: #cbbfc9;
   box-shadow: var(--shadow-md);
-  border-color: rgba(91, 42, 134, 0.25);
 }
 
-/* Accessibility: Screen Reader Only */
+/* Acessibilidade: Leitores de Ecrã */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -227,7 +249,7 @@ a:hover {
   border-width: 0;
 }
 
-/* Accessibility: Prefers Reduced Motion */
+/* Acessibilidade: Movimento Reduzido */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

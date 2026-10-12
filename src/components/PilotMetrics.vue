@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import { PILOT_METRICS } from '@/data/siteContent'
-import { Target } from '@lucide/vue'
+import { FileSpreadsheet, CheckCircle2 } from '@lucide/vue'
 </script>
 
 <template>
@@ -9,35 +9,46 @@ import { Target } from '@lucide/vue'
     <div class="container">
       <SectionTitle
         id="metrics-heading"
-        kicker="Metas do Projeto-Piloto"
-        title="O nosso primeiro passo em Sermonde."
-        subtitle="Objetivos quantitativos e qualitativos realistas definidos para os primeiros 3 meses de implementação na freguesia."
+        kicker="Quadro de Metas e Indicadores"
+        title="Compromissos quantitativos para o piloto de 3 meses"
+        subtitle="Objetivos delimitados com prudência e rigor para assegurar profundidade relacional e controlo de qualidade pastoral em Sermonde."
         align="center"
       />
 
-      <div class="metrics-grid">
+      <!-- Grelha de Indicadores Documentais -->
+      <div class="metrics-document-grid">
         <div
           v-for="metric in PILOT_METRICS"
           :key="metric.id"
-          class="metric-card"
+          class="metric-box"
         >
-          <div class="metric-top">
-            <span class="metric-value">{{ metric.value }}</span>
-            <span v-if="metric.target" class="metric-unit">{{ metric.target }}</span>
+          <div class="metric-box-top">
+            <span class="metric-index-tag">Meta 0{{ metric.id }}</span>
+            <span class="metric-target-chip">{{ metric.target }}</span>
           </div>
-          <h3 class="metric-label">{{ metric.label }}</h3>
-          <p v-if="metric.description" class="metric-desc">
+
+          <div class="metric-numeric-row">
+            <span class="metric-val">{{ metric.value }}</span>
+          </div>
+
+          <h3 class="metric-name">{{ metric.label }}</h3>
+          <p v-if="metric.description" class="metric-purpose">
             {{ metric.description }}
           </p>
         </div>
       </div>
 
-      <div class="metrics-footer-note">
-        <div class="note-box">
-          <Target :size="20" class="note-icon" aria-hidden="true" />
-          <p class="note-content">
-            Estas metas visam validar o modelo numa escala controlada e humana, permitindo
-            aprender, afinar procedimentos de segurança e preparar a futura replicação através do <strong>Kit EntreNós</strong>.
+      <!-- Nota Metodológica de Avaliação -->
+      <div class="evaluation-note-card">
+        <div class="eval-icon-col" aria-hidden="true">
+          <FileSpreadsheet :size="24" />
+        </div>
+        <div class="eval-text-col">
+          <h4 class="eval-title">Metodologia de Verificação Paroquial</h4>
+          <p class="eval-desc">
+            Cada contacto e sessão será registado em folha de atividade interna pelos jovens e revisto
+            nas reuniões de acompanhamento com o adulto de referência e a instituição parceira.
+            O objetivo não é o volume estatístico, mas a consolidação de vínculos humanos autênticos.
           </p>
         </div>
       </div>
@@ -47,108 +58,126 @@ import { Target } from '@lucide/vue'
 
 <style scoped>
 .metrics-section {
-  padding: 5rem 0;
-  background-color: var(--color-surface);
-  border-top: 1px solid var(--color-border);
+  padding: 4.5rem 0;
+  background-color: #ffffff;
   border-bottom: 1px solid var(--color-border);
 }
 
-.metrics-grid {
+.metrics-document-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-bottom: 2.5rem;
 }
 
 @media (min-width: 640px) {
-  .metrics-grid {
+  .metrics-document-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .metrics-grid {
+  .metrics-document-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.metric-card {
+.metric-box {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2rem 1.75rem;
+  border-radius: var(--radius-xs);
+  padding: 1.5rem 1.4rem;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.metric-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-md);
-}
-
-.metric-top {
+.metric-box-top {
   display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-  margin-bottom: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.metric-value {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.5vw, 2.75rem);
-  font-weight: 800;
-  color: var(--color-accent);
-  line-height: 1;
+.metric-index-tag {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.metric-unit {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
+.metric-target-chip {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--color-primary);
+  background-color: var(--color-primary-subtle);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-xs);
 }
 
-.metric-label {
-  font-size: 1.15rem;
+.metric-numeric-row {
+  margin-bottom: 0.35rem;
+}
+
+.metric-val {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
   font-weight: 700;
   color: var(--color-primary-dark);
-  margin-bottom: 0.5rem;
+  line-height: 1.1;
 }
 
-.metric-desc {
-  font-size: 0.9rem;
+.metric-name {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.35rem;
+}
+
+.metric-purpose {
+  font-size: 0.85rem;
   color: var(--color-text-muted);
   line-height: 1.5;
   margin: 0;
 }
 
-.metrics-footer-note {
-  max-width: 800px;
+.evaluation-note-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.5rem 1.75rem;
+  max-width: 920px;
   margin: 0 auto;
 }
 
-.note-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  background-color: var(--color-primary-subtle);
-  border: 1px solid rgba(91, 42, 134, 0.15);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1.5rem;
-}
-
-.note-icon {
+.eval-icon-col {
   color: var(--color-primary);
   flex-shrink: 0;
   margin-top: 0.2rem;
 }
 
-.note-content {
-  font-size: 0.95rem;
+.eval-title {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--color-primary-dark);
+  margin-bottom: 0.35rem;
+}
+
+.eval-desc {
+  font-size: 0.885rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
   margin: 0;
-  line-height: 1.55;
 }
 </style>

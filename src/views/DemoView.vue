@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue'
 import DemoDisclaimer from '@/components/DemoDisclaimer.vue'
 import EmptyState from '@/components/EmptyState.vue'
-import SectionTitle from '@/components/SectionTitle.vue'
 import {
   DEMO_METRICS,
   DEMO_ACTIVITIES,
@@ -19,7 +18,10 @@ import {
   Layers,
   Sparkles,
   Info,
-  Check
+  Check,
+  FileSpreadsheet,
+  Building,
+  ShieldCheck
 } from '@lucide/vue'
 
 const selectedStatus = ref<'Todos' | 'Agendada' | 'Concluída'>('Todos')
@@ -34,57 +36,69 @@ const filteredActivities = computed<DemoActivity[]>(() => {
     return matchesStatus && matchesFormat
   })
 })
-
-const getStatusBadgeClass = (status: 'Agendada' | 'Concluída') => {
-  return status === 'Concluída' ? 'badge-success' : 'badge-scheduled'
-}
-
-const getFormatBadgeClass = (format: 'Grupo' | 'Acompanhada') => {
-  return format === 'Grupo' ? 'badge-group' : 'badge-accompanied'
-}
 </script>
 
 <template>
   <div class="demo-page">
     <div class="container">
-      <!-- Mandatory Demo Disclaimer Banner -->
+      <!-- Disclaimer Oficial Obrigatório -->
       <DemoDisclaimer />
 
-      <!-- Page Header -->
-      <div class="demo-header">
-        <div class="badge-pill">
-          <Sparkles :size="15" aria-hidden="true" />
-          <span>Acompanhamento do Projeto · Dados Fictícios</span>
+      <!-- Cabeçalho Institucional do Livro de Registo -->
+      <div class="demo-header-card">
+        <div class="card-meta-bar">
+          <div class="badge-pill">Simulação de Gestão Pastoral</div>
+          <span class="meta-doc-id">DOC-REF: PILOTO-SERMONDE-DEMO</span>
         </div>
-        <h1 class="demo-main-title">Organização de atividades e indicadores do piloto</h1>
+
+        <h1 class="demo-main-title">
+          Livro de registo de atividades e indicadores do piloto
+        </h1>
+
         <p class="demo-main-lead">
-          Esta área exemplifica como a futura ferramenta de organização interna poderá apoiar os coordenadores do Grupo de Jovens
-          e a entidade parceira no planeamento e acompanhamento regular das atividades em Sermonde.
+          Instrumento de demonstração que reflete o funcionamento da futura ferramenta interna da
+          coordenação paroquial e da entidade parceira para o planeamento, atribuição de duplas e
+          acompanhamento regular dos seniores em Sermonde.
         </p>
+
+        <div class="meta-summary-chips">
+          <div class="chip-item">
+            <Building :size="14" aria-hidden="true" />
+            <span>Paróquia de Sermonde (São Pedro)</span>
+          </div>
+          <div class="chip-item">
+            <ShieldCheck :size="14" aria-hidden="true" />
+            <span>Validação por Adulto de Referência</span>
+          </div>
+          <div class="chip-item">
+            <Users :size="14" aria-hidden="true" />
+            <span>Voluntariado em Duplas de Jovens</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Section: Key Quantitative Metrics -->
+      <!-- Secção 1: Indicadores Quantitativos de Execução -->
       <section class="demo-section" aria-labelledby="metrics-summary-title">
         <div class="section-title-wrapper">
           <div class="title-with-icon">
-            <BarChart3 :size="22" class="title-icon" aria-hidden="true" />
+            <BarChart3 :size="20" class="title-icon" aria-hidden="true" />
             <h2 id="metrics-summary-title" class="demo-section-title">
-              Indicadores do Piloto (Simulação)
+              Quadro de Indicadores de Execução (3 Meses)
             </h2>
           </div>
-          <span class="demo-pill-tag">Valores demonstrativos</span>
+          <span class="demo-status-tag">Simulação Proporcional</span>
         </div>
 
         <div class="metrics-grid">
           <div
             v-for="item in DEMO_METRICS"
             :key="item.label"
-            class="card-base demo-metric-card"
+            class="demo-metric-card"
           >
             <div class="metric-header-row">
               <span class="metric-title">{{ item.label }}</span>
               <span class="metric-target-info">
-                {{ item.current }} / {{ item.target }} {{ item.unit }}
+                {{ item.current }} de {{ item.target }} {{ item.unit }}
               </span>
             </div>
 
@@ -109,180 +123,279 @@ const getFormatBadgeClass = (format: 'Grupo' | 'Acompanhada') => {
 
             <div class="metric-footer-row">
               <span class="metric-pct">
-                {{ Math.min(100, Math.round((item.current / item.target) * 100)) }}% da meta
+                {{ Math.min(100, Math.round((item.current / item.target) * 100)) }}% da meta do piloto
               </span>
               <span v-if="item.current >= item.target" class="target-badge">
-                <Check :size="12" aria-hidden="true" /> Meta atingida
+                <Check :size="12" aria-hidden="true" /> Cumprida
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section: Status Pipeline Categories -->
-      <section class="demo-section" aria-labelledby="pipeline-title">
+      <!-- Secção 2: Circuito Protocolar de Acolhimento -->
+      <section class="demo-section" aria-labelledby="pipeline-summary-title">
         <div class="section-title-wrapper">
           <div class="title-with-icon">
-            <Layers :size="22" class="title-icon" aria-hidden="true" />
-            <h2 id="pipeline-title" class="demo-section-title">
-              Fluxo de Acolhimento e Acompanhamento
+            <Layers :size="20" class="title-icon" aria-hidden="true" />
+            <h2 id="pipeline-summary-title" class="demo-section-title">
+              Circuito de Acolhimento e Acompanhamento
             </h2>
           </div>
-          <span class="demo-pill-tag">Categorias genéricas sem identificação</span>
+          <span class="demo-status-tag">Fluxo de Salvaguarda</span>
         </div>
+
+        <p class="pipeline-description">
+          Categorias genéricas e protocoladas que estruturam o percurso de cada situação,
+          desde a sinalização comunitária até à consolidação dos vínculos intergeracionais.
+        </p>
 
         <div class="pipeline-grid">
           <div
-            v-for="(cat, idx) in DEMO_STATUS_CATEGORIES"
-            :key="cat.status"
-            class="card-base pipeline-card"
+            v-for="(cat, index) in DEMO_STATUS_CATEGORIES"
+            :key="cat.name"
+            class="pipeline-card"
           >
-            <div class="pipeline-header">
-              <span class="pipeline-step-badge">Fase {{ idx + 1 }}</span>
-              <span class="pipeline-count-pill">{{ cat.count }}</span>
-            </div>
-            <h3 class="pipeline-status-name">{{ cat.status }}</h3>
-            <p class="pipeline-desc">{{ cat.description }}</p>
+            <div class="pipeline-step-badge">Fase 0{{ index + 1 }}</div>
+            <h3 class="pipeline-card-title">{{ cat.name }}</h3>
+            <p class="pipeline-card-desc">{{ cat.description }}</p>
           </div>
         </div>
       </section>
 
-      <!-- Section: Activities Schedule -->
-      <section class="demo-section" aria-labelledby="activities-title">
+      <!-- Secção 3: Registo Operacional de Atividades -->
+      <section class="demo-section" aria-labelledby="activities-summary-title">
         <div class="section-title-wrapper">
           <div class="title-with-icon">
-            <Calendar :size="22" class="title-icon" aria-hidden="true" />
-            <h2 id="activities-title" class="demo-section-title">
-              Atividades da Semana (Exemplo Fictício)
+            <Calendar :size="20" class="title-icon" aria-hidden="true" />
+            <h2 id="activities-summary-title" class="demo-section-title">
+              Registo de Atividades Comunitárias
             </h2>
           </div>
+          <span class="demo-status-tag">Grelha de Campo</span>
+        </div>
 
-          <!-- Interactive Filters -->
-          <div class="filters-bar" role="search" aria-label="Filtrar atividades da demonstração">
-            <div class="filter-group">
-              <label for="filter-status" class="filter-label">Estado:</label>
-              <select
-                id="filter-status"
-                v-model="selectedStatus"
-                class="filter-select"
-              >
+        <!-- Filtros Institucionais Sóbrios -->
+        <div class="filters-panel">
+          <div class="filter-header">
+            <Filter :size="15" aria-hidden="true" />
+            <span class="filter-title">Critérios de Consulta:</span>
+          </div>
+
+          <div class="filter-controls-group">
+            <div class="filter-control">
+              <label for="status-filter" class="filter-label">Estado da Ação:</label>
+              <select id="status-filter" v-model="selectedStatus" class="filter-select">
                 <option value="Todos">Todos os estados</option>
-                <option value="Agendada">Agendada</option>
-                <option value="Concluída">Concluída</option>
+                <option value="Agendada">Agendadas</option>
+                <option value="Concluída">Concluídas</option>
               </select>
             </div>
 
-            <div class="filter-group">
-              <label for="filter-format" class="filter-label">Formato:</label>
-              <select
-                id="filter-format"
-                v-model="selectedFormat"
-                class="filter-select"
-              >
-                <option value="Todos">Todos os formatos</option>
-                <option value="Grupo">Grupo</option>
-                <option value="Acompanhada">Acompanhada</option>
+            <div class="filter-control">
+              <label for="format-filter" class="filter-label">Tipologia:</label>
+              <select id="format-filter" v-model="selectedFormat" class="filter-select">
+                <option value="Todos">Todas as tipologias</option>
+                <option value="Grupo">Sessão em Grupo</option>
+                <option value="Acompanhada">Acompanhada em Dupla</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- Activities Table / Cards -->
-        <div v-if="filteredActivities.length > 0" class="activities-table-wrapper card-base">
-          <table class="activities-table" aria-label="Lista de atividades demonstrativas">
+        <!-- Tabela Documental (Desktop) -->
+        <div v-if="filteredActivities.length > 0" class="table-container desktop-table-wrapper">
+          <table class="activities-table">
             <thead>
               <tr>
-                <th scope="col">Dia</th>
-                <th scope="col">Atividade</th>
-                <th scope="col">Formato</th>
+                <th scope="col">Código</th>
+                <th scope="col">Atividade / Finalidade</th>
+                <th scope="col">Data & Horário</th>
+                <th scope="col">Tipologia</th>
+                <th scope="col">Equipa / Voluntários</th>
                 <th scope="col">Estado</th>
-                <th scope="col">Enquadramento</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="act in filteredActivities" :key="act.id">
-                <td class="col-weekday">
-                  <strong>{{ act.weekday }}</strong>
+                <td class="col-id">{{ act.id }}</td>
+                <td class="col-desc">
+                  <span class="act-title">{{ act.title }}</span>
+                  <span class="act-location">{{ act.location }}</span>
                 </td>
-                <td class="col-title">
-                  <span class="act-name">{{ act.title }}</span>
+                <td class="col-date">
+                  <div class="date-row">
+                    <Calendar :size="13" aria-hidden="true" />
+                    <span>{{ act.date }}</span>
+                  </div>
+                  <div class="time-row">
+                    <Clock :size="13" aria-hidden="true" />
+                    <span>{{ act.time }}</span>
+                  </div>
                 </td>
                 <td class="col-format">
-                  <span :class="['badge-pill-format', getFormatBadgeClass(act.format)]">
-                    <Users v-if="act.format === 'Grupo'" :size="14" aria-hidden="true" />
-                    <Sparkles v-else :size="14" aria-hidden="true" />
-                    <span>{{ act.format }}</span>
+                  <span class="badge-format" :class="act.format === 'Grupo' ? 'fmt-grupo' : 'fmt-dupla'">
+                    {{ act.format }}
                   </span>
+                </td>
+                <td class="col-volunteers">
+                  <div class="volunteers-row">
+                    <Users :size="13" aria-hidden="true" />
+                    <span>{{ act.volunteers }} voluntários</span>
+                  </div>
+                  <span class="beneficiaries-note">{{ act.seniors }} pessoa(s)</span>
                 </td>
                 <td class="col-status">
-                  <span :class="['badge-pill-status', getStatusBadgeClass(act.status)]">
-                    <CheckCircle v-if="act.status === 'Concluída'" :size="14" aria-hidden="true" />
-                    <Clock v-else :size="14" aria-hidden="true" />
+                  <span
+                    class="badge-status"
+                    :class="act.status === 'Concluída' ? 'st-done' : 'st-sched'"
+                  >
+                    <component
+                      :is="act.status === 'Concluída' ? CheckCircle : Clock"
+                      :size="12"
+                      aria-hidden="true"
+                    />
                     <span>{{ act.status }}</span>
                   </span>
-                </td>
-                <td class="col-notes">
-                  <span class="act-notes">{{ act.notes }}</span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <!-- Cartões de Atividade (Mobile) -->
+        <div v-if="filteredActivities.length > 0" class="mobile-cards-list">
+          <article
+            v-for="act in filteredActivities"
+            :key="act.id"
+            class="activity-mobile-card"
+          >
+            <div class="mobile-card-top">
+              <span class="mobile-card-id">{{ act.id }}</span>
+              <span
+                class="badge-status"
+                :class="act.status === 'Concluída' ? 'st-done' : 'st-sched'"
+              >
+                {{ act.status }}
+              </span>
+            </div>
+
+            <h3 class="mobile-card-title">{{ act.title }}</h3>
+            <p class="mobile-card-location">{{ act.location }}</p>
+
+            <div class="mobile-card-details">
+              <div class="detail-row">
+                <Calendar :size="14" aria-hidden="true" />
+                <span>{{ act.date }} às {{ act.time }}</span>
+              </div>
+              <div class="detail-row">
+                <Users :size="14" aria-hidden="true" />
+                <span>{{ act.volunteers }} jovens · {{ act.seniors }} pessoa(s) idosa(s)</span>
+              </div>
+            </div>
+
+            <div class="mobile-card-foot">
+              <span class="badge-format" :class="act.format === 'Grupo' ? 'fmt-grupo' : 'fmt-dupla'">
+                Formato: {{ act.format }}
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Estado Vazio -->
         <EmptyState
           v-else
           title="Nenhuma atividade encontrada"
-          description="Nenhuma atividade fictícia coincide com os filtros selecionados. Tente repor os filtros em 'Todos'."
+          description="Não existem registos de simulação para os filtros selecionados. Altere os critérios de pesquisa acima."
         />
       </section>
 
-      <!-- Safety Rules reminder for the demo -->
-      <section class="demo-rules-callout">
-        <div class="callout-card">
-          <div class="callout-icon-col" aria-hidden="true">
-            <Info :size="24" />
-          </div>
-          <div class="callout-text-col">
-            <h3 class="callout-heading">Regras de Salvaguarda na Apresentação ao Júri</h3>
-            <p class="callout-body">
-              Conforme definido no documento de arquitetura e segurança do EntreNós, esta área foi construída sem base de dados,
-              sem formulários de submissão e sem exposição de qualquer contacto ou dado pessoal. O seu único propósito
-              é demonstrar a viabilidade e a simplicidade de organização do projeto.
-            </p>
-          </div>
-        </div>
-      </section>
+      <!-- Nota de Salvaguarda no Rodapé da Demo -->
+      <div class="demo-footer-boundary">
+        <Info :size="18" class="boundary-icon" aria-hidden="true" />
+        <p class="boundary-text">
+          <strong>Salvaguarda Ética:</strong> Esta grelha é integralmente fictícia e não contém dados
+          de munícipes reais de Sermonde. O projeto EntreNós não recolhe registos de saúde, não efetua transações
+          e opera sempre em consonância com as orientações diocesanas de proteção e salvaguarda de pessoas vulneráveis.
+        </p>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
 .demo-page {
-  padding: 3rem 0 4rem 0;
-  background-color: var(--color-bg);
+  padding: 3rem 0 5rem 0;
 }
 
-.demo-header {
+/* Cabeçalho do Livro de Registo */
+.demo-header-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 2.5rem 2rem;
   margin-bottom: 2.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.meta-doc-id {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  letter-spacing: 0.06em;
 }
 
 .demo-main-title {
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 600;
   color: var(--color-primary-dark);
-  margin-top: 0.85rem;
-  margin-bottom: 0.75rem;
-  line-height: 1.2;
+  line-height: 1.25;
+  margin-bottom: 1rem;
 }
 
 .demo-main-lead {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--color-text-muted);
-  max-width: 840px;
-  line-height: 1.6;
-  margin-bottom: 0;
+  line-height: 1.68;
+  max-width: 860px;
+  margin-bottom: 1.75rem;
 }
 
+.meta-summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.chip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Secções Comuns */
 .demo-section {
   margin-bottom: 3.5rem;
 }
@@ -294,36 +407,42 @@ const getFormatBadgeClass = (format: 'Grupo' | 'Acompanhada') => {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .title-with-icon {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .title-icon {
-  color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 .demo-section-title {
+  font-family: var(--font-serif);
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-primary-dark);
   margin: 0;
 }
 
-.demo-pill-tag {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text-light);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-full);
+.demo-status-tag {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background-color: var(--color-accent-subtle);
+  border: 1px solid var(--color-accent-border);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-/* Metrics Grid */
+/* Indicadores */
 .metrics-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -343,75 +462,81 @@ const getFormatBadgeClass = (format: 'Grupo' | 'Acompanhada') => {
 }
 
 .demo-metric-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.5rem 1.4rem;
   display: flex;
   flex-direction: column;
 }
 
 .metric-header-row {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
 
 .metric-title {
-  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-primary-dark);
 }
 
 .metric-target-info {
-  font-size: 0.8125rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   color: var(--color-text-light);
 }
 
 .metric-number-display {
   display: flex;
   align-items: baseline;
-  gap: 0.35rem;
-  margin-bottom: 0.75rem;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
 }
 
 .current-value {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-weight: 700;
+  color: var(--color-primary-dark);
   line-height: 1;
 }
 
 .target-value {
-  font-size: 1.15rem;
+  font-size: 1rem;
   color: var(--color-text-light);
-  font-weight: 600;
 }
 
 .progress-track {
   width: 100%;
-  height: 8px;
-  background-color: var(--color-surface-subtle);
-  border-radius: var(--radius-full);
+  height: 6px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
   overflow: hidden;
   margin-bottom: 0.75rem;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-primary-light), var(--color-accent));
-  border-radius: var(--radius-full);
-  transition: width 0.4s ease;
+  background-color: var(--color-primary);
+  border-radius: 2px;
 }
 
 .metric-footer-row {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  font-size: 0.8125rem;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
 }
 
 .metric-pct {
-  color: var(--color-text-muted);
+  color: var(--color-text-light);
   font-weight: 600;
 }
 
@@ -423,11 +548,18 @@ const getFormatBadgeClass = (format: 'Grupo' | 'Acompanhada') => {
   font-weight: 700;
 }
 
-/* Pipeline Grid */
+/* Pipeline */
+.pipeline-description {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
 .pipeline-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 640px) {
@@ -443,95 +575,114 @@ const getFormatBadgeClass = (format: 'Grupo' | 'Acompanhada') => {
 }
 
 .pipeline-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 1.35rem 1.15rem;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem;
-  border-top: 3px solid var(--color-primary);
-}
-
-.pipeline-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
 }
 
 .pipeline-step-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
   color: var(--color-primary);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.65rem;
 }
 
-.pipeline-count-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background-color: var(--color-accent-subtle);
-  color: var(--color-accent-dark);
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.pipeline-status-name {
-  font-size: 1rem;
-  font-weight: 700;
+.pipeline-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
   color: var(--color-primary-dark);
   margin-bottom: 0.5rem;
   line-height: 1.3;
 }
 
-.pipeline-desc {
-  font-size: 0.85rem;
+.pipeline-card-desc {
+  font-size: 0.825rem;
   color: var(--color-text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
   margin: 0;
 }
 
-/* Filter Controls */
-.filters-bar {
+/* Painel de Filtros */
+.filters-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.filter-controls-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem;
 }
 
-.filter-group {
+.filter-control {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
 .filter-label {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
 }
 
 .filter-select {
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  padding: 0.4rem 0.75rem;
   border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-height: 40px;
+  cursor: pointer;
 }
 
-.filter-select:focus-visible {
-  outline: 2px solid var(--color-accent);
+/* Tabela Documental Desktop */
+.desktop-table-wrapper {
+  display: none;
 }
 
-/* Activities Table */
-.activities-table-wrapper {
-  overflow-x: auto;
-  padding: 0;
+@media (min-width: 860px) {
+  .desktop-table-wrapper {
+    display: block;
+  }
+}
+
+.table-container {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 .activities-table {
@@ -541,120 +692,203 @@ const getFormatBadgeClass = (format: 'Grupo' | 'Acompanhada') => {
 }
 
 .activities-table th {
-  background-color: var(--color-surface-subtle);
-  padding: 1rem 1.25rem;
-  font-size: 0.85rem;
+  background-color: var(--color-bg);
+  padding: 0.85rem 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  color: var(--color-primary-dark);
   border-bottom: 1px solid var(--color-border);
 }
 
 .activities-table td {
-  padding: 1.15rem 1.25rem;
+  padding: 1.15rem;
   border-bottom: 1px solid var(--color-border-subtle);
-  font-size: 0.95rem;
+  font-size: 0.885rem;
   vertical-align: middle;
 }
 
-.activities-table tr:last-child td {
+.activities-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.activities-table tr:hover {
-  background-color: var(--color-bg);
+.activities-table tbody tr:hover {
+  background-color: #fdfcfb;
 }
 
-.col-weekday {
-  white-space: nowrap;
-  color: var(--color-primary-dark);
-}
-
-.act-name {
+.col-id {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 700;
+  color: var(--color-text-light);
+}
+
+.act-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.2rem;
+}
+
+.act-location {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.date-row,
+.time-row,
+.volunteers-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
   color: var(--color-text);
 }
 
-.act-notes {
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
+.time-row,
+.beneficiaries-note {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
 }
 
-.badge-pill-format,
-.badge-pill-status {
+.badge-format {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.fmt-grupo {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary-dark);
+  border: 1px solid #dfcce8;
+}
+
+.fmt-dupla {
+  background-color: var(--color-gold-bg);
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-border);
+}
+
+.badge-status {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-full);
-  font-size: 0.8125rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 700;
-  white-space: nowrap;
 }
 
-.badge-group {
-  background-color: var(--color-primary-subtle);
-  color: var(--color-primary);
-}
-
-.badge-accompanied {
-  background-color: #f6ecff;
-  color: #6a1b9a;
-}
-
-.badge-scheduled {
-  background-color: #fff8e1;
-  color: #b78103;
-}
-
-.badge-success {
+.st-done {
   background-color: var(--color-success-bg);
   color: var(--color-success);
+  border: 1px solid var(--color-success-border);
 }
 
-/* Rules Callout */
-.demo-rules-callout {
-  margin-top: 1rem;
-}
-
-.callout-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  background-color: var(--color-surface);
+.st-sched {
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.5rem 1.75rem;
 }
 
-.callout-icon-col {
+/* Cartões Mobile */
+.mobile-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 860px) {
+  .mobile-cards-list {
+    display: none;
+  }
+}
+
+.activity-mobile-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.25rem;
+}
+
+.mobile-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.mobile-card-id {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+}
+
+.mobile-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.25rem;
+}
+
+.mobile-card-location {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.85rem;
+}
+
+.mobile-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.detail-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-primary-subtle);
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Rodapé de Salvaguarda */
+.demo-footer-boundary {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 1.25rem 1.5rem;
+}
+
+.boundary-icon {
   color: var(--color-primary);
   flex-shrink: 0;
+  margin-top: 0.2rem;
 }
 
-.callout-text-col {
-  flex: 1;
-}
-
-.callout-heading {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.35rem;
-}
-
-.callout-body {
-  font-size: 0.95rem;
+.boundary-text {
+  font-size: 0.885rem;
   color: var(--color-text-muted);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 </style>

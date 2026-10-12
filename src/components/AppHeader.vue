@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { NAVIGATION_ITEMS } from '@/data/siteContent'
-import { Menu, X, HeartHandshake, Eye } from '@lucide/vue'
+import { Eye, Menu, X, Church } from '@lucide/vue'
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
@@ -18,113 +18,106 @@ const closeMobileMenu = () => {
 
 <template>
   <header class="app-header">
-    <div class="top-announcement">
-      <div class="container top-announcement-content">
-        <span class="top-tag">Protótipo Demonstrativo</span>
-        <span class="top-text">
-          Concurso "Atreve-te a Sonhar!" · Grupo de Jovens de Sermonde
-        </span>
-        <RouterLink to="/demo" class="top-demo-link">
-          <Eye :size="14" aria-hidden="true" />
-          <span>Ver Demonstração</span>
-        </RouterLink>
-      </div>
-    </div>
-
-    <div class="container header-container">
-      <div class="brand-wrapper">
-        <RouterLink to="/" class="brand-link" @click="closeMobileMenu">
-          <div class="brand-icon-wrapper" aria-hidden="true">
-            <HeartHandshake :size="24" class="brand-icon" />
-          </div>
-          <div class="brand-info">
-            <span class="brand-title">EntreNós</span>
-            <span class="brand-subtitle">Rede de proximidade · Sermonde</span>
-          </div>
-        </RouterLink>
-      </div>
-
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <ul class="nav-list">
-          <li v-for="item in NAVIGATION_ITEMS" :key="item.to">
-            <RouterLink
-              :to="item.to"
-              class="nav-link"
-              :class="{ active: route.path === item.to }"
-            >
-              {{ item.label }}
-            </RouterLink>
-          </li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <RouterLink to="/demo" class="btn btn-subtle demo-button">
-          <Eye :size="18" aria-hidden="true" />
-          <span>Ver Demonstração</span>
-        </RouterLink>
-
-        <button
-          type="button"
-          class="mobile-menu-toggle"
-          :aria-expanded="isMobileMenuOpen"
-          aria-label="Abrir ou fechar menu de navegação"
-          @click="toggleMobileMenu"
-        >
-          <Menu v-if="!isMobileMenuOpen" :size="28" />
-          <X v-else :size="28" />
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <transition name="drawer-fade">
-      <div
-        v-if="isMobileMenuOpen"
-        class="mobile-menu-backdrop"
-        @click="closeMobileMenu"
-      >
-        <div class="mobile-menu-panel" @click.stop>
-          <div class="mobile-menu-header">
-            <span class="mobile-menu-title">Navegação</span>
-            <button
-              type="button"
-              class="close-button"
-              aria-label="Fechar menu"
-              @click="closeMobileMenu"
-            >
-              <X :size="24" />
-            </button>
-          </div>
-
-          <nav aria-label="Navegação móvel">
-            <ul class="mobile-nav-list">
-              <li v-for="item in NAVIGATION_ITEMS" :key="item.to">
-                <RouterLink
-                  :to="item.to"
-                  class="mobile-nav-link"
-                  :class="{ active: route.path === item.to }"
-                  @click="closeMobileMenu"
-                >
-                  {{ item.label }}
-                </RouterLink>
-              </li>
-              <li class="mobile-nav-divider"></li>
-              <li>
-                <RouterLink
-                  to="/demo"
-                  class="btn btn-primary mobile-demo-button"
-                  @click="closeMobileMenu"
-                >
-                  <Eye :size="18" aria-hidden="true" />
-                  <span>Ver Demonstração</span>
-                </RouterLink>
-              </li>
-            </ul>
-          </nav>
+    <!-- Barra Superior de Chancelas Institucionais -->
+    <div class="top-institutional-bar">
+      <div class="container top-bar-content">
+        <div class="top-bar-left">
+          <Church :size="14" class="top-bar-icon" aria-hidden="true" />
+          <span class="top-bar-text">
+            <strong>Diocese do Porto</strong> · Paróquia de São Pedro de Sermonde · Concurso <em>"Atreve-te a Sonhar!"</em>
+          </span>
+        </div>
+        <div class="top-bar-right">
+          <span class="top-bar-notice">Candidatura Pastoral & Social 2024–2025</span>
         </div>
       </div>
-    </transition>
+    </div>
+
+    <!-- Navegação Principal -->
+    <div class="container header-container">
+      <div class="header-main">
+        <!-- Logótipo Institucional EntreNós -->
+        <div class="brand-wrapper">
+          <RouterLink to="/" class="brand-link" @click="closeMobileMenu">
+            <div class="brand-insignia" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Cruz eclesial e elo comunitário entrelaçado -->
+                <path d="M12 2V22M7 8H17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="8" cy="16" r="3" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">EntreNós</span>
+              <span class="brand-subtitle">Iniciativa Intergeracional · Sermonde</span>
+            </div>
+          </RouterLink>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Navegação institucional principal">
+          <ul class="nav-list">
+            <li v-for="item in NAVIGATION_ITEMS" :key="item.to">
+              <RouterLink
+                :to="item.to"
+                class="nav-link"
+                :class="{ active: route.path === item.to }"
+              >
+                {{ item.label }}
+              </RouterLink>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <RouterLink to="/demo" class="btn btn-secondary demo-button">
+            <Eye :size="16" aria-hidden="true" />
+            <span>Área Demo</span>
+          </RouterLink>
+
+          <!-- Botão Menu Mobile -->
+          <button
+            type="button"
+            class="mobile-toggle-btn"
+            :aria-expanded="isMobileMenuOpen"
+            aria-label="Abrir menu de navegação"
+            @click="toggleMobileMenu"
+          >
+            <Menu v-if="!isMobileMenuOpen" :size="24" />
+            <X v-else :size="24" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div v-show="isMobileMenuOpen" class="mobile-drawer">
+      <div class="container mobile-drawer-inner">
+        <nav aria-label="Navegação móvel">
+          <ul class="mobile-nav-list">
+            <li v-for="item in NAVIGATION_ITEMS" :key="item.to">
+              <RouterLink
+                :to="item.to"
+                class="mobile-nav-link"
+                :class="{ active: route.path === item.to }"
+                @click="closeMobileMenu"
+              >
+                {{ item.label }}
+              </RouterLink>
+            </li>
+            <li>
+              <RouterLink
+                to="/demo"
+                class="mobile-nav-link highlight"
+                :class="{ active: route.path === '/demo' }"
+                @click="closeMobileMenu"
+              >
+                Área de Demonstração (Piloto)
+              </RouterLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
   </header>
 </template>
 
@@ -133,65 +126,69 @@ const closeMobileMenu = () => {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(252, 250, 253, 0.96);
-  backdrop-filter: blur(12px);
+  background-color: #ffffff;
   border-bottom: 1px solid var(--color-border);
 }
 
-.top-announcement {
-  background-color: var(--color-primary-dark);
-  color: #ffffff;
-  font-size: 0.8125rem;
-  padding: 0.35rem 0;
-}
-
-.top-announcement-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.top-tag {
-  background-color: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-full);
-  font-weight: 700;
+/* Barra Superior Oficial */
+.top-institutional-bar {
+  background-color: #241430;
+  color: #ede5f0;
   font-size: 0.75rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #3d2252;
 }
 
-.top-text {
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #f3ebf8;
-}
-
-.top-demo-link {
-  display: inline-flex;
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.35rem;
-  color: #ffccd5;
-  text-decoration: none;
-  font-weight: 600;
+  gap: 1rem;
 }
 
-.top-demo-link:hover {
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.top-bar-icon {
+  color: #f7e6a1;
+  flex-shrink: 0;
+}
+
+.top-bar-text {
+  letter-spacing: 0.01em;
+}
+
+.top-bar-text strong {
   color: #ffffff;
-  text-decoration: underline;
+  font-weight: 700;
 }
 
-.header-container {
+.top-bar-text em {
+  font-style: italic;
+  color: #f7e6a1;
+}
+
+.top-bar-notice {
+  color: #c9bace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  .top-bar-right {
+    display: none;
+  }
+}
+
+/* Cabeçalho Principal */
+.header-main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.85rem;
-  padding-bottom: 0.85rem;
-  gap: 1.5rem;
+  height: 4.75rem;
 }
 
 .brand-wrapper {
@@ -207,68 +204,94 @@ const closeMobileMenu = () => {
   color: inherit;
 }
 
-.brand-icon-wrapper {
+.brand-insignia {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(91, 42, 134, 0.2);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-primary-dark);
+  color: #f7e6a1;
+  border: 1px solid #3d2252;
+  flex-shrink: 0;
 }
 
-.brand-info {
+.brand-text {
   display: flex;
   flex-direction: column;
 }
 
 .brand-title {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 
 .brand-subtitle {
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
 }
 
+/* Desktop Navigation */
 .desktop-nav {
   display: none;
+}
+
+@media (min-width: 992px) {
+  .desktop-nav {
+    display: block;
+  }
 }
 
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .nav-link {
-  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.885rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--color-text);
-  padding: 0.5rem 0.25rem;
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s ease;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-xs);
+  transition: all 0.15s ease;
+  position: relative;
 }
 
 .nav-link:hover {
-  color: var(--color-accent);
+  color: var(--color-primary-dark);
+  background-color: var(--color-bg);
 }
 
 .nav-link.active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0.85rem;
+  right: 0.85rem;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: 1px;
 }
 
 .header-actions {
@@ -278,118 +301,69 @@ const closeMobileMenu = () => {
 }
 
 .demo-button {
-  display: none;
-  font-size: 0.875rem;
-  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.95rem;
 }
 
-.mobile-menu-toggle {
+.mobile-toggle-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  color: var(--color-primary);
-  background-color: var(--color-surface);
+  padding: 0.5rem;
+  background: none;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  color: var(--color-primary-dark);
+  cursor: pointer;
 }
 
-.mobile-menu-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(37, 25, 45, 0.5);
-  backdrop-filter: blur(4px);
-  z-index: 200;
-  display: flex;
-  justify-content: flex-end;
+@media (min-width: 992px) {
+  .mobile-toggle-btn {
+    display: none;
+  }
 }
 
-.mobile-menu-panel {
-  width: 82%;
-  max-width: 340px;
-  background-color: var(--color-surface);
-  height: 100%;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-lg);
-  overflow-y: auto;
+/* Mobile Drawer */
+.mobile-drawer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 2px solid var(--color-primary);
+  padding: 1.25rem 0;
 }
 
-.mobile-menu-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.mobile-menu-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.125rem;
-  color: var(--color-primary);
-}
-
-.close-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
+@media (min-width: 992px) {
+  .mobile-drawer {
+    display: none !important;
+  }
 }
 
 .mobile-nav-list {
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
 .mobile-nav-link {
   display: block;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.05rem;
   padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--color-text);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+  border-radius: var(--radius-xs);
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
-  background-color: var(--color-accent-subtle);
-  color: var(--color-accent-dark);
+  background-color: var(--color-bg);
+  color: var(--color-primary-dark);
+  font-weight: 700;
 }
 
-.mobile-nav-divider {
-  height: 1px;
-  background-color: var(--color-border);
-  margin: 1rem 0;
-}
-
-.mobile-demo-button {
-  width: 100%;
-}
-
-@media (min-width: 900px) {
-  .desktop-nav {
-    display: block;
-  }
-
-  .demo-button {
-    display: inline-flex;
-  }
-
-  .mobile-menu-toggle {
-    display: none;
-  }
+.mobile-nav-link.highlight {
+  color: var(--color-accent);
 }
 </style>
