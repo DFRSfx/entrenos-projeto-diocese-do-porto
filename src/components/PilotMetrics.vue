@@ -48,9 +48,15 @@ import { ShieldCheck } from '@lucide/vue'
 
 <style scoped>
 .metrics-section {
-  padding: 6.5rem 0;
+  padding: 3.5rem 0;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .metrics-section {
+    padding: 6rem 0;
+  }
 }
 
 /* Grelha Ledger Editorial */
@@ -76,7 +82,7 @@ import { ShieldCheck } from '@lucide/vue'
 }
 
 .ledger-item {
-  padding: 2.5rem 2rem;
+  padding: 2rem 1.5rem;
   border-bottom: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
@@ -85,6 +91,9 @@ import { ShieldCheck } from '@lucide/vue'
 }
 
 @media (min-width: 640px) {
+  .ledger-item {
+    padding: 2.5rem 2rem;
+  }
   .ledger-item:nth-child(odd) {
     border-right: 1px solid var(--color-border);
   }
@@ -107,26 +116,26 @@ import { ShieldCheck } from '@lucide/vue'
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .ledger-num {
-  font-family: var(--font-serif);
-  font-size: 3rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 2.85rem;
+  font-weight: 800;
   color: var(--color-brand);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .ledger-unit {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
   color: var(--color-text-muted);
 }
 
 .ledger-label {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-text);
   margin-bottom: 0.35rem;
@@ -134,7 +143,7 @@ import { ShieldCheck } from '@lucide/vue'
 }
 
 .ledger-desc {
-  font-size: 0.885rem;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
   line-height: 1.55;
   margin: 0;
@@ -145,7 +154,7 @@ import { ShieldCheck } from '@lucide/vue'
   background-color: var(--color-bg-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1.25rem 1.75rem;
+  padding: 1.25rem 1.5rem;
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import {
-  Users,
   Smartphone,
   HeartHandshake,
   CheckCircle2,
@@ -75,7 +74,7 @@ import {
             </ul>
           </article>
 
-          <!-- Painel 2: A Vontade dos Jovens em Fazer a Diferença -->
+          <!-- Painel 2: A Resposta Viva do Grupo de Jovens -->
           <article class="panel-card panel-youth">
             <div class="panel-header">
               <div class="panel-icon-box" aria-hidden="true">
@@ -105,16 +104,22 @@ import {
 
 <style scoped>
 .problem-section {
-  padding: 6.5rem 0;
+  padding: 3.5rem 0;
   background-color: var(--color-bg-alt);
   border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .problem-section {
+    padding: 6rem 0;
+  }
 }
 
 /* Layout Assimétrico */
 .problem-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 960px) {
@@ -131,11 +136,17 @@ import {
   border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-brand);
   border-radius: var(--radius-lg);
-  padding: 3rem 2.5rem;
+  padding: 2rem 1.5rem;
   box-shadow: var(--shadow-subtle);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+  .primary-focus-card {
+    padding: 3rem 2.5rem;
+  }
 }
 
 .focus-badge {
@@ -150,37 +161,37 @@ import {
   background-color: var(--color-accent-subtle);
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-xs);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   align-self: flex-start;
 }
 
 .focus-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   line-height: 1.35;
-  margin-bottom: 1.25rem;
-  font-style: italic;
+  margin-bottom: 1rem;
 }
 
 .focus-lead {
-  font-size: 1.05rem;
+  font-size: 0.975rem;
   color: var(--color-text-muted);
-  line-height: 1.7;
-  margin-bottom: 2rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
 }
 
 .focus-divider {
   height: 1px;
   background-color: var(--color-border);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .focus-metrics-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 540px) {
@@ -196,16 +207,17 @@ import {
 }
 
 .focus-metric-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.85rem;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--color-brand);
   line-height: 1.1;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
 .focus-metric-label {
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
   line-height: 1.5;
 }
@@ -214,27 +226,33 @@ import {
 .secondary-column {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .panel-card {
   background-color: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 2rem;
+  padding: 1.5rem 1.25rem;
   box-shadow: var(--shadow-subtle);
+}
+
+@media (min-width: 640px) {
+  .panel-card {
+    padding: 2rem;
+  }
 }
 
 .panel-header {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .panel-icon-box {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   background-color: var(--color-brand-subtle);
   border: 1px solid var(--color-brand-border);
@@ -246,7 +264,7 @@ import {
 }
 
 .panel-title {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-text);
   margin: 0;
@@ -254,10 +272,10 @@ import {
 }
 
 .panel-desc {
-  font-size: 0.925rem;
+  font-size: 0.885rem;
   color: var(--color-text-muted);
   line-height: 1.6;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .panel-points {
@@ -266,14 +284,14 @@ import {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .panel-points li {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   color: var(--color-text);
   line-height: 1.5;
 }

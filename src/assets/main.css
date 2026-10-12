@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --color-brand: #4c1d95;
   --color-brand-dark: #3b0764;
   --color-brand-light: #6b21a8;
@@ -42,9 +42,9 @@
   --color-warning-bg: #fffbeb;
   --color-warning-border: #fde68a;
 
-  /* Tipografia com Contraste Editorial e Humano */
-  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+  /* Tipografia Unificada: Plus Jakarta Sans */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Geometria Precisa e Sóbria */
   --radius-xs: 2px;
@@ -96,22 +96,22 @@ body {
   outline-offset: 2px;
 }
 
-/* Títulos Editoriais com Forte Contraste e Elegância Humana */
+/* Títulos Expressivos em Plus Jakarta Sans com Alto Contraste */
 h1, h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   color: var(--color-text);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-align: left;
 }
 
 h1 {
-  font-size: clamp(2.35rem, 4vw, 3.25rem);
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
 }
 
 h2 {
-  font-size: clamp(1.75rem, 2.75vw, 2.35rem);
+  font-size: clamp(1.45rem, 2.75vw, 2.25rem);
   margin-bottom: 0.75rem;
 }
 
@@ -120,12 +120,12 @@ h3, h4, h5, h6 {
   color: var(--color-text);
   font-weight: 700;
   line-height: 1.35;
+  letter-spacing: -0.015em;
   text-align: left;
 }
 
 h3 {
   font-size: 1.25rem;
-  letter-spacing: -0.01em;
   margin-bottom: 0.5rem;
 }
 
@@ -148,24 +148,31 @@ a:hover {
   color: var(--color-brand-dark);
 }
 
-/* Content Container com Escalas Amplas e Alinhamento Puro */
+/* Content Container Responsivo: Amplo e Fluido */
 .container {
   width: 100%;
   max-width: 1180px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.75rem;
-  padding-right: 1.75rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
 }
 
 @media (min-width: 768px) {
   .container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
   }
 }
 
-/* Botões Sólidos e Precisos — Zero Gradientes Neon ou Efeitos Artificiais */
+/* Botões Sólidos e Precisos */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -176,7 +183,7 @@ a:hover {
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
@@ -195,7 +202,7 @@ a:hover {
   pointer-events: none;
 }
 
-/* Botão Primário: Roxo Sólido de Alta Distinção */
+/* Botão Primário */
 .btn-primary {
   background-color: var(--color-brand);
   color: #ffffff !important;
@@ -208,7 +215,7 @@ a:hover {
   text-decoration: none;
 }
 
-/* Botão Secundário: Branco Sólido com Borda Fina de 1px */
+/* Botão Secundário */
 .btn-secondary {
   background-color: #ffffff;
   color: var(--color-text) !important;
@@ -222,7 +229,7 @@ a:hover {
   text-decoration: none;
 }
 
-/* Botão Terciário / Sutil */
+/* Botão Terciário */
 .btn-subtle {
   background-color: transparent;
   color: var(--color-brand) !important;
@@ -251,7 +258,7 @@ a:hover {
   letter-spacing: 0.01em;
 }
 
-/* Containers de Mídia Estruturados com Imagens Reais e Semânticas */
+/* Containers de Mídia Estruturados */
 .editorial-figure {
   margin: 0;
   padding: 0;
@@ -285,11 +292,11 @@ a:hover {
 }
 
 .editorial-caption-meta {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-brand);
 }
 
-/* Cartões Base com Espaçamentos Assimétricos e Fundos Sólidos Puros */
+/* Cartões Base com Fundos Sólidos Puros */
 .card-clean {
   background-color: #ffffff;
   border: 1px solid var(--color-border);

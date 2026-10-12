@@ -15,7 +15,7 @@ import { ArrowRight } from '@lucide/vue'
         subtitle="Um processo transparente em quatro momentos simples, desenhado para criar laços de confiança duradouros entre as gerações."
       />
 
-      <!-- Roteiro Sequencial Editorial com Numerais Romanos / Grandes Numerais -->
+      <!-- Roteiro Sequencial Editorial com Numerais Ordenados -->
       <div class="timeline-roadmap">
         <article
           v-for="(step, index) in HOW_IT_WORKS_STEPS"
@@ -38,7 +38,7 @@ import { ArrowRight } from '@lucide/vue'
         <p class="how-cta-desc">
           Quer saber como são preparadas as duplas de jovens e como é feito o acompanhamento das famílias?
         </p>
-        <RouterLink to="/como-funciona" class="btn btn-secondary">
+        <RouterLink to="/como-funciona" class="btn btn-secondary how-cta-btn">
           <span>Ver Metodologia Completa e Guiões</span>
           <ArrowRight :size="15" aria-hidden="true" />
         </RouterLink>
@@ -49,31 +49,44 @@ import { ArrowRight } from '@lucide/vue'
 
 <style scoped>
 .how-section {
-  padding: 6.5rem 0;
+  padding: 3.5rem 0;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .how-section {
+    padding: 6rem 0;
+  }
 }
 
 .timeline-roadmap {
   display: flex;
   flex-direction: column;
   gap: 0;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.5rem;
   max-width: 900px;
+}
+
+@media (min-width: 768px) {
+  .timeline-roadmap {
+    margin-bottom: 3.5rem;
+  }
 }
 
 .roadmap-step {
   display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 2rem;
+  grid-template-columns: 60px 1fr;
+  gap: 1.5rem;
   position: relative;
-  padding-bottom: 3rem;
+  padding-bottom: 2.25rem;
 }
 
 @media (min-width: 640px) {
   .roadmap-step {
-    grid-template-columns: 100px 1fr;
-    gap: 3rem;
+    grid-template-columns: 90px 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
   }
 }
 
@@ -88,14 +101,22 @@ import { ArrowRight } from '@lucide/vue'
 }
 
 .step-large-num {
-  font-family: var(--font-serif);
-  font-size: 2.75rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   color: var(--color-brand);
   line-height: 1;
   background-color: var(--color-bg);
-  padding: 0 0.5rem;
+  padding: 0 0.35rem;
   z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .step-large-num {
+    font-size: 2.75rem;
+    padding: 0 0.5rem;
+  }
 }
 
 .step-connector {
@@ -106,23 +127,29 @@ import { ArrowRight } from '@lucide/vue'
 }
 
 .step-content-col {
-  padding-top: 0.35rem;
+  padding-top: 0.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
 .step-title {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-text);
   margin: 0;
 }
 
+@media (min-width: 640px) {
+  .step-title {
+    font-size: 1.25rem;
+  }
+}
+
 .step-desc {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--color-text-muted);
-  line-height: 1.65;
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -131,11 +158,17 @@ import { ArrowRight } from '@lucide/vue'
   background-color: var(--color-bg-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 1.75rem 2rem;
+  padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   align-items: flex-start;
+}
+
+@media (min-width: 640px) {
+  .how-footer-cta {
+    padding: 1.75rem 2rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -147,9 +180,20 @@ import { ArrowRight } from '@lucide/vue'
 }
 
 .how-cta-desc {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   color: var(--color-text);
-  font-weight: 500;
+  font-weight: 600;
   margin: 0;
+}
+
+.how-cta-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .how-cta-btn {
+    width: auto;
+  }
 }
 </style>

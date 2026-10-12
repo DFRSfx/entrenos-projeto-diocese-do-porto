@@ -3,9 +3,7 @@ import SectionTitle from '@/components/SectionTitle.vue'
 import {
   MessageCircle,
   Users,
-  Smartphone,
   PhoneCall,
-  BookOpen,
   Sparkles,
   CheckCircle2
 } from '@lucide/vue'
@@ -120,15 +118,21 @@ const activities = [
 
 <style scoped>
 .support-section {
-  padding: 6.5rem 0;
+  padding: 3.5rem 0;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .support-section {
+    padding: 6rem 0;
+  }
 }
 
 .support-bento {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 @media (min-width: 1024px) {
@@ -164,21 +168,33 @@ const activities = [
 }
 
 .featured-content {
-  padding: 2.25rem 2rem;
+  padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .featured-content {
+    padding: 2.25rem 2rem;
+  }
 }
 
 .featured-title {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .featured-title {
+    font-size: 1.25rem;
+  }
 }
 
 .featured-desc {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   color: var(--color-text-muted);
-  line-height: 1.65;
-  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
 }
 
 .featured-checklist {
@@ -192,34 +208,43 @@ const activities = [
 
 .featured-checklist li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.885rem;
+  font-size: 0.85rem;
   color: var(--color-text);
+  line-height: 1.5;
 }
 
 .check-icon {
   color: var(--color-brand);
   flex-shrink: 0;
+  margin-top: 0.15rem;
 }
 
 /* Coluna Lateral */
 .bento-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .bento-list-card {
   background-color: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 1.75rem 1.75rem;
+  padding: 1.25rem 1.25rem;
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
+  gap: 1rem;
   box-shadow: var(--shadow-subtle);
   transition: border-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .bento-list-card {
+    padding: 1.5rem 1.5rem;
+    gap: 1.25rem;
+  }
 }
 
 .bento-list-card:hover {
@@ -227,8 +252,8 @@ const activities = [
 }
 
 .card-icon-box {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-md);
   background-color: var(--color-brand-subtle);
   border: 1px solid var(--color-brand-border);
@@ -251,29 +276,29 @@ const activities = [
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .card-title {
-  font-size: 1.05rem;
+  font-size: 0.975rem;
   font-weight: 700;
   color: var(--color-text);
   margin: 0;
 }
 
 .card-tag {
-  font-size: 0.75rem;
+  font-size: 0.725rem;
   font-weight: 600;
   color: var(--color-brand);
   background-color: var(--color-brand-subtle);
-  padding: 0.2rem 0.55rem;
+  padding: 0.15rem 0.5rem;
   border-radius: var(--radius-xs);
 }
 
 .card-desc {
-  font-size: 0.885rem;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
-  line-height: 1.55;
+  line-height: 1.5;
   margin: 0;
 }
 </style>
