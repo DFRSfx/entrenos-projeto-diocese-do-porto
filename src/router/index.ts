@@ -13,48 +13,77 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView
+      component: HomeView,
+      meta: {
+        title: 'EntreNós — Estar presente também é cuidar | Sermonde'
+      }
     },
     {
       path: '/como-funciona',
       name: 'how-it-works',
-      component: () => import('../views/HowItWorksView.vue')
+      component: () => import('../views/HowItWorksView.vue'),
+      meta: {
+        title: 'Como Funciona | EntreNós — Sermonde'
+      }
     },
     {
       path: '/seguranca',
       name: 'safety',
-      component: () => import('../views/SafetyView.vue')
+      component: () => import('../views/SafetyView.vue'),
+      meta: {
+        title: 'Segurança e Salvaguarda | EntreNós'
+      }
     },
     {
       path: '/impacto',
       name: 'impact',
-      component: () => import('../views/ImpactView.vue')
+      component: () => import('../views/ImpactView.vue'),
+      meta: {
+        title: 'Metas e Impacto | EntreNós'
+      }
     },
     {
       path: '/participar',
       name: 'participate',
-      component: () => import('../views/ParticipateView.vue')
+      component: () => import('../views/ParticipateView.vue'),
+      meta: {
+        title: 'Participar como Voluntário | EntreNós'
+      }
     },
     {
       path: '/pedir-apoio',
       name: 'request-support',
-      component: () => import('../views/RequestSupportView.vue')
+      component: () => import('../views/RequestSupportView.vue'),
+      meta: {
+        title: 'Pedir Apoio | EntreNós'
+      }
     },
     {
       path: '/demo',
       name: 'demo',
-      component: () => import('../views/DemoView.vue')
+      component: () => import('../views/DemoView.vue'),
+      meta: {
+        title: 'Demonstração de Funcionamento | EntreNós'
+      }
     },
     {
       path: '/sobre',
       name: 'about',
-      component: () => import('../views/AboutView.vue')
+      component: () => import('../views/AboutView.vue'),
+      meta: {
+        title: 'Sobre o Projeto e Sermonde | EntreNós'
+      }
     },
     {
       path: '/:pathMatch(.*)*',
       redirect: '/'
     }
   ]
+})
+
+router.afterEach((to) => {
+  const title = (to.meta.title as string) || 'EntreNós — Estar presente também é cuidar'
+  document.title = title
 })
 
 export default router

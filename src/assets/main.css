@@ -5,8 +5,9 @@
   --color-primary-light: #7b3fa1;
   --color-primary-subtle: #f3ebf8;
 
-  --color-accent: #d64f8b;
-  --color-accent-dark: #b83d73;
+  --color-accent: #c43878;
+  --color-accent-bright: #d64f8b;
+  --color-accent-dark: #a92261;
   --color-accent-subtle: #f8e7f0;
   --color-accent-border: #f0cadc;
 
@@ -25,7 +26,7 @@
   --color-success-bg: #eaf6f0;
   --color-success-border: #bfe3d1;
 
-  --color-warning: #9a5b00;
+  --color-warning: #854b00;
   --color-warning-bg: #fff8eb;
   --color-warning-border: #fedd9e;
 
@@ -45,36 +46,42 @@
   --radius-full: 9999px;
 
   /* Focus & Accessibility */
-  --focus-ring: 0 0 0 3px rgba(214, 79, 139, 0.45);
+  --focus-ring: 0 0 0 3px rgba(196, 56, 120, 0.45);
   --touch-target-min: 44px;
-
-  /* Max width */
-  --container-max-width: 1140px;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  font-size: 18px;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-  color-scheme: light;
 }
 
 body {
-  margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Accessibility: Enhanced Focus indicators */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Typography styles */
 h1,
 h2,
 h3,
@@ -83,140 +90,118 @@ h5,
 h6 {
   font-family: var(--font-display);
   color: var(--color-primary-dark);
-  line-height: 1.25;
-  margin-top: 0;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 p {
-  margin-top: 0;
-  margin-bottom: 1.25rem;
   color: var(--color-text);
+  line-height: 1.6;
 }
 
 a {
   color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease, opacity 0.15s ease;
 }
 
 a:hover {
   color: var(--color-accent);
 }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font-family: inherit;
-  font-size: 1rem;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
+/* Container */
 .container {
   width: 100%;
-  max-width: var(--container-max-width);
+  max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
 }
 
-/* Badge / Kicker */
-.badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--color-accent-subtle);
-  color: var(--color-accent-dark);
-  border: 1px solid var(--color-accent-border);
-  border-radius: var(--radius-full);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+@media (min-width: 768px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
 
-/* Buttons */
+/* Standard Buttons with min 44px touch targets */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   min-height: var(--touch-target-min);
-  padding: 0.75rem 1.6rem;
-  border-radius: var(--radius-full);
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 700;
-  font-size: 1rem;
   text-decoration: none;
-  transition: all 0.2s ease;
   border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .btn-primary {
   background-color: var(--color-accent);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(214, 79, 139, 0.28);
+  color: #ffffff !important;
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--color-accent-dark);
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(214, 79, 139, 0.35);
+  box-shadow: 0 4px 12px rgba(169, 34, 97, 0.28);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-primary);
+  color: var(--color-primary) !important;
   border-color: var(--color-primary);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--color-primary-subtle);
-  color: var(--color-primary-dark);
+  color: var(--color-primary-dark) !important;
 }
 
 .btn-subtle {
-  background-color: var(--color-surface);
-  color: var(--color-primary);
-  border-color: var(--color-border);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .btn-subtle:hover:not(:disabled) {
-  background-color: var(--color-surface-subtle);
-  border-color: var(--color-primary-light);
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
-.btn:disabled,
-.btn[aria-disabled='true'] {
-  opacity: 0.65;
-  cursor: not-allowed;
-  filter: grayscale(20%);
-  transform: none !important;
-  box-shadow: none !important;
+/* Badges & Pills */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-dark);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-accent-border);
 }
 
-/* Card primitives */
+/* Card base */
 .card-base {
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.75rem;
@@ -225,11 +210,11 @@ button {
 }
 
 .card-base:hover {
-  border-color: var(--color-accent-border);
   box-shadow: var(--shadow-md);
+  border-color: rgba(91, 42, 134, 0.25);
 }
 
-/* Screen reader only utility */
+/* Accessibility: Screen Reader Only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -242,7 +227,7 @@ button {
   border-width: 0;
 }
 
-/* Reduced motion preference */
+/* Accessibility: Prefers Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
