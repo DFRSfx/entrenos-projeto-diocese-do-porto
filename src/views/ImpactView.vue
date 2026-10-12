@@ -6,110 +6,96 @@ import { PILOT_METRICS } from '@/data/siteContent'
 import {
   TrendingUp,
   Heart,
-  BookMarked,
+  BookOpen,
   Package,
-  Layers,
-  ArrowRight,
   CheckCircle2,
-  FileSpreadsheet
+  ArrowRight
 } from '@lucide/vue'
 
 const qualitativeIndicators = [
   {
-    num: '01',
-    title: 'Redução do Isolamento Subjetivo',
-    desc: 'Medição da perceção de solidão e aumento do sentimento de pertença à comunidade paroquial e vicinal de Sermonde.'
+    title: 'Menos Solidão, Mais Pertença',
+    desc: 'Os mais velhos sentem-se escutados, recordados e acolhidos com carinho pela comunidade onde vivem.'
   },
   {
-    num: '02',
-    title: 'Autonomia no Telemóvel e Digital',
-    desc: 'Capacidade adquirida de realizar videochamadas com familiares distantes, ler mensagens ou aceder a serviços essenciais.'
+    title: 'Autonomia no Telemóvel',
+    desc: 'Capacidade de falar com familiares distantes por videochamada e ver fotos dos netos com facilidade.'
   },
   {
-    num: '03',
-    title: 'Enriquecimento Intergeracional Mútuo',
-    desc: 'Valorização da história de vida dos mais velhos e desenvolvimento da maturidade, empatia e cidadania ativa nos jovens.'
+    title: 'Crescimento Pessoal dos Jovens',
+    desc: 'Os voluntários desenvolvem paciência, empatia, escuta ativa e responsabilidade social.'
   },
   {
-    num: '04',
-    title: 'Fortalecimento da Rede Paroquial',
-    desc: 'Cooperação institucional entre paróquia, grupo de jovens, conferências vicentinas e entidades de solidariedade social.'
+    title: 'Comunidade Mais Unida',
+    desc: 'Aproximação entre gerações, fortalecendo a vida da paróquia e a cooperação vicinal em Sermonde.'
   }
 ]
 
 const kitElements = [
-  'Guia prático de implementação e arranque para grupos de jovens paroquiais',
-  'Manual de salvaguarda de menores e adultos em situação de vulnerabilidade',
-  'Fichas pedagógicas ilustradas em letra ampliada para apoio no telemóvel',
-  'Modelos de consentimento e código ético compatíveis com o RGPD',
-  'Folhas de acompanhamento de atividades e avaliação qualitativa pastoral',
-  'Metodologia para reuniões regulares de partilha e balanço comunitário'
+  'Guia prático para grupos de jovens paroquiais darem início ao projeto',
+  'Manual de segurança e regras de salvaguarda de voluntários e idosos',
+  'Fichas simples em letra grande para ensinar a usar o telemóvel',
+  'Modelos de consentimento e proteção de dados pessoais',
+  'Folhas de registo e acompanhamento amigável das visitas',
+  'Guião para reuniões mensais de partilha entre os voluntários'
 ]
 </script>
 
 <template>
   <div class="impact-page">
-    <!-- Header Institucional -->
+    <!-- Cabeçalho -->
     <section class="page-hero">
       <div class="container">
-        <div class="hero-kicker-row">
-          <span class="badge-pill">Avaliação e Sustentabilidade</span>
-          <span class="kicker-sep" aria-hidden="true">|</span>
-          <span class="kicker-sub">Diocese do Porto · Concurso "Atreve-te a Sonhar!"</span>
-        </div>
-        <h1 class="page-title">Pequenos gestos, impacto real.</h1>
+        <span class="badge-clean">Metas e Sustentabilidade · Sermonde</span>
+        <h1 class="page-title">Pequenos gestos com impacto verdadeiro.</h1>
         <p class="page-intro">
-          O projeto-piloto em Sermonde é monitorizado através de indicadores quantitativos e qualitativos rigorosos,
-          orientados para assegurar profundidade relacional e gerar um modelo sólido passível de replicação futura.
+          O piloto de 3 meses em Sermonde foi desenhado para criar laços duradouros e demonstrar
+          como uma paróquia pode mobilizar os seus jovens para cuidar de quem vive sozinho.
         </p>
       </div>
     </section>
 
-    <!-- Pilot Quantitative Goals -->
-    <section class="pilot-goals-section">
+    <!-- Metas Quantitativas -->
+    <section class="goals-section">
       <div class="container">
         <SectionTitle
-          kicker="Metas do Projeto-Piloto (3 Meses)"
-          title="Objetivos concretos para Sermonde"
-          subtitle="Uma resposta ponderada e realista, focada na profundidade da relação humana e não em números artificiais."
+          kicker="Metas do Piloto"
+          title="Resultados esperados nos primeiros 3 meses"
+          subtitle="Números realistas e focados na qualidade da relação humana, sem pressas nem estatísticas vazias."
         />
 
-        <div class="metrics-grid">
+        <div class="goals-grid">
           <div
             v-for="metric in PILOT_METRICS"
             :key="metric.id"
-            class="metric-card"
+            class="card-clean goal-card"
           >
-            <div class="metric-top-bar">
-              <span class="metric-badge">Meta 0{{ metric.id }}</span>
-              <span v-if="metric.target" class="metric-target">{{ metric.target }}</span>
+            <div class="goal-number-line">
+              <span class="goal-number">{{ metric.value }}</span>
+              <span v-if="metric.target" class="goal-unit">{{ metric.target }}</span>
             </div>
-            <div class="metric-value-line">{{ metric.value }}</div>
-            <h3 class="metric-title">{{ metric.label }}</h3>
-            <p class="metric-desc">{{ metric.description }}</p>
+            <h3 class="goal-label">{{ metric.label }}</h3>
+            <p class="goal-desc">{{ metric.description }}</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Qualitative Evaluation Pillars -->
+    <!-- Indicadores Qualitativos -->
     <section class="qualitative-section">
       <div class="container">
         <SectionTitle
-          kicker="Avaliação Qualitativa"
-          title="O que nos propomos transformar além dos números"
-          subtitle="Medir o impacto social significa avaliar a dignidade restaurada, o sorriso reencontrado e os laços reconstruídos."
+          kicker="Impacto Humano"
+          title="O que muda na vida das pessoas?"
+          subtitle="O verdadeiro sucesso mede-se na alegria partilhada e na tranquilidade de saber que alguém está presente."
         />
 
         <div class="qualitative-grid">
           <div
             v-for="item in qualitativeIndicators"
             :key="item.title"
-            class="qualitative-card"
+            class="card-clean qualitative-card"
           >
-            <div class="qualitative-card-top">
-              <span class="qual-index">{{ item.num }}</span>
-            </div>
             <h3 class="qualitative-title">{{ item.title }}</h3>
             <p class="qualitative-desc">{{ item.desc }}</p>
           </div>
@@ -117,45 +103,29 @@ const kitElements = [
       </div>
     </section>
 
-    <!-- Replication Kit Section -->
+    <!-- Kit de Replicação -->
     <section class="kit-section">
       <div class="container">
-        <div class="kit-card">
+        <div class="card-clean kit-box">
           <div class="kit-header">
             <Package :size="24" class="kit-icon" aria-hidden="true" />
-            <div>
-              <span class="badge-pill">Escalabilidade Pastoral</span>
-              <h2 class="kit-title">O futuro "Kit EntreNós" para a Diocese do Porto</h2>
-            </div>
+            <h2 class="kit-title">O "Kit EntreNós" para Outras Paróquias</h2>
           </div>
-
           <p class="kit-intro">
-            A ambição do projeto ultrapassa as fronteiras da freguesia de Sermonde. No final do piloto,
-            todos os instrumentos desenvolvidos serão consolidados num conjunto documental aberto para que
-            outras paróquias e grupos de jovens da Diocese do Porto possam implementar a mesma resposta:
+            No final do projeto-piloto em Sermonde, todos os materiais e metodologias serão compilados num guia aberto para que qualquer paróquia da Diocese do Porto possa replicar a iniciativa:
           </p>
 
-          <div class="kit-items-grid">
-            <div v-for="elem in kitElements" :key="elem" class="kit-item">
-              <CheckCircle2 :size="16" class="check-icon" aria-hidden="true" />
-              <span>{{ elem }}</span>
+          <div class="kit-elements-grid">
+            <div v-for="element in kitElements" :key="element" class="kit-item">
+              <CheckCircle2 :size="18" class="kit-check" aria-hidden="true" />
+              <span>{{ element }}</span>
             </div>
-          </div>
-
-          <div class="kit-actions">
-            <RouterLink to="/demo" class="btn btn-primary">
-              Ver demonstração da grelha de atividades
-              <ArrowRight :size="16" aria-hidden="true" />
-            </RouterLink>
-            <RouterLink to="/sobre" class="btn btn-secondary">
-              Conhecer os promotores do projeto
-            </RouterLink>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ODS & Laudato Si' Inclusion -->
+    <!-- Alinhamento ODS -->
     <OdsGrid />
   </div>
 </template>
@@ -166,139 +136,91 @@ const kitElements = [
 }
 
 .page-hero {
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   padding: 3.5rem 0 3rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
-.hero-kicker-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-}
-
-.kicker-sep {
-  color: var(--color-border);
-}
-
-.kicker-sub {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 .page-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   margin-bottom: 1rem;
-  line-height: 1.2;
 }
 
 .page-intro {
-  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-size: 1.15rem;
   color: var(--color-text-muted);
-  max-width: 820px;
-  margin-bottom: 0;
-  line-height: 1.68;
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.6;
 }
 
-.pilot-goals-section {
-  padding: 4.5rem 0;
-  background-color: var(--color-bg);
+/* Metas */
+.goals-section {
+  padding: 4rem 0;
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.metrics-grid {
+.goals-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
 @media (min-width: 640px) {
-  .metrics-grid {
+  .goals-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .metrics-grid {
+  .goals-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.metric-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  padding: 1.5rem 1.4rem;
+.goal-card {
   display: flex;
   flex-direction: column;
 }
 
-.metric-top-bar {
+.goal-number-line {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-border-subtle);
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
 }
 
-.metric-badge {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
+.goal-number {
+  font-size: 2.25rem;
   font-weight: 800;
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--color-brand);
+  line-height: 1;
 }
 
-.metric-target {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  background-color: var(--color-primary-subtle);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
+.goal-unit {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
 }
 
-.metric-value-line {
-  font-family: var(--font-serif);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--color-primary-dark);
-  line-height: 1.1;
+.goal-label {
+  font-size: 1.05rem;
+  color: var(--color-text);
   margin-bottom: 0.35rem;
 }
 
-.metric-title {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.35rem;
-}
-
-.metric-desc {
-  font-size: 0.85rem;
+.goal-desc {
+  font-size: 0.875rem;
   color: var(--color-text-muted);
   line-height: 1.5;
   margin: 0;
 }
 
-/* Avaliação Qualitativa */
+/* Qualitativo */
 .qualitative-section {
-  padding: 4.5rem 0;
-  background-color: #ffffff;
-  border-top: 1px solid var(--color-border);
+  padding: 4rem 0;
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -314,131 +236,83 @@ const kitElements = [
   }
 }
 
-@media (min-width: 1024px) {
-  .qualitative-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 .qualitative-card {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-primary);
-  border-radius: var(--radius-xs);
-  padding: 1.5rem 1.35rem;
   display: flex;
   flex-direction: column;
 }
 
-.qualitative-card-top {
-  margin-bottom: 0.75rem;
-}
-
-.qual-index {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  letter-spacing: 0.05em;
-}
-
 .qualitative-title {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
+  font-size: 1.15rem;
+  color: var(--color-text);
   margin-bottom: 0.5rem;
-  line-height: 1.3;
 }
 
 .qualitative-desc {
-  font-size: 0.885rem;
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   line-height: 1.55;
   margin: 0;
 }
 
-/* Kit de Replicação */
+/* Kit */
 .kit-section {
-  padding: 4.5rem 0;
-  background-color: var(--color-bg);
+  padding: 4rem 0;
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.kit-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-primary);
-  border-radius: var(--radius-xs);
-  padding: 2.5rem 2.25rem;
-  max-width: 960px;
-  margin: 0 auto;
-  box-shadow: var(--shadow-sm);
+.kit-box {
+  padding: 2.5rem 2rem;
 }
 
 .kit-header {
   display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .kit-icon {
-  color: var(--color-primary);
-  flex-shrink: 0;
-  margin-top: 0.2rem;
+  color: var(--color-brand);
 }
 
 .kit-title {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-top: 0.35rem;
-  margin-bottom: 0;
+  font-size: 1.35rem;
+  color: var(--color-text);
+  margin: 0;
 }
 
 .kit-intro {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
-  line-height: 1.65;
-  margin-bottom: 1.75rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 
-.kit-items-grid {
+.kit-elements-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.85rem;
-  margin-bottom: 2rem;
-  padding: 1.25rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xs);
+  gap: 1rem;
 }
 
-@media (min-width: 640px) {
-  .kit-items-grid {
+@media (min-width: 768px) {
+  .kit-elements-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 .kit-item {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.885rem;
+  font-size: 0.95rem;
   color: var(--color-text);
   line-height: 1.5;
 }
 
-.check-icon {
+.kit-check {
   color: var(--color-success);
   flex-shrink: 0;
-  margin-top: 0.15rem;
-}
-
-.kit-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  margin-top: 0.2rem;
 }
 </style>

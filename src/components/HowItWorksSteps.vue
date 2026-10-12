@@ -1,22 +1,30 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
-import { HOW_IT_WORKS_STEPS } from '@/data/siteContent'
-import {
-  Search,
-  ShieldCheck,
-  HeartHandshake,
-  Sparkles,
-  ArrowRight,
-  FileCheck
-} from '@lucide/vue'
+import { ArrowRight } from '@lucide/vue'
 
-const iconMap: Record<string, unknown> = {
-  Search,
-  ShieldCheck,
-  HeartHandshake,
-  Sparkles
-}
+const steps = [
+  {
+    num: 1,
+    title: '1. Pedido ou Sinalização',
+    desc: 'O próprio idoso, um familiar ou vizinho entra em contacto com a paróquia para solicitar companhia ou apoio no telemóvel.'
+  },
+  {
+    num: 2,
+    title: '2. Avaliação pela Paróquia',
+    desc: 'A equipa responsável confirma o pedido e organiza a melhor forma de responder com segurança e respeito pela privacidade.'
+  },
+  {
+    num: 3,
+    title: '3. Encontro em Dupla',
+    desc: 'Dois jovens voluntários realizam as visitas ou sessões no espaço paroquial, sempre de forma amigável e acompanhada.'
+  },
+  {
+    num: 4,
+    title: '4. Acompanhamento Regular',
+    desc: 'Mantemos contactos regulares para acompanhar a evolução, garantir o bem-estar e fortalecer os laços de amizade.'
+  }
+]
 </script>
 
 <template>
@@ -24,36 +32,26 @@ const iconMap: Record<string, unknown> = {
     <div class="container">
       <SectionTitle
         id="steps-heading"
-        kicker="Metodologia e Procedimentos"
-        title="Protocolo de proximidade em 4 etapas"
-        subtitle="Cada ação é orientada por um circuito rigoroso de salvaguarda, validação pastoral e acompanhamento contínuo em Sermonde."
-        align="center"
+        kicker="Passo a Passo"
+        title="Como funciona o apoio em 4 passos simples"
+        subtitle="Um processo direto, seguro e pensado para que qualquer pessoa idosa ou família se sinta confortável e apoiada."
       />
 
-      <div class="protocol-steps-grid">
+      <div class="steps-grid">
         <div
-          v-for="step in HOW_IT_WORKS_STEPS"
-          :key="step.step"
-          class="protocol-step-card"
+          v-for="step in steps"
+          :key="step.num"
+          class="card-clean step-card"
         >
-          <div class="step-top-header">
-            <span class="step-index-label">Fase 0{{ step.step }}</span>
-            <span class="step-verification-pill">
-              <FileCheck :size="13" aria-hidden="true" />
-              <span>Verificado</span>
-            </span>
-          </div>
-
-          <div class="step-body">
-            <h3 class="step-title">{{ step.title }}</h3>
-            <p class="step-text">{{ step.description }}</p>
-          </div>
+          <div class="step-badge">Passo {{ step.num }}</div>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-text">{{ step.desc }}</p>
         </div>
       </div>
 
-      <div class="steps-cta-row">
+      <div class="steps-footer">
         <RouterLink to="/como-funciona" class="btn btn-secondary">
-          <span>Consultar percurso operacional detalhado</span>
+          <span>Ver mais detalhes sobre o processo</span>
           <ArrowRight :size="16" aria-hidden="true" />
         </RouterLink>
       </div>
@@ -63,90 +61,65 @@ const iconMap: Record<string, unknown> = {
 
 <style scoped>
 .how-it-works-section {
-  padding: 4.5rem 0;
-  background-color: #ffffff;
+  padding: 5.5rem 0;
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
-.protocol-steps-grid {
+.steps-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.75rem;
   margin-bottom: 2.5rem;
 }
 
 @media (min-width: 640px) {
-  .protocol-steps-grid {
+  .steps-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .protocol-steps-grid {
+  .steps-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-.protocol-step-card {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  padding: 1.75rem 1.5rem;
+.step-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  padding: 2rem 1.75rem;
 }
 
-.step-top-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.step-index-label {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.step-verification-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.72rem;
+.step-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-success);
-  background-color: var(--color-success-bg);
-  border: 1px solid var(--color-success-border);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
 }
 
 .step-title {
-  font-family: var(--font-serif);
   font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
+  color: var(--color-text);
   margin-bottom: 0.65rem;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .step-text {
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.925rem;
   color: var(--color-text-muted);
+  line-height: 1.6;
   margin: 0;
 }
 
-.steps-cta-row {
+.steps-footer {
   display: flex;
-  justify-content: center;
-  margin-top: 1rem;
+  justify-content: flex-start;
 }
 </style>

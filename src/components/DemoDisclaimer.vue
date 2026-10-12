@@ -1,39 +1,36 @@
 <script setup lang="ts">
-import { ShieldCheck, Info } from '@lucide/vue'
+import { Info, ShieldCheck } from '@lucide/vue'
 
 interface Props {
   title?: string
   message?: string
-  compact?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
-  title: 'Declaração Institucional — Ambiente Exclusivo de Simulação',
+  title: 'Ambiente de Demonstração (Protótipo do Piloto)',
   message:
-    'Esta área exemplifica a futura grelha de coordenação comunitária do projeto. Não contém dados reais de pessoas, não efetua registos externos nem constitui uma plataforma operacional ativa.',
-  compact: false
+    'Esta área serve apenas para demonstrar como a equipa da paróquia poderá organizar as atividades durante o projeto-piloto. Todos os nomes e registos aqui apresentados são fictícios e não existem dados reais de munícipes.'
 })
 </script>
 
 <template>
   <aside
     class="demo-disclaimer"
-    :class="{ 'is-compact': compact }"
     role="region"
-    aria-label="Aviso institucional de ambiente demonstrativo"
+    aria-label="Aviso de ambiente demonstrativo"
   >
-    <div class="disclaimer-icon-wrapper" aria-hidden="true">
-      <Info :size="20" class="info-icon" />
+    <div class="disclaimer-icon" aria-hidden="true">
+      <Info :size="20" />
     </div>
-    <div class="disclaimer-content">
+    <div class="disclaimer-body">
       <div class="disclaimer-title-row">
-        <h2 class="disclaimer-heading">{{ title }}</h2>
+        <h2 class="disclaimer-title">{{ title }}</h2>
         <span class="safe-badge">
           <ShieldCheck :size="13" aria-hidden="true" />
-          <span>Salvaguarda e RGPD</span>
+          <span>Dados Fictícios / RGPD</span>
         </span>
       </div>
-      <p class="disclaimer-body">{{ message }}</p>
+      <p class="disclaimer-text">{{ message }}</p>
     </div>
   </aside>
 </template>
@@ -42,79 +39,57 @@ withDefaults(defineProps<Props>(), {
 .demo-disclaimer {
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
-  background-color: var(--color-gold-bg);
-  border: 1px solid var(--color-gold-border);
-  border-left: 4px solid var(--color-gold);
-  border-radius: var(--radius-xs);
+  gap: 1rem;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-md);
   padding: 1.25rem 1.5rem;
   margin-bottom: 2rem;
 }
 
-.demo-disclaimer.is-compact {
-  padding: 0.85rem 1.15rem;
-  margin-bottom: 1.25rem;
-}
-
-.disclaimer-icon-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-xs);
-  background-color: #ffffff;
-  border: 1px solid var(--color-gold-border);
-  color: var(--color-gold);
+.disclaimer-icon {
+  color: var(--color-brand);
   flex-shrink: 0;
+  margin-top: 0.15rem;
 }
 
-.is-compact .disclaimer-icon-wrapper {
-  width: 32px;
-  height: 32px;
-}
-
-.disclaimer-content {
-  flex: 1;
+.disclaimer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .disclaimer-title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.35rem;
+  gap: 0.75rem;
 }
 
-.disclaimer-heading {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
+.disclaimer-title {
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #5c4412;
+  color: var(--color-brand-dark);
   margin: 0;
-  letter-spacing: -0.01em;
 }
 
 .safe-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  background-color: #ffffff;
-  color: var(--color-success);
-  border: 1px solid var(--color-success-border);
-  border-radius: var(--radius-xs);
-  padding: 0.15rem 0.55rem;
-  font-size: 0.72rem;
+  gap: 0.3rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #15803d;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
 }
 
-.disclaimer-body {
-  margin: 0;
-  color: #4f3b15;
-  font-size: 0.885rem;
+.disclaimer-text {
+  font-size: 0.9rem;
+  color: #1e3a8a;
   line-height: 1.55;
+  margin: 0;
 }
 </style>

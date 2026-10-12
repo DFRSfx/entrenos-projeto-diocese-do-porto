@@ -1,57 +1,48 @@
 :root {
-  /* Paleta Institucional Diocesana (Diocese do Porto · Sermonde) */
-  --color-primary: #4a1e6d;
-  --color-primary-dark: #2d1045;
-  --color-primary-light: #6a2f9c;
-  --color-primary-subtle: #f5eef8;
+  /* Identidade Roxo Nobre / Diocesano + Branco Puro */
+  --color-brand: #4c1d95;          /* Roxo Principal */
+  --color-brand-dark: #3b0764;     /* Roxo Escuro */
+  --color-brand-light: #6b21a8;    /* Roxo Médio Vibrante */
+  --color-brand-subtle: #f5f3ff;   /* Lavanda Muito Suave */
+  --color-brand-border: #ddd6fe;   /* Borda Lavanda */
 
-  --color-accent: #9e2a5b;
-  --color-accent-dark: #7a1d44;
-  --color-accent-subtle: #faf0f5;
-  --color-accent-border: #e8ccd9;
+  --color-accent: #9f1239;         /* Carmim Sóbrio Pontual */
+  --color-accent-subtle: #fff1f2;
 
-  --color-gold: #8c671a;
-  --color-gold-bg: #fcf9f2;
-  --color-gold-border: #e6d8ba;
-
-  --color-bg: #fbf9f6;
+  --color-bg: #ffffff;             /* Fundo Principal: Branco Puro */
+  --color-bg-alt: #fafafa;         /* Fundo Secundário: Cinza/Neutro Suave */
   --color-surface: #ffffff;
-  --color-surface-subtle: #f4efe9;
 
-  --color-text: #211624;
-  --color-text-muted: #574d5b;
-  --color-text-light: #786f7b;
+  --color-text: #111827;           /* Quase Preto: Máxima Legibilidade */
+  --color-text-muted: #4b5563;     /* Cinza Neutro Legível */
+  --color-text-light: #6b7280;     /* Cinza de Apoio */
 
-  --color-border: #e5ded6;
-  --color-border-subtle: #eee7e0;
+  --color-border: #e5e7eb;         /* Linhas subtis e limpas */
+  --color-border-hover: #cbd5e1;
 
-  --color-success: #1f5f47;
-  --color-success-bg: #edf6f2;
-  --color-success-border: #c3e2d4;
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
 
-  --color-warning: #7a4600;
-  --color-warning-bg: #fff9ee;
-  --color-warning-border: #f8dfaa;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
 
-  /* Tipografia: Serifa Editorial Institucional + Sans Ultra-legível */
-  --font-serif: 'Lora', 'Georgia', 'Times New Roman', serif;
-  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Tipografia: Plus Jakarta Sans em todo o website */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  /* Elevações Sóbrias (sem sombras neon de IA) */
-  --shadow-sm: 0 1px 3px rgba(33, 22, 36, 0.05);
-  --shadow-md: 0 4px 16px rgba(33, 22, 36, 0.07);
-  --shadow-lg: 0 10px 28px rgba(33, 22, 36, 0.09);
-
-  /* Geometria e Raios Rigorosos */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Espaçamentos e Geometria Simples */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
   --radius-full: 9999px;
 
-  /* Acessibilidade & Alvos de Toque */
-  --focus-ring: 0 0 0 3px rgba(158, 42, 91, 0.35);
+  /* Sombras Naturais e Leves */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+
+  /* Acessibilidade */
+  --focus-ring: 0 0 0 3px rgba(107, 33, 168, 0.35);
   --touch-target-min: 44px;
 }
 
@@ -64,7 +55,7 @@
 }
 
 html {
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
   color: var(--color-text);
   background-color: var(--color-bg);
   line-height: 1.6;
@@ -78,55 +69,64 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg);
-}
-
-/* Acessibilidade: Indicador de Foco Rigoroso */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: var(--radius-xs);
-}
-
-/* Tipografia Institucional */
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-serif);
-  color: var(--color-primary-dark);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-}
-
-h5,
-h6 {
+  color: var(--color-text);
   font-family: var(--font-sans);
-  color: var(--color-primary-dark);
+}
+
+/* Indicador de Foco Acessível (WCAG AA/AAA) */
+:focus-visible {
+  outline: 2px solid var(--color-brand-light);
+  outline-offset: 2px;
+}
+
+/* Títulos Naturais e Alinhados à Esquerda */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+  font-family: var(--font-sans);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
+  text-align: left;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.015em;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
 }
 
 p {
   color: var(--color-text);
-  line-height: 1.68;
+  line-height: 1.65;
+  text-align: left;
 }
 
+/* Links */
 a {
-  color: var(--color-primary);
+  color: var(--color-brand);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.15s ease;
 }
 
 a:hover {
-  color: var(--color-accent);
+  color: var(--color-brand-light);
 }
 
 /* Content Container */
 .container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1140px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.5rem;
@@ -140,100 +140,78 @@ a:hover {
   }
 }
 
-/* Botões Institucionais Sóbrios */
+/* Botões Profissionais */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--touch-target-min);
-  padding: 0.65rem 1.35rem;
-  border-radius: var(--radius-sm);
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-md);
   font-family: var(--font-sans);
-  font-size: 0.925rem;
+  font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.18s ease;
-  line-height: 1;
+  transition: all 0.15s ease;
+  line-height: 1.2;
 }
 
 .btn:disabled,
 .btn[aria-disabled='true'] {
-  opacity: 0.55;
+  opacity: 0.6;
   cursor: not-allowed;
   pointer-events: none;
 }
 
+/* Botão Primário: Roxo */
 .btn-primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-brand);
   color: #ffffff !important;
-  border-color: var(--color-primary-dark);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  border-color: var(--color-brand-dark);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-brand-dark);
+  text-decoration: none;
 }
 
+/* Botão Secundário */
 .btn-secondary {
   background-color: #ffffff;
-  color: var(--color-primary-dark) !important;
+  color: var(--color-brand) !important;
   border-color: var(--color-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--color-surface-subtle);
-  border-color: var(--color-primary);
+  background-color: var(--color-bg-alt);
+  border-color: var(--color-border-hover);
+  text-decoration: none;
 }
 
-.btn-subtle {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.btn-subtle:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.18);
-}
-
-/* Selos e Etiquetas Institucionais (Kickers / Badges) */
-.badge-pill {
+/* Badges e Etiquetas Limpas */
+.badge-clean {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background-color: #ffffff;
-  color: var(--color-primary-dark);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
+  font-size: 0.8125rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-brand-border);
 }
 
-.badge-gold {
-  background-color: var(--color-gold-bg);
-  color: var(--color-gold);
-  border-color: var(--color-gold-border);
-}
-
-/* Cartões Base Documentais */
-.card-base {
-  background-color: var(--color-surface);
+/* Cartões Base com Espaço Generoso */
+.card-clean {
+  background-color: #ffffff;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: 1.75rem;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card-base:hover {
-  border-color: #cbbfc9;
-  box-shadow: var(--shadow-md);
 }
 
 /* Acessibilidade: Leitores de Ecrã */
@@ -247,6 +225,25 @@ a:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+/* Listas Limpas */
+.clean-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.clean-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--color-text);
+  line-height: 1.55;
+  text-align: left;
 }
 
 /* Acessibilidade: Movimento Reduzido */

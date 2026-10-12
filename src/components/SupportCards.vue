@@ -25,23 +25,22 @@ const iconMap: Record<string, unknown> = {
     <div class="container">
       <SectionTitle
         id="support-heading"
-        kicker="Modalidades de Intervenção"
-        title="Atividades enquadradas no projeto-piloto"
-        subtitle="O apoio vicinal centra-se em ações relacionais e pedagógicas simples, excluindo expressamente quaisquer atos clínicos ou transações financeiras."
+        kicker="O Que Fazem os Voluntários"
+        title="Atividades práticas de apoio"
+        subtitle="Ações simples de proximidade humana e entreajuda, sem complexidade nem burocracia."
       />
 
-      <div class="modalities-table-grid">
+      <div class="activities-grid">
         <article
-          v-for="(item, index) in SUPPORT_TYPES"
+          v-for="item in SUPPORT_TYPES"
           :key="item.title"
-          class="modality-card"
+          class="card-clean activity-card"
         >
-          <div class="modality-code-row">
-            <span class="modality-code">MOD-0{{ index + 1 }}</span>
-            <component :is="iconMap[item.icon]" :size="18" class="modality-icon" aria-hidden="true" />
+          <div class="activity-icon-box">
+            <component :is="iconMap[item.icon]" :size="22" class="activity-icon" aria-hidden="true" />
           </div>
-          <h3 class="modality-title">{{ item.title }}</h3>
-          <p class="modality-desc">{{ item.description }}</p>
+          <h3 class="activity-title">{{ item.title }}</h3>
+          <p class="activity-desc">{{ item.description }}</p>
         </article>
       </div>
     </div>
@@ -50,70 +49,57 @@ const iconMap: Record<string, unknown> = {
 
 <style scoped>
 .support-section {
-  padding: 4.5rem 0;
-  background-color: var(--color-bg);
+  padding: 5.5rem 0;
+  background-color: var(--color-bg-alt);
   border-bottom: 1px solid var(--color-border);
 }
 
-.modalities-table-grid {
+.activities-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 @media (min-width: 640px) {
-  .modalities-table-grid {
+  .activities-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .modalities-table-grid {
+  .activities-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.modality-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  padding: 1.75rem 1.5rem;
+.activity-card {
   display: flex;
   flex-direction: column;
+  padding: 2.25rem 2rem;
 }
 
-.modality-code-row {
+.activity-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px dashed var(--color-border);
+  justify-content: center;
+  margin-bottom: 1.25rem;
 }
 
-.modality-code {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  letter-spacing: 0.05em;
-}
-
-.modality-icon {
-  color: var(--color-primary);
-}
-
-.modality-title {
-  font-family: var(--font-serif);
+.activity-title {
   font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.65rem;
-  line-height: 1.35;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
 }
 
-.modality-desc {
-  font-size: 0.9rem;
+.activity-desc {
+  font-size: 0.925rem;
   color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;

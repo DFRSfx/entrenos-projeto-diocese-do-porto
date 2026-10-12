@@ -1,37 +1,46 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { Church, ArrowRight, Eye, BookOpen } from '@lucide/vue'
+import { ArrowRight, Church } from '@lucide/vue'
 </script>
 
 <template>
   <section class="cta-section" aria-labelledby="cta-heading">
     <div class="container">
-      <div class="cta-formal-card">
-        <div class="cta-header-line">
-          <Church :size="20" class="cta-church-icon" aria-hidden="true" />
-          <span class="cta-kicker">Diocese do Porto · Comunidade de Sermonde</span>
+      <div class="card-clean cta-box">
+        <div class="cta-content">
+          <span class="badge-clean">Comunidade de Sermonde</span>
+          <h2 id="cta-heading" class="cta-title">
+            Dizer olá e escutar com carinho transforma vidas.
+          </h2>
+          <p class="cta-desc">
+            Se és jovem e queres partilhar algumas horas por semana, ou se conheces alguém idoso que precisa de companhia e apoio no telemóvel, junta-te a nós.
+          </p>
+
+          <div class="cta-buttons">
+            <RouterLink to="/participar" class="btn btn-primary cta-main-btn">
+              <span>Inscrever como Voluntário</span>
+              <ArrowRight :size="18" aria-hidden="true" />
+            </RouterLink>
+
+            <RouterLink to="/pedir-apoio" class="btn btn-secondary">
+              <span>Pedir Apoio para Familiar</span>
+            </RouterLink>
+          </div>
         </div>
 
-        <h2 id="cta-heading" class="cta-heading">
-          Construir uma paróquia onde ninguém caminha sozinho.
-        </h2>
-
-        <p class="cta-description">
-          O projeto <strong>EntreNós</strong> representa a esperança de jovens empenhados em revitalizar
-          a proximidade humana, valorizar a memória dos seniores e responder com responsabilidade e fé aos desafios
-          do nosso tempo. Acompanhe a nossa proposta e conheça a simulação do projeto.
-        </p>
-
-        <div class="cta-actions">
-          <RouterLink to="/sobre" class="btn btn-primary cta-btn">
-            <BookOpen :size="16" aria-hidden="true" />
-            <span>Memória Descritiva do Projeto</span>
-          </RouterLink>
-
-          <RouterLink to="/demo" class="btn btn-secondary cta-btn">
-            <Eye :size="16" aria-hidden="true" />
-            <span>Consultar Grelha Demonstrativa</span>
-          </RouterLink>
+        <div class="cta-aside">
+          <div class="contact-box-mini">
+            <div class="parish-lead">
+              <Church :size="20" class="parish-lead-icon" aria-hidden="true" />
+              <h3 class="contact-title">Grupo de Jovens de Sermonde</h3>
+            </div>
+            <p class="contact-text">
+              Podes falar diretamente com os animadores do grupo após as celebrações comunitárias ou contactar o cartório paroquial.
+            </p>
+            <RouterLink to="/sobre" class="contact-link">
+              Conhecer a história do projeto →
+            </RouterLink>
+          </div>
         </div>
       </div>
     </div>
@@ -40,69 +49,100 @@ import { Church, ArrowRight, Eye, BookOpen } from '@lucide/vue'
 
 <style scoped>
 .cta-section {
-  padding: 4.5rem 0 2rem 0;
-  background-color: var(--color-bg);
+  padding: 5.5rem 0;
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.cta-formal-card {
+.cta-box {
   background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-top: 4px solid var(--color-primary);
-  border-radius: var(--radius-xs);
-  padding: 3rem 2.5rem;
-  max-width: 960px;
-  margin: 0 auto;
-  box-shadow: var(--shadow-sm);
-  text-align: center;
+  padding: 3.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  border-left: 5px solid var(--color-brand);
 }
 
-.cta-header-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 1.25rem;
+@media (max-width: 640px) {
+  .cta-box {
+    padding: 2rem 1.5rem;
+  }
 }
 
-.cta-church-icon {
-  color: var(--color-primary);
+@media (min-width: 960px) {
+  .cta-box {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+  }
 }
 
-.cta-heading {
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-  font-weight: 600;
-  color: var(--color-primary-dark);
+.cta-title {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--color-text);
+  margin-top: 0.75rem;
+  margin-bottom: 0.85rem;
   line-height: 1.25;
-  margin-bottom: 1.25rem;
-  max-width: 780px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
-.cta-description {
+.cta-desc {
   font-size: 1.05rem;
-  line-height: 1.7;
   color: var(--color-text-muted);
-  max-width: 720px;
-  margin: 0 auto 2.25rem auto;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  max-width: 600px;
 }
 
-.cta-actions {
+.cta-buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
   gap: 1rem;
 }
 
-.cta-btn {
-  padding: 0.75rem 1.6rem;
-  font-size: 0.95rem;
+.cta-main-btn {
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Coluna Lateral */
+.contact-box-mini {
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+
+.parish-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.parish-lead-icon {
+  color: var(--color-brand);
+}
+
+.contact-title {
+  font-size: 1.1rem;
+  color: var(--color-brand-dark);
+  margin: 0;
+}
+
+.contact-text {
+  font-size: 0.925rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.contact-link {
+  font-size: 0.885rem;
+  font-weight: 700;
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
 }
 </style>

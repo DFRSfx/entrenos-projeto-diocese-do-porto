@@ -2,69 +2,64 @@
 import { RouterLink } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
 import {
-  ShieldAlert,
-  Users2,
-  FileCheck2,
+  Users,
+  ShieldCheck,
   Lock,
+  PhoneCall,
   ArrowRight
 } from '@lucide/vue'
 
-const safetyArticles = [
+const safetyItems = [
   {
-    code: 'ART. 1.º',
-    icon: Users2,
-    title: 'Salvaguarda de Menores',
-    text: 'Menores de 18 anos nunca realizam visitas isoladas. Integram sempre equipas com pelo menos dois voluntários ou acompanhados por adultos com autorização prévia por escrito.'
+    icon: Users,
+    title: 'Visitas em Duplas de Jovens',
+    desc: 'Menores de 18 anos nunca realizam visitas sozinhos. Vão sempre aos pares ou acompanhados por um animador da paróquia.'
   },
   {
-    code: 'ART. 2.º',
-    icon: FileCheck2,
-    title: 'Triagem e Homologação Institucional',
-    text: 'Nenhuma ação de voluntariado se inicia sem a validação formal da paróquia ou instituição de solidariedade social parceira que conhece a realidade familiar da pessoa.'
+    icon: ShieldCheck,
+    title: 'Apoio e Supervisão Paroquial',
+    desc: 'Todos os pedidos são analisados pela equipa de adultos responsáveis da paróquia antes de qualquer contacto no terreno.'
   },
   {
-    code: 'ART. 3.º',
-    icon: ShieldAlert,
-    title: 'Fronteiras Claras de Atuação',
-    text: 'Fica estritamente vedada a administração de medicamentos, cuidados corporais ou de enfermagem, bem como a manipulação de contas bancárias, cartões ou quantias em dinheiro.'
-  },
-  {
-    code: 'ART. 4.º',
     icon: Lock,
-    title: 'Privacidade Rigorosa (RGPD)',
-    text: 'Nesta fase de demonstração, o sítio não recolhe nem processa dados pessoais de terceiros. Na fase operacional, vigorará o princípio da minimização absoluta de dados.'
+    title: 'Sem Dinheiro Nem Medicamentos',
+    desc: 'Os voluntários não lidam com dinheiro, cartões bancários, compras de valor nem administram medicamentos.'
+  },
+  {
+    icon: PhoneCall,
+    title: 'Privacidade e Respeito pelo Lar',
+    desc: 'Todos os dados e conversas são mantidos sob estrito sigilo e conformidade com as regras de proteção de dados.'
   }
 ]
 </script>
 
 <template>
-  <section class="safety-highlights-section" aria-labelledby="safety-heading">
+  <section class="safety-section" aria-labelledby="safety-heading">
     <div class="container">
       <SectionTitle
         id="safety-heading"
-        kicker="Código de Conduta e Salvaguarda"
-        title="Princípios fundamentais de proteção institucional"
-        subtitle="A confiança das famílias e a dignidade das pessoas idosas assentam em normas éticas inegociáveis e formalmente reguladas."
+        kicker="A Nossa Prioridade"
+        title="Tranquilidade e segurança para as famílias"
+        subtitle="Regras transparentes para que voluntários, idosos e famílias vivam cada momento com total confiança."
       />
 
-      <div class="articles-grid">
-        <article
-          v-for="item in safetyArticles"
-          :key="item.code"
-          class="article-card"
+      <div class="safety-grid">
+        <div
+          v-for="item in safetyItems"
+          :key="item.title"
+          class="card-clean safety-card"
         >
-          <div class="article-top-bar">
-            <span class="article-code">{{ item.code }}</span>
-            <component :is="item.icon" :size="18" class="article-icon" aria-hidden="true" />
+          <div class="safety-icon-box">
+            <component :is="item.icon" :size="24" class="safety-icon" aria-hidden="true" />
           </div>
-          <h3 class="article-title">{{ item.title }}</h3>
-          <p class="article-text">{{ item.text }}</p>
-        </article>
+          <h3 class="safety-title">{{ item.title }}</h3>
+          <p class="safety-desc">{{ item.desc }}</p>
+        </div>
       </div>
 
-      <div class="safety-cta-row">
+      <div class="safety-footer">
         <RouterLink to="/seguranca" class="btn btn-secondary">
-          <span>Consultar regulamento integral de salvaguarda e privacidade</span>
+          <span>Consultar todas as regras de segurança</span>
           <ArrowRight :size="16" aria-hidden="true" />
         </RouterLink>
       </div>
@@ -73,72 +68,66 @@ const safetyArticles = [
 </template>
 
 <style scoped>
-.safety-highlights-section {
-  padding: 4.5rem 0;
+.safety-section {
+  padding: 5.5rem 0;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
-.articles-grid {
+.safety-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.75rem;
   margin-bottom: 2.5rem;
 }
 
 @media (min-width: 640px) {
-  .articles-grid {
+  .safety-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-.article-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  padding: 1.75rem 1.6rem;
+@media (min-width: 1024px) {
+  .safety-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.safety-card {
   display: flex;
   flex-direction: column;
+  padding: 2.25rem 1.75rem;
 }
 
-.article-top-bar {
+.safety-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--color-border-subtle);
+  justify-content: center;
+  margin-bottom: 1.25rem;
 }
 
-.article-code {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  letter-spacing: 0.05em;
-}
-
-.article-icon {
-  color: var(--color-accent);
-}
-
-.article-title {
-  font-family: var(--font-serif);
+.safety-title {
   font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.65rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
 }
 
-.article-text {
-  font-size: 0.9rem;
+.safety-desc {
+  font-size: 0.925rem;
   color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
 }
 
-.safety-cta-row {
+.safety-footer {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 </style>

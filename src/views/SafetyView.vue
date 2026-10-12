@@ -4,14 +4,11 @@ import SectionTitle from '@/components/SectionTitle.vue'
 import { SAFETY_RULES } from '@/data/siteContent'
 import {
   ShieldCheck,
-  Users2,
+  Users,
   Lock,
   PhoneCall,
-  FileCheck,
-  AlertOctagon,
-  Sparkles,
-  Info,
-  CheckCircle2
+  CheckCircle2,
+  AlertCircle
 } from '@lucide/vue'
 
 const minorRules = SAFETY_RULES.filter(r => r.category === 'menores')
@@ -20,83 +17,77 @@ const boundaryRules = SAFETY_RULES.filter(r => r.category === 'limites')
 
 const operationalPrerequisites = [
   'Entidade parceira local formalmente confirmada em protocolo',
-  'Adulto de referência identificado e responsável pela coordenação',
-  'Procedimento rigoroso de triagem social e critérios de integração',
-  'Formação e capacitação prévia de todos os jovens voluntários',
-  'Código de conduta e compromisso ético de confidencialidade assinado',
-  'Consentimentos informados e fichas de privacidade em estrita conformidade com o RGPD',
-  'Procedimento imediato para incidentes e reencaminhamento de risco clínico/social',
-  'Verificação dos requisitos legais de idoneidade dos adultos intervenientes'
+  'Adultos de referência responsáveis pela coordenação das atividades',
+  'Processo transparente de triagem social das necessidades dos idosos',
+  'Formação prévia e preparação de todos os voluntários antes das visitas',
+  'Compromisso ético de confidencialidade e respeito pela privacidade',
+  'Autorização formal escrita dos encarregados de educação para menores de 18 anos',
+  'Contacto direto com a paróquia para esclarecimento de quaisquer dúvidas'
 ]
 </script>
 
 <template>
   <div class="safety-page">
-    <!-- Header Institucional -->
+    <!-- Cabeçalho -->
     <section class="page-hero">
       <div class="container">
-        <div class="hero-kicker-row">
-          <span class="badge-pill">Regulamento de Salvaguarda</span>
-          <span class="kicker-sep" aria-hidden="true">|</span>
-          <span class="kicker-sub">Diocese do Porto · Paróquia de Sermonde</span>
-        </div>
-        <h1 class="page-title">Cuidar também é garantir segurança.</h1>
+        <span class="badge-clean">Segurança e Salvaguarda · Sermonde</span>
+        <h1 class="page-title">Normas de segurança e proteção de todos</h1>
         <p class="page-intro">
-          A confiança é o alicerce fundamental do <strong>EntreNós</strong>. Estabelecemos diretrizes
-          estritas de salvaguarda de pessoas vulneráveis, proteção de voluntários menores e confidencialidade,
-          para que as famílias de Sermonde tenham total tranquilidade.
+          A confiança das famílias e dos voluntários constrói-se com responsabilidade e transparência.
+          Definimos regras claras para que cada visita decorra com serenidade e respeito mútuo.
         </p>
       </div>
     </section>
 
-    <!-- Main Safety Rules by Category -->
+    <!-- Regras por Categoria -->
     <section class="rules-section">
       <div class="container">
         <SectionTitle
-          kicker="Diretrizes Estruturantes"
-          title="Regras claras e inegociáveis do projeto"
-          subtitle="Princípios estruturais que regem todas as ações comunitárias sem qualquer exceção."
+          kicker="Normas de Conduta"
+          title="Princípios fundamentais do EntreNós"
+          subtitle="Regras inegociáveis que orientam a participação dos jovens e o acompanhamento dos mais velhos."
         />
 
-        <div class="rules-categories-grid">
-          <!-- Categoria: Menores -->
-          <div class="rule-group-card">
-            <div class="category-header">
-              <span class="group-code">CAP. I</span>
-              <h2 class="category-title">Proteção de Jovens Menores</h2>
+        <div class="rules-grid">
+          <!-- Menores -->
+          <div class="card-clean rule-card">
+            <div class="rule-card-header">
+              <Users :size="22" class="rule-icon" aria-hidden="true" />
+              <h2 class="rule-title">Proteção de Jovens Menores</h2>
             </div>
-            <ul class="rules-list">
-              <li v-for="rule in minorRules" :key="rule.id" class="rule-item">
-                <CheckCircle2 :size="16" class="check-bullet" aria-hidden="true" />
-                <span class="rule-text">{{ rule.text }}</span>
+            <ul class="clean-list">
+              <li v-for="rule in minorRules" :key="rule.id" class="clean-list-item">
+                <CheckCircle2 :size="18" class="check-icon" aria-hidden="true" />
+                <span>{{ rule.text }}</span>
               </li>
             </ul>
           </div>
 
-          <!-- Categoria: Procedimento -->
-          <div class="rule-group-card">
-            <div class="category-header">
-              <span class="group-code">CAP. II</span>
-              <h2 class="category-title">Validação & Acompanhamento</h2>
+          <!-- Procedimento -->
+          <div class="card-clean rule-card">
+            <div class="rule-card-header">
+              <ShieldCheck :size="22" class="rule-icon" aria-hidden="true" />
+              <h2 class="rule-title">Validação e Triagem Prévia</h2>
             </div>
-            <ul class="rules-list">
-              <li v-for="rule in procedureRules" :key="rule.id" class="rule-item">
-                <CheckCircle2 :size="16" class="check-bullet" aria-hidden="true" />
-                <span class="rule-text">{{ rule.text }}</span>
+            <ul class="clean-list">
+              <li v-for="rule in procedureRules" :key="rule.id" class="clean-list-item">
+                <CheckCircle2 :size="18" class="check-icon" aria-hidden="true" />
+                <span>{{ rule.text }}</span>
               </li>
             </ul>
           </div>
 
-          <!-- Categoria: Limites -->
-          <div class="rule-group-card">
-            <div class="category-header">
-              <span class="group-code">CAP. III</span>
-              <h2 class="category-title">Fronteiras de Atuação</h2>
+          <!-- Limites -->
+          <div class="card-clean rule-card">
+            <div class="rule-card-header">
+              <Lock :size="22" class="rule-icon" aria-hidden="true" />
+              <h2 class="rule-title">Limites Claros e Privacidade</h2>
             </div>
-            <ul class="rules-list">
-              <li v-for="rule in boundaryRules" :key="rule.id" class="rule-item">
-                <CheckCircle2 :size="16" class="check-bullet" aria-hidden="true" />
-                <span class="rule-text">{{ rule.text }}</span>
+            <ul class="clean-list">
+              <li v-for="rule in boundaryRules" :key="rule.id" class="clean-list-item">
+                <CheckCircle2 :size="18" class="check-icon" aria-hidden="true" />
+                <span>{{ rule.text }}</span>
               </li>
             </ul>
           </div>
@@ -104,64 +95,47 @@ const operationalPrerequisites = [
       </div>
     </section>
 
-    <!-- Operational Prerequisites Checklist -->
+    <!-- Pré-requisitos Operacionais -->
     <section class="prerequisites-section">
       <div class="container">
-        <div class="prereq-card">
-          <div class="prereq-header">
-            <ShieldCheck :size="24" class="prereq-icon" aria-hidden="true" />
-            <div>
-              <span class="badge-pill">Critérios de Homologação</span>
-              <h2 class="prereq-title">8 Pré-requisitos para a Fase Operacional</h2>
-            </div>
-          </div>
-
+        <div class="card-clean prereq-box">
+          <h2 class="prereq-title">Condições antes do arranque do projeto-piloto</h2>
           <p class="prereq-intro">
-            Para transitar da fase de concurso para a intervenção no terreno, o projeto terá de
-            cumprir escrupulosamente a seguinte lista de verificação com a paróquia e os parceiros sociais:
+            Para garantir que a iniciativa decorre com o máximo rigor, definimos esta lista de verificação obrigatória:
           </p>
 
           <div class="prereq-grid">
-            <div
-              v-for="(prereq, index) in operationalPrerequisites"
-              :key="prereq"
-              class="prereq-item"
-            >
-              <span class="prereq-number">0{{ index + 1 }}</span>
-              <span class="prereq-text">{{ prereq }}</span>
+            <div v-for="item in operationalPrerequisites" :key="item" class="prereq-item">
+              <CheckCircle2 :size="18" class="prereq-check" aria-hidden="true" />
+              <span>{{ item }}</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Emergency Protocol -->
-    <section class="emergency-section">
+    <!-- Linhas de Emergência -->
+    <section class="emergency-contacts-section">
       <div class="container">
-        <div class="emergency-box">
-          <div class="emergency-head">
-            <AlertOctagon :size="24" class="emergency-icon" aria-hidden="true" />
-            <div>
-              <h2 class="emergency-title">Protocolo em Situações de Emergência</h2>
-              <p class="emergency-desc">
-                O EntreNós é uma iniciativa comunitária de afeto e proximidade vicinal. Não dispõe de meios nem substitui
-                os canais oficiais de socorro e assistência médica.
-              </p>
-            </div>
-          </div>
-
-          <div class="contacts-bar">
-            <div class="contact-pill">
-              <span class="contact-label">Emergência Nacional</span>
-              <strong class="contact-number">112</strong>
-            </div>
-            <div class="contact-pill">
-              <span class="contact-label">SNS 24 (Saúde)</span>
-              <strong class="contact-number">808 24 24 24</strong>
-            </div>
-            <div class="contact-pill">
-              <span class="contact-label">Linha de Emergência Social</span>
-              <strong class="contact-number">144</strong>
+        <div class="card-clean emergency-panel">
+          <div class="emergency-content">
+            <h2 class="emergency-title">Contactos de Apoio e Socorro</h2>
+            <p class="emergency-text">
+              Em qualquer situação de emergência de saúde ou apoio social urgente, deve recorrer-se sempre aos contactos oficiais nacionais:
+            </p>
+            <div class="contacts-row">
+              <div class="contact-pill">
+                <span class="contact-number">112</span>
+                <span class="contact-name">Número Nacional de Emergência</span>
+              </div>
+              <div class="contact-pill">
+                <span class="contact-number">808 24 24 24</span>
+                <span class="contact-name">Linha de Saúde SNS 24</span>
+              </div>
+              <div class="contact-pill">
+                <span class="contact-number">144</span>
+                <span class="contact-name">Linha Nacional de Emergência Social</span>
+              </div>
             </div>
           </div>
         </div>
@@ -172,173 +146,96 @@ const operationalPrerequisites = [
 
 <style scoped>
 .safety-page {
-  padding-bottom: 3.5rem;
+  padding-bottom: 4rem;
 }
 
 .page-hero {
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   padding: 3.5rem 0 3rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
-.hero-kicker-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-}
-
-.kicker-sep {
-  color: var(--color-border);
-}
-
-.kicker-sub {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 .page-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   margin-bottom: 1rem;
-  line-height: 1.2;
 }
 
 .page-intro {
-  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-size: 1.15rem;
   color: var(--color-text-muted);
-  max-width: 820px;
-  margin-bottom: 0;
-  line-height: 1.68;
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.6;
 }
 
+/* Regras */
 .rules-section {
-  padding: 4.5rem 0;
-  background-color: var(--color-bg);
+  padding: 4rem 0;
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.rules-categories-grid {
+.rules-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-@media (min-width: 900px) {
-  .rules-categories-grid {
+@media (min-width: 768px) {
+  .rules-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.rule-group-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-primary);
-  border-radius: var(--radius-xs);
-  padding: 1.75rem 1.5rem;
+.rule-card {
   display: flex;
   flex-direction: column;
 }
 
-.category-header {
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.group-code {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: block;
-  margin-bottom: 0.25rem;
-}
-
-.category-title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin: 0;
-}
-
-.rules-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.rule-card-header {
   display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.rule-item {
-  display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.check-bullet {
-  color: var(--color-success);
-  flex-shrink: 0;
-  margin-top: 0.2rem;
+.rule-icon {
+  color: var(--color-brand);
 }
 
-.rule-text {
-  font-size: 0.885rem;
-  color: var(--color-text-muted);
-  line-height: 1.55;
+.rule-title {
+  font-size: 1.15rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.check-icon {
+  color: var(--color-brand);
 }
 
 /* Pré-requisitos */
 .prerequisites-section {
-  padding: 3rem 0;
-  background-color: #ffffff;
-  border-top: 1px solid var(--color-border);
+  padding: 4rem 0;
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
-.prereq-card {
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.prereq-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.prereq-icon {
-  color: var(--color-primary);
-  flex-shrink: 0;
-  margin-top: 0.2rem;
+.prereq-box {
+  padding: 2.5rem 2rem;
 }
 
 .prereq-title {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-top: 0.35rem;
-  margin-bottom: 0;
+  font-size: 1.35rem;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
 }
 
 .prereq-intro {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
-  margin-bottom: 2rem;
-  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 
 .prereq-grid {
@@ -347,110 +244,74 @@ const operationalPrerequisites = [
   gap: 1rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .prereq-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 .prereq-item {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  padding: 1rem 1.25rem;
   display: flex;
-  align-items: baseline;
-  gap: 0.85rem;
-}
-
-.prereq-number {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--color-primary);
-}
-
-.prereq-text {
-  font-size: 0.885rem;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.95rem;
   color: var(--color-text);
   line-height: 1.5;
 }
 
-/* Emergência */
-.emergency-section {
-  padding: 4rem 0 2rem 0;
-  background-color: var(--color-bg);
-}
-
-.emergency-box {
-  background-color: #ffffff;
-  border: 1px solid var(--color-gold-border);
-  border-left: 4px solid var(--color-gold);
-  border-radius: var(--radius-xs);
-  padding: 2.25rem 2rem;
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.emergency-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.emergency-icon {
-  color: var(--color-gold);
+.prereq-check {
+  color: var(--color-success);
   flex-shrink: 0;
   margin-top: 0.2rem;
 }
 
-.emergency-title {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.35rem;
+/* Emergência */
+.emergency-contacts-section {
+  padding: 3.5rem 0;
+  background-color: var(--color-bg-alt);
 }
 
-.emergency-desc {
-  font-size: 0.925rem;
+.emergency-panel {
+  padding: 2rem;
+  border-left: 4px solid var(--color-brand);
+}
+
+.emergency-title {
+  font-size: 1.25rem;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.emergency-text {
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   line-height: 1.6;
-  margin: 0;
+  margin-bottom: 1.25rem;
 }
 
-.contacts-bar {
+.contacts-row {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border-subtle);
 }
 
 .contact-pill {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.25rem;
   display: flex;
   flex-direction: column;
-  min-width: 170px;
-}
-
-.contact-label {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-text-light);
 }
 
 .contact-number {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--color-primary-dark);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-brand);
+}
+
+.contact-name {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
 }
 </style>
