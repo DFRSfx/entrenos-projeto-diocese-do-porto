@@ -1,304 +1,120 @@
 <script setup lang="ts">
-import SectionTitle from '@/components/SectionTitle.vue'
-import {
-  MessageCircle,
-  Users,
-  PhoneCall,
-  Sparkles,
-  CheckCircle2
-} from '@lucide/vue'
-import digitalImg from '@/assets/digital-inclusion.svg'
-
-const activities = [
-  {
-    title: 'Conversa e Escuta Ativa',
-    tag: 'Presencial · 1 a 2 horas',
-    desc: 'Visitas regulares ao domicílio em duplas de jovens para ouvir memórias, partilhar o dia e quebrar o silêncio da casa.',
-    icon: MessageCircle
-  },
-  {
-    title: 'Caminhadas de Proximidade',
-    tag: 'Ar Livre · Fim de Semana',
-    desc: 'Passeios calmos pelo centro cívico ou adro da Igreja de Sermonde para apanhar ar fresco e conversar.',
-    icon: Users
-  },
-  {
-    title: 'Videochamadas com a Família',
-    tag: 'Ligação Afetiva',
-    desc: 'Apoio aos seniores para falarem com filhos e netos emigrados ou residentes noutros concelhos.',
-    icon: PhoneCall
-  },
-  {
-    title: 'Registo de Memórias e Tradições',
-    tag: 'Património Humano',
-    desc: 'Recolha voluntária de saberes, receitas antigas e episódios históricos de Sermonde contados na primeira pessoa.',
-    icon: Sparkles
-  }
-]
+import { RouterLink } from 'vue-router'
+import { ArrowRight } from 'lucide-vue-next'
 </script>
 
 <template>
-  <section class="support-section" aria-labelledby="support-heading">
-    <div class="container">
-      <SectionTitle
-        id="support-heading"
-        kicker="Apoio Prático e Humano"
-        title="O que fazem os voluntários no dia a dia"
-        subtitle="Atividades simples, sem burocracia e orientadas para as necessidades reais de quem vive sozinho."
-      />
+  <section class="support-craft-section relative isolate w-full overflow-hidden bg-slate-50 border-y border-slate-200" aria-labelledby="craft-heading">
+    <div class="relative z-10 mx-auto flex max-w-6xl flex-col px-6 py-20 sm:py-28 gap-12 sm:gap-16">
+      
+      <!-- Top Grid: Título Expressivo e Prova Social Humana -->
+      <div class="grid grid-cols-1 items-end lg:grid-cols-2 gap-10 lg:gap-16">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full mb-3">
+            Eixos de Proximidade
+          </span>
+          <h2 id="craft-heading" class="text-slate-900 font-sans font-extrabold tracking-tight text-3xl sm:text-4xl md:text-5xl leading-tight">
+            A presença viva e o cuidado em cada encontro
+          </h2>
+        </div>
 
-      <div class="support-bento">
-        <!-- Coluna de Destaque com Container Estruturado de Mídia Real -->
-        <article class="bento-featured">
-          <figure class="editorial-figure bento-figure">
-            <img
-              :src="digitalImg"
-              alt="Voluntária jovem explicando pacientemente como fazer uma videochamada familiar num smartphone a um senhor idoso"
-              class="editorial-img"
-              width="800"
-              height="520"
-              loading="lazy"
-            />
-            <figcaption class="editorial-caption">
-              <div>
-                <strong>Apoio Prático no Telemóvel</strong>
-                <p class="caption-text">Aprender sem pressas: videochamadas, mensagens e fotografias da família.</p>
-              </div>
-              <span class="editorial-caption-meta">Sessão Paroquial</span>
-            </figcaption>
-          </figure>
-
-          <div class="featured-content">
-            <h3 class="featured-title">Literacia Digital com Paciência e Carinho</h3>
-            <p class="featured-desc">
-              Não se trata de ensinar informática complexa, mas de devolver a autonomia aos seniores: atender uma chamada sem medo, carregar na fotografia dos netos ou ver o boletim paroquial no ecrã.
-            </p>
-
-            <ul class="featured-checklist">
-              <li>
-                <CheckCircle2 :size="15" class="check-icon" aria-hidden="true" />
-                <span>Configurar contactos de emergência e familiares com foto</span>
-              </li>
-              <li>
-                <CheckCircle2 :size="15" class="check-icon" aria-hidden="true" />
-                <span>Aumentar o tamanho das letras no telemóvel para leitura confortável</span>
-              </li>
-              <li>
-                <CheckCircle2 :size="15" class="check-icon" aria-hidden="true" />
-                <span>Sessões individuais ou no espaço paroquial aos fins de semana</span>
-              </li>
-            </ul>
+        <div class="flex flex-col items-start gap-5">
+          <p class="text-slate-600 max-w-sm text-sm sm:text-base leading-relaxed">
+            Atividades simples, regulares e sem burocracias para quebrar a solidão dos seniores de Sermonde, promovidas com entusiasmo pelos jovens da nossa paróquia.
+          </p>
+          <div class="flex flex-col items-start gap-3">
+            <p class="text-slate-900 text-sm font-semibold">Grupo de Jovens de Sermonde · Presença ativa</p>
+            <div class="flex -space-x-2.5">
+              <span class="relative flex shrink-0 overflow-hidden rounded-full ring-white size-9 ring-2 shadow-sm">
+                <img class="aspect-square h-full w-full object-cover" alt="Voluntária da Paróquia" src="https://cdn.21st.dev/assets/mirror/35/35e88d6df4352adfe86dbd6d4e74293990ddd3badd8b317aa098176c64df65bd.jpg">
+              </span>
+              <span class="relative flex shrink-0 overflow-hidden rounded-full ring-white size-9 ring-2 shadow-sm">
+                <img class="aspect-square h-full w-full object-cover" alt="Voluntário Jovem" src="https://cdn.21st.dev/assets/mirror/6d/6d76c261198390e80a6448b6dd6bf68179bda789fe2ec98ae29a8127b011334d.jpg">
+              </span>
+              <span class="relative flex shrink-0 overflow-hidden rounded-full ring-white size-9 ring-2 shadow-sm">
+                <img class="aspect-square h-full w-full object-cover" alt="Animadora de Jovens" src="https://cdn.21st.dev/assets/mirror/3b/3b8932f3a4d8063b129c8e624a531db16ea71cdcde0555425419aef2da5615d7.jpg">
+              </span>
+            </div>
           </div>
-        </article>
-
-        <!-- Coluna Lateral: Lista Estruturada de Ações de Proximidade -->
-        <div class="bento-list">
-          <article
-            v-for="item in activities"
-            :key="item.title"
-            class="bento-list-card"
-          >
-            <div class="card-icon-box" aria-hidden="true">
-              <component :is="item.icon" :size="20" />
-            </div>
-
-            <div class="card-body">
-              <div class="card-top-meta">
-                <h4 class="card-title">{{ item.title }}</h4>
-                <span class="card-tag">{{ item.tag }}</span>
-              </div>
-              <p class="card-desc">{{ item.desc }}</p>
-            </div>
-          </article>
         </div>
       </div>
+
+      <!-- Bottom Grid: Cartões 16/10 com Fotografias Reais e Botões Pílula Brancos -->
+      <div class="w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          
+          <!-- Card 1: Encontros de Proximidade -->
+          <div class="relative isolate w-full overflow-hidden rounded-xl outline outline-black/10 aspect-16/10 group shadow-md hover:shadow-lg transition-all duration-300">
+            <img
+              alt="Voluntários em conversa próxima e acolhedora com os seniores"
+              decoding="async"
+              class="absolute inset-0 -z-10 size-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://cdn.21st.dev/assets/mirror/83/839c9582581e0c20b8fbd2ad66e9c87c31206f709d28534d411674d10c913757.jpg"
+            />
+            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
+            
+            <div class="flex h-full flex-col justify-end items-start p-6 sm:p-8">
+              <h3 class="font-bold tracking-tight text-2xl sm:text-3xl text-white">
+                Encontros de Proximidade
+              </h3>
+              <p class="mt-1.5 text-sm text-white/90 max-w-md leading-relaxed">
+                Visitas aos sábados em duplas para ouvir memórias, quebrar o silêncio da casa e dar pequenos passeios pelo adro da igreja.
+              </p>
+              <div class="mt-4">
+                <RouterLink
+                  to="/participar"
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold transition-all h-10 py-2 w-fit rounded-full px-5 bg-white text-zinc-900 shadow-sm hover:bg-zinc-100 hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <span>Quero Ser Voluntário</span>
+                  <ArrowRight :size="16" aria-hidden="true" />
+                </RouterLink>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Apoio Digital Paciente -->
+          <div class="relative isolate w-full overflow-hidden rounded-xl outline outline-black/10 aspect-16/10 group shadow-md hover:shadow-lg transition-all duration-300">
+            <img
+              alt="Jovem explicando pacientemente a utilização do telemóvel"
+              decoding="async"
+              class="absolute inset-0 -z-10 size-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://cdn.21st.dev/assets/mirror/18/18129f9729d7e9fd5393c61d23efb785da4320478b3a878a3e6dd084d86a229d.jpg"
+            />
+            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
+            
+            <div class="flex h-full flex-col justify-end items-start p-6 sm:p-8">
+              <h3 class="font-bold tracking-tight text-2xl sm:text-3xl text-white">
+                Apoio Digital Sem Medos
+              </h3>
+              <p class="mt-1.5 text-sm text-white/90 max-w-md leading-relaxed">
+                Aprender a fazer videochamadas para ver a família e os netos, aumentar a letra do telemóvel e guardar contactos úteis sem receio.
+              </p>
+              <div class="mt-4">
+                <RouterLink
+                  to="/pedir-apoio"
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold transition-all h-10 py-2 w-fit rounded-full px-5 bg-white text-zinc-900 shadow-sm hover:bg-zinc-100 hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <span>Sinalizar ou Pedir Apoio</span>
+                  <ArrowRight :size="16" aria-hidden="true" />
+                </RouterLink>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
     </div>
   </section>
 </template>
 
 <style scoped>
-.support-section {
-  padding: 3.5rem 0;
-  background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+/* Respeito estrito aos tokens de tipografia em Plus Jakarta Sans */
+.support-craft-section {
+  font-family: var(--font-sans);
 }
 
-@media (min-width: 768px) {
-  .support-section {
-    padding: 6rem 0;
-  }
-}
-
-.support-bento {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 1024px) {
-  .support-bento {
-    grid-template-columns: 1.15fr 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-}
-
-/* Coluna em Destaque */
-.bento-featured {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-subtle);
-  display: flex;
-  flex-direction: column;
-}
-
-.bento-figure {
-  border-radius: 0;
-  border: none;
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: none;
-}
-
-.caption-text {
-  font-size: 0.775rem;
-  color: var(--color-text-muted);
-  margin: 0.15rem 0 0 0;
-}
-
-.featured-content {
-  padding: 1.5rem 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .featured-content {
-    padding: 2.25rem 2rem;
-  }
-}
-
-.featured-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 0.65rem;
-}
-
-@media (min-width: 640px) {
-  .featured-title {
-    font-size: 1.25rem;
-  }
-}
-
-.featured-desc {
-  font-size: 0.925rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin-bottom: 1.25rem;
-}
-
-.featured-checklist {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.featured-checklist li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  font-size: 0.85rem;
-  color: var(--color-text);
-  line-height: 1.5;
-}
-
-.check-icon {
-  color: var(--color-brand);
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-}
-
-/* Coluna Lateral */
-.bento-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.bento-list-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.25rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  box-shadow: var(--shadow-subtle);
-  transition: border-color 0.15s ease;
-}
-
-@media (min-width: 640px) {
-  .bento-list-card {
-    padding: 1.5rem 1.5rem;
-    gap: 1.25rem;
-  }
-}
-
-.bento-list-card:hover {
-  border-color: #cbd5e1;
-}
-
-.card-icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  color: var(--color-brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  flex-grow: 1;
-}
-
-.card-top-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem;
-}
-
-.card-title {
-  font-size: 0.975rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 0;
-}
-
-.card-tag {
-  font-size: 0.725rem;
-  font-weight: 600;
-  color: var(--color-brand);
-  background-color: var(--color-brand-subtle);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
-}
-
-.card-desc {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  margin: 0;
+.aspect-16\/10 {
+  aspect-ratio: 16 / 10;
 }
 </style>

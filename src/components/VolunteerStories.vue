@@ -9,12 +9,6 @@ import {
   ChevronRight
 } from 'lucide-vue-next'
 
-import photoSofia from '@/assets/testimonials/sofia.jpg'
-import photoLeonor from '@/assets/testimonials/leonor.jpg'
-import photoCristina from '@/assets/testimonials/cristina.jpg'
-import photoTiago from '@/assets/testimonials/tiago.jpg'
-import photoMaria from '@/assets/testimonials/maria.jpg'
-
 interface Testimonial {
   id: number
   quote: string
@@ -25,37 +19,37 @@ interface Testimonial {
 const testimonials: Testimonial[] = [
   {
     id: 1,
-    quote: 'Enquanto voluntários, deparamo-nos com pessoas nas mais diversas situações de fragilidade e que nos dão verdadeiras lições de vida e de como enfrentar e resistir à adversidade. E invariavelmente, em cada um desses encontros, recebo sempre mais do que dou.',
+    quote: 'Enquanto voluntários, deparamo-nos com pessoas nas mais diversas situações de fragilidade e que nos dão verdadeiras lições de vida e de como resistir à adversidade. E invariavelmente, recebo sempre mais do que dou.',
     author: 'Sofia Pedrosa',
-    photo: photoSofia
+    photo: 'https://cdn.21st.dev/assets/mirror/35/35e88d6df4352adfe86dbd6d4e74293990ddd3badd8b317aa098176c64df65bd.jpg'
   },
   {
     id: 2,
-    quote: 'Ajudar os outros sempre foi um princípio bastante vinculado na minha vida. Desde muito pequenina que transformei esta determinação numa atividade recorrente — o voluntariado. Saber que uma tarde de sábado devolve o sorriso à D. Maria dá um sentido pleno à nossa juventude.',
+    quote: 'Ajudar os outros sempre foi um princípio muito forte na minha vida. O voluntariado paroquial devolveu-me o contacto com a minha própria terra e a alegria de saber que a nossa presença ao sábado faz toda a diferença.',
     author: 'Leonor Oliveira',
-    photo: photoLeonor
+    photo: 'https://cdn.21st.dev/assets/mirror/3b/3b8932f3a4d8063b129c8e624a531db16ea71cdcde0555425419aef2da5615d7.jpg'
   },
   {
     id: 3,
-    quote: 'O meu envolvimento com o projeto EntreNós é total. O mais importante é a relação genuína que criamos com os seniores de Sermonde e como podemos ser uma referência e um abraço amigo para quem passa dias inteiros em silêncio.',
+    quote: 'O envolvimento com o EntreNós é uma bênção. O mais importante é a relação genuína que criamos com os seniores de Sermonde e como podemos ser um abraço amigo para quem passa dias inteiros em silêncio.',
     author: 'Cristina Costa',
-    photo: photoCristina
+    photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80'
   },
   {
     id: 4,
     quote: 'Dedico duas horas ao sábado. Conversamos, damos um pequeno passeio pelo adro da igreja e ajudo no telemóvel a falar com a família. Descobri que a solidão se combate com gestos simples e presença constante.',
     author: 'Tiago Rocha',
-    photo: photoTiago
+    photo: 'https://cdn.21st.dev/assets/mirror/6d/6d76c261198390e80a6448b6dd6bf68179bda789fe2ec98ae29a8127b011334d.jpg'
   },
   {
     id: 5,
-    quote: 'Antes passava a semana inteira calada a olhar para a janela. Agora tenho os jovens da nossa paróquia que vêm cá a casa com tanto carinho e paciência. Sinto que voltei a fazer parte da vida da nossa terra.',
+    quote: 'Antes passava a semana inteira calada a olhar para a rua. Agora tenho os jovens da nossa paróquia que vêm cá a casa com tanto carinho e paciência. Sinto que voltei a fazer parte da vida da freguesia.',
     author: 'D. Maria Antónia',
-    photo: photoMaria
+    photo: 'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=256&h=256&q=80'
   }
 ]
 
-// Controlo do carrossel (3 páginas/estados para os 3 dots como na referência)
+// Controlo do carrossel (3 dots como na referência do Serve the City)
 const activeDot = ref(0)
 const totalDots = 3
 const sliderTrackRef = ref<HTMLElement | null>(null)
@@ -97,7 +91,7 @@ const onScroll = () => {
   activeDot.value = Math.min(totalDots - 1, Math.max(0, Math.round(ratio * (totalDots - 1))))
 }
 
-// Auto-play subtil a cada 8s
+// Auto-play suave a cada 8s
 let autoplayTimer: ReturnType<typeof setInterval> | null = null
 
 const startAutoplay = () => {
@@ -136,7 +130,7 @@ onUnmounted(() => {
           id="testimonials-heading"
           kicker="Vozes da Comunidade"
           title="O testemunho de quem escolhe estar presente"
-          subtitle="A experiência direta dos jovens voluntários e dos seniores de Sermonde numa corrente de afeto e proximidade."
+          subtitle="A experiência direta dos voluntários e dos seniores de Sermonde numa corrente viva de afeto e proximidade."
         />
       </div>
     </div>
@@ -164,7 +158,7 @@ onUnmounted(() => {
           :key="item.id"
           class="testimonial-item"
         >
-          <!-- Fotografia Circular Real -->
+          <!-- Fotografia Circular Real de Alta Qualidade -->
           <div class="author-photo-wrapper">
             <img
               :src="item.photo"
@@ -243,7 +237,7 @@ onUnmounted(() => {
    ========================================================================== */
 .testimonials-section {
   padding: 4.5rem 0 5rem 0;
-  background-color: #ffffff; /* Fundo limpo puro sem caixas */
+  background-color: #ffffff;
   border-bottom: 1px solid var(--color-border);
   overflow: hidden;
   position: relative;
@@ -273,13 +267,13 @@ onUnmounted(() => {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding: 1.5rem 1.5rem 2rem 1.5rem;
-  scrollbar-width: none; /* Oculta barra nativa no Firefox */
-  -ms-overflow-style: none; /* IE e Edge */
+  padding: 1.5rem 1.5rem 2.5rem 1.5rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .testimonials-track::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
 }
 
 @media (min-width: 768px) {
@@ -296,7 +290,7 @@ onUnmounted(() => {
   }
 }
 
-/* Item de Testemunho Individual (Sem moldura, texto puro centrado) */
+/* Item de Testemunho Individual */
 .testimonial-item {
   flex: 0 0 88%;
   max-width: 88%;
@@ -316,7 +310,7 @@ onUnmounted(() => {
 
 @media (min-width: 1024px) {
   .testimonial-item {
-    flex: 0 0 29.5%; /* Exatamente 3 visíveis + peeking nas bordas como na foto */
+    flex: 0 0 29.5%;
     max-width: 29.5%;
   }
 }
@@ -361,7 +355,7 @@ onUnmounted(() => {
   .testimonial-quote {
     font-size: 0.965rem;
     line-height: 1.72;
-    min-height: 140px; /* Alinhamento uniforme dos nomes */
+    min-height: 140px;
   }
 }
 
@@ -374,7 +368,7 @@ onUnmounted(() => {
   font-style: normal;
 }
 
-/* Botões de Navegação nas Bordas (Discretos e acessíveis) */
+/* Botões de Navegação nas Bordas */
 .rail-arrow-btn {
   display: none;
   position: absolute;
@@ -414,7 +408,7 @@ onUnmounted(() => {
   right: 1.25rem;
 }
 
-/* Indicadores de Pontos (Dots: 3 círculos minimalistas como na referência) */
+/* Indicadores de Pontos */
 .carousel-dots-container {
   display: flex;
   align-items: center;
@@ -435,11 +429,11 @@ onUnmounted(() => {
 }
 
 .carousel-dot.active {
-  background-color: #64748b; /* Cinzento sutil e elegante como no Serve the City */
+  background-color: #64748b;
   transform: scale(1.3);
 }
 
-/* Faixa de Inscrição no Final */
+/* Faixa de Inscrição */
 .volunteer-invitation {
   background-color: var(--color-bg-alt);
   border: 1px solid var(--color-border);
