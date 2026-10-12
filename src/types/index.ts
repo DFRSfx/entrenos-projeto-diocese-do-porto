@@ -1,0 +1,62 @@
+export interface NavigationItem {
+  label: string
+  to: string
+  isAction?: boolean
+}
+
+export interface PilotMetric {
+  id: string
+  label: string
+  value: string
+  target?: string
+  description?: string
+}
+
+export interface HowItWorksStep {
+  step: number
+  title: string
+  description: string
+  iconName?: string
+}
+
+export interface SafetyRule {
+  id: string
+  text: string
+  category?: 'menores' | 'procedimento' | 'limites'
+}
+
+export interface OdsItem {
+  code: string
+  title: string
+  description: string
+  accentColor?: string
+}
+
+export type DemoStatus =
+  | 'Novo pedido'
+  | 'Em validação pela entidade de referência'
+  | 'Atividade proposta'
+  | 'Acompanhamento em curso'
+  | 'Concluído'
+
+export interface DemoMetricItem {
+  label: string
+  current: number
+  target: number
+  unit?: string
+}
+
+export interface DemoActivity {
+  id: string
+  weekday: string
+  title: string
+  format: 'Grupo' | 'Acompanhada'
+  status: 'Agendada' | 'Concluída'
+  notes?: string
+}
+
+export interface DemoCaseCategory {
+  status: DemoStatus
+  count: number
+  description: string
+}
