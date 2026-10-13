@@ -10,8 +10,8 @@ import { ShieldCheck } from 'lucide-vue-next'
       <SectionTitle
         id="metrics-heading"
         kicker="Metas do Projeto-Piloto"
-        title="Compromissos mensuráveis para 3 meses em Sermonde"
-        subtitle="Objetivos práticos e realistas desenhados para garantir que cada pessoa idosa acompanhada recebe atenção genuína, contínua e sem sobrecarga dos jovens voluntários."
+        title="O impacto que queremos criar nos primeiros 3 meses"
+        subtitle="Metas realistas e focadas na proximidade humana: garantir atenção contínua e dedicada a cada idoso, sem sobrecarregar os jovens voluntários."
       />
 
       <!-- Grelha Editorial com Réguas Tipográficas — Zero Caixas Monótonas -->
@@ -39,7 +39,7 @@ import { ShieldCheck } from 'lucide-vue-next'
           <ShieldCheck :size="18" />
         </div>
         <p class="audit-text">
-          <strong>Avaliação e Supervisão:</strong> Todos os contactos são registados em fichas anónimas de acompanhamento validadas quinzenalmente pela coordenação paroquial e partilhadas no relatório final com a Diocese do Porto.
+          <strong>Acompanhamento e Transparência:</strong> Cada momento de contacto é acompanhado com discrição pela equipa paroquial, assegurando a segurança dos participantes e a prestação de contas à Diocese do Porto no relatório final.
         </p>
       </div>
     </div>
@@ -134,7 +134,7 @@ import { ShieldCheck } from 'lucide-vue-next'
 .ledger-figure {
   display: flex;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 0.45rem;
   margin-bottom: 0.85rem;
 }
 
@@ -202,6 +202,6 @@ import { ShieldCheck } from 'lucide-vue-next'
 }
 
 .audit-text strong {
-  color: var(--color-text);
+  color: var(--color-brand-dark);
 }
 </style>
