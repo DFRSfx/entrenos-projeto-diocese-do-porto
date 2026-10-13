@@ -112,15 +112,15 @@ const resetForm = () => {
   <div class="bg-white min-h-screen">
     
     <!-- Hero com Layout Asimétrico e Ação Imediata -->
-    <header class="py-16 md:py-20 bg-slate-50/70 border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="content-wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           <!-- Coluna Esquerda: Texto Direto e Ação -->
           <div class="lg:col-span-7 space-y-6">
             <div class="space-y-3">
               <Badge variant="brand">Voluntariado Paroquial · Sermonde</Badge>
-              <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 2 horas por semana podem transformar o dia de alguém.
               </h1>
               <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
@@ -129,9 +129,9 @@ const resetForm = () => {
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="#inscricao" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold">
-                <span>Quero ser Voluntário</span>
-                <ArrowRight :size="16" />
+              <Button as="a" href="#inscricao" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                <span class="text-white">Quero ser Voluntário</span>
+                <ArrowRight :size="16" class="text-white" />
               </Button>
               <Button as="a" href="/como-funciona" variant="outline" size="lg" class="text-slate-700 font-semibold">
                 <span>Ver Como Funciona</span>
@@ -203,8 +203,8 @@ const resetForm = () => {
     </header>
 
     <!-- Secção O que vais viver (Cards Shadcn) -->
-    <section class="py-16 bg-white border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section class="py-16 bg-white border-b border-slate-200">
+      <div class="content-wrap space-y-10">
         <div class="max-w-2xl">
           <Badge variant="outline" class="mb-2">A Experiência no Terreno</Badge>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -219,7 +219,7 @@ const resetForm = () => {
           <Card
             v-for="story in volunteerStories"
             :key="story.title"
-            class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-sm"
+            class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-xs"
           >
             <CardHeader class="p-6 pb-3 space-y-3">
               <div class="flex items-center justify-between">
@@ -239,8 +239,8 @@ const resetForm = () => {
     </section>
 
     <!-- Split Section: Requisitos (Esquerda) + Formulário Direto (Direita) -->
-    <section id="inscricao" class="py-16 md:py-20 bg-slate-50/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="inscricao" class="py-16 md:py-20 bg-slate-50">
+      <div class="content-wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           <!-- Coluna Esquerda: Requisitos e Benefícios -->
@@ -465,11 +465,11 @@ const resetForm = () => {
                       type="submit"
                       size="lg"
                       :disabled="isSubmitting"
-                      class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold"
+                      class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2"
                     >
-                      <span v-if="!isSubmitting">Enviar Inscrição de Voluntário</span>
-                      <span v-else>A processar inscrição...</span>
-                      <Send :size="16" />
+                      <span v-if="!isSubmitting" class="text-white">Enviar Inscrição de Voluntário</span>
+                      <span v-else class="text-white">A processar inscrição...</span>
+                      <Send :size="16" class="text-white" />
                     </Button>
                     <p class="text-center text-2xs text-slate-500 mt-2">
                       Os teus dados são estritamente confidenciais e utilizados apenas pela equipa paroquial do EntreNós.

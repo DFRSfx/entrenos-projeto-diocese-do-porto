@@ -73,8 +73,8 @@ const odsItems = [
   <div class="bg-white min-h-screen">
     
     <!-- Hero em Formato de Crónica & Masthead Editorial -->
-    <header class="py-16 md:py-20 bg-slate-50/70 border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="content-wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           <!-- Coluna Esquerda: A História & A Missão -->
@@ -85,7 +85,7 @@ const odsItems = [
                 <Badge variant="outline">Iniciativa Intergeracional</Badge>
               </div>
               
-              <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 Nascido da juventude de Sermonde para a nossa terra.
               </h1>
               
@@ -95,9 +95,9 @@ const odsItems = [
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="/participar" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold">
-                <span>Juntar-se à Equipa</span>
-                <ArrowRight :size="16" />
+              <Button as="a" href="/participar" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                <span class="text-white">Juntar-se à Equipa</span>
+                <ArrowRight :size="16" class="text-white" />
               </Button>
               <Button as="a" href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf" target="_blank" variant="outline" size="lg" class="text-slate-700 font-semibold">
                 <FileText :size="16" />
@@ -151,8 +151,8 @@ const odsItems = [
     </header>
 
     <!-- Secção Raízes do Projeto em 3 Marcos (Shadcn Cards) -->
-    <section class="py-16 md:py-20 bg-white border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section class="py-16 md:py-20 bg-white border-b border-slate-200">
+      <div class="content-wrap space-y-10">
         <div class="max-w-2xl">
           <Badge variant="outline" class="mb-2">Origem e Percurso</Badge>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -182,8 +182,8 @@ const odsItems = [
     </section>
 
     <!-- Secção ODS (Cards Shadcn) -->
-    <section class="py-16 md:py-20 bg-slate-50/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section class="py-16 md:py-20 bg-slate-50">
+      <div class="content-wrap space-y-10">
         <div class="max-w-2xl">
           <Badge variant="brand" class="mb-2">Alinhamento Global</Badge>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
