@@ -6,12 +6,9 @@ import {
   ShieldCheck,
   Users,
   Lock,
-  PhoneCall,
   CheckCircle2,
-  AlertTriangle,
   Sparkles,
-  ShieldAlert,
-  ArrowRight
+  ShieldAlert
 } from 'lucide-vue-next'
 
 const minorRules = SAFETY_RULES.filter(r => r.category === 'menores')
@@ -31,12 +28,12 @@ const operationalPrerequisites = [
 
 <template>
   <div class="safety-page">
-    <!-- Cabeçalho da Página -->
+    <!-- Cabeçalho Hero Minimalista (2026) -->
     <section class="page-hero">
-      <div class="container">
+      <div class="container hero-container">
         <div class="hero-badge">
-          <ShieldCheck :size="14" class="badge-icon" />
-          <span>Segurança e Salvaguarda · Sermonde</span>
+          <span class="badge-dot"></span>
+          <span>Segurança e Salvaguarda · Paróquia de Sermonde</span>
         </div>
 
         <h1 class="page-title">Normas de segurança e proteção de todos</h1>
@@ -46,7 +43,7 @@ const operationalPrerequisites = [
       </div>
     </section>
 
-    <!-- Regras por Categoria -->
+    <!-- Regras por Categoria (Cards Minimalistas 21st.dev) -->
     <section class="rules-section">
       <div class="container">
         <SectionTitle
@@ -57,9 +54,7 @@ const operationalPrerequisites = [
 
         <div class="rules-grid">
           <!-- Categoria: Menores -->
-          <article class="rule-card card-minor">
-            <div class="card-accent-line line-emerald" aria-hidden="true"></div>
-
+          <article class="rule-card">
             <div class="rule-card-body">
               <div class="rule-card-header">
                 <div class="rule-icon-box box-emerald" aria-hidden="true">
@@ -81,9 +76,7 @@ const operationalPrerequisites = [
           </article>
 
           <!-- Categoria: Procedimento -->
-          <article class="rule-card card-procedure">
-            <div class="card-accent-line line-purple" aria-hidden="true"></div>
-
+          <article class="rule-card">
             <div class="rule-card-body">
               <div class="rule-card-header">
                 <div class="rule-icon-box box-purple" aria-hidden="true">
@@ -105,9 +98,7 @@ const operationalPrerequisites = [
           </article>
 
           <!-- Categoria: Limites -->
-          <article class="rule-card card-boundaries">
-            <div class="card-accent-line line-amber" aria-hidden="true"></div>
-
+          <article class="rule-card">
             <div class="rule-card-body">
               <div class="rule-card-header">
                 <div class="rule-icon-box box-amber" aria-hidden="true">
@@ -131,13 +122,13 @@ const operationalPrerequisites = [
       </div>
     </section>
 
-    <!-- Lista de Pré-requisitos Operacionais -->
+    <!-- Lista de Pré-requisitos Operacionais (Card Estilo shadcn/ui) -->
     <section class="prerequisites-section">
       <div class="container">
         <div class="prereq-box">
           <div class="prereq-header">
             <span class="prereq-badge">
-              <Sparkles :size="14" />
+              <Sparkles :size="13" />
               Garantia de Qualidade
             </span>
             <h2 class="prereq-title">Condições do arranque do piloto</h2>
@@ -149,22 +140,22 @@ const operationalPrerequisites = [
           <div class="prereq-grid">
             <div v-for="item in operationalPrerequisites" :key="item" class="prereq-item">
               <div class="prereq-icon-box">
-                <CheckCircle2 :size="18" class="prereq-check" aria-hidden="true" />
+                <CheckCircle2 :size="17" class="prereq-check" aria-hidden="true" />
               </div>
-              <span>{{ item }}</span>
+              <span class="prereq-text">{{ item }}</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Painel de Linhas de Emergência -->
+    <!-- Painel de Linhas de Emergência (Pílulas Rápidas) -->
     <section class="emergency-contacts-section">
       <div class="container">
         <div class="emergency-panel">
           <div class="emergency-header-row">
-            <div class="emergency-icon-wrapper">
-              <ShieldAlert :size="24" />
+            <div class="emergency-icon-wrapper" aria-hidden="true">
+              <ShieldAlert :size="22" />
             </div>
             <div>
               <h2 class="emergency-title">Contactos Nacionais de Apoio e Socorro</h2>
@@ -182,7 +173,7 @@ const operationalPrerequisites = [
 
             <a href="tel:808242424" class="contact-pill pill-blue">
               <span class="contact-number">808 24 24 24</span>
-              <span class="contact-name">Linha de Saúde SNS 24</span>
+              <span class="contact-name">Linha SNS 24</span>
             </a>
 
             <a href="tel:144" class="contact-pill pill-purple">
@@ -198,14 +189,15 @@ const operationalPrerequisites = [
 
 <style scoped>
 /* ==========================================================================
-   Base e Layout da Página
+   Base e Layout da Página (Design 2026 Minimalista & Editorial)
    ========================================================================== */
 .safety-page {
-  background-color: #fafaf9; /* Stone-50 */
+  background-color: transparent;
+  color: var(--color-text);
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -214,58 +206,61 @@ const operationalPrerequisites = [
    Page Hero
    ========================================================================== */
 .page-hero {
-  background-color: #ffffff;
-  padding: 4rem 0 3.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 4.5rem 0 3.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background-color: #f0fdf4;
-  color: #166534;
+  gap: 0.5rem;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
   font-size: 0.8125rem;
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  border: 1px solid #bbf7d0;
+  border: 1px solid var(--color-brand-border);
   margin-bottom: 1.25rem;
 }
 
-.badge-icon {
-  color: #16a34a;
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand);
 }
 
 .page-title {
-  font-size: 2.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
   font-weight: 800;
-  color: #1c1917;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   margin: 0 0 1rem 0;
 }
 
-@media (min-width: 768px) {
-  .page-title {
-    font-size: 2.85rem;
-  }
-}
-
 .page-intro {
-  font-size: 1.15rem;
-  color: #57534e;
-  max-width: 780px;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 740px;
   margin: 0;
   line-height: 1.65;
 }
 
 /* ==========================================================================
-   Regras por Categoria
+   Regras por Categoria (Cards Minimalistas 21st.dev)
    ========================================================================== */
 .rules-section {
-  padding: 4.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .rules-grid {
@@ -275,41 +270,35 @@ const operationalPrerequisites = [
   margin-top: 2.75rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .rules-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
   }
 }
 
 .rule-card {
-  position: relative;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
 .rule-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  border-color: var(--color-brand-border);
+  box-shadow: 0 14px 30px -8px rgba(76, 29, 149, 0.08);
 }
-
-.card-accent-line {
-  height: 4px;
-  width: 100%;
-}
-
-.line-emerald { background: linear-gradient(90deg, #16a34a, #22c55e); }
-.line-purple { background: linear-gradient(90deg, #7c3aed, #a855f7); }
-.line-amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
 
 .rule-card-body {
-  padding: 1.75rem 1.5rem;
+  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -318,15 +307,13 @@ const operationalPrerequisites = [
 .rule-card-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #f5f5f4;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
 }
 
 .rule-icon-box {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -334,21 +321,38 @@ const operationalPrerequisites = [
   flex-shrink: 0;
 }
 
-.box-emerald { background-color: #f0fdf4; color: #16a34a; }
-.box-purple { background-color: #f5f3ff; color: #7c3aed; }
-.box-amber { background-color: #fffbeb; color: #d97706; }
+.box-emerald {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.box-purple {
+  background-color: #f5f3ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+
+.box-amber {
+  background-color: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
 
 .rule-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0;
   line-height: 1.25;
 }
 
 .rule-sub {
   font-size: 0.75rem;
-  color: #78716c;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .rule-list {
@@ -364,9 +368,9 @@ const operationalPrerequisites = [
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.9rem;
-  color: #44403c;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.55;
 }
 
 .check-icon {
@@ -374,61 +378,84 @@ const operationalPrerequisites = [
   margin-top: 0.2rem;
 }
 
-.icon-emerald { color: #16a34a; }
-.icon-purple { color: #7c3aed; }
-.icon-amber { color: #d97706; }
+.icon-emerald {
+  color: #10b981;
+}
+
+.icon-purple {
+  color: #8b5cf6;
+}
+
+.icon-amber {
+  color: #f59e0b;
+}
 
 /* ==========================================================================
-   Pré-requisitos Operacionais
+   Pré-requisitos Operacionais (Card shadcn/ui)
    ========================================================================== */
 .prerequisites-section {
-  padding: 4.5rem 0;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .prereq-box {
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 24px;
-  padding: 2.25rem 2rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
+}
+
+@media (min-width: 768px) {
+  .prereq-box {
+    padding: 3.25rem 3rem;
+  }
+}
+
+.prereq-header {
+  margin-bottom: 2.25rem;
 }
 
 .prereq-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  background-color: #f3e8ff;
-  color: #6b21a8;
+  gap: 0.35rem;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .prereq-title {
-  font-size: 1.4rem;
+  font-size: 1.85rem;
   font-weight: 800;
-  color: #1c1917;
-  margin: 0 0 0.4rem 0;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
 }
 
 .prereq-intro {
-  font-size: 0.975rem;
-  color: #57534e;
-  margin-bottom: 1.75rem;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
 }
 
 .prereq-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .prereq-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -436,51 +463,77 @@ const operationalPrerequisites = [
 
 .prereq-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.75rem;
-  font-size: 0.925rem;
-  color: #292524;
-  line-height: 1.5;
-  background-color: #ffffff;
   padding: 0.85rem 1rem;
-  border-radius: 12px;
-  border: 1px solid #f0f0f0;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  transition: border-color 0.15s ease;
+}
+
+.prereq-item:hover {
+  border-color: var(--color-brand-border);
 }
 
 .prereq-icon-box {
-  color: #16a34a;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ecfdf5;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  margin-top: 0.1rem;
+}
+
+.prereq-check {
+  color: #10b981;
+}
+
+.prereq-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
-   Contactos de Emergência
+   Painel de Linhas de Emergência (Pílulas Rápidas)
    ========================================================================== */
 .emergency-contacts-section {
-  padding: 4rem 0 5rem 0;
+  padding: 4.5rem 0 5.5rem 0;
 }
 
 .emergency-panel {
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-left: 5px solid #dc2626;
-  border-radius: 20px;
-  padding: 2.25rem 2rem;
-  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.06);
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .emergency-panel {
+    padding: 2.25rem 2.5rem;
+  }
 }
 
 .emergency-header-row {
   display: flex;
+  gap: 1.25rem;
   align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
 }
 
 .emergency-icon-wrapper {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background-color: #fef2f2;
+  background-color: #fee2e2;
   color: #dc2626;
   display: flex;
   align-items: center;
@@ -489,79 +542,76 @@ const operationalPrerequisites = [
 }
 
 .emergency-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #1c1917;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
   margin: 0 0 0.35rem 0;
 }
 
 .emergency-text {
-  font-size: 0.95rem;
-  color: #57534e;
-  line-height: 1.55;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
   margin: 0;
 }
 
 .contacts-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 640px) {
-  .contacts-row {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .contact-pill {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem 1.25rem;
-  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s ease;
-  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.contact-pill:hover {
-  transform: translateY(-2px);
+.contact-number {
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.contact-name {
+  font-weight: 500;
 }
 
 .pill-red {
   background-color: #fef2f2;
-  border-color: #fecaca;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
 }
 
-.pill-red .contact-number { color: #dc2626; }
-.pill-red .contact-name { color: #991b1b; }
+.pill-red:hover {
+  background-color: #fee2e2;
+  transform: translateY(-1px);
+}
 
 .pill-blue {
-  background-color: #eff6ff;
-  border-color: #bfdbfe;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
 }
 
-.pill-blue .contact-number { color: #2563eb; }
-.pill-blue .contact-name { color: #1e40af; }
+.pill-blue:hover {
+  background-color: #e0f2fe;
+  transform: translateY(-1px);
+}
 
 .pill-purple {
-  background-color: #f5f3ff;
-  border-color: #ddd6fe;
+  background-color: #faf5ff;
+  color: #6b21a8;
+  border: 1px solid #e9d5ff;
 }
 
-.pill-purple .contact-number { color: #7c3aed; }
-.pill-purple .contact-name { color: #5b21b6; }
-
-.contact-number {
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.contact-name {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  margin-top: 0.25rem;
+.pill-purple:hover {
+  background-color: #f3e8ff;
+  transform: translateY(-1px);
 }
 </style>

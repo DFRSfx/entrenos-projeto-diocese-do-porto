@@ -4,23 +4,19 @@ import { RouterLink } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
 import { SUPPORT_TYPES } from '@/data/siteContent'
 import {
-  ShieldCheck,
-  HeartHandshake,
-  Sparkles,
   MessageCircle,
   Users,
   Smartphone,
   PhoneCall,
   BookOpen,
+  Sparkles,
   ArrowRight,
   CheckCircle2,
   AlertTriangle,
   XCircle,
-  Clock,
   Heart
 } from 'lucide-vue-next'
 
-// Mapeamento dinâmico de ícones para as tipologias de apoio
 const iconMap: Record<string, Component> = {
   MessageCircle,
   Users,
@@ -80,11 +76,11 @@ const detailedSteps = [
 
 <template>
   <div class="how-it-works-page">
-    <!-- Cabeçalho da Página (Hero Section) -->
+    <!-- Cabeçalho Hero Minimalista (2026) -->
     <section class="page-hero">
-      <div class="container">
+      <div class="container hero-container">
         <div class="hero-badge">
-          <Clock :size="14" class="badge-icon" />
+          <span class="badge-dot"></span>
           <span>Metodologia e Percurso · Sermonde</span>
         </div>
 
@@ -110,11 +106,9 @@ const detailedSteps = [
             :key="st.step"
             class="step-flow-card"
           >
-            <div class="card-accent-line" aria-hidden="true"></div>
-
             <div class="step-card-body">
               <div class="step-card-header">
-                <div class="step-number-pill">Fase {{ st.step }}</div>
+                <span class="step-number-pill">Fase {{ st.step }}</span>
                 <h2 class="step-flow-title">{{ st.title }}</h2>
               </div>
 
@@ -136,7 +130,7 @@ const detailedSteps = [
       </div>
     </section>
 
-    <!-- Tipologias de Apoio Prestado -->
+    <!-- Tipologias de Apoio Prestado (Cards Minimalistas 21st.dev) -->
     <section class="support-types-section">
       <div class="container">
         <SectionTitle
@@ -154,7 +148,7 @@ const detailedSteps = [
             <div class="support-icon-box">
               <component
                 :is="iconMap[st.icon] || Heart"
-                :size="22"
+                :size="20"
                 class="support-icon"
                 aria-hidden="true"
               />
@@ -166,13 +160,13 @@ const detailedSteps = [
       </div>
     </section>
 
-    <!-- Limites do Projeto (Guardrails / O que Não Fazemos) -->
+    <!-- Limites do Projeto (Guardrails / Card shadcn/ui) -->
     <section class="boundaries-section">
       <div class="container">
         <div class="boundaries-box">
           <div class="boundary-header">
             <div class="boundary-icon-box" aria-hidden="true">
-              <AlertTriangle :size="24" />
+              <AlertTriangle :size="22" />
             </div>
             <div>
               <h2 class="boundary-title">O que o projeto EntreNós NÃO faz</h2>
@@ -187,15 +181,15 @@ const detailedSteps = [
           <div class="boundary-cards-grid">
             <div class="boundary-card">
               <div class="boundary-card-head">
-                <XCircle :size="18" class="x-icon" />
-                <strong>Cuidados Médicos ou de Enfermagem</strong>
+                <XCircle :size="17" class="x-icon" />
+                <strong>Cuidados Médicos ou Enfermagem</strong>
               </div>
               <p>Os voluntários não administram medicamentos, tratamentos clínicos ou procedimentos de saúde.</p>
             </div>
 
             <div class="boundary-card">
               <div class="boundary-card-head">
-                <XCircle :size="18" class="x-icon" />
+                <XCircle :size="17" class="x-icon" />
                 <strong>Gestão de Dinheiro ou Bens</strong>
               </div>
               <p>Não lidamos com dinheiro líquido, compras de valor, cartões bancários nem documentos financeiros.</p>
@@ -203,7 +197,7 @@ const detailedSteps = [
 
             <div class="boundary-card">
               <div class="boundary-card-head">
-                <XCircle :size="18" class="x-icon" />
+                <XCircle :size="17" class="x-icon" />
                 <strong>Apoio Domiciliário Profissional</strong>
               </div>
               <p>Não substituímos serviços formais de higiene pessoal, alimentação ou cuidados continuados.</p>
@@ -211,9 +205,9 @@ const detailedSteps = [
           </div>
 
           <div class="boundary-cta">
-            <RouterLink to="/seguranca" class="btn btn-secondary">
+            <RouterLink to="/seguranca" class="action-pill-secondary">
               <span>Consultar regulamento e normas de segurança completas</span>
-              <ArrowRight :size="16" aria-hidden="true" />
+              <ArrowRight :size="15" aria-hidden="true" />
             </RouterLink>
           </div>
         </div>
@@ -224,14 +218,15 @@ const detailedSteps = [
 
 <style scoped>
 /* ==========================================================================
-   Base e Layout da Página
+   Base e Layout da Página (Design 2026 Minimalista & Editorial)
    ========================================================================== */
 .how-it-works-page {
-  background-color: #fafaf9; /* Stone-50 */
+  background-color: transparent;
+  color: var(--color-text);
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -240,147 +235,165 @@ const detailedSteps = [
    Page Hero
    ========================================================================== */
 .page-hero {
-  background-color: #ffffff;
-  padding: 4rem 0 3.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 4.5rem 0 3.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background-color: #f3e8ff;
-  color: #6b21a8;
+  gap: 0.5rem;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
   font-size: 0.8125rem;
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  border: 1px solid #e9d5ff;
+  border: 1px solid var(--color-brand-border);
   margin-bottom: 1.25rem;
 }
 
-.badge-icon {
-  color: #7c3aed;
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand);
 }
 
 .page-title {
-  font-size: 2.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
   font-weight: 800;
-  color: #1c1917;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   margin: 0 0 1rem 0;
 }
 
-@media (min-width: 768px) {
-  .page-title {
-    font-size: 2.85rem;
-  }
-}
-
 .page-intro {
-  font-size: 1.15rem;
-  color: #57534e;
-  max-width: 780px;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 740px;
   margin: 0;
   line-height: 1.65;
 }
 
 .page-intro strong {
-  color: #7c3aed;
+  color: var(--color-brand);
   font-weight: 700;
 }
 
 /* ==========================================================================
-   Fluxo dos 4 Passos Detalhados
+   4 Passos Detalhados (Percurso Operacional)
    ========================================================================== */
 .steps-detail-section {
-  padding: 4.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .steps-flow {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
-  margin-top: 2.75rem;
+  margin-top: 3rem;
 }
 
 .step-flow-card {
-  position: relative;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
   overflow: hidden;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
 .step-flow-card:hover {
-  border-color: #ddd6fe;
-  box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.1);
-}
-
-.card-accent-line {
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 100%);
+  transform: translateY(-2px);
+  border-color: var(--color-brand-border);
+  box-shadow: 0 16px 32px -8px rgba(76, 29, 149, 0.08);
 }
 
 .step-card-body {
-  padding: 2rem;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .step-card-body {
+    padding: 2.5rem 2.5rem;
+  }
 }
 
 .step-card-header {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 0.85rem;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 640px) {
+  .step-card-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
 }
 
 .step-number-pill {
-  display: inline-flex;
-  align-self: flex-start;
-  font-size: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
   font-weight: 800;
-  color: #7c3aed;
-  background-color: #f3e8ff;
-  padding: 0.25rem 0.7rem;
-  border-radius: 8px;
-  letter-spacing: 0.05em;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
 }
 
 .step-flow-title {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .step-flow-desc {
   font-size: 1rem;
-  color: #57534e;
+  color: #475569;
   line-height: 1.65;
-  margin: 0 0 1.5rem 0;
+  margin: 0;
 }
 
-/* Caixa de Garantias do Passo */
 .step-points-box {
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
 }
 
 .points-heading {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: #1c1917;
-  margin: 0 0 0.85rem 0;
+  color: var(--color-brand);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.75rem 0;
 }
 
 .points-list {
@@ -396,30 +409,29 @@ const detailedSteps = [
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.925rem;
-  color: #44403c;
+  font-size: 0.875rem;
+  color: #334155;
   line-height: 1.5;
 }
 
 .point-check {
-  color: #16a34a;
+  color: #10b981;
   flex-shrink: 0;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 
 /* ==========================================================================
-   Tipologias de Apoio
+   Tipologias de Apoio (Cards Minimalistas 21st.dev)
    ========================================================================== */
 .support-types-section {
-  padding: 4.5rem 0;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .support-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-top: 2.75rem;
 }
 
@@ -436,29 +448,33 @@ const detailedSteps = [
 }
 
 .support-item-card {
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 20px;
-  padding: 1.75rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
 .support-item-card:hover {
-  transform: translateY(-4px);
-  background-color: #ffffff;
-  border-color: #ddd6fe;
-  box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.1);
+  transform: translateY(-3px);
+  border-color: var(--color-brand-border);
+  box-shadow: 0 14px 30px -8px rgba(76, 29, 149, 0.08);
 }
 
 .support-icon-box {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background-color: #f5f3ff;
-  border: 1px solid #ede9fe;
-  color: #7c3aed;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -467,34 +483,41 @@ const detailedSteps = [
 }
 
 .support-item-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0 0 0.5rem 0;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .support-item-desc {
-  font-size: 0.9rem;
-  color: #57534e;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
 }
 
 /* ==========================================================================
-   Limites do Projeto (Guardrails)
+   Limites do Projeto (Card shadcn/ui)
    ========================================================================== */
 .boundaries-section {
-  padding: 4.5rem 0 5.5rem 0;
+  padding: 5rem 0 6rem 0;
 }
 
 .boundaries-box {
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-left: 5px solid #d97706;
-  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
   padding: 2.25rem 2rem;
-  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.05);
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
+}
+
+@media (min-width: 768px) {
+  .boundaries-box {
+    padding: 3rem 2.75rem;
+  }
 }
 
 .boundary-header {
@@ -505,10 +528,10 @@ const detailedSteps = [
 }
 
 .boundary-icon-box {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background-color: #fffbeb;
+  background-color: #fef3c7;
   color: #d97706;
   display: flex;
   align-items: center;
@@ -519,27 +542,31 @@ const detailedSteps = [
 .boundary-title {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0;
   line-height: 1.25;
 }
 
 .boundary-sub {
-  font-size: 0.8125rem;
-  color: #78716c;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .boundary-intro {
-  font-size: 1rem;
-  color: #57534e;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
-  margin-bottom: 1.75rem;
+  margin: 0 0 1.75rem 0;
 }
 
 .boundary-cards-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  margin-bottom: 2rem;
 }
 
 @media (min-width: 768px) {
@@ -549,9 +576,9 @@ const detailedSteps = [
 }
 
 .boundary-card {
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 16px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -561,53 +588,46 @@ const detailedSteps = [
 .boundary-card-head {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: #991b1b;
-  font-size: 0.925rem;
+  gap: 0.55rem;
+  color: #b91c1c;
+  font-size: 0.9rem;
 }
 
 .x-icon {
-  color: #dc2626;
   flex-shrink: 0;
 }
 
 .boundary-card p {
-  font-size: 0.875rem;
-  color: #57534e;
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  color: #64748b;
+  line-height: 1.55;
   margin: 0;
 }
 
 .boundary-cta {
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #f5f5f4;
   display: flex;
+  justify-content: flex-start;
 }
 
-.btn {
+.action-pill-secondary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-size: 0.875rem;
   font-weight: 600;
-  border-radius: 12px;
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  padding: 0.75rem 1.35rem;
-  font-size: 0.9rem;
 }
 
-.btn-secondary {
-  background-color: #ffffff;
-  color: #334155;
-  border: 1px solid #cbd5e1;
-}
-
-.btn-secondary:hover {
-  background-color: #f8fafc;
-  border-color: #7c3aed;
-  color: #7c3aed;
+.action-pill-secondary:hover {
+  background-color: var(--color-bg);
+  border-color: var(--color-brand-border);
+  color: var(--color-brand);
+  transform: translateY(-1px);
 }
 </style>

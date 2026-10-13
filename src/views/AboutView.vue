@@ -48,11 +48,11 @@ const identityFields = [
 
 <template>
   <div class="about-page">
-    <!-- Cabeçalho Principal (Page Hero) -->
+    <!-- Cabeçalho Hero Minimalista (2026) -->
     <section class="page-hero">
-      <div class="container">
+      <div class="container hero-container">
         <div class="hero-badge">
-          <Sparkles :size="14" class="badge-icon" />
+          <span class="badge-dot"></span>
           <span>História e Enquadramento · Sermonde</span>
         </div>
 
@@ -95,14 +95,14 @@ const identityFields = [
           </div>
         </div>
 
-        <!-- Coluna de Ficha Informativa Institucional -->
+        <!-- Coluna de Ficha Informativa Institucional (Card Estilo shadcn/ui) -->
         <aside class="parish-card">
           <div class="parish-card-header">
             <div class="parish-icon-box" aria-hidden="true">
               <Church :size="22" />
             </div>
             <div>
-              <h3 class="parish-card-title">Ficha do Projeto</h3>
+              <h2 class="parish-card-title">Ficha do Projeto</h2>
               <span class="parish-card-sub">Dados de Enquadramento</span>
             </div>
           </div>
@@ -117,7 +117,7 @@ const identityFields = [
       </div>
     </section>
 
-    <!-- Princípios e Valores -->
+    <!-- Princípios e Valores (Cards Minimalistas 21st.dev) -->
     <section class="values-section">
       <div class="container">
         <SectionTitle
@@ -132,11 +132,9 @@ const identityFields = [
             :key="val.title"
             class="value-card"
           >
-            <div class="value-accent-line" aria-hidden="true"></div>
-
             <div class="value-card-body">
               <div class="value-icon-box">
-                <component :is="val.icon" :size="22" class="value-icon" aria-hidden="true" />
+                <component :is="val.icon" :size="20" class="value-icon" aria-hidden="true" />
               </div>
               <h3 class="value-title">{{ val.title }}</h3>
               <p class="value-desc">{{ val.desc }}</p>
@@ -144,7 +142,7 @@ const identityFields = [
           </article>
         </div>
 
-        <!-- Rodapé de Ação Rápida -->
+        <!-- Banner de Ação Rápida (Pílula e Glassmorphism) -->
         <div class="about-actions-banner">
           <div class="actions-content">
             <h3 class="actions-title">Queres fazer parte desta história em Sermonde?</h3>
@@ -152,13 +150,13 @@ const identityFields = [
           </div>
 
           <div class="actions-buttons">
-            <RouterLink to="/participar" class="btn btn-primary">
+            <RouterLink to="/participar" class="action-pill-primary">
               <span>Quero ser Voluntário</span>
-              <ArrowRight :size="16" aria-hidden="true" />
+              <ArrowRight :size="15" aria-hidden="true" />
             </RouterLink>
 
-            <RouterLink to="/pedir-apoio" class="btn btn-secondary">
-              <PhoneCall :size="16" aria-hidden="true" />
+            <RouterLink to="/pedir-apoio" class="action-pill-secondary">
+              <PhoneCall :size="15" aria-hidden="true" />
               <span>Pedir Apoio</span>
             </RouterLink>
           </div>
@@ -170,14 +168,15 @@ const identityFields = [
 
 <style scoped>
 /* ==========================================================================
-   Base e Layout da Página
+   Base e Layout da Página (Design 2026 Minimalista & Editorial)
    ========================================================================== */
 .about-page {
-  background-color: #fafaf9; /* Stone-50 */
+  background-color: transparent;
+  color: var(--color-text);
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -186,55 +185,58 @@ const identityFields = [
    Page Hero
    ========================================================================== */
 .page-hero {
-  background-color: #ffffff;
-  padding: 4rem 0 3.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 4.5rem 0 3.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background-color: #f3e8ff;
-  color: #6b21a8;
+  gap: 0.5rem;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
   font-size: 0.8125rem;
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  border: 1px solid #e9d5ff;
+  border: 1px solid var(--color-brand-border);
   margin-bottom: 1.25rem;
 }
 
-.badge-icon {
-  color: #7c3aed;
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand);
 }
 
 .page-title {
-  font-size: 2.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
   font-weight: 800;
-  color: #1c1917;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   margin: 0 0 1rem 0;
 }
 
-@media (min-width: 768px) {
-  .page-title {
-    font-size: 2.85rem;
-  }
-}
-
 .page-intro {
-  font-size: 1.15rem;
-  color: #57534e;
-  max-width: 780px;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 740px;
   margin: 0;
   line-height: 1.65;
 }
 
 .page-intro em {
-  color: #7c3aed;
-  font-style: normal;
+  color: var(--color-brand);
+  font-style: italic;
   font-weight: 600;
 }
 
@@ -242,8 +244,8 @@ const identityFields = [
    Origem & Ficha Informativa
    ========================================================================== */
 .story-section {
-  padding: 4.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .story-container {
@@ -256,70 +258,74 @@ const identityFields = [
 @media (min-width: 960px) {
   .story-container {
     grid-template-columns: 1.35fr 1fr;
-    gap: 4rem;
+    gap: 3.5rem;
   }
 }
 
 .story-p {
   font-size: 1.05rem;
-  color: #44403c;
+  color: #475569;
   line-height: 1.7;
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem 0;
 }
 
 .story-p em {
-  color: #6b21a8;
+  color: var(--color-brand);
+  font-style: italic;
   font-weight: 600;
-  font-style: normal;
 }
 
 .story-highlights {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #e7e5e4;
+  margin-top: 1.5rem;
 }
 
 .highlight-item {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.95rem;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #1c1917;
+  color: #334155;
 }
 
 .check-icon {
-  color: #7c3aed;
+  color: #10b981;
   flex-shrink: 0;
 }
 
-/* Ficha Informativa */
+/* Ficha Informativa (Card shadcn/ui) */
 .parish-card {
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 24px;
-  padding: 2rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
 }
 
 .parish-card-header {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid #f5f5f4;
+  margin-bottom: 1.75rem;
 }
 
 .parish-icon-box {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background-color: #f5f3ff;
-  color: #7c3aed;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -327,16 +333,19 @@ const identityFields = [
 }
 
 .parish-card-title {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0;
   line-height: 1.2;
 }
 
 .parish-card-sub {
-  font-size: 0.8125rem;
-  color: #78716c;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .parish-details {
@@ -349,38 +358,44 @@ const identityFields = [
 .detail-row {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .detail-label {
-  font-size: 0.725rem;
+  font-size: 0.75rem;
   font-weight: 700;
+  color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #78716c;
+  letter-spacing: 0.04em;
 }
 
 .detail-val {
-  font-size: 0.95rem;
-  color: #1c1917;
+  font-size: 0.9375rem;
   font-weight: 600;
+  color: var(--color-text);
   margin: 0;
 }
 
 /* ==========================================================================
-   Valores e Princípios
+   Princípios e Valores (Cards Minimalistas 21st.dev)
    ========================================================================== */
 .values-section {
-  padding: 4.5rem 0 5.5rem 0;
-  background-color: #ffffff;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .values-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-top: 2.75rem;
-  margin-bottom: 3.5rem;
 }
 
 @media (min-width: 640px) {
@@ -392,33 +407,28 @@ const identityFields = [
 @media (min-width: 1024px) {
   .values-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
   }
 }
 
 .value-card {
-  position: relative;
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
 .value-card:hover {
-  transform: translateY(-4px);
-  background-color: #ffffff;
-  border-color: #ddd6fe;
-  box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.12);
-}
-
-.value-accent-line {
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%);
-  opacity: 0.7;
+  transform: translateY(-3px);
+  border-color: var(--color-brand-border);
+  box-shadow: 0 14px 30px -8px rgba(76, 29, 149, 0.08);
 }
 
 .value-card-body {
@@ -432,8 +442,9 @@ const identityFields = [
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background-color: #f5f3ff;
-  color: #7c3aed;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -442,96 +453,104 @@ const identityFields = [
 }
 
 .value-title {
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0 0 0.5rem 0;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .value-desc {
-  font-size: 0.9rem;
-  color: #57534e;
-  line-height: 1.55;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Banner de Ação no Rodapé da Página */
+/* Banner de Ações */
 .about-actions-banner {
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 20px;
-  padding: 2rem 2.25rem;
+  margin-top: 4rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
+  padding: 2.25rem 2rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  align-items: flex-start;
-  justify-content: space-between;
+  gap: 1.75rem;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
 }
 
 @media (min-width: 768px) {
   .about-actions-banner {
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+    padding: 2.5rem 3rem;
   }
 }
 
 .actions-title {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 800;
-  color: #1c1917;
-  margin: 0 0 0.25rem 0;
+  color: var(--color-text);
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.02em;
 }
 
 .actions-desc {
-  font-size: 0.925rem;
-  color: #57534e;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
   margin: 0;
+  line-height: 1.5;
 }
 
 .actions-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.85rem;
   flex-shrink: 0;
 }
 
-.btn {
+.action-pill-primary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand);
+  color: #ffffff;
+  font-size: 0.9rem;
   font-weight: 700;
-  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.action-pill-primary:hover {
+  background-color: var(--color-brand-dark);
+  transform: translateY(-1px);
+}
+
+.action-pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  padding: 0.75rem 1.35rem;
-  font-size: 0.925rem;
-  white-space: nowrap;
 }
 
-.btn-primary {
-  background-color: #7c3aed;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
-}
-
-.btn-primary:hover {
-  background-color: #6d28d9;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
-}
-
-.btn-secondary {
-  background-color: #ffffff;
-  color: #334155;
-  border: 1px solid #cbd5e1;
-}
-
-.btn-secondary:hover {
-  background-color: #f8fafc;
-  border-color: #7c3aed;
-  color: #7c3aed;
+.action-pill-secondary:hover {
+  background-color: var(--color-bg);
+  border-color: var(--color-brand-border);
+  color: var(--color-brand);
+  transform: translateY(-1px);
 }
 </style>

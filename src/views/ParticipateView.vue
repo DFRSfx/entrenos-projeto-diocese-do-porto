@@ -12,7 +12,6 @@ import {
   Send,
   Sparkles,
   Info,
-  Clock,
   ArrowRight,
   Check
 } from 'lucide-vue-next'
@@ -85,7 +84,7 @@ const handleSubmit = () => {
   setTimeout(() => {
     isSubmitting.value = false
     isSubmitted.value = true
-  }, 600)
+  }, 500)
 }
 
 const resetForm = () => {
@@ -104,11 +103,11 @@ const resetForm = () => {
 
 <template>
   <div class="participate-page">
-    <!-- Cabeçalho da Página -->
+    <!-- Cabeçalho Hero Minimalista (2026) -->
     <section class="page-hero">
-      <div class="container">
+      <div class="container hero-container">
         <div class="hero-badge">
-          <Sparkles :size="14" class="badge-icon" />
+          <span class="badge-dot"></span>
           <span>Voluntariado Jovem · Sermonde</span>
         </div>
 
@@ -119,7 +118,7 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- O que faz um voluntário -->
+    <!-- O Que Faz um Voluntário (Cards Minimalistas 21st.dev) -->
     <section class="roles-section">
       <div class="container">
         <SectionTitle
@@ -130,11 +129,9 @@ const resetForm = () => {
 
         <div class="roles-grid">
           <article v-for="role in volunteerRoles" :key="role.title" class="role-card">
-            <div class="card-accent-line" aria-hidden="true"></div>
-
             <div class="role-card-body">
               <div class="role-icon-box">
-                <component :is="role.icon" :size="22" class="role-icon" aria-hidden="true" />
+                <component :is="role.icon" :size="20" class="role-icon" aria-hidden="true" />
               </div>
               <h3 class="role-title">{{ role.title }}</h3>
               <p class="role-desc">{{ role.desc }}</p>
@@ -147,41 +144,41 @@ const resetForm = () => {
     <!-- Requisitos e Benefícios -->
     <section class="details-section">
       <div class="container details-grid">
-        <!-- Requisitos -->
+        <!-- Requisitos (Card shadcn/ui) -->
         <article class="details-card">
           <div class="card-header-line">
             <div class="card-icon-box box-purple" aria-hidden="true">
               <ShieldCheck :size="20" />
             </div>
             <div>
-              <h3 class="card-heading">O que procuramos num voluntário</h3>
+              <h2 class="card-heading">O que procuramos num voluntário</h2>
               <span class="card-sub">Requisitos simples de adesão</span>
             </div>
           </div>
 
           <ul class="clean-list">
             <li v-for="item in requirements" :key="item" class="clean-list-item">
-              <CheckCircle2 :size="18" class="check-icon icon-purple" aria-hidden="true" />
+              <CheckCircle2 :size="17" class="check-icon icon-purple" aria-hidden="true" />
               <span>{{ item }}</span>
             </li>
           </ul>
         </article>
 
-        <!-- Benefícios -->
+        <!-- Benefícios (Card shadcn/ui) -->
         <article class="details-card">
           <div class="card-header-line">
             <div class="card-icon-box box-emerald" aria-hidden="true">
               <Award :size="20" />
             </div>
             <div>
-              <h3 class="card-heading">O que ganhas nesta experiência</h3>
+              <h2 class="card-heading">O que ganhas nesta experiência</h2>
               <span class="card-sub">Desenvolvimento pessoal e comunitário</span>
             </div>
           </div>
 
           <ul class="clean-list">
             <li v-for="item in benefits" :key="item" class="clean-list-item">
-              <CheckCircle2 :size="18" class="check-icon icon-emerald" aria-hidden="true" />
+              <CheckCircle2 :size="17" class="check-icon icon-emerald" aria-hidden="true" />
               <span>{{ item }}</span>
             </li>
           </ul>
@@ -189,7 +186,7 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- Formulário de Inscrição -->
+    <!-- Formulário de Inscrição (Card Estilo shadcn/ui) -->
     <section id="inscricao" class="form-section">
       <div class="container">
         <div class="form-wrapper">
@@ -197,22 +194,23 @@ const resetForm = () => {
             <span class="form-badge">Ficha de Inscrição</span>
             <h2 class="form-title">Quero ser voluntário no EntreNós</h2>
             <p class="form-desc">
-              Preenche os teus dados abaixo. A equipa do Grupo de Jovens e da Paróquia de Sermonde entrará em contacto contigo para uma breve conversa de boas-vindas.
+              Preenche os teus dados abaixo. A equipa do Grupo de Jovens e da Paróquia de Sermonde entrará em contacto contigo para uma breve conversa de acolhimento.
             </p>
           </div>
 
           <!-- Mensagem de Sucesso Acessível -->
           <div v-if="isSubmitted" class="success-box" role="alert">
             <div class="success-icon-box" aria-hidden="true">
-              <Sparkles :size="26" />
+              <Sparkles :size="24" />
             </div>
             <div class="success-content">
               <h3 class="success-title">Obrigado pela tua inscrição, {{ form.fullName }}!</h3>
               <p class="success-text">
                 Recebemos o teu interesse em colaborar no EntreNós. Como este projeto se encontra na fase piloto do concurso <em>"Atreve-te a Sonhar!"</em>, entraremos em contacto através do número <strong>{{ form.phone }}</strong> para agendar a tua breve sessão de apresentação.
               </p>
-              <button type="button" class="btn btn-secondary success-reset-btn" @click="resetForm">
-                Fazer outra inscrição ou alterar dados
+              <button type="button" class="btn success-reset-btn" @click="resetForm">
+                <span>Fazer outra inscrição ou alterar dados</span>
+                <ArrowRight :size="14" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -253,7 +251,7 @@ const resetForm = () => {
                   required
                 />
                 <span v-if="Number(form.age) > 0 && Number(form.age) < 18" class="field-hint">
-                  <Info :size="14" aria-hidden="true" />
+                  <Info :size="13" aria-hidden="true" />
                   Menor de 18 anos: será necessária autorização escrita dos teus pais.
                 </span>
               </div>
@@ -276,106 +274,106 @@ const resetForm = () => {
 
               <div class="form-group">
                 <label for="email" class="form-label">
-                  Endereço de E-mail
+                  E-mail (Opcional)
                 </label>
                 <input
                   id="email"
                   v-model="form.email"
                   type="email"
                   class="form-control"
-                  placeholder="Ex: maria.silva@exemplo.pt"
+                  placeholder="Ex: maria.silva@email.com"
                 />
               </div>
             </div>
 
             <div class="form-group">
               <label for="availability" class="form-label">
-                Disponibilidade Preferencial
+                Disponibilidade Habitual
               </label>
-              <select id="availability" v-model="form.availability" class="form-control select-control">
-                <option value="Fins de semana (Sábado/Domingo)">Fins de semana (Sábados ou Domingos)</option>
-                <option value="Tardes de dias de semana">Tardes em dias de semana (após as aulas/trabalho)</option>
-                <option value="Flexível / Conforme necessidade">Disponibilidade flexível</option>
-              </select>
+              <div class="select-wrapper">
+                <select id="availability" v-model="form.availability" class="form-control select-control">
+                  <option value="Fins de semana (Sábado/Domingo)">Fins de semana (Sábado/Domingo)</option>
+                  <option value="Dias de semana ao final da tarde">Dias de semana ao final da tarde</option>
+                  <option value="Horário flexível conforme necessidade">Horário flexível conforme necessidade</option>
+                  <option value="Apenas em atividades pontuais de grupo">Apenas em atividades pontuais de grupo</option>
+                </select>
+              </div>
             </div>
 
+            <!-- Interesses em Chips Clicáveis (shadcn/ui style) -->
             <div class="form-group">
-              <span class="form-label">Em que atividades gostarias de colaborar?</span>
-              <div class="checkbox-options-grid">
-                <label
-                  class="custom-check-pill"
-                  :class="{ active: form.interests.includes('digital') }"
-                >
-                  <input
-                    type="checkbox"
-                    class="sr-only"
-                    :checked="form.interests.includes('digital')"
-                    @change="toggleInterest('digital')"
-                  />
-                  <span class="check-box-indicator">
-                    <Check v-if="form.interests.includes('digital')" :size="12" />
-                  </span>
-                  <span>Apoio com telemóvel e videochamadas</span>
-                </label>
-
-                <label
-                  class="custom-check-pill"
+              <label class="form-label">
+                Em que áreas gostarias de ajudar mais?
+              </label>
+              <div class="interests-chips">
+                <button
+                  type="button"
+                  class="chip-btn"
                   :class="{ active: form.interests.includes('conversa') }"
+                  @click="toggleInterest('conversa')"
                 >
-                  <input
-                    type="checkbox"
-                    class="sr-only"
-                    :checked="form.interests.includes('conversa')"
-                    @change="toggleInterest('conversa')"
-                  />
-                  <span class="check-box-indicator">
-                    <Check v-if="form.interests.includes('conversa')" :size="12" />
-                  </span>
-                  <span>Conversa e companhia regular</span>
-                </label>
+                  <Check v-if="form.interests.includes('conversa')" :size="14" class="chip-check" />
+                  <span>💬 Conversa e Companhia</span>
+                </button>
 
-                <label
-                  class="custom-check-pill"
-                  :class="{ active: form.interests.includes('caminhada') }"
+                <button
+                  type="button"
+                  class="chip-btn"
+                  :class="{ active: form.interests.includes('digital') }"
+                  @click="toggleInterest('digital')"
                 >
-                  <input
-                    type="checkbox"
-                    class="sr-only"
-                    :checked="form.interests.includes('caminhada')"
-                    @change="toggleInterest('caminhada')"
-                  />
-                  <span class="check-box-indicator">
-                    <Check v-if="form.interests.includes('caminhada')" :size="12" />
-                  </span>
-                  <span>Caminhadas suaves e encontros paroquiais</span>
-                </label>
+                  <Check v-if="form.interests.includes('digital')" :size="14" class="chip-check" />
+                  <span>📱 Apoio no Telemóvel</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="chip-btn"
+                  :class="{ active: form.interests.includes('caminhadas') }"
+                  @click="toggleInterest('caminhadas')"
+                >
+                  <Check v-if="form.interests.includes('caminhadas')" :size="14" class="chip-check" />
+                  <span>🚶 Caminhadas Ligeiras</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="chip-btn"
+                  :class="{ active: form.interests.includes('eventos') }"
+                  @click="toggleInterest('eventos')"
+                >
+                  <Check v-if="form.interests.includes('eventos')" :size="14" class="chip-check" />
+                  <span>🎉 Encontros Comunitários</span>
+                </button>
               </div>
             </div>
 
             <div class="form-group">
               <label for="notes" class="form-label">
-                Alguma nota ou pergunta que queiras deixar? (Opcional)
+                Alguma nota ou mensagem adicional? <span class="optional-tag">(Opcional)</span>
               </label>
               <textarea
                 id="notes"
                 v-model="form.notes"
                 rows="3"
                 class="form-control textarea"
-                placeholder="Ex: Tenho experiência a ajudar os meus avós no telemóvel..."
+                placeholder="Ex: Já participo no Grupo de Jovens de Sermonde..."
               ></textarea>
             </div>
 
             <div class="form-footer">
               <button
                 type="submit"
-                class="btn btn-primary submit-btn"
+                class="submit-pill-btn"
                 :disabled="isSubmitting"
               >
-                <Send :size="16" aria-hidden="true" />
+                <Send :size="15" aria-hidden="true" />
                 <span>{{ isSubmitting ? 'A enviar...' : 'Enviar Inscrição de Voluntário' }}</span>
               </button>
+
               <span class="privacy-note">
-                Os teus dados destinam-se exclusivamente ao contacto direto da Paróquia de Sermonde.
+                <ShieldCheck :size="14" class="privacy-icon" />
+                <span>Dados protegidos pelo sigilo e supervisão paroquial.</span>
               </span>
             </div>
           </form>
@@ -387,14 +385,15 @@ const resetForm = () => {
 
 <style scoped>
 /* ==========================================================================
-   Base e Layout
+   Base e Layout da Página (Design 2026 Minimalista & Editorial)
    ========================================================================== */
 .participate-page {
-  background-color: #fafaf9; /* Stone-50 */
+  background-color: transparent;
+  color: var(--color-text);
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -403,63 +402,66 @@ const resetForm = () => {
    Page Hero
    ========================================================================== */
 .page-hero {
-  background-color: #ffffff;
-  padding: 4rem 0 3.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 4.5rem 0 3.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background-color: #f3e8ff;
-  color: #6b21a8;
+  gap: 0.5rem;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
   font-size: 0.8125rem;
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  border: 1px solid #e9d5ff;
+  border: 1px solid var(--color-brand-border);
   margin-bottom: 1.25rem;
 }
 
-.badge-icon {
-  color: #7c3aed;
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand);
 }
 
 .page-title {
-  font-size: 2.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
   font-weight: 800;
-  color: #1c1917;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   margin: 0 0 1rem 0;
 }
 
-@media (min-width: 768px) {
-  .page-title {
-    font-size: 2.85rem;
-  }
-}
-
 .page-intro {
-  font-size: 1.15rem;
-  color: #57534e;
-  max-width: 780px;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 740px;
   margin: 0;
   line-height: 1.65;
 }
 
 .page-intro strong {
-  color: #7c3aed;
+  color: var(--color-brand);
   font-weight: 700;
 }
 
 /* ==========================================================================
-   Funções do Voluntário
+   Funções do Voluntário (Cards Minimalistas 21st.dev)
    ========================================================================== */
 .roles-section {
-  padding: 4.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .roles-grid {
@@ -472,36 +474,32 @@ const resetForm = () => {
 @media (min-width: 768px) {
   .roles-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
   }
 }
 
 .role-card {
-  position: relative;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
 .role-card:hover {
-  transform: translateY(-4px);
-  border-color: #ddd6fe;
-  box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.12);
-}
-
-.card-accent-line {
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 100%);
+  transform: translateY(-3px);
+  border-color: var(--color-brand-border);
+  box-shadow: 0 14px 30px -8px rgba(76, 29, 149, 0.08);
 }
 
 .role-card-body {
-  padding: 1.85rem 1.6rem;
+  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -511,9 +509,9 @@ const resetForm = () => {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background-color: #f5f3ff;
-  border: 1px solid #ede9fe;
-  color: #7c3aed;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -524,25 +522,24 @@ const resetForm = () => {
 .role-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0 0 0.5rem 0;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .role-desc {
-  font-size: 0.9rem;
-  color: #57534e;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
 }
 
 /* ==========================================================================
-   Requisitos e Benefícios
+   Requisitos e Benefícios (Cards Estilo shadcn/ui)
    ========================================================================== */
 .details-section {
-  padding: 4.5rem 0;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .details-grid {
@@ -558,24 +555,25 @@ const resetForm = () => {
 }
 
 .details-card {
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 24px;
-  padding: 2rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
 }
 
 .card-header-line {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid #e7e5e4;
+  margin-bottom: 1.75rem;
 }
 
 .card-icon-box {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -583,20 +581,32 @@ const resetForm = () => {
   flex-shrink: 0;
 }
 
-.box-purple { background-color: #f5f3ff; color: #7c3aed; }
-.box-emerald { background-color: #f0fdf4; color: #16a34a; }
+.box-purple {
+  background-color: #f5f3ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+
+.box-emerald {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
 
 .card-heading {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .card-sub {
-  font-size: 0.8125rem;
-  color: #78716c;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .clean-list {
@@ -611,40 +621,49 @@ const resetForm = () => {
 .clean-list-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  font-size: 0.925rem;
-  color: #44403c;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  color: #475569;
   line-height: 1.55;
 }
 
 .check-icon {
   flex-shrink: 0;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 
-.icon-purple { color: #7c3aed; }
-.icon-emerald { color: #16a34a; }
+.icon-purple {
+  color: #8b5cf6;
+}
+
+.icon-emerald {
+  color: #10b981;
+}
 
 /* ==========================================================================
-   Formulário de Inscrição
+   Formulário de Inscrição (Card Estilo shadcn/ui)
    ========================================================================== */
 .form-section {
-  padding: 4.5rem 0 5.5rem 0;
+  padding: 5.5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .form-wrapper {
-  max-width: 820px;
+  max-width: 780px;
   margin: 0 auto;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 28px;
-  padding: 2.5rem 2rem;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06),
+              0 0 1px 1px rgba(15, 23, 42, 0.02);
 }
 
 @media (min-width: 640px) {
   .form-wrapper {
-    padding: 3rem 2.5rem;
+    padding: 3rem 2.75rem;
   }
 }
 
@@ -655,12 +674,13 @@ const resetForm = () => {
 .form-badge {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #6b21a8;
-  background-color: #f3e8ff;
-  padding: 0.25rem 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.22rem 0.65rem;
   border-radius: 9999px;
   margin-bottom: 0.75rem;
 }
@@ -668,14 +688,15 @@ const resetForm = () => {
 .form-title {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #1c1917;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
   margin: 0 0 0.5rem 0;
   line-height: 1.25;
 }
 
 .form-desc {
   font-size: 0.95rem;
-  color: #57534e;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
 }
@@ -684,6 +705,15 @@ const resetForm = () => {
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+}
+
+.error-alert {
+  padding: 0.75rem 1rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.875rem;
+  border-radius: 0.75rem;
 }
 
 .form-row-2 {
@@ -705,123 +735,103 @@ const resetForm = () => {
 }
 
 .form-label {
-  font-size: 0.885rem;
-  font-weight: 700;
-  color: #1c1917;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 .req {
-  color: #dc2626;
+  color: #ef4444;
 }
 
-.form-control {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid #d6d3d1;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: #1c1917;
-  background-color: #ffffff;
-  transition: all 0.15s ease;
-  box-sizing: border-box;
-}
-
-.form-control:focus {
-  border-color: #7c3aed;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
-}
-
-.textarea {
-  resize: vertical;
+.optional-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
 
 .field-hint {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.775rem;
-  color: #b45309;
-  font-weight: 600;
-  background-color: #fffbeb;
-  padding: 0.35rem 0.65rem;
-  border-radius: 6px;
+  font-size: 0.75rem;
+  color: #d97706;
   margin-top: 0.2rem;
 }
 
-/* Opções de Checkbox Customizadas */
-.checkbox-options-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.65rem;
-  margin-top: 0.25rem;
-}
-
-.custom-check-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid #e7e5e4;
-  border-radius: 12px;
-  background-color: #fafaf9;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #44403c;
-  transition: all 0.15s ease;
-}
-
-.custom-check-pill:hover {
-  background-color: #f5f3ff;
-  border-color: #ddd6fe;
-}
-
-.custom-check-pill.active {
-  background-color: #f3e8ff;
-  border-color: #c084fc;
-  color: #5b21b6;
-}
-
-.check-box-indicator {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  border: 2px solid #a8a29e;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.form-control {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
   background-color: #ffffff;
-  color: #7c3aed;
-  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.form-control:focus {
+  border-color: var(--color-brand);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.12);
+}
+
+.select-control {
+  cursor: pointer;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+/* Interesses em Chips Interativos */
+.interests-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 9999px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.custom-check-pill.active .check-box-indicator {
-  border-color: #7c3aed;
-  background-color: #7c3aed;
-  color: #ffffff;
+.chip-btn:hover {
+  background-color: #f1f5f9;
+  border-color: var(--color-brand-border);
+  color: var(--color-brand);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.chip-btn.active {
+  background-color: var(--color-brand-subtle);
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+  font-weight: 700;
 }
 
-/* Rodapé do Formulário */
+.chip-check {
+  color: var(--color-brand);
+}
+
 .form-footer {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 0.85rem;
+  gap: 1rem;
+  margin-top: 0.75rem;
   align-items: flex-start;
 }
 
@@ -833,107 +843,101 @@ const resetForm = () => {
   }
 }
 
-.btn {
+.submit-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.submit-btn {
-  background-color: #7c3aed;
+  gap: 0.55rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand);
   color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
   border: none;
-  padding: 0.85rem 1.85rem;
-  font-size: 0.95rem;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.submit-btn:hover:not(:disabled) {
-  background-color: #6d28d9;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+.submit-pill-btn:hover:not(:disabled) {
+  background-color: var(--color-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(76, 29, 149, 0.35);
 }
 
-.submit-btn:disabled {
-  opacity: 0.65;
+.submit-pill-btn:disabled {
+  opacity: 0.7;
   cursor: not-allowed;
 }
 
 .privacy-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.8125rem;
-  color: #78716c;
+  color: var(--color-text-muted);
 }
 
-.error-alert {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
-  padding: 0.85rem 1.15rem;
-  border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
+.privacy-icon {
+  color: #10b981;
+  flex-shrink: 0;
 }
 
-/* Estado de Sucesso */
+/* Sucesso Minimalista */
 .success-box {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.75rem;
   background-color: #f0fdf4;
   border: 1px solid #bbf7d0;
-  border-radius: 20px;
-  padding: 2rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
+  border-radius: 1.25rem;
 }
 
 .success-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background-color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #dcfce7;
   color: #16a34a;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.15);
 }
 
 .success-title {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #14532d;
-  margin: 0 0 0.5rem 0;
-  line-height: 1.25;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #166534;
+  margin: 0 0 0.4rem 0;
 }
 
 .success-text {
-  font-size: 0.95rem;
-  color: #166534;
+  font-size: 0.9rem;
+  color: #15803d;
   line-height: 1.6;
-  margin: 0 0 1.25rem 0;
-}
-
-.success-text strong {
-  color: #14532d;
+  margin: 0 0 1rem 0;
 }
 
 .success-reset-btn {
-  background-color: #ffffff;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-  padding: 0.65rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.875rem;
+  font-weight: 600;
+  color: #166534;
+  background-color: #ffffff;
+  border: 1px solid #86efac;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .success-reset-btn:hover {
-  background-color: #dcfce7;
-  color: #14532d;
+  background-color: #f0fdf4;
 }
 </style>
