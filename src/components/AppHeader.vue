@@ -30,6 +30,7 @@ const navLinks = [
   { label: 'Pedir Apoio', to: '/pedir-apoio', icon: PhoneCall }
 ]
 
+// O modo transparente flutuante é estritamente aplicado APENAS na Home ('/') quando ainda não houve scroll
 const isFloatingTransparent = computed(() => {
   return route.path === '/' && !isScrolled.value
 })
@@ -91,7 +92,7 @@ onUnmounted(() => {
       'is-scrolled': isScrolled
     }"
   >
-    <!-- Top Bar Institucional -->
+    <!-- Top Bar Institucional (Sempre Sólida e Legível nas Páginas Internas) -->
     <div class="top-bar">
       <div class="container top-bar-inner">
         <p class="top-bar-text">
@@ -241,7 +242,7 @@ onUnmounted(() => {
           <RouterLink
             v-for="link in navLinks"
             :key="link.to"
-            :to="/^https?:\/\//.test(link.to) ? undefined : link.to"
+            :to="link.to"
             class="aside-nav-item"
             :class="{ active: route.path === link.to }"
             @click="closeMobileMenu"
@@ -315,161 +316,23 @@ onUnmounted(() => {
 
 <style scoped>
 /* ==========================================================================
-   Header Base
+   Header Base — Sólido e Oculto de Inconsistências Visuais
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--color-surface);
+  background-color: #ffffff;
   border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==========================================================================
-   Modo Flutuante e Transparente
-   ========================================================================== */
-.site-header.is-floating {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  background-color: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.site-header.is-floating .top-bar {
-  background-color: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.site-header.is-floating .top-bar-text {
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.site-header.is-floating .top-bar-demo-link {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.site-header.is-floating .top-bar-demo-link:hover {
-  background-color: rgba(255, 255, 255, 0.22);
-}
-
-.site-header.is-floating .main-bar {
-  background-color: transparent !important;
-}
-
-.site-header.is-floating .brand-name {
-  color: #ffffff !important;
-}
-
-.site-header.is-floating .brand-subtitle {
-  color: rgba(255, 255, 255, 0.75) !important;
-}
-
-.site-header.is-floating .logo-box-entrenos {
-  background-color: rgba(255, 255, 255, 0.15) !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
-  color: #ffffff !important;
-}
-
-.site-header.is-floating .logos-divider {
-  color: rgba(255, 255, 255, 0.35) !important;
-}
-
-.site-header.is-floating .gjs-name {
-  color: #ffffff !important;
-}
-
-.site-header.is-floating .gjs-sub {
-  color: rgba(255, 255, 255, 0.75) !important;
-}
-
-.site-header.is-floating .nav-item {
-  color: rgba(255, 255, 255, 0.85) !important;
-  border-radius: 9999px;
-  background-color: transparent !important;
-}
-
-.site-header.is-floating .nav-item:hover {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.15) !important;
-}
-
-.site-header.is-floating .nav-item.active {
-  color: #ffffff !important;
-  font-weight: 700 !important;
-  background-color: transparent !important;
-  position: relative;
-}
-
-.site-header.is-floating .nav-item.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0.25rem;
-  right: 0.25rem;
-  height: 2px;
-  background-color: #ffffff;
-  border-radius: 2px;
-}
-
-.site-header.is-floating .header-pill-cta {
-  background-color: #ffffff !important;
-  color: var(--color-brand) !important;
-  border: 1px solid rgba(255, 255, 255, 0.8) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
-}
-
-.site-header.is-floating .header-pill-cta:hover {
-  background-color: #f8fafc !important;
-  color: var(--color-brand-dark) !important;
-  transform: translateY(-1px);
-}
-
-.site-header.is-floating .hamburger-btn {
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
-  background-color: rgba(0, 0, 0, 0.2) !important;
-}
-
-/* ==========================================================================
-   Modo com Scroll (Scrolled State)
-   ========================================================================== */
-.site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
-}
-
-.site-header.is-scrolled .top-bar {
-  background-color: var(--color-brand-dark);
-}
-
-.site-header.is-scrolled .main-bar {
-  background-color: transparent;
-}
-
-.site-header.is-scrolled .header-pill-cta {
-  background-color: var(--color-brand);
-  color: #ffffff;
-}
-
-.site-header.is-scrolled .header-pill-cta:hover {
-  background-color: var(--color-brand-dark);
-}
-
-/* ==========================================================================
-   Top Bar Institucional
+   Top Bar Institucional (Sempre Sólida por defeito)
    ========================================================================== */
 .top-bar {
+  background-color: var(--color-brand-dark, #3b0764);
   color: #f5f3ff;
   font-size: 0.8125rem;
   padding: 0.38rem 0;
@@ -484,7 +347,7 @@ onUnmounted(() => {
 }
 
 .top-bar-text {
-  color: #e9d5ff;
+  color: rgba(255, 255, 255, 0.92);
   font-size: 0.8125rem;
   margin: 0;
   white-space: nowrap;
@@ -532,7 +395,8 @@ onUnmounted(() => {
    ========================================================================== */
 .main-bar {
   padding: 0.65rem 0;
-  transition: padding 0.2s ease;
+  background-color: #ffffff;
+  transition: padding 0.2s ease, background-color 0.2s ease;
 }
 
 .main-bar-inner {
@@ -666,7 +530,6 @@ onUnmounted(() => {
   line-height: 1.15;
 }
 
-/* Ocultar texto secundário no mobile para não amontoar */
 @media (max-width: 639px) {
   .brand-subtitle {
     display: none;
@@ -677,7 +540,7 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Desktop Navigation
+   Desktop Navigation — Links com Alta Legibilidade
    ========================================================================== */
 .desktop-nav {
   display: none;
@@ -704,23 +567,23 @@ onUnmounted(() => {
   padding: 0.5rem 0.25rem;
   font-size: 0.925rem;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: #334155;
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
-.site-header.is-scrolled .nav-item:hover {
+.nav-item:hover {
   color: var(--color-brand);
 }
 
-.site-header.is-scrolled .nav-item.active {
+.nav-item.active {
   color: var(--color-brand);
   font-weight: 700;
   position: relative;
 }
 
-.site-header.is-scrolled .nav-item.active::after {
+.nav-item.active::after {
   content: '';
   position: absolute;
   bottom: -4px;
@@ -746,10 +609,17 @@ onUnmounted(() => {
   font-weight: 700;
   padding: 0.55rem 1.15rem;
   border-radius: 9999px;
+  background-color: var(--color-brand);
+  color: #ffffff;
   text-decoration: none;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-pill-cta:hover {
+  background-color: var(--color-brand-dark);
+  transform: translateY(-1px);
 }
 
 @media (min-width: 768px) {
@@ -784,6 +654,129 @@ onUnmounted(() => {
   .hamburger-btn {
     display: none;
   }
+}
+
+/* ==========================================================================
+   Modo Flutuante e Transparente — APENAS na Home antes do Scroll
+   ========================================================================== */
+.site-header.is-floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-header.is-floating .top-bar {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.site-header.is-floating .top-bar-text {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.site-header.is-floating .top-bar-demo-link {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.site-header.is-floating .top-bar-demo-link:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.site-header.is-floating .main-bar {
+  background-color: transparent !important;
+}
+
+.site-header.is-floating .brand-name {
+  color: #ffffff !important;
+}
+
+.site-header.is-floating .brand-subtitle {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.site-header.is-floating .logo-box-entrenos {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.site-header.is-floating .logos-divider {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.site-header.is-floating .gjs-name {
+  color: #ffffff !important;
+}
+
+.site-header.is-floating .gjs-sub {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.site-header.is-floating .nav-item {
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 9999px;
+  background-color: transparent !important;
+}
+
+.site-header.is-floating .nav-item:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.site-header.is-floating .nav-item.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background-color: transparent !important;
+  position: relative;
+}
+
+.site-header.is-floating .nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0.25rem;
+  right: 0.25rem;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+.site-header.is-floating .header-pill-cta {
+  background-color: #ffffff !important;
+  color: var(--color-brand) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+}
+
+.site-header.is-floating .header-pill-cta:hover {
+  background-color: #f8fafc !important;
+  color: var(--color-brand-dark) !important;
+  transform: translateY(-1px);
+}
+
+.site-header.is-floating .hamburger-btn {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ==========================================================================
+   Modo com Scroll (Scrolled State)
+   ========================================================================== */
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
 }
 
 /* ==========================================================================
