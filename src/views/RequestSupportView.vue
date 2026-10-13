@@ -8,7 +8,7 @@ import {
   PhoneCall,
   ShieldCheck,
   Send,
-  Sparkles,
+  CheckCircle2,
   ShieldAlert,
   ArrowRight
 } from 'lucide-vue-next'
@@ -136,7 +136,7 @@ const resetForm = () => {
           <!-- Confirmação de Envio (Minimalista) -->
           <div v-if="isSubmitted" class="success-box" role="alert">
             <div class="success-icon-box" aria-hidden="true">
-              <Sparkles :size="24" />
+              <CheckCircle2 :size="24" />
             </div>
             <div class="success-content">
               <h3 class="success-title">Contacto registado com sucesso!</h3>

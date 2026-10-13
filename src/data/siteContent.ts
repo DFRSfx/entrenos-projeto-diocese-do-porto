@@ -1,4 +1,7 @@
-import type { NavigationItem, PilotMetric, HowItWorksStep, SafetyRule, OdsItem } from '../types'
+// Configuração e Conteúdo Institucional do Projeto EntreNós
+// Paróquia de Sermonde · Diocese do Porto · Concurso "Atreve-te a Sonhar!"
+
+import type { NavigationItem, PilotMetric, HowItWorksStep, SafetyRule, OdsItem, KeyIndicator, OdsGoal } from '@/types'
 
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Início', to: '/' },
@@ -7,6 +10,46 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Segurança', to: '/seguranca' },
   { label: 'Participar', to: '/participar' },
   { label: 'Sobre o projeto', to: '/sobre' }
+]
+
+export const SITE_INFO = {
+  name: 'EntreNós',
+  tagline: 'Estar presente também é cuidar',
+  parish: 'Paróquia de Sermonde',
+  diocese: 'Diocese do Porto',
+  program: 'Atreve-te a Sonhar!',
+  location: 'Sermonde, Vila Nova de Gaia',
+  email: 'jovens.sermonde@diocese-porto.pt',
+  description:
+    'Projeto intergeracional de combate ao isolamento sénior e literacia digital na freguesia de Sermonde, concebido pelo Grupo de Jovens de Sermonde no âmbito da 4.ª edição do concurso diocesano «Atreve-te a Sonhar!».',
+  links: {
+    sdpj: 'https://sdpj.pt',
+    diocese: 'https://www.diocese-porto.pt',
+    parish: '#'
+  }
+}
+
+export const HERO_METRICS: KeyIndicator[] = [
+  {
+    label: 'Duração Prevista do Piloto',
+    value: '3 Meses',
+    description: 'Fase experimental de arranque, monitorização e validação comunitária em Sermonde.'
+  },
+  {
+    label: 'Duplas de Jovens Voluntários',
+    value: '6 a 8',
+    description: 'Jovens organizados em duplas para visitas e acompanhamento presencial seguro.'
+  },
+  {
+    label: 'Idosos em Acompanhamento Inicial',
+    value: '10 a 15',
+    description: 'Séniores sinalizados prioritariamente pela comunidade e ação vicentina/paroquial.'
+  },
+  {
+    label: 'Custo para as Famílias',
+    value: '0 € (Gratuito)',
+    description: 'Iniciativa paroquial voluntária, sem quaisquer encargos para os participantes.'
+  }
 ]
 
 export const PILOT_METRICS: PilotMetric[] = [
@@ -52,21 +95,21 @@ export const PILOT_METRICS: PilotMetric[] = [
 export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   {
     step: 1,
-    title: 'Identificar',
+    title: 'Sinalizar',
     description:
-      'A necessidade é identificada pela própria pessoa, por um familiar ou por uma entidade local da comunidade.',
+      'Identificação respeitosa e discreta de idosos com necessidade de companhia ou literacia digital, através da paróquia ou familiares.',
     iconName: 'Search'
   },
   {
     step: 2,
-    title: 'Validar',
+    title: 'Acolher e Validar',
     description:
-      'A entidade de referência analisa o pedido e garante que o acompanhamento é adequado, oportuno e seguro.',
+      'Avaliação atenta pela coordenação de adultos da paróquia para definir a melhor forma de apoio e garantir todas as salvaguardas.',
     iconName: 'ShieldCheck'
   },
   {
     step: 3,
-    title: 'Aproximar',
+    title: 'Conectar em Dupla',
     description:
       'Jovens voluntários participam em atividades de companhia, apoio digital e momentos de encontro entre gerações.',
     iconName: 'HeartHandshake'
@@ -76,7 +119,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     title: 'Acompanhar',
     description:
       'A comunidade acompanha as atividades, recolhe aprendizagens e avalia o impacto humano e social do projeto.',
-    iconName: 'Sparkles'
+    iconName: 'Award'
   }
 ]
 
@@ -109,7 +152,7 @@ export const SUPPORT_TYPES = [
   {
     title: 'Partilha de memórias',
     description: 'Troca mútua de histórias, memórias de vida, saberes e competências entre gerações.',
-    icon: 'Sparkles'
+    icon: 'Heart'
   }
 ]
 
@@ -121,38 +164,71 @@ export const SAFETY_RULES: SafetyRule[] = [
   },
   {
     id: 'rule-2',
-    text: 'Menores participam em atividades em grupo, em dupla ou com um adulto responsável.',
+    text: 'Todas as atividades decorrem em duplas ou em espaços comunitários visíveis.',
     category: 'menores'
   },
   {
     id: 'rule-3',
-    text: 'A participação de voluntários menores exige autorização formal do encarregado de educação.',
+    text: 'Autorização escrita expressa dos pais ou encarregados de educação para todos os voluntários menores.',
     category: 'menores'
   },
   {
     id: 'rule-4',
-    text: 'Cada pessoa idosa é integrada exclusivamente através de uma entidade ou adulto de referência.',
+    text: 'Validação e registo prévio de todas as pessoas seniores apoiadas com consentimento informado.',
     category: 'procedimento'
   },
   {
     id: 'rule-5',
-    text: 'Os primeiros contactos são sempre validados e, sempre que possível, acompanhados pela entidade parceira.',
+    text: 'Supervisão regular por adultos de referência e responsáveis da Paróquia de Sermonde.',
     category: 'procedimento'
   },
   {
     id: 'rule-6',
-    text: 'Os voluntários recebem orientação prévia sobre confidencialidade, limites de intervenção e comunicação sensível.',
-    category: 'procedimento'
+    text: 'Não são realizados quaisquer procedimentos médicos, administração de medicamentos ou cuidados de enfermagem.',
+    category: 'limites'
   },
   {
     id: 'rule-7',
-    text: 'Não é permitido emprestar dinheiro, gerir contas bancárias ou administrar medicação.',
+    text: 'Não é permitida a gestão de dinheiro, acesso a contas bancárias ou guarda de bens de valor.',
     category: 'limites'
   },
   {
     id: 'rule-8',
-    text: 'Apenas são recolhidos e tratados os dados estritamente necessários ao acompanhamento.',
+    text: 'Salvaguarda rigorosa da privacidade pessoal e proteção de dados (RGPD) em todos os registos paroquiais.',
     category: 'limites'
+  }
+]
+
+export const ODS_GOALS: OdsGoal[] = [
+  {
+    number: 3,
+    title: 'Saúde de Qualidade',
+    description: 'Promoção do bem-estar emocional, alívio da solidão e apoio ao envelhecimento ativo na freguesia.',
+    color: '#4C9F38'
+  },
+  {
+    number: 4,
+    title: 'Educação de Qualidade',
+    description: 'Literacia digital prática, inclusiva e acessível para a terceira idade sem termos complicados.',
+    color: '#C5192D'
+  },
+  {
+    number: 10,
+    title: 'Reduzir as Desigualdades',
+    description: 'Combate à exclusão digital e ao isolamento dos idosos face ao avanço tecnológico acelerado.',
+    color: '#DD1367'
+  },
+  {
+    number: 11,
+    title: 'Cidades e Comunidades Sustentáveis',
+    description: 'Fortalecimento da rede comunitária, da cidadania paroquial ativa e da coesão social de Sermonde.',
+    color: '#FD6925'
+  },
+  {
+    number: 17,
+    title: 'Parcerias para a Implementação dos Objetivos',
+    description: 'Articulação entre o Grupo de Jovens, a Paróquia de Sermonde, a Ação Social local e a Diocese do Porto.',
+    color: '#19486A'
   }
 ]
 

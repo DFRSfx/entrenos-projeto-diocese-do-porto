@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { Inbox } from '@lucide/vue'
+import { Inbox } from 'lucide-vue-next'
 
 interface Props {
   title?: string
   description?: string
+  message?: string
 }
 
 withDefaults(defineProps<Props>(), {
   title: 'Sem registos para o filtro selecionado',
-  description: 'Experimente selecionar outro filtro ou limpar a pesquisa para visualizar as atividades da demonstração.'
+  description: 'Experimente selecionar outro filtro ou limpar a pesquisa para visualizar as atividades da demonstração.',
+  message: ''
 })
 </script>
 
@@ -18,7 +20,7 @@ withDefaults(defineProps<Props>(), {
       <Inbox :size="32" />
     </div>
     <h3 class="empty-title">{{ title }}</h3>
-    <p class="empty-desc">{{ description }}</p>
+    <p class="empty-desc">{{ message || description }}</p>
   </div>
 </template>
 
@@ -30,9 +32,10 @@ withDefaults(defineProps<Props>(), {
   justify-content: center;
   text-align: center;
   padding: 3rem 1.5rem;
-  background-color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
   border: 1px dashed var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: 1.25rem;
   margin: 1.5rem 0;
 }
 
@@ -43,23 +46,23 @@ withDefaults(defineProps<Props>(), {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background-color: var(--color-primary-subtle);
-  color: var(--color-primary);
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
   margin-bottom: 1rem;
 }
 
 .empty-title {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
-  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  margin: 0 0 0.5rem 0;
 }
 
 .empty-desc {
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
-  max-width: 480px;
-  margin: 0;
+  max-width: 420px;
   line-height: 1.5;
+  margin: 0;
 }
 </style>

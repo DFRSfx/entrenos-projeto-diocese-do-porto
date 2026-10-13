@@ -10,10 +10,12 @@ import {
   ShieldCheck,
   Award,
   Send,
-  Sparkles,
   Info,
   ArrowRight,
-  Check
+  Check,
+  MessageSquare,
+  Footprints,
+  CalendarHeart
 } from 'lucide-vue-next'
 
 const volunteerRoles = [
@@ -201,7 +203,7 @@ const resetForm = () => {
           <!-- Mensagem de Sucesso Acessível -->
           <div v-if="isSubmitted" class="success-box" role="alert">
             <div class="success-icon-box" aria-hidden="true">
-              <Sparkles :size="24" />
+              <CheckCircle2 :size="24" />
             </div>
             <div class="success-content">
               <h3 class="success-title">Obrigado pela tua inscrição, {{ form.fullName }}!</h3>
@@ -300,7 +302,7 @@ const resetForm = () => {
               </div>
             </div>
 
-            <!-- Interesses em Chips Clicáveis (shadcn/ui style) -->
+            <!-- Interesses em Chips Clicáveis com Ícones Profissionais (Sem Emojis) -->
             <div class="form-group">
               <label class="form-label">
                 Em que áreas gostarias de ajudar mais?
@@ -313,7 +315,8 @@ const resetForm = () => {
                   @click="toggleInterest('conversa')"
                 >
                   <Check v-if="form.interests.includes('conversa')" :size="14" class="chip-check" />
-                  <span>💬 Conversa e Companhia</span>
+                  <MessageSquare v-else :size="14" class="chip-icon" />
+                  <span>Conversa e Companhia</span>
                 </button>
 
                 <button
@@ -323,7 +326,8 @@ const resetForm = () => {
                   @click="toggleInterest('digital')"
                 >
                   <Check v-if="form.interests.includes('digital')" :size="14" class="chip-check" />
-                  <span>📱 Apoio no Telemóvel</span>
+                  <Smartphone v-else :size="14" class="chip-icon" />
+                  <span>Apoio no Telemóvel</span>
                 </button>
 
                 <button
@@ -333,7 +337,8 @@ const resetForm = () => {
                   @click="toggleInterest('caminhadas')"
                 >
                   <Check v-if="form.interests.includes('caminhadas')" :size="14" class="chip-check" />
-                  <span>🚶 Caminhadas Ligeiras</span>
+                  <Footprints v-else :size="14" class="chip-icon" />
+                  <span>Caminhadas Ligeiras</span>
                 </button>
 
                 <button
@@ -343,7 +348,8 @@ const resetForm = () => {
                   @click="toggleInterest('eventos')"
                 >
                   <Check v-if="form.interests.includes('eventos')" :size="14" class="chip-check" />
-                  <span>🎉 Encontros Comunitários</span>
+                  <CalendarHeart v-else :size="14" class="chip-icon" />
+                  <span>Encontros Comunitários</span>
                 </button>
               </div>
             </div>
@@ -787,7 +793,7 @@ const resetForm = () => {
   min-height: 88px;
 }
 
-/* Interesses em Chips Interativos */
+/* Interesses em Chips Interativos com Ícones Profissionais */
 .interests-chips {
   display: flex;
   flex-wrap: wrap;
@@ -799,7 +805,7 @@ const resetForm = () => {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.48rem 0.9rem;
+  padding: 0.5rem 0.95rem;
   border-radius: 9999px;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -824,6 +830,15 @@ const resetForm = () => {
 }
 
 .chip-check {
+  color: var(--color-brand);
+}
+
+.chip-icon {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.chip-btn.active .chip-icon {
   color: var(--color-brand);
 }
 

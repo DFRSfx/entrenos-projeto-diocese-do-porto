@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Info, ShieldCheck } from '@lucide/vue'
+import { Info, ShieldCheck } from 'lucide-vue-next'
 
 interface Props {
   title?: string
@@ -41,8 +41,8 @@ withDefaults(defineProps<Props>(), {
   align-items: flex-start;
   gap: 1rem;
   background-color: var(--color-brand-subtle);
-  border: 1px solid #bfdbfe;
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-brand-border);
+  border-radius: 1rem;
   padding: 1.25rem 1.5rem;
   margin-bottom: 2rem;
 }
@@ -50,46 +50,46 @@ withDefaults(defineProps<Props>(), {
 .disclaimer-icon {
   color: var(--color-brand);
   flex-shrink: 0;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 
 .disclaimer-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  flex: 1;
 }
 
 .disclaimer-title-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .disclaimer-title {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--color-brand-dark);
+  color: var(--color-text);
   margin: 0;
 }
 
 .safe-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
   font-size: 0.75rem;
-  font-weight: 700;
-  color: #15803d;
-  background-color: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  font-weight: 600;
+  color: var(--color-brand);
+  background-color: rgba(255, 255, 255, 0.7);
   padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-sm);
+  border-radius: 9999px;
+  border: 1px solid var(--color-brand-border);
 }
 
 .disclaimer-text {
-  font-size: 0.9rem;
-  color: #1e3a8a;
-  line-height: 1.55;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
   margin: 0;
 }
 </style>

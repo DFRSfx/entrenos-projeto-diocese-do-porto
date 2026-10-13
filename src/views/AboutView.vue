@@ -7,7 +7,6 @@ import {
   Compass,
   Heart,
   ShieldCheck,
-  Sparkles,
   ArrowRight,
   PhoneCall,
   CheckCircle2
@@ -26,23 +25,14 @@ const values = [
   },
   {
     icon: Compass,
-    title: 'Inclusão Digital Descomplicada',
-    desc: 'Usar o telemóvel para aproximar famílias com paciência, passo a passo e sem termos difíceis.'
+    title: 'Cidadania Ativa',
+    desc: 'Estimular a responsabilidade social da juventude de Sermonde como força viva de transformação.'
   },
   {
     icon: ShieldCheck,
-    title: 'Segurança e Salvaguarda',
-    desc: 'Acompanhamento constante por adultos e respeito pelas regras paroquiais e familiares.'
+    title: 'Respeito e Dignidade',
+    desc: 'Preservar a intimidade do lar, a autonomia individual e as decisões de cada pessoa sénior.'
   }
-]
-
-const identityFields = [
-  { label: 'Nome do Projeto', value: 'EntreNós' },
-  { label: 'Grupo Promotor', value: 'Grupo de Jovens de Sermonde' },
-  { label: 'Comunidade', value: 'Paróquia de São Pedro de Sermonde' },
-  { label: 'Localização', value: 'Vila Nova de Gaia · Diocese do Porto' },
-  { label: 'Iniciativa', value: '4.ª Edição "Atreve-te a Sonhar!"' },
-  { label: 'Enquadramento', value: 'Pastoral da Juventude (SDPJ Porto)' }
 ]
 </script>
 
@@ -53,85 +43,86 @@ const identityFields = [
       <div class="container hero-container">
         <div class="hero-badge">
           <span class="badge-dot"></span>
-          <span>História e Enquadramento · Sermonde</span>
+          <span>Identidade e Raízes Comunitárias · Sermonde</span>
         </div>
 
-        <h1 class="page-title">Sobre a iniciativa EntreNós</h1>
+        <h1 class="page-title">
+          Um projeto com raízes profundas na nossa terra.
+        </h1>
         <p class="page-intro">
-          Uma resposta fraterna e comunitária do Grupo de Jovens de Sermonde ao desafio do concurso diocesano 
-          <em>"Atreve-te a Sonhar!"</em> para promover a cidadania ativa e o combate à solidão na nossa paróquia.
+          O <strong>EntreNós</strong> nasce do olhar atento do Grupo de Jovens de Sermonde sobre os idosos da sua freguesia. Uma resposta solidária, humana e sustentável para o concurso <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
         </p>
       </div>
     </section>
 
-    <!-- Origem do Projeto & Ficha Informativa -->
-    <section class="story-section">
-      <div class="container story-container">
-        <!-- Coluna de Texto Narrativo -->
-        <div class="story-text">
+    <!-- Contexto e Ficha de Enquadramento (Card Estilo shadcn/ui) -->
+    <section class="context-section">
+      <div class="container context-grid">
+        <article class="text-block">
           <SectionTitle
-            kicker="Origem do Projeto"
-            title="Como nasceu a ideia na nossa paróquia?"
-            subtitle="Na freguesia de Sermonde, os jovens sentiram o desejo de criar uma ponte prática com a população sénior."
+            kicker="A Origem da Ideia"
+            title="Porquê o EntreNós em Sermonde?"
+            subtitle="Uma resposta concreta a um desafio partilhado por muitas famílias na nossa comunidade."
           />
 
-          <p class="story-p">
-            Ao observar o dia a dia da nossa terra, apercebemo-nos de quantos idosos passam longas horas sem companhia e enfrentam dificuldades para utilizar o telemóvel para falar com os filhos e netos.
-          </p>
-
-          <p class="story-p">
-            Inspirados pelo desafio <em>"Atreve-te a Sonhar!"</em> da Pastoral Juvenil da Diocese do Porto, estruturámos um projeto de proximidade: duplas de voluntários jovens que dedicam o seu tempo para conversar, dar uma caminhada amigável e ensinar a usar a tecnologia com paciência.
-          </p>
-
-          <div class="story-highlights">
-            <div class="highlight-item">
-              <CheckCircle2 :size="18" class="check-icon" />
-              <span>Acompanhamento seguro em duplas de voluntários</span>
-            </div>
-            <div class="highlight-item">
-              <CheckCircle2 :size="18" class="check-icon" />
-              <span>Apoio gratuito sob supervisão da paróquia</span>
-            </div>
+          <div class="prose">
+            <p>
+              Sermonde é uma freguesia acolhedora de Vila Nova de Gaia com uma população sénior significativa. Muitos dos nossos idosos vivem sozinhos durante o dia, enfrentando não apenas a solidão, mas também a barreira crescente do acesso às novas tecnologias.
+            </p>
+            <p>
+              Em vez de encarar a juventude e a velhice como mundos distantes, o projeto <strong>EntreNós</strong> propõe uma ponte: os jovens levam carinho, escuta e literacia digital descomplicada; os idosos partilham sabedoria, tradições e as memórias da nossa terra.
+            </p>
+            <p>
+              Apoiado pela Paróquia de Sermonde e pelos seus animadores pastorais, o projeto cumpre todas as salvaguardas de proteção, consentimento e supervisão adulta contínua.
+            </p>
           </div>
-        </div>
+        </article>
 
-        <!-- Coluna de Ficha Informativa Institucional (Card Estilo shadcn/ui) -->
-        <aside class="parish-card">
-          <div class="parish-card-header">
-            <div class="parish-icon-box" aria-hidden="true">
-              <Church :size="22" />
-            </div>
-            <div>
-              <h2 class="parish-card-title">Ficha do Projeto</h2>
-              <span class="parish-card-sub">Dados de Enquadramento</span>
-            </div>
+        <!-- Ficha Resumo do Projeto (Card Glassmorphic) -->
+        <aside class="project-card">
+          <div class="card-top">
+            <div class="card-badge">Ficha do Projeto</div>
+            <h2 class="card-title">EntreNós · Sermonde</h2>
+            <p class="card-meta">Projeto Intergeracional Paroquial</p>
           </div>
 
-          <dl class="parish-details">
-            <div v-for="item in identityFields" :key="item.label" class="detail-row">
-              <dt class="detail-label">{{ item.label }}</dt>
-              <dd class="detail-val">{{ item.value }}</dd>
+          <div class="card-details">
+            <div class="detail-item">
+              <span class="detail-label">Promotor</span>
+              <span class="detail-value">Grupo de Jovens de Sermonde</span>
             </div>
-          </dl>
+            <div class="detail-item">
+              <span class="detail-label">Enquadramento</span>
+              <span class="detail-value">Paróquia de Sermonde · Diocese do Porto</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Iniciativa</span>
+              <span class="detail-value">4.ª Edição «Atreve-te a Sonhar!» (SDPJ Porto)</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Localização</span>
+              <span class="detail-value">Sermonde, Vila Nova de Gaia</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Fase Operacional</span>
+              <span class="detail-value text-emerald">Piloto de 3 Meses (Sem Custos)</span>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- Princípios e Valores (Cards Minimalistas 21st.dev) -->
+    <!-- Valores Fundamentais (Cards 21st.dev) -->
     <section class="values-section">
       <div class="container">
         <SectionTitle
-          kicker="Os Nossos Princípios"
-          title="Valores que nos guiam em cada visita"
-          subtitle="O EntreNós baseia-se na doutrina social cristã, na solidariedade intergeracional e no respeito pela dignidade humana."
+          kicker="Pilares de Atuação"
+          title="Os nossos valores orientadores"
+          subtitle="Os princípios humanos que orientam cada visita, cada chamada e cada encontro."
         />
 
         <div class="values-grid">
-          <article
-            v-for="val in values"
-            :key="val.title"
-            class="value-card"
-          >
+          <article v-for="val in values" :key="val.title" class="value-card">
             <div class="value-card-body">
               <div class="value-icon-box">
                 <component :is="val.icon" :size="20" class="value-icon" aria-hidden="true" />
@@ -141,22 +132,27 @@ const identityFields = [
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Banner de Ação Rápida (Pílula e Glassmorphism) -->
-        <div class="about-actions-banner">
-          <div class="actions-content">
-            <h3 class="actions-title">Queres fazer parte desta história em Sermonde?</h3>
-            <p class="actions-desc">Podes participar como voluntário jovem ou pedir apoio para um familiar idoso.</p>
+    <!-- Apelo à Ação / Envolvimento Comunitário -->
+    <section class="about-cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-content">
+            <h2 class="cta-title">Queres apoiar ou participar nesta missão?</h2>
+            <p class="cta-desc">
+              Se és jovem em Sermonde e queres doar parte do teu tempo, ou se conheces um idoso que beneficiaria da nossa companhia, junta-te a nós.
+            </p>
           </div>
 
-          <div class="actions-buttons">
+          <div class="cta-actions">
             <RouterLink to="/participar" class="action-pill-primary">
               <span>Quero ser Voluntário</span>
               <ArrowRight :size="15" aria-hidden="true" />
             </RouterLink>
-
             <RouterLink to="/pedir-apoio" class="action-pill-secondary">
-              <PhoneCall :size="15" aria-hidden="true" />
+              <PhoneCall :size="14" aria-hidden="true" />
               <span>Pedir Apoio</span>
             </RouterLink>
           </div>
@@ -182,7 +178,7 @@ const identityFields = [
 }
 
 /* ==========================================================================
-   Page Hero
+   Page Hero Minimalista
    ========================================================================== */
 .page-hero {
   padding: 4.5rem 0 3.5rem 0;
@@ -234,157 +230,117 @@ const identityFields = [
   line-height: 1.65;
 }
 
-.page-intro em {
+.page-intro strong {
   color: var(--color-brand);
-  font-style: italic;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* ==========================================================================
-   Origem & Ficha Informativa
+   Contexto e Ficha de Enquadramento (Grid Editorial)
    ========================================================================== */
-.story-section {
+.context-section {
   padding: 5rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
-.story-container {
+.context-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem;
+  gap: 3.5rem;
   align-items: start;
 }
 
-@media (min-width: 960px) {
-  .story-container {
-    grid-template-columns: 1.35fr 1fr;
-    gap: 3.5rem;
+@media (min-width: 1024px) {
+  .context-grid {
+    grid-template-columns: 1.2fr 0.8fr;
   }
 }
 
-.story-p {
-  font-size: 1.05rem;
-  color: #475569;
-  line-height: 1.7;
-  margin: 0 0 1.25rem 0;
-}
-
-.story-p em {
-  color: var(--color-brand);
-  font-style: italic;
-  font-weight: 600;
-}
-
-.story-highlights {
+.prose {
+  font-size: 1rem;
+  color: #334155;
+  line-height: 1.75;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.25rem;
   margin-top: 1.5rem;
 }
 
-.highlight-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--color-border);
-  border-radius: 0.85rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #334155;
-}
-
-.check-icon {
-  color: #10b981;
-  flex-shrink: 0;
-}
-
-/* Ficha Informativa (Card shadcn/ui) */
-.parish-card {
+.project-card {
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--color-border);
   border-radius: 1.75rem;
-  padding: 2.25rem 1.75rem;
+  padding: 2.25rem 2rem;
   box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
 }
 
-.parish-card-header {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
+.card-top {
   margin-bottom: 1.75rem;
-}
-
-.parish-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  color: var(--color-brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.parish-card-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--color-text);
-  margin: 0;
-  line-height: 1.2;
-}
-
-.parish-card-sub {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.parish-details {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin: 0;
-}
-
-.detail-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding-bottom: 0.75rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--color-border);
 }
 
-.detail-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.card-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.card-meta {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0.25rem 0 0 0;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .detail-label {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  color: #64748b;
 }
 
-.detail-val {
-  font-size: 0.9375rem;
+.detail-value {
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-text);
-  margin: 0;
+  color: #1e293b;
+}
+
+.text-emerald {
+  color: #059669;
 }
 
 /* ==========================================================================
-   Princípios e Valores (Cards Minimalistas 21st.dev)
+   Valores (Cards Minimalistas 21st.dev)
    ========================================================================== */
 .values-section {
   padding: 5rem 0;
@@ -394,7 +350,7 @@ const identityFields = [
 .values-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.5rem;
   margin-top: 2.75rem;
 }
 
@@ -411,6 +367,7 @@ const identityFields = [
 }
 
 .value-card {
+  position: relative;
   background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -432,15 +389,15 @@ const identityFields = [
 }
 
 .value-card-body {
-  padding: 1.75rem 1.5rem;
+  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
 .value-icon-box {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   background-color: var(--color-brand-subtle);
   border: 1px solid var(--color-brand-border);
@@ -453,7 +410,7 @@ const identityFields = [
 }
 
 .value-title {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-text);
   margin: 0 0 0.5rem 0;
@@ -467,63 +424,72 @@ const identityFields = [
   margin: 0;
 }
 
-/* Banner de Ações */
-.about-actions-banner {
-  margin-top: 4rem;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
+/* ==========================================================================
+   Banner CTA Minimalista
+   ========================================================================== */
+.about-cta-section {
+  padding: 5rem 0 6rem 0;
+}
+
+.cta-banner {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-brand-border);
   border-radius: 1.75rem;
-  padding: 2.25rem 2rem;
+  padding: 2.5rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 16px 36px -12px rgba(76, 29, 149, 0.08);
 }
 
-@media (min-width: 768px) {
-  .about-actions-banner {
+@media (min-width: 1024px) {
+  .cta-banner {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 2.5rem 3rem;
+    padding: 3rem 3.5rem;
   }
 }
 
-.actions-title {
-  font-size: 1.35rem;
+.cta-content {
+  flex: 1;
+}
+
+.cta-title {
+  font-size: 1.45rem;
   font-weight: 800;
   color: var(--color-text);
-  margin: 0 0 0.35rem 0;
   letter-spacing: -0.02em;
+  margin: 0 0 0.4rem 0;
 }
 
-.actions-desc {
+.cta-desc {
   font-size: 0.95rem;
   color: var(--color-text-muted);
+  line-height: 1.6;
   margin: 0;
-  line-height: 1.5;
 }
 
-.actions-buttons {
+.cta-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  flex-shrink: 0;
+  align-items: center;
 }
 
 .action-pill-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.6rem;
+  padding: 0.75rem 1.4rem;
   border-radius: 9999px;
   background-color: var(--color-brand);
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.25);
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -535,13 +501,13 @@ const identityFields = [
 .action-pill-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
+  gap: 0.45rem;
+  padding: 0.75rem 1.25rem;
   border-radius: 9999px;
   background-color: #ffffff;
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -550,7 +516,5 @@ const identityFields = [
 .action-pill-secondary:hover {
   background-color: var(--color-bg);
   border-color: var(--color-brand-border);
-  color: var(--color-brand);
-  transform: translateY(-1px);
 }
 </style>

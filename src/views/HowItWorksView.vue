@@ -9,7 +9,6 @@ import {
   Smartphone,
   PhoneCall,
   BookOpen,
-  Sparkles,
   ArrowRight,
   CheckCircle2,
   AlertTriangle,
@@ -23,7 +22,7 @@ const iconMap: Record<string, Component> = {
   Smartphone,
   PhoneCall,
   BookOpen,
-  Sparkles
+  Heart
 }
 
 const detailedSteps = [

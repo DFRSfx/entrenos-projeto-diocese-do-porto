@@ -1,24 +1,31 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import ContainerScroll from '@/components/ContainerScroll.vue'
 import DemoDisclaimer from '@/components/DemoDisclaimer.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import {
   DEMO_METRICS,
-  DEMO_ACTIVITIES
+  DEMO_ACTIVITIES,
+  DEMO_STATUS_CATEGORIES
 } from '@/data/demoData'
 import type { DemoActivity } from '@/types'
 import {
   Calendar,
-  Users,
-  CheckCircle,
+  CheckCircle2,
   Clock,
   Filter,
-  BarChart3,
-  HeartHandshake
-} from '@lucide/vue'
+  Users,
+  Wifi,
+  Battery,
+  ShieldCheck,
+  Search,
+  Sparkles as _unused,
+  FileText
+} from 'lucide-vue-next'
 
 const selectedStatus = ref<'Todos' | 'Agendada' | 'Concluída'>('Todos')
 const selectedFormat = ref<'Todos' | 'Grupo' | 'Acompanhada'>('Todos')
+const searchQuery = ref('')
 
 const filteredActivities = computed<DemoActivity[]>(() => {
   return DEMO_ACTIVITIES.filter((activity) => {
@@ -26,223 +33,600 @@ const filteredActivities = computed<DemoActivity[]>(() => {
       selectedStatus.value === 'Todos' || activity.status === selectedStatus.value
     const matchesFormat =
       selectedFormat.value === 'Todos' || activity.format === selectedFormat.value
-    return matchesStatus && matchesFormat
+    const matchesSearch =
+      searchQuery.value === '' ||
+      activity.title.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+      (activity.notes && activity.notes.toLowerCase().includes(searchQuery.value.toLowerCase())) ||
+      activity.weekday.toLowerCase().includes(searchQuery.value.toLowerCase())
+
+    return matchesStatus && matchesFormat && matchesSearch
   })
 })
 </script>
 
 <template>
   <div class="demo-page">
-    <div class="container">
-      <!-- Aviso de Protótipo e RGPD -->
-      <DemoDisclaimer />
-
-      <!-- Cabeçalho da Área de Demonstração -->
-      <div class="demo-header">
-        <span class="badge-clean">Painel de Demonstração do Piloto</span>
-        <h1 class="demo-title">
-          Registo de Atividades e Acompanhamento
-        </h1>
-        <p class="demo-desc">
-          Este painel exemplifica como a coordenação paroquial de Sermonde poderá acompanhar as visitas,
-          as sessões no centro comunitário e a participação das duplas de voluntários durante o piloto de 3 meses.
-        </p>
-      </div>
-
-      <!-- Resumo Numérico do Piloto -->
-      <div class="stats-grid">
-        <div v-for="item in DEMO_METRICS" :key="item.label" class="card-clean stat-card">
-          <span class="stat-number">{{ item.value }}</span>
-          <span class="stat-label">{{ item.label }}</span>
-        </div>
-      </div>
-
-      <!-- Barra de Filtros Limpa -->
-      <div class="card-clean filters-card">
-        <div class="filter-group">
-          <label class="filter-label">Estado da Atividade:</label>
-          <div class="filter-buttons">
-            <button
-              type="button"
-              class="filter-btn"
-              :class="{ active: selectedStatus === 'Todos' }"
-              @click="selectedStatus = 'Todos'"
-            >
-              Todas
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              :class="{ active: selectedStatus === 'Agendada' }"
-              @click="selectedStatus = 'Agendada'"
-            >
-              Agendadas
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              :class="{ active: selectedStatus === 'Concluída' }"
-              @click="selectedStatus = 'Concluída'"
-            >
-              Concluídas
-            </button>
+    <ContainerScroll>
+      <!-- Título que desliza e responde ao scroll 3D -->
+      <template #title>
+        <div class="demo-scroll-title-box">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Painel de Demonstração Interativo · Concurso "Atreve-te a Sonhar!"</span>
           </div>
-        </div>
 
-        <div class="filter-group">
-          <label class="filter-label">Formato:</label>
-          <div class="filter-buttons">
-            <button
-              type="button"
-              class="filter-btn"
-              :class="{ active: selectedFormat === 'Todos' }"
-              @click="selectedFormat = 'Todos'"
-            >
-              Todos os formatos
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              :class="{ active: selectedFormat === 'Acompanhada' }"
-              @click="selectedFormat = 'Acompanhada'"
-            >
-              Visita em Dupla
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              :class="{ active: selectedFormat === 'Grupo' }"
-              @click="selectedFormat = 'Grupo'"
-            >
-              Sessão em Grupo
-            </button>
+          <h1 class="scroll-heading">
+            Gestão e Acompanhamento do Piloto
+          </h1>
+          <p class="scroll-subheading">
+            Rola a página para orientar o tablet e explorar o painel operacional da Paróquia de Sermonde para o acompanhamento seguro de idosos e voluntários.
+          </p>
+        </div>
+      </template>
+
+      <!-- Conteúdo Interno do Tablet -->
+      <div class="tablet-os-container">
+        <!-- Barra de Status do Sistema Operativo do Tablet -->
+        <header class="tablet-status-bar" aria-hidden="true">
+          <span class="status-time">10:30</span>
+          <div class="status-center-label">
+            <ShieldCheck :size="13" class="status-shield" />
+            <span>EntreNós OS · Paróquia de Sermonde</span>
           </div>
-        </div>
-      </div>
+          <div class="status-icons">
+            <Wifi :size="14" />
+            <Battery :size="15" />
+          </div>
+        </header>
 
-      <!-- Lista de Atividades Simuladas -->
-      <div class="activities-wrapper">
-        <div v-if="filteredActivities.length > 0" class="activities-list">
-          <div
-            v-for="act in filteredActivities"
-            :key="act.id"
-            class="card-clean activity-item-card"
-          >
-            <div class="item-main">
-              <div class="item-tags">
-                <span
-                  class="status-pill"
-                  :class="act.status === 'Concluída' ? 'status-done' : 'status-pending'"
-                >
-                  {{ act.status }}
-                </span>
-                <span class="format-pill">
-                  {{ act.format === 'Acompanhada' ? 'Visita em Dupla' : 'Sessão em Grupo' }}
-                </span>
-                <span class="type-pill">{{ act.type }}</span>
+        <!-- Corpo do Dashboard dentro do Tablet -->
+        <div class="tablet-body">
+          <!-- Disclaimer RGPD & Piloto -->
+          <DemoDisclaimer />
+
+          <!-- Barra de Título Interna do Dashboard -->
+          <div class="dashboard-header">
+            <div>
+              <h2 class="dash-title">Consola Operacional de Sermonde</h2>
+              <p class="dash-subtitle">Visão em tempo real das atividades, sinalizações e acompanhamentos do piloto</p>
+            </div>
+            <div class="dash-tag">
+              <span class="pulse-indicator"></span>
+              <span>Piloto Ativo · Sermonde</span>
+            </div>
+          </div>
+
+          <!-- Grelha de Métricas Chave com Progresso -->
+          <div class="stats-grid">
+            <div v-for="item in DEMO_METRICS" :key="item.label" class="stat-card">
+              <div class="stat-header">
+                <span class="stat-current">{{ item.current }}</span>
+                <span class="stat-target">/ {{ item.target }} {{ item.unit }}</span>
+              </div>
+              <span class="stat-label">{{ item.label }}</span>
+              <!-- Barra de Progresso do Piloto -->
+              <div class="stat-progress-bar">
+                <div
+                  class="stat-progress-fill"
+                  :style="{ width: `${Math.min(100, Math.round((item.current / item.target) * 100))}%` }"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fluxo de Sinalização e Validação do Piloto (Pipeline) -->
+          <div class="pipeline-section">
+            <h3 class="pipeline-title">Fases de Validação e Acolhimento</h3>
+            <div class="pipeline-grid">
+              <div
+                v-for="cat in DEMO_STATUS_CATEGORIES"
+                :key="cat.status"
+                class="pipeline-card"
+              >
+                <div class="pipeline-card-head">
+                  <span class="pipeline-count">{{ cat.count }}</span>
+                  <span class="pipeline-status">{{ cat.status }}</span>
+                </div>
+                <p class="pipeline-desc">{{ cat.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra de Filtros e Pesquisa -->
+          <div class="filters-card">
+            <div class="search-box">
+              <Search :size="16" class="search-icon" aria-hidden="true" />
+              <input
+                v-model="searchQuery"
+                type="text"
+                placeholder="Pesquisar por dia, atividade ou local..."
+                class="search-input"
+              />
+            </div>
+
+            <div class="filters-row">
+              <div class="filter-group">
+                <span class="filter-label">Estado:</span>
+                <div class="filter-chips">
+                  <button
+                    type="button"
+                    class="filter-chip"
+                    :class="{ active: selectedStatus === 'Todos' }"
+                    @click="selectedStatus = 'Todos'"
+                  >
+                    Todas
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-chip"
+                    :class="{ active: selectedStatus === 'Agendada' }"
+                    @click="selectedStatus = 'Agendada'"
+                  >
+                    Agendadas
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-chip"
+                    :class="{ active: selectedStatus === 'Concluída' }"
+                    @click="selectedStatus = 'Concluída'"
+                  >
+                    Concluídas
+                  </button>
+                </div>
               </div>
 
-              <h3 class="item-title">{{ act.title }}</h3>
-              <p class="item-desc">{{ act.description }}</p>
-
-              <div class="item-details">
-                <div class="detail-inline">
-                  <Calendar :size="15" class="icon-inline" aria-hidden="true" />
-                  <span>{{ act.date }}</span>
-                </div>
-                <div class="detail-inline">
-                  <Users :size="15" class="icon-inline" aria-hidden="true" />
-                  <span>Voluntários: {{ act.volunteers.join(', ') }}</span>
-                </div>
-                <div class="detail-inline">
-                  <HeartHandshake :size="15" class="icon-inline" aria-hidden="true" />
-                  <span>Beneficiário: {{ act.beneficiary }}</span>
+              <div class="filter-group">
+                <span class="filter-label">Formato:</span>
+                <div class="filter-chips">
+                  <button
+                    type="button"
+                    class="filter-chip"
+                    :class="{ active: selectedFormat === 'Todos' }"
+                    @click="selectedFormat = 'Todos'"
+                  >
+                    Todos
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-chip"
+                    :class="{ active: selectedFormat === 'Acompanhada' }"
+                    @click="selectedFormat = 'Acompanhada'"
+                  >
+                    Dupla Acompanhada
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-chip"
+                    :class="{ active: selectedFormat === 'Grupo' }"
+                    @click="selectedFormat = 'Grupo'"
+                  >
+                    Sessão em Grupo
+                  </button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <EmptyState
-          v-else
-          title="Nenhuma atividade encontrada"
-          message="Não existem atividades simuladas com os filtros selecionados. Tenta selecionar 'Todas'."
-        />
+          <!-- Lista de Atividades Filtradas -->
+          <div class="activities-wrapper">
+            <div v-if="filteredActivities.length > 0" class="activities-list">
+              <article
+                v-for="act in filteredActivities"
+                :key="act.id"
+                class="activity-card"
+              >
+                <div class="activity-main">
+                  <div class="activity-badges">
+                    <span
+                      class="status-badge"
+                      :class="act.status === 'Concluída' ? 'badge-done' : 'badge-pending'"
+                    >
+                      <CheckCircle2 v-if="act.status === 'Concluída'" :size="12" />
+                      <Clock v-else :size="12" />
+                      <span>{{ act.status }}</span>
+                    </span>
+
+                    <span class="format-badge">
+                      {{ act.format === 'Acompanhada' ? 'Dupla' : 'Grupo' }}
+                    </span>
+                  </div>
+
+                  <h3 class="activity-title">{{ act.title }}</h3>
+                  <p v-if="act.notes" class="activity-desc">{{ act.notes }}</p>
+
+                  <div class="activity-metadata">
+                    <div class="meta-item">
+                      <Calendar :size="14" class="meta-icon" aria-hidden="true" />
+                      <span>{{ act.weekday }}</span>
+                    </div>
+                    <div class="meta-item">
+                      <FileText :size="14" class="meta-icon" aria-hidden="true" />
+                      <span>Ref: <strong>{{ act.id }}</strong></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <EmptyState
+              v-else
+              title="Nenhuma atividade encontrada"
+              message="Não existem registos simulados que correspondam aos filtros selecionados. Experimenta repor os filtros."
+            />
+          </div>
+        </div>
       </div>
-    </div>
+    </ContainerScroll>
   </div>
 </template>
 
 <style scoped>
+/* ==========================================================================
+   Página de Demonstração & Container Scroll
+   ========================================================================== */
 .demo-page {
-  padding: 3rem 0 5rem 0;
-  background-color: var(--color-bg-alt);
+  background-color: transparent;
+  width: 100%;
+  overflow-x: hidden;
 }
 
-.demo-header {
-  margin-bottom: 2rem;
-  text-align: left;
+.demo-scroll-title-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 2.5rem 1rem;
 }
 
-.demo-title {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-brand-border);
+  margin-bottom: 1.25rem;
 }
 
-.demo-desc {
-  font-size: 1.05rem;
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand);
+}
+
+.scroll-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem 0;
+  text-align: center;
+}
+
+.scroll-subheading {
+  font-size: 1.15rem;
   color: var(--color-text-muted);
-  max-width: 800px;
+  max-width: 720px;
+  margin: 0 auto;
   line-height: 1.6;
-  margin: 0;
+  text-align: center;
 }
 
-/* Indicadores */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin-bottom: 2rem;
+/* ==========================================================================
+   Ambiente OS do Tablet
+   ========================================================================== */
+.tablet-os-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Barra de Status do Tablet */
+.tablet-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.25rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.status-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.status-center-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-shield {
+  color: #10b981;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #64748b;
+}
+
+/* Conteúdo do Tablet */
+.tablet-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 @media (min-width: 768px) {
+  .tablet-body {
+    padding: 2rem 2.25rem;
+  }
+}
+
+/* Header do Dashboard */
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .dashboard-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.dash-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.dash-subtitle {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0.2rem 0 0 0;
+}
+
+.dash-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #059669;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  align-self: flex-start;
+}
+
+.pulse-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+/* Métricas Chave com Progresso */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
   .stats-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .stat-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem;
+  gap: 0.35rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
-.stat-number {
-  font-size: 2rem;
+.stat-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.stat-current {
+  font-size: 1.85rem;
   font-weight: 800;
   color: var(--color-brand);
   line-height: 1.1;
-  margin-bottom: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.stat-label {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
+.stat-target {
+  font-size: 0.8125rem;
+  color: #64748b;
   font-weight: 600;
 }
 
-/* Filtros */
-.filters-card {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
+.stat-label {
+  font-size: 0.8125rem;
+  color: #334155;
+  font-weight: 600;
 }
 
-@media (min-width: 768px) {
-  .filters-card {
+.stat-progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #f1f5f9;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.stat-progress-fill {
+  height: 100%;
+  background-color: var(--color-brand);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Pipeline de Acolhimento */
+.pipeline-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pipeline-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.pipeline-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pipeline-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pipeline-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border-radius: 6px;
+  padding: 0.15rem 0.4rem;
+}
+
+.pipeline-status {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.25;
+}
+
+.pipeline-desc {
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Filtros e Pesquisa */
+.filters-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.85rem;
+}
+
+.search-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 0.875rem;
+  color: #0f172a;
+}
+
+.filters-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .filters-row {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -251,128 +635,154 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 
 .filter-group {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-start;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
 }
 
 .filter-label {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
+  color: #64748b;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
 }
 
-.filter-buttons {
+.filter-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
-.filter-btn {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
+.filter-chip {
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.filter-btn:hover {
-  border-color: var(--color-brand);
+.filter-chip:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
 }
 
-.filter-btn.active {
+.filter-chip.active {
   background-color: var(--color-brand);
-  color: #ffffff;
   border-color: var(--color-brand);
+  color: #ffffff;
 }
 
 /* Lista de Atividades */
 .activities-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
-.activity-item-card {
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
+.activity-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.15rem;
+  padding: 1.35rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.item-tags {
+.activity-card:hover {
+  border-color: var(--color-brand-border);
+  transform: translateY(-1px);
+}
+
+.activity-badges {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
-.status-pill {
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-sm);
+  border-radius: 9999px;
 }
 
-.status-done {
-  background-color: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
+.badge-done {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
 }
 
-.status-pending {
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
+.badge-pending {
+  background-color: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fde68a;
 }
 
-.format-pill,
-.type-pill {
+.format-badge {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-text-muted);
-  background-color: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-sm);
+  background-color: #f1f5f9;
+  color: #475569;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
 }
 
-.item-title {
-  font-size: 1.2rem;
-  color: var(--color-text);
-  margin-bottom: 0.5rem;
+.activity-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
 }
 
-.item-desc {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin-bottom: 1.25rem;
-}
-
-.item-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-border);
+.activity-desc {
   font-size: 0.875rem;
-  color: var(--color-text-muted);
+  color: #475569;
+  line-height: 1.55;
+  margin: 0 0 1rem 0;
 }
 
-.detail-inline {
+.activity-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+@media (min-width: 640px) {
+  .activity-metadata {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+  }
+}
+
+.meta-item {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: #64748b;
 }
 
-.icon-inline {
+.meta-icon {
   color: var(--color-brand);
   flex-shrink: 0;
+}
+
+.meta-item strong {
+  color: #1e293b;
+  font-weight: 600;
 }
 </style>
