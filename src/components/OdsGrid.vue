@@ -1,35 +1,29 @@
 <script setup lang="ts">
-import { type Component } from 'vue'
 import SectionTitle from '@/components/SectionTitle.vue'
 import { ODS_ITEMS } from '@/data/siteContent'
-import {
-  HeartPulse,
-  GraduationCap,
-  Users,
-  Building2,
-  Handshake,
-  Leaf,
-  Globe
-} from '@lucide/vue'
+import { Leaf } from 'lucide-vue-next'
 
-const iconMap: Record<string, Component> = {
-  HeartPulse,
-  GraduationCap,
-  Users,
-  Building2,
-  Handshake
+// Imagens Oficiais das ODS fornecidas em assets/ods
+import ods03 from '@/assets/ods/03.png'
+import ods04 from '@/assets/ods/04.png'
+import ods10 from '@/assets/ods/10.png'
+import ods11 from '@/assets/ods/11.png'
+import ods17 from '@/assets/ods/17.png'
+
+const odsImageMap: Record<string, string> = {
+  'ODS 3': ods03,
+  'ODS 4': ods04,
+  'ODS 10': ods10,
+  'ODS 11': ods11,
+  'ODS 17': ods17
 }
 
-const odsThemeMap: Record<string, { bg: string; color: string; border: string }> = {
-  'ODS 3': { bg: '#4c9f38', color: '#ffffff', border: '#4c9f38' },
-  'ODS 4': { bg: '#c5192d', color: '#ffffff', border: '#c5192d' },
-  'ODS 10': { bg: '#dd1367', color: '#ffffff', border: '#dd1367' },
-  'ODS 11': { bg: '#fd9d24', color: '#ffffff', border: '#fd9d24' },
-  'ODS 17': { bg: '#19486a', color: '#ffffff', border: '#19486a' }
-}
-
-const getTheme = (code: string) => {
-  return odsThemeMap[code] || { bg: '#4c1d95', color: '#ffffff', border: '#4c1d95' }
+const odsColorMap: Record<string, string> = {
+  'ODS 3': '#4c9f38',
+  'ODS 4': '#c5192d',
+  'ODS 10': '#dd1367',
+  'ODS 11': '#fd9d24',
+  'ODS 17': '#19486a'
 }
 </script>
 
@@ -43,45 +37,47 @@ const getTheme = (code: string) => {
         subtitle="A solidariedade em Sermonde traduz-se no cumprimento prático dos grandes compromissos de desenvolvimento humano e coesão social."
       />
 
-      <!-- Grelha Editorial ODS com Bordas Precisas -->
+      <!-- Grelha com os Ícones e Imagens Oficiais das ODS -->
       <div class="ods-grid">
         <article
           v-for="item in ODS_ITEMS"
           :key="item.code"
           class="ods-card"
         >
+          <!-- Barra Superior na Cor Oficial da ODS -->
           <div
             class="ods-color-bar"
-            :style="{ backgroundColor: getTheme(item.code).border }"
+            :style="{ backgroundColor: odsColorMap[item.code] || '#4c1d95' }"
             aria-hidden="true"
           ></div>
 
           <div class="ods-card-body">
-            <div class="ods-header">
+            <!-- Imagem Oficial do Selo ODS -->
+            <div class="ods-image-wrapper">
+              <img
+                :src="odsImageMap[item.code]"
+                :alt="`Logótipo oficial ${item.code} — ${item.title}`"
+                class="ods-img"
+                width="84"
+                height="84"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="ods-text-content">
               <span
                 class="ods-badge"
                 :style="{
-                  backgroundColor: getTheme(item.code).bg,
-                  color: getTheme(item.code).color
+                  backgroundColor: odsColorMap[item.code] || '#4c1d95',
+                  color: '#ffffff'
                 }"
               >
                 {{ item.code }}
               </span>
 
-              <div
-                class="ods-icon-box"
-                :style="{ color: getTheme(item.code).bg }"
-                aria-hidden="true"
-              >
-                <component
-                  :is="iconMap[item.icon] || Globe"
-                  :size="18"
-                />
-              </div>
+              <h3 class="ods-title">{{ item.title }}</h3>
+              <p class="ods-desc">{{ item.description }}</p>
             </div>
-
-            <h3 class="ods-title">{{ item.title }}</h3>
-            <p class="ods-desc">{{ item.description }}</p>
           </div>
         </article>
       </div>
@@ -90,7 +86,7 @@ const getTheme = (code: string) => {
       <div class="laudato-box">
         <div class="laudato-inner">
           <div class="laudato-icon-wrapper" aria-hidden="true">
-            <Leaf :size="22" class="laudato-icon" />
+            <Leaf :size="24" class="laudato-icon" />
           </div>
 
           <div class="laudato-content">
@@ -109,16 +105,22 @@ const getTheme = (code: string) => {
 
 <style scoped>
 .ods-section {
-  padding: 6.5rem 0;
-  background-color: var(--color-bg);
+  padding: 5.5rem 0;
+  background-color: transparent;
   border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .ods-section {
+    padding: 6.5rem 0;
+  }
 }
 
 .ods-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
   margin-bottom: 3.5rem;
 }
 
@@ -142,22 +144,28 @@ const getTheme = (code: string) => {
 }
 
 .ods-card {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-subtle);
-  transition: border-color 0.15s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
 .ods-card:hover {
-  border-color: #cbd5e1;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  border-color: rgba(148, 163, 184, 0.5);
 }
 
 .ods-color-bar {
-  height: 4px;
+  height: 5px;
   width: 100%;
 }
 
@@ -166,27 +174,37 @@ const getTheme = (code: string) => {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  gap: 1.15rem;
 }
 
-.ods-header {
+.ods-image-wrapper {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
+  justify-content: flex-start;
+}
+
+.ods-img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ods-text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .ods-badge {
+  align-self: flex-start;
   font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.25rem 0.55rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
   border-radius: var(--radius-xs);
-  letter-spacing: 0.02em;
-}
-
-.ods-icon-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .ods-title {
@@ -194,7 +212,7 @@ const getTheme = (code: string) => {
   font-weight: 700;
   color: var(--color-text);
   line-height: 1.35;
-  margin-bottom: 0.5rem;
+  margin: 0;
 }
 
 .ods-desc {
@@ -204,28 +222,29 @@ const getTheme = (code: string) => {
   margin: 0;
 }
 
-/* Caixa Laudato Si' */
+/* Caixa Inspiracional: Laudato Si' */
 .laudato-box {
-  background-color: var(--color-bg-alt);
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-brand);
-  border-radius: var(--radius-lg);
-  padding: 2.25rem 2.5rem;
+  border-left: 4px solid #16a34a;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .laudato-inner {
   display: flex;
+  gap: 1.25rem;
   align-items: flex-start;
-  gap: 1.5rem;
 }
 
 .laudato-icon-wrapper {
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  color: var(--color-brand);
+  border-radius: 50%;
+  background-color: #dcfce7;
+  color: #16a34a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -235,6 +254,7 @@ const getTheme = (code: string) => {
 .laudato-content {
   display: flex;
   flex-direction: column;
+  gap: 0.35rem;
 }
 
 .laudato-tag {
@@ -242,27 +262,25 @@ const getTheme = (code: string) => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-brand);
-  margin-bottom: 0.4rem;
+  color: #16a34a;
 }
 
 .laudato-title {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 0.45rem;
+  margin: 0;
 }
 
 .laudato-title em {
+  color: #15803d;
   font-style: italic;
-  color: var(--color-brand);
 }
 
 .laudato-text {
-  font-size: 0.925rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
-  line-height: 1.65;
+  line-height: 1.6;
   margin: 0;
-  max-width: 820px;
 }
 </style>
