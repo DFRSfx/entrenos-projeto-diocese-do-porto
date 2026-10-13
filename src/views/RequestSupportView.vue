@@ -1,19 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
 import {
   Church,
   Users,
   Building2,
   PhoneCall,
-  AlertTriangle,
   ShieldCheck,
-  CheckCircle2,
-  HeartHandshake,
   Send,
   Sparkles,
-  ShieldAlert
+  ShieldAlert,
+  ArrowRight
 } from 'lucide-vue-next'
 
 const channels = [
@@ -35,7 +32,7 @@ const channels = [
   {
     icon: PhoneCall,
     title: 'Contacto Telefónico Direto',
-    desc: 'Linha telefónica paroquial para esclarecer dúvidas e agendar uma primeira visita de apresentação sem compromisso.'
+    desc: 'Linha paroquial para esclarecer dúvidas e agendar uma primeira visita de acolhimento sem qualquer compromisso.'
   }
 ]
 
@@ -63,7 +60,7 @@ const handleSubmit = () => {
   setTimeout(() => {
     isSubmitting.value = false
     isSubmitted.value = true
-  }, 600)
+  }, 500)
 }
 
 const resetForm = () => {
@@ -80,28 +77,30 @@ const resetForm = () => {
 
 <template>
   <div class="request-support-page">
-    <!-- Cabeçalho da Página -->
+    <!-- Hero Editorial Minimalista (2026) -->
     <section class="page-hero">
-      <div class="container">
+      <div class="container hero-container">
         <div class="hero-badge">
-          <HeartHandshake :size="14" class="badge-icon" />
-          <span>Apoio Comunitário · Sermonde</span>
+          <span class="badge-dot"></span>
+          <span>Apoio Comunitário · Paróquia de Sermonde</span>
         </div>
 
-        <h1 class="page-title">Como solicitar apoio ou sinalizar um idoso</h1>
+        <h1 class="page-title">
+          Como solicitar apoio ou sinalizar um idoso
+        </h1>
         <p class="page-intro">
-          Pedir apoio deve ser um processo simples, digno e sem burocracias. Privilegiamos a conversa direta, o respeito e a proximidade humana na nossa paróquia.
+          Pedir apoio deve ser um processo simples, digno e sem burocracias. Privilegiamos a conversa direta, a discrição e a proximidade humana na nossa freguesia.
         </p>
       </div>
     </section>
 
-    <!-- Canais de Proximidade -->
+    <!-- Canais de Proximidade (Cards Minimalistas 21st.dev) -->
     <section class="channels-section">
       <div class="container">
         <SectionTitle
           kicker="Canais de Proximidade"
           title="Onde e como entrar em contacto"
-          subtitle="Para respeitar a privacidade e a comodidade dos mais velhos, oferecemos várias formas de pedir apoio."
+          subtitle="Para respeitar a comodidade e o ritmo dos mais velhos, oferecemos várias formas acessíveis de solicitar apoio."
         />
 
         <div class="channels-grid">
@@ -110,11 +109,9 @@ const resetForm = () => {
             :key="item.title"
             class="channel-card"
           >
-            <div class="card-accent-line" aria-hidden="true"></div>
-
             <div class="channel-card-body">
               <div class="channel-icon-box">
-                <component :is="item.icon" :size="22" class="channel-icon" aria-hidden="true" />
+                <component :is="item.icon" :size="20" class="channel-icon" aria-hidden="true" />
               </div>
               <h3 class="channel-title">{{ item.title }}</h3>
               <p class="channel-desc">{{ item.desc }}</p>
@@ -124,7 +121,7 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- Formulário Rápido de Sinalização -->
+    <!-- Formulário Rápido de Sinalização (Card Estilo shadcn/ui) -->
     <section class="request-form-section">
       <div class="container">
         <div class="form-wrapper">
@@ -132,22 +129,23 @@ const resetForm = () => {
             <span class="form-badge">Sinalização Direta</span>
             <h2 class="form-title">Pedir Apoio ou Enviar Contacto</h2>
             <p class="form-desc">
-              A equipa de adultos responsáveis da Paróquia de Sermonde entrará em contacto direto para uma conversa acolhedora e sem compromisso.
+              A equipa responsável da Paróquia de Sermonde entrará em contacto direto para uma conversa acolhedora e confidencial.
             </p>
           </div>
 
-          <!-- Confirmação de Envio Acessível -->
+          <!-- Confirmação de Envio (Minimalista) -->
           <div v-if="isSubmitted" class="success-box" role="alert">
             <div class="success-icon-box" aria-hidden="true">
-              <Sparkles :size="26" />
+              <Sparkles :size="24" />
             </div>
             <div class="success-content">
               <h3 class="success-title">Contacto registado com sucesso!</h3>
               <p class="success-text">
                 Obrigado, <strong>{{ form.contactName }}</strong>. Recebemos o teu pedido de apoio. Na fase de projeto-piloto do <em>"Atreve-te a Sonhar!"</em>, a equipa paroquial entrará em contacto através do número <strong>{{ form.phone }}</strong> com total confidencialidade.
               </p>
-              <button type="button" class="btn btn-secondary success-reset-btn" @click="resetForm">
-                Enviar outro pedido de contacto
+              <button type="button" class="btn success-reset-btn" @click="resetForm">
+                <span>Enviar outro pedido de contacto</span>
+                <ArrowRight :size="14" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -193,12 +191,14 @@ const resetForm = () => {
                 <label for="relationship" class="form-label">
                   Quem solicita o apoio?
                 </label>
-                <select id="relationship" v-model="form.relationship" class="form-control select-control">
-                  <option value="O próprio idoso">O próprio idoso</option>
-                  <option value="Familiar próximo (filho/a, neto/a)">Familiar próximo (filho/a, neto/a)</option>
-                  <option value="Vizinho ou amigo em Sermonde">Vizinho ou amigo em Sermonde</option>
-                  <option value="Comunidade Paroquial / Vicentina">Comunidade Paroquial / Vicentina</option>
-                </select>
+                <div class="select-wrapper">
+                  <select id="relationship" v-model="form.relationship" class="form-control select-control">
+                    <option value="O próprio idoso">O próprio idoso</option>
+                    <option value="Familiar próximo (filho/a, neto/a)">Familiar próximo (filho/a, neto/a)</option>
+                    <option value="Vizinho ou amigo em Sermonde">Vizinho ou amigo em Sermonde</option>
+                    <option value="Comunidade Paroquial / Vicentina">Comunidade Paroquial / Vicentina</option>
+                  </select>
+                </div>
               </div>
 
               <div class="form-group">
@@ -217,7 +217,7 @@ const resetForm = () => {
 
             <div class="form-group">
               <label for="notes" class="form-label">
-                Resumo da necessidade (Opcional)
+                Resumo da necessidade <span class="optional-tag">(Opcional)</span>
               </label>
               <textarea
                 id="notes"
@@ -231,14 +231,16 @@ const resetForm = () => {
             <div class="form-footer">
               <button
                 type="submit"
-                class="btn btn-primary submit-btn"
+                class="submit-pill-btn"
                 :disabled="isSubmitting"
               >
-                <Send :size="16" aria-hidden="true" />
+                <Send :size="15" aria-hidden="true" />
                 <span>{{ isSubmitting ? 'A enviar...' : 'Solicitar Apoio Paroquial' }}</span>
               </button>
+
               <span class="privacy-note">
-                <ShieldCheck :size="15" /> Dados protegidos sob rigorosa confidencialidade.
+                <ShieldCheck :size="14" class="privacy-icon" />
+                <span>Dados protegidos com estrita confidencialidade paroquial.</span>
               </span>
             </div>
           </form>
@@ -246,7 +248,7 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- O que acontece a seguir -->
+    <!-- O Que Acontece a Seguir (Minimalista) -->
     <section class="next-steps-section">
       <div class="container">
         <div class="next-steps-box">
@@ -255,28 +257,28 @@ const resetForm = () => {
             <h2 class="next-title">O que acontece após o pedido de apoio?</h2>
           </div>
 
-          <div class="steps-list">
+          <div class="steps-grid">
             <div class="step-card">
-              <div class="step-number">1</div>
+              <div class="step-num">01</div>
               <div class="step-info">
-                <strong>Conversa Inicial de Acolhimento</strong>
-                <p>Um responsável adulto da paróquia contacta a pessoa ou o familiar para compreender com carinho e detalhe o tipo de apoio desejado.</p>
+                <h3 class="step-name">Conversa Inicial de Acolhimento</h3>
+                <p class="step-desc">Um responsável adulto da paróquia contacta a pessoa ou familiar para compreender com carinho o tipo de apoio desejado.</p>
               </div>
             </div>
 
             <div class="step-card">
-              <div class="step-number">2</div>
+              <div class="step-num">02</div>
               <div class="step-info">
-                <strong>Apresentação Formal da Dupla</strong>
-                <p>Dois voluntários jovens preparados são apresentados formalmente num primeiro encontro breve, acompanhados por um adulto de referência.</p>
+                <h3 class="step-name">Apresentação Formal da Dupla</h3>
+                <p class="step-desc">Dois jovens voluntários preparados são apresentados num primeiro encontro breve, acompanhados por um adulto de referência.</p>
               </div>
             </div>
 
             <div class="step-card">
-              <div class="step-number">3</div>
+              <div class="step-num">03</div>
               <div class="step-info">
-                <strong>Visitas ou Contactos Acordados</strong>
-                <p>Combinam-se os dias e horários que forem mais convenientes para o idoso e para a família, mantendo total flexibilidade.</p>
+                <h3 class="step-name">Visitas ou Contactos Acordados</h3>
+                <p class="step-desc">Combinam-se os dias e horários que forem mais convenientes para o sénior e para a família, com total flexibilidade.</p>
               </div>
             </div>
           </div>
@@ -284,31 +286,34 @@ const resetForm = () => {
       </div>
     </section>
 
-    <!-- Aviso de Emergência -->
+    <!-- Aviso de Emergência Médico/Social (Pílulas Rápidas) -->
     <section class="emergency-section">
       <div class="container">
         <div class="emergency-callout">
           <div class="emergency-header-row">
             <div class="alert-icon-box" aria-hidden="true">
-              <ShieldAlert :size="24" />
+              <ShieldAlert :size="22" />
             </div>
             <div>
               <h3 class="emergency-heading">Em caso de emergência médica ou social</h3>
               <p class="emergency-desc">
-                O EntreNós é um projeto de voluntariado relacional e inclusão digital. Não substitui os serviços de saúde, apoio domiciliário profissional nem emergência. Em situações urgentes, contacte de imediato:
+                O EntreNós é um projeto de voluntariado relacional e inclusão digital. Não substitui serviços de saúde, apoio domiciliário profissional nem emergência médica. Em situações urgentes, contacte de imediato:
               </p>
             </div>
           </div>
 
           <div class="emergency-badges">
             <a href="tel:112" class="emergency-pill pill-red">
-              <strong>112</strong> — Emergência Nacional
+              <span class="pill-number">112</span>
+              <span>Emergência Nacional</span>
             </a>
             <a href="tel:808242424" class="emergency-pill pill-blue">
-              <strong>808 24 24 24</strong> — Linha SNS 24
+              <span class="pill-number">808 24 24 24</span>
+              <span>Linha SNS 24</span>
             </a>
             <a href="tel:144" class="emergency-pill pill-purple">
-              <strong>144</strong> — Emergência Social
+              <span class="pill-number">144</span>
+              <span>Emergência Social</span>
             </a>
           </div>
         </div>
@@ -319,81 +324,85 @@ const resetForm = () => {
 
 <style scoped>
 /* ==========================================================================
-   Base e Layout da Página
+   Base e Layout da Página (Design 2026 Minimalista & Editorial)
    ========================================================================== */
 .request-support-page {
-  background-color: #fafaf9; /* Stone-50 */
+  background-color: transparent;
+  color: var(--color-text);
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
 
 /* ==========================================================================
-   Page Hero
+   Page Hero Minimalista
    ========================================================================== */
 .page-hero {
-  background-color: #ffffff;
-  padding: 4rem 0 3.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 4.5rem 0 3.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background-color: #f3e8ff;
-  color: #6b21a8;
+  gap: 0.5rem;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand);
   font-size: 0.8125rem;
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  border: 1px solid #e9d5ff;
+  border: 1px solid var(--color-brand-border);
   margin-bottom: 1.25rem;
 }
 
-.badge-icon {
-  color: #7c3aed;
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand);
 }
 
 .page-title {
-  font-size: 2.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
   font-weight: 800;
-  color: #1c1917;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   margin: 0 0 1rem 0;
 }
 
-@media (min-width: 768px) {
-  .page-title {
-    font-size: 2.85rem;
-  }
-}
-
 .page-intro {
-  font-size: 1.15rem;
-  color: #57534e;
-  max-width: 780px;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 740px;
   margin: 0;
   line-height: 1.65;
 }
 
 /* ==========================================================================
-   Canaes de Contacto
+   Canais de Contacto (Cards Minimalistas 21st.dev)
    ========================================================================== */
 .channels-section {
-  padding: 4.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .channels-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 2.75rem;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
 }
 
 @media (min-width: 640px) {
@@ -405,32 +414,29 @@ const resetForm = () => {
 @media (min-width: 1024px) {
   .channels-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
   }
 }
 
 .channel-card {
   position: relative;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
 .channel-card:hover {
-  transform: translateY(-4px);
-  border-color: #ddd6fe;
-  box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.12);
-}
-
-.card-accent-line {
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 100%);
+  transform: translateY(-3px);
+  border-color: var(--color-brand-border);
+  box-shadow: 0 12px 28px -6px rgba(76, 29, 149, 0.08);
 }
 
 .channel-card-body {
@@ -441,12 +447,12 @@ const resetForm = () => {
 }
 
 .channel-icon-box {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background-color: #f5f3ff;
-  border: 1px solid #ede9fe;
-  color: #7c3aed;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -455,41 +461,44 @@ const resetForm = () => {
 }
 
 .channel-title {
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #1c1917;
+  color: var(--color-text);
   margin: 0 0 0.5rem 0;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .channel-desc {
-  font-size: 0.9rem;
-  color: #57534e;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
 }
 
 /* ==========================================================================
-   Formulário de Pedido
+   Formulário de Pedido (Card Estilo shadcn/ui Minimalista)
    ========================================================================== */
 .request-form-section {
-  padding: 4.5rem 0;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5.5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .form-wrapper {
-  max-width: 820px;
+  max-width: 780px;
   margin: 0 auto;
-  background-color: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 28px;
-  padding: 2.5rem 2rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06),
+              0 0 1px 1px rgba(15, 23, 42, 0.02);
 }
 
 @media (min-width: 640px) {
   .form-wrapper {
-    padding: 3rem 2.5rem;
+    padding: 3rem 2.75rem;
   }
 }
 
@@ -500,12 +509,13 @@ const resetForm = () => {
 .form-badge {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #6b21a8;
-  background-color: #f3e8ff;
-  padding: 0.25rem 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.22rem 0.65rem;
   border-radius: 9999px;
   margin-bottom: 0.75rem;
 }
@@ -513,14 +523,15 @@ const resetForm = () => {
 .form-title {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #1c1917;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
   margin: 0 0 0.5rem 0;
   line-height: 1.25;
 }
 
 .form-desc {
   font-size: 0.95rem;
-  color: #57534e;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
 }
@@ -529,6 +540,15 @@ const resetForm = () => {
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+}
+
+.error-alert {
+  padding: 0.75rem 1rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.875rem;
+  border-radius: 0.75rem;
 }
 
 .form-row-2 {
@@ -550,43 +570,54 @@ const resetForm = () => {
 }
 
 .form-label {
-  font-size: 0.885rem;
-  font-weight: 700;
-  color: #1c1917;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 .req {
-  color: #dc2626;
+  color: #ef4444;
+}
+
+.optional-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
 
 .form-control {
   width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid #d6d3d1;
-  border-radius: 12px;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
   font-family: inherit;
-  font-size: 0.95rem;
-  color: #1c1917;
+  font-size: 0.9375rem;
+  color: var(--color-text);
   background-color: #ffffff;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
 }
 
 .form-control:focus {
-  border-color: #7c3aed;
+  border-color: var(--color-brand);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.12);
+}
+
+.select-control {
+  cursor: pointer;
 }
 
 .textarea {
   resize: vertical;
+  min-height: 88px;
 }
 
 .form-footer {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 0.85rem;
+  gap: 1rem;
+  margin-top: 0.75rem;
   align-items: flex-start;
 }
 
@@ -598,216 +629,234 @@ const resetForm = () => {
   }
 }
 
-.btn {
+.submit-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.submit-btn {
-  background-color: #7c3aed;
+  gap: 0.55rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand);
   color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
   border: none;
-  padding: 0.85rem 1.85rem;
-  font-size: 0.95rem;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.submit-btn:hover:not(:disabled) {
-  background-color: #6d28d9;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+.submit-pill-btn:hover:not(:disabled) {
+  background-color: var(--color-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(76, 29, 149, 0.35);
 }
 
-.submit-btn:disabled {
-  opacity: 0.65;
+.submit-pill-btn:disabled {
+  opacity: 0.7;
   cursor: not-allowed;
 }
 
 .privacy-note {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   font-size: 0.8125rem;
-  color: #15803d;
-  font-weight: 600;
+  color: var(--color-text-muted);
 }
 
-.error-alert {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
-  padding: 0.85rem 1.15rem;
-  border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
+.privacy-icon {
+  color: #10b981;
+  flex-shrink: 0;
 }
 
-/* Estado de Sucesso */
+/* Sucesso Minimalista */
 .success-box {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.75rem;
   background-color: #f0fdf4;
   border: 1px solid #bbf7d0;
-  border-radius: 20px;
-  padding: 2rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
+  border-radius: 1.25rem;
 }
 
 .success-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background-color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #dcfce7;
   color: #16a34a;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.15);
 }
 
 .success-title {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #14532d;
-  margin: 0 0 0.5rem 0;
-  line-height: 1.25;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #166534;
+  margin: 0 0 0.4rem 0;
 }
 
 .success-text {
-  font-size: 0.95rem;
-  color: #166534;
+  font-size: 0.9rem;
+  color: #15803d;
   line-height: 1.6;
-  margin: 0 0 1.25rem 0;
+  margin: 0 0 1rem 0;
 }
 
 .success-reset-btn {
-  background-color: #ffffff;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-  padding: 0.65rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.875rem;
+  font-weight: 600;
+  color: #166534;
+  background-color: #ffffff;
+  border: 1px solid #86efac;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .success-reset-btn:hover {
-  background-color: #dcfce7;
+  background-color: #f0fdf4;
 }
 
 /* ==========================================================================
-   Passos Seguintes
+   Passos do Processo (Grid 2026 com Numeração Tabular)
    ========================================================================== */
 .next-steps-section {
-  padding: 4.5rem 0;
-  border-bottom: 1px solid #e7e5e4;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .next-steps-box {
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 24px;
-  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.next-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .next-badge {
-  display: inline-block;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #7c3aed;
-  background-color: #f3e8ff;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  margin-bottom: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
 }
 
 .next-title {
-  font-size: 1.5rem;
+  font-size: 1.85rem;
   font-weight: 800;
-  color: #1c1917;
-  margin: 0 0 1.75rem 0;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin: 0;
 }
 
-.steps-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .step-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 1.75rem 1.5rem;
   display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  background-color: #fafaf9;
-  border: 1px solid #f0f0f0;
-  border-radius: 16px;
-  padding: 1.25rem 1.5rem;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.step-number {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: #7c3aed;
-  color: #ffffff;
+.step-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-brand-border);
+}
+
+.step-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.25rem;
   font-weight: 800;
-  font-size: 1rem;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  border: 1px solid var(--color-brand-border);
 }
 
-.step-info strong {
-  display: block;
+.step-name {
   font-size: 1.05rem;
-  color: #1c1917;
-  margin-bottom: 0.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 0.4rem 0;
+  line-height: 1.3;
 }
 
-.step-info p {
-  font-size: 0.9rem;
-  color: #57534e;
-  line-height: 1.55;
+.step-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
   margin: 0;
 }
 
 /* ==========================================================================
-   Emergência
+   Avisos de Emergência (Pílulas Diretas de Ação)
    ========================================================================== */
 .emergency-section {
   padding: 4.5rem 0 5.5rem 0;
 }
 
 .emergency-callout {
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-left: 5px solid #dc2626;
-  border-radius: 20px;
-  padding: 2.25rem 2rem;
-  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.05);
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .emergency-callout {
+    padding: 2.25rem 2.5rem;
+  }
 }
 
 .emergency-header-row {
   display: flex;
+  gap: 1.25rem;
   align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
 }
 
 .alert-icon-box {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background-color: #fef2f2;
+  background-color: #fee2e2;
   color: #dc2626;
   display: flex;
   align-items: center;
@@ -816,15 +865,15 @@ const resetForm = () => {
 }
 
 .emergency-heading {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #1c1917;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
   margin: 0 0 0.35rem 0;
 }
 
 .emergency-desc {
-  font-size: 0.95rem;
-  color: #57534e;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
 }
@@ -832,40 +881,56 @@ const resetForm = () => {
 .emergency-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .emergency-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.6rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
   font-size: 0.875rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 12px;
-  text-decoration: none;
   font-weight: 600;
-  transition: all 0.15s ease;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.emergency-pill:hover {
-  transform: translateY(-2px);
+.pill-number {
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .pill-red {
   background-color: #fef2f2;
-  color: #991b1b;
+  color: #b91c1c;
   border: 1px solid #fecaca;
 }
 
+.pill-red:hover {
+  background-color: #fee2e2;
+  transform: translateY(-1px);
+}
+
 .pill-blue {
-  background-color: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.pill-blue:hover {
+  background-color: #e0f2fe;
+  transform: translateY(-1px);
 }
 
 .pill-purple {
-  background-color: #f5f3ff;
-  color: #5b21b6;
-  border: 1px solid #ddd6fe;
+  background-color: #faf5ff;
+  color: #6b21a8;
+  border: 1px solid #e9d5ff;
+}
+
+.pill-purple:hover {
+  background-color: #f3e8ff;
+  transform: translateY(-1px);
 }
 </style>
