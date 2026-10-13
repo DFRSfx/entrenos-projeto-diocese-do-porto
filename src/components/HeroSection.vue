@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { ArrowRight, MapPin, CheckCircle2, Heart } from 'lucide-vue-next'
-import GridPulse from '@/components/GridPulse.vue'
 import encounterImg from '@/assets/intergenerational-encounter.svg'
 
 const commitments = [
@@ -12,11 +11,8 @@ const commitments = [
 </script>
 
 <template>
-  <section class="hero-section relative isolate overflow-hidden" aria-labelledby="hero-title">
-    <!-- GridPulse Interativo: Reage ao cursor com pulso suave de cor sem quebrar o contraste -->
-    <GridPulse :cell="28" :reach="2.5" :ambient="2" avoid="[data-grid-avoid]" />
-
-    <div class="container hero-layout relative z-10">
+  <section class="hero-section" aria-labelledby="hero-title">
+    <div class="container hero-layout">
       <!-- Coluna Editorial (Narrativa e Ações) -->
       <div class="hero-content">
         <div class="hero-tag-group" data-grid-avoid>
@@ -105,7 +101,7 @@ const commitments = [
 <style scoped>
 .hero-section {
   padding: 3.25rem 0 3.75rem 0;
-  background-color: var(--color-bg);
+  background-color: transparent;
   border-bottom: 1px solid var(--color-border);
 }
 

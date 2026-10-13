@@ -2,18 +2,25 @@
 import { RouterView } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
+import GridPulse from '@/components/GridPulse.vue'
 </script>
 
 <template>
-  <div class="app-layout">
+  <div class="app-layout relative isolate">
+    <!-- GridPulse Global: Ativo em todo o website e em todas as páginas em background -->
+    <GridPulse :fixed="true" :cell="28" :reach="2.5" :ambient="2" />
+
     <a href="#main-content" class="skip-to-content">
       Saltar para o conteúdo principal
     </a>
+    
     <AppHeader />
-    <main id="main-content" class="main-content" tabindex="-1">
+    
+    <main id="main-content" class="main-content relative z-10" tabindex="-1">
       <RouterView />
     </main>
-    <AppFooter />
+    
+    <AppFooter class="relative z-10" />
   </div>
 </template>
 
@@ -22,6 +29,7 @@ import AppFooter from '@/components/AppFooter.vue'
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 .main-content {

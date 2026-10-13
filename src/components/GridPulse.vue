@@ -12,27 +12,30 @@ interface Props {
   maxLit?: number
   /** Elements whose lines of text the light holds back from, looked up inside the grid's parent. */
   avoid?: string
+  /** Whether the grid pulse should stay fixed covering the entire window across all pages */
+  fixed?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  cell: 24,
-  reach: 2.6,
+  cell: 28,
+  reach: 2.5,
   ambient: 2,
   maxLit: 180,
-  avoid: '[data-grid-avoid]'
+  avoid: '[data-grid-avoid], h1, h2, h3, .btn',
+  fixed: true
 })
 
 const box = ref<HTMLDivElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 
-/** Hue at the top of the field and how far it turns by the bottom */
-const HUE_TOP = 270 // Roxo elegante alinhado com a paleta EntreNós
-const HUE_SPAN = 60
+/** Tons roxos e dourados sofisticados alinhados à identidade do EntreNós */
+const HUE_TOP = 275
+const HUE_SPAN = 50
 const TINTS = [88, 80, 72, 64, 56]
 const TINTS_DARK = [72, 65, 58, 51, 44]
-const FAINT = 0.13
+const FAINT = 0.15
 const FADE = 2.2
-const PAD = 5
+const PAD = 6
 const FADE_IN = 160
 const FADE_OUT = 750
 
@@ -81,8 +84,7 @@ onMounted(() => {
 
   const measureText = () => {
     const bounds = el.getBoundingClientRect()
-    const scope = el.parentElement ?? document
-    clear = [...scope.querySelectorAll(props.avoid)].flatMap((node) => {
+    clear = [...document.querySelectorAll(props.avoid)].flatMap((node) => {
       const range = document.createRange()
       range.selectNodeContents(node)
       const lines = [...range.getClientRects()].filter(
@@ -102,8 +104,8 @@ onMounted(() => {
   }
 
   const measure = () => {
-    width = el.clientWidth
-    height = el.clientHeight
+    width = props.fixed ? window.innerWidth : el.clientWidth
+    height = props.fixed ? window.innerHeight : el.clientHeight
     cols = Math.max(1, Math.ceil(width / props.cell))
     rows = Math.max(1, Math.ceil(height / props.cell))
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -133,7 +135,7 @@ onMounted(() => {
     const t = rows > 1 ? Math.min(1, row / (rows - 1)) : 0
     const hue = (((HUE_TOP - t * HUE_SPAN) % 360) + 360) % 360
     const tint = tints[Math.floor(Math.random() * tints.length)]
-    return `hsl(${Math.round(hue)} 85% ${tint}%)`
+    return `hsl(${Math.round(hue)} 82% ${tint}%)`
   }
 
   let frame = 0
@@ -216,11 +218,10 @@ onMounted(() => {
     if (!pending) pending = requestAnimationFrame(paint)
   }
 
-  let visible = true
   let beat = 0
   const drift = () => {
     beat = window.setTimeout(drift, 1400 + Math.random() * 1800)
-    if (!visible || document.hidden) return
+    if (document.hidden) return
     for (let i = 0; i < props.ambient; i++) {
       light(
         Math.floor(Math.random() * cols),
@@ -231,13 +232,7 @@ onMounted(() => {
   }
   beat = window.setTimeout(drift, 500)
 
-  const sight = new IntersectionObserver(([entry]) => {
-    visible = entry?.isIntersecting ?? true
-  })
-  sight.observe(el)
-  const resize = new ResizeObserver(measure)
-  resize.observe(el)
-
+  window.addEventListener('resize', measure, { passive: true })
   let recheck = 0
   const copy = new MutationObserver(() => {
     if (!recheck) {
@@ -247,7 +242,7 @@ onMounted(() => {
       })
     }
   })
-  copy.observe(el.parentElement ?? document.body, {
+  copy.observe(document.body, {
     childList: true,
     subtree: true,
     characterData: true
@@ -258,8 +253,7 @@ onMounted(() => {
   window.addEventListener('pointermove', onMove, { passive: true })
 
   cleanup = () => {
-    sight.disconnect()
-    resize.disconnect()
+    window.removeEventListener('resize', measure)
     copy.disconnect()
     cancelAnimationFrame(recheck)
     cancelAnimationFrame(frame)
@@ -280,6 +274,7 @@ onUnmounted(() => {
     aria-hidden="true"
     data-slot="grid-pulse"
     class="grid-pulse-container"
+    :class="{ 'is-fixed': fixed }"
     :style="{
       '--grid-pulse-cell': `${cell}px`
     }"
@@ -294,13 +289,20 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  --grid-pulse-line: rgba(79, 70, 229, 0.05);
-  mask-image: linear-gradient(to bottom, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent);
+  --grid-pulse-line: rgba(147, 51, 234, 0.05);
   background-image:
     linear-gradient(to right, var(--grid-pulse-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-pulse-line) 1px, transparent 1px);
   background-size: var(--grid-pulse-cell) var(--grid-pulse-cell);
+  z-index: 0;
+}
+
+.grid-pulse-container.is-fixed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
 }
 
 .grid-pulse-canvas {
