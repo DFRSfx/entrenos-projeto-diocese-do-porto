@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import { PILOT_METRICS } from '@/data/siteContent'
-import { ShieldCheck } from '@lucide/vue'
+import { ShieldCheck } from 'lucide-vue-next'
 </script>
 
 <template>
@@ -59,14 +59,18 @@ import { ShieldCheck } from '@lucide/vue'
   }
 }
 
-/* Grelha Ledger Editorial */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Ledger Tipográfico Editorial — Anti-Slop */
 .metrics-ledger {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  margin-bottom: 2.5rem;
+  margin-top: 3.5rem;
+  border-top: 2px solid var(--color-text);
 }
 
 @media (min-width: 640px) {
@@ -82,79 +86,103 @@ import { ShieldCheck } from '@lucide/vue'
 }
 
 .ledger-item {
-  padding: 2rem 1.5rem;
-  border-bottom: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  transition: background-color 0.15s ease;
+  padding: 2.25rem 1.5rem 2.25rem 0;
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 640px) {
-  .ledger-item {
-    padding: 2.5rem 2rem;
-  }
   .ledger-item:nth-child(odd) {
+    padding-right: 2rem;
     border-right: 1px solid var(--color-border);
+  }
+  .ledger-item:nth-child(even) {
+    padding-left: 2rem;
+    padding-right: 0;
   }
 }
 
 @media (min-width: 1024px) {
   .ledger-item:nth-child(odd) {
     border-right: none;
+    padding-left: 0;
+    padding-right: 0;
   }
-  .ledger-item:not(:nth-child(3n)) {
+  .ledger-item:nth-child(even) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .ledger-item {
+    padding: 2.5rem 2rem 2.5rem 0;
     border-right: 1px solid var(--color-border);
   }
-}
-
-.ledger-item:hover {
-  background-color: var(--color-bg-alt);
+  .ledger-item:nth-child(3n) {
+    border-right: none;
+    padding-right: 0;
+  }
+  .ledger-item:nth-child(3n + 2) {
+    padding-left: 2rem;
+  }
+  .ledger-item:nth-child(3n) {
+    padding-left: 2rem;
+  }
 }
 
 .ledger-figure {
   display: flex;
   align-items: baseline;
-  gap: 0.4rem;
-  margin-bottom: 0.65rem;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
 }
 
 .ledger-num {
-  font-family: var(--font-sans);
-  font-size: 2.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
   font-weight: 800;
-  color: var(--color-brand);
   line-height: 1;
+  color: var(--color-brand);
   letter-spacing: -0.04em;
+  font-feature-settings: 'tnum' on, 'zero' on;
 }
 
 .ledger-unit {
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--color-text-muted);
+  text-transform: lowercase;
+}
+
+.ledger-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .ledger-label {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 0.35rem;
   line-height: 1.35;
+  margin: 0;
 }
 
 .ledger-desc {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 
 /* Nota de Auditoria */
 .metrics-audit-note {
-  background-color: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  margin-top: 3.5rem;
   padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
@@ -167,9 +195,9 @@ import { ShieldCheck } from '@lucide/vue'
 }
 
 .audit-text {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+  font-size: 0.875rem;
   line-height: 1.6;
+  color: var(--color-text-muted);
   margin: 0;
 }
 

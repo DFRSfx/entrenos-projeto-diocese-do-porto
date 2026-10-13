@@ -1,27 +1,26 @@
 <script setup lang="ts">
 import LensZoomCarousel from '@/components/LensZoomCarousel.vue'
-import ProblemSection from '@/components/ProblemSection.vue'
-import HowItWorksSteps from '@/components/HowItWorksSteps.vue'
+import ProjectOverviewAndPdf from '@/components/ProjectOverviewAndPdf.vue'
 import SupportCards from '@/components/SupportCards.vue'
-import VolunteerStories from '@/components/VolunteerStories.vue'
 import PilotMetrics from '@/components/PilotMetrics.vue'
-import SafetyHighlights from '@/components/SafetyHighlights.vue'
-import OdsGrid from '@/components/OdsGrid.vue'
 import CallToAction from '@/components/CallToAction.vue'
 </script>
 
 <template>
   <div class="home-view">
-    <!-- Hero Cinematográfico com Lens Zoom Carousel (21st.dev Kedhareswer Naidu) -->
+    <!-- Hero Cinematográfico com Lens Zoom Carousel -->
     <LensZoomCarousel height="100svh" />
-    
-    <ProblemSection />
-    <HowItWorksSteps />
+
+    <!-- A Essência da Missão e Acesso Direto ao Dossiê PDF Oficial -->
+    <ProjectOverviewAndPdf />
+
+    <!-- 3 Formas de Apoio de Proximidade em Sermonde -->
     <SupportCards />
-    <VolunteerStories />
+
+    <!-- Metas Claras e Mensuráveis do Piloto -->
     <PilotMetrics />
-    <SafetyHighlights />
-    <OdsGrid />
+
+    <!-- Convite de Envolvimento Comunitário -->
     <CallToAction />
   </div>
 </template>
