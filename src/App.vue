@@ -2,16 +2,12 @@
 import { useRoute, RouterView } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
-import GridPulse from '@/components/GridPulse.vue'
 
 const route = useRoute()
 </script>
 
 <template>
-  <div class="app-layout relative isolate">
-    <!-- GridPulse Global: Ativo em todo o website e em todas as páginas em background -->
-    <GridPulse :fixed="true" :cell="28" :reach="2.5" :ambient="2" />
-
+  <div class="app-layout">
     <a href="#main-content" class="skip-to-content">
       Saltar para o conteúdo principal
     </a>
@@ -20,14 +16,14 @@ const route = useRoute()
     
     <main
       id="main-content"
-      class="main-content relative z-10"
+      class="main-content"
       :class="{ 'has-header-offset': route.path !== '/' }"
       tabindex="-1"
     >
       <RouterView />
     </main>
     
-    <AppFooter class="relative z-10" />
+    <AppFooter />
   </div>
 </template>
 
@@ -36,7 +32,7 @@ const route = useRoute()
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  position: relative;
+  background-color: #fafafa;
 }
 
 .main-content {
@@ -58,7 +54,7 @@ const route = useRoute()
   position: absolute;
   top: -100px;
   left: 1rem;
-  background-color: var(--color-accent);
+  background-color: var(--color-brand);
   color: #ffffff;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);

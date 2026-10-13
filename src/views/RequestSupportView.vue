@@ -1,23 +1,28 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {
-  Church,
-  Users,
   PhoneCall,
-  ShieldCheck,
-  Send,
-  CheckCircle2,
+  Church,
   Heart,
-  Clock,
-  MessageCircle,
-  ArrowRight
+  CheckCircle2,
+  Users,
+  Send,
+  ArrowRight,
+  ShieldCheck,
+  Mail,
+  MapPin
 } from 'lucide-vue-next'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 
 const form = ref({
-  contactName: '',
+  name: '',
   phone: '',
-  relationship: 'Familiar próximo (filho/a, neto/a)',
-  seniorLocation: 'Freguesia de Sermonde',
+  parish: 'Sermonde (Vila Nova de Gaia)',
+  type: 'familiar',
+  helpTypes: ['conversa', 'digital'],
   notes: ''
 })
 
@@ -25,10 +30,19 @@ const isSubmitted = ref(false)
 const isSubmitting = ref(false)
 const errorMessage = ref('')
 
+const toggleHelpType = (val: string) => {
+  const idx = form.value.helpTypes.indexOf(val)
+  if (idx > -1) {
+    form.value.helpTypes.splice(idx, 1)
+  } else {
+    form.value.helpTypes.push(val)
+  }
+}
+
 const handleSubmit = () => {
   errorMessage.value = ''
-  if (!form.value.contactName || !form.value.phone) {
-    errorMessage.value = 'Por favor, indique pelo menos o seu nome e contacto telefónico.'
+  if (!form.value.name || !form.value.phone) {
+    errorMessage.value = 'Por favor, preencha o seu nome e um número de contacto.'
     return
   }
 
@@ -36,15 +50,16 @@ const handleSubmit = () => {
   setTimeout(() => {
     isSubmitting.value = false
     isSubmitted.value = true
-  }, 450)
+  }, 400)
 }
 
 const resetForm = () => {
   form.value = {
-    contactName: '',
+    name: '',
     phone: '',
-    relationship: 'Familiar próximo (filho/a, neto/a)',
-    seniorLocation: 'Freguesia de Sermonde',
+    parish: 'Sermonde (Vila Nova de Gaia)',
+    type: 'familiar',
+    helpTypes: ['conversa', 'digital'],
     notes: ''
   }
   isSubmitted.value = false
@@ -52,612 +67,333 @@ const resetForm = () => {
 </script>
 
 <template>
-  <div class="support-page">
-    <!-- Hero Caloroso e Dignificante -->
-    <header class="support-hero">
-      <div class="container hero-container">
-        <div class="hero-chip">
-          <Heart :size="15" class="chip-icon" />
-          <span>Apoio Comunitário Gratuito · Paróquia de Sermonde</span>
-        </div>
+  <div class="bg-white min-h-screen">
+    
+    <!-- Hero com Formato de Balcão Comunitário de Acolhimento -->
+    <header class="py-16 md:py-20 bg-slate-50/70 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Coluna Esquerda: Mensagem de Acolhimento e Ação -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <Badge variant="brand">Apoio Comunitário Gratuito</Badge>
+                <Badge variant="outline">Paróquia de Sermonde</Badge>
+              </div>
+              
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Estamos aqui para acompanhar quem mais precisa.
+              </h1>
+              
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                Seja para si próprio ou para um familiar ou vizinho sénior em Sermonde: ninguém deve viver no silêncio da solidão. O <strong class="text-slate-900 font-semibold">EntreNós</strong> oferece visitas amigas, escuta com carinho e ajuda simples no telemóvel.
+              </p>
+            </div>
 
-        <h1 class="hero-title">
-          Estamos aqui para escutar, visitar e ajudar.
-        </h1>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <Button as="a" href="#formulario" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold">
+                <span>Pedir Apoio Online</span>
+                <ArrowRight :size="16" />
+              </Button>
+              <Button as="a" href="#canais" variant="outline" size="lg" class="text-slate-700 font-semibold">
+                <span>Contactos Presenciais</span>
+              </Button>
+            </div>
+          </div>
 
-        <p class="hero-lead">
-          Pedir apoio deve ser um ato simples e acolhedor. Se vive sozinho em Sermonde ou conhece um familiar ou vizinho que gostaria de receber uma visita de amizade ou apoio no telemóvel, conte connosco.
-        </p>
+          <!-- Coluna Direita: Balcão Paroquial Imediato em Shadcn Card -->
+          <div class="lg:col-span-5">
+            <Card class="border-slate-300 shadow-sm bg-white">
+              <CardHeader class="p-6 pb-4">
+                <div class="flex items-center justify-between">
+                  <CardTitle class="text-lg font-bold text-slate-900">
+                    Atendimento Paroquial
+                  </CardTitle>
+                  <Badge variant="success" class="text-2xs font-semibold">100% Gratuito</Badge>
+                </div>
+                <CardDescription class="text-xs text-slate-500 mt-1">
+                  Canais diretos na freguesia sem intermediários.
+                </CardDescription>
+              </CardHeader>
+              <Separator />
+              <CardContent class="p-6 py-4 space-y-3.5">
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
+                    <Church :size="17" />
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">Presencialmente na Igreja</h4>
+                    <p class="text-xs text-slate-600">No cartório paroquial ou após as missas de sábado e domingo em Sermonde.</p>
+                  </div>
+                </div>
 
-        <div class="hero-tags">
-          <div class="tag-pill">
-            <ShieldCheck :size="14" class="pill-icon" />
-            <span>100% Gratuito & Voluntário</span>
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
+                    <Mail :size="17" />
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">Email da Coordenação</h4>
+                    <p class="text-xs font-mono text-slate-700">jovens.sermonde@gmail.com</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
+                    <ShieldCheck :size="17" />
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">Sigilo Absoluto</h4>
+                    <p class="text-xs text-slate-600">Total discrição e respeito pela privacidade de cada família.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
-          <div class="tag-pill">
-            <Clock :size="14" class="pill-icon" />
-            <span>Resposta em 48 Horas</span>
-          </div>
-          <div class="tag-pill">
-            <Users :size="14" class="pill-icon" />
-            <span>Total Confidencialidade</span>
-          </div>
+
         </div>
       </div>
     </header>
 
-    <!-- Split Section: Caminhos Presenciais (Esquerda) + Formulário Direto (Direita) -->
-    <section class="support-split-section">
-      <div class="container split-layout">
-        <!-- Coluna Esquerda: Formas de Contacto Direto e Presencial -->
-        <div class="contact-channels-col">
-          <span class="sub-kicker">Canais de Proximidade</span>
-          <h2 class="channels-heading">Prefere falar connosco pessoalmente ou por chamada?</h2>
-          <p class="channels-lead">
-            Sabemos que nem todos os mais velhos usam a internet. Por isso, a nossa presença está enraizada nos locais habituais da freguesia:
+    <!-- Secção Canais de Proximidade (Shadcn Cards) -->
+    <section id="canais" class="py-16 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-2xl">
+          <Badge variant="outline" class="mb-2">Canais de Proximidade</Badge>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Prefere falar connosco pessoalmente ou por telefone?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Sabemos que nem todos os mais velhos usam a internet. Por isso, a nossa presença está enraizada nos locais habituais da freguesia.
           </p>
-
-          <div class="channels-stack">
-            <!-- Canal 1: Na Paróquia -->
-            <div class="channel-card">
-              <div class="channel-icon-box church-box">
-                <Church :size="20" />
-              </div>
-              <div class="channel-body">
-                <h3 class="channel-name">Na Igreja de Sermonde</h3>
-                <p class="channel-desc">
-                  Pode falar diretamente com o pároco ou com os jovens voluntários após a celebração das missas de fim de semana ou no cartório paroquial.
-                </p>
-              </div>
-            </div>
-
-            <!-- Canal 2: Por Telefone -->
-            <div class="channel-card">
-              <div class="channel-icon-box phone-box">
-                <PhoneCall :size="20" />
-              </div>
-              <div class="channel-body">
-                <h3 class="channel-name">Contacto Telefónico Direto</h3>
-                <p class="channel-desc">
-                  Ligue para a linha da Paróquia de Sermonde ou envie uma mensagem no WhatsApp. Teremos todo o gosto em conversar com calma.
-                </p>
-              </div>
-            </div>
-
-            <!-- Canal 3: Vizinhos e Conferência Vicentina -->
-            <div class="channel-card">
-              <div class="channel-icon-box heart-box">
-                <Heart :size="20" />
-              </div>
-              <div class="channel-body">
-                <h3 class="channel-name">Sinalização por Vizinho ou Familiar</h3>
-                <p class="channel-desc">
-                  Se conhece uma pessoa idosa em Sermonde com poucos contactos familiares, pode sinalizar a situação com total discrição e carinho.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- Coluna Direita: O Formulário de Sinalização -->
-        <div class="form-col">
-          <div class="form-card">
-            <div class="form-card-top">
-              <span class="form-kicker">Formulário Simples</span>
-              <h3 class="form-card-title">Pedir Apoio ou Enviar Contacto</h3>
-              <p class="form-card-desc">
-                Preencha os campos abaixo. A equipa paroquial entrará em contacto para uma breve conversa prévia sem qualquer compromisso.
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card class="border-slate-200 bg-white hover:border-slate-300 transition-all">
+            <CardHeader class="p-6 pb-2">
+              <div class="p-2.5 rounded-lg bg-violet-50 text-violet-900 border border-violet-100 w-max mb-3">
+                <Church :size="20" />
+              </div>
+              <CardTitle class="text-base font-bold text-slate-900">Na Igreja de Sermonde</CardTitle>
+            </CardHeader>
+            <CardContent class="p-6 pt-2">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Pode falar diretamente com o pároco ou com os jovens voluntários após a celebração das missas de fim de semana ou no cartório paroquial.
               </p>
-            </div>
+            </CardContent>
+          </Card>
 
-            <!-- Mensagem de Sucesso Acessível -->
-            <div v-if="isSubmitted" class="success-box" role="alert">
-              <div class="success-icon-box" aria-hidden="true">
-                <CheckCircle2 :size="28" />
+          <Card class="border-slate-200 bg-white hover:border-slate-300 transition-all">
+            <CardHeader class="p-6 pb-2">
+              <div class="p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-100 w-max mb-3">
+                <PhoneCall :size="20" />
               </div>
-              <div class="success-content">
-                <h4 class="success-title">Pedido registado com carinho!</h4>
-                <p class="success-text">
-                  Muito obrigado, <strong>{{ form.contactName }}</strong>. Recebemos o seu contacto. A equipa coordenadora do EntreNós da Paróquia de Sermonde entrará em contacto através do número <strong>{{ form.phone }}</strong> nos próximos dois dias com discrição absoluta.
-                </p>
-                <button type="button" class="success-reset-btn" @click="resetForm">
-                  <span>Submeter outro pedido ou retificar dados</span>
-                  <ArrowRight :size="14" aria-hidden="true" />
-                </button>
+              <CardTitle class="text-base font-bold text-slate-900">Contacto Telefónico Direto</CardTitle>
+            </CardHeader>
+            <CardContent class="p-6 pt-2">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Contacte a linha da Paróquia de Sermonde ou deixe o seu número no formulário abaixo. Teremos todo o gosto em ligar para conversar com calma.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card class="border-slate-200 bg-white hover:border-slate-300 transition-all">
+            <CardHeader class="p-6 pb-2">
+              <div class="p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-100 w-max mb-3">
+                <Heart :size="20" />
               </div>
+              <CardTitle class="text-base font-bold text-slate-900">Sinalização por Vizinho</CardTitle>
+            </CardHeader>
+            <CardContent class="p-6 pt-2">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Se conhece uma pessoa idosa em Sermonde com poucos contactos familiares, pode sinalizar a situação com total discrição e carinho.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secção Formulário de Pedido em Shadcn Card -->
+    <section id="formulario" class="py-16 md:py-20 bg-slate-50/60">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Card class="border-slate-300 shadow-md bg-white">
+          <CardHeader class="p-6 sm:p-8 pb-4">
+            <div class="flex items-center justify-between">
+              <CardTitle class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Pedir Apoio ou Sinalizar Idoso
+              </CardTitle>
+              <Badge variant="brand">Sem Custos</Badge>
+            </div>
+            <CardDescription class="text-sm text-slate-600 mt-1">
+              Preencha os campos abaixo. A equipa paroquial entrará em contacto para uma breve conversa prévia sem qualquer compromisso.
+            </CardDescription>
+          </CardHeader>
+
+          <Separator />
+
+          <CardContent class="p-6 sm:p-8 pt-6">
+            <!-- Mensagem de Sucesso -->
+            <div v-if="isSubmitted" class="p-6 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-4" role="alert">
+              <div class="flex items-center gap-3">
+                <CheckCircle2 :size="28" class="text-emerald-600 shrink-0" />
+                <div>
+                  <h4 class="text-lg font-bold text-emerald-950">Pedido recebido com sucesso, {{ form.name }}!</h4>
+                  <p class="text-sm text-emerald-800 mt-1">
+                    A equipa do EntreNós e da Paróquia de Sermonde entrará em contacto através do número <strong>{{ form.phone }}</strong> no prazo máximo de 48 horas.
+                  </p>
+                </div>
+              </div>
+              <Button type="button" variant="outline" class="border-emerald-300 text-emerald-900 hover:bg-emerald-100" @click="resetForm">
+                <span>Submeter outro pedido</span>
+                <ArrowRight :size="14" />
+              </Button>
             </div>
 
             <!-- Formulário Ativo -->
-            <form v-else class="support-form" @submit.prevent="handleSubmit">
-              <div v-if="errorMessage" class="error-alert" role="alert">
+            <form v-else class="space-y-5" @submit.prevent="handleSubmit">
+              <div v-if="errorMessage" class="p-3.5 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs font-semibold" role="alert">
                 {{ errorMessage }}
               </div>
 
-              <div class="form-field">
-                <label for="contactName" class="field-label">
-                  O seu nome (ou da pessoa a contactar) <span class="req">*</span>
+              <!-- Tipo de Solicitante -->
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-900 uppercase tracking-wide block">
+                  Quem está a submeter este pedido?
                 </label>
-                <input
-                  id="contactName"
-                  v-model="form.contactName"
-                  type="text"
-                  class="field-input"
-                  placeholder="Ex: Ana Maria Pereira"
-                  required
-                />
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                    <input type="radio" v-model="form.type" value="proprio" class="text-violet-900 focus:ring-violet-600" />
+                    <span>O próprio idoso</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                    <input type="radio" v-model="form.type" value="familiar" class="text-violet-900 focus:ring-violet-600" />
+                    <span>Familiar / Cuidador</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                    <input type="radio" v-model="form.type" value="vizinho" class="text-violet-900 focus:ring-violet-600" />
+                    <span>Vizinho ou Amigo</span>
+                  </label>
+                </div>
               </div>
 
-              <div class="form-grid-2">
-                <div class="form-field">
-                  <label for="phone" class="field-label">
-                    Telefone de Contacto <span class="req">*</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="name" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                    O seu Nome <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="name"
+                    v-model="form.name"
+                    type="text"
+                    required
+                    class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                    placeholder="Ex.: António Moreira"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="phone" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                    Número de Contacto <span class="text-red-500">*</span>
                   </label>
                   <input
                     id="phone"
                     v-model="form.phone"
                     type="tel"
-                    class="field-input"
-                    placeholder="Ex: 910 000 000"
                     required
+                    class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                    placeholder="912 345 678"
                   />
                 </div>
+              </div>
 
-                <div class="form-field">
-                  <label for="relationship" class="field-label">
-                    Relação com o idoso
+              <!-- Tipo de Apoio Pretendido -->
+              <div class="space-y-2 pt-1">
+                <label class="text-xs font-bold text-slate-900 uppercase tracking-wide block">
+                  Tipo de apoio pretendido:
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                    <input
+                      type="checkbox"
+                      value="conversa"
+                      :checked="form.helpTypes.includes('conversa')"
+                      class="rounded text-violet-900 focus:ring-violet-600"
+                      @change="toggleHelpType('conversa')"
+                    />
+                    <span>Companhia e conversa regular</span>
                   </label>
-                  <select id="relationship" v-model="form.relationship" class="field-input select-input">
-                    <option value="O próprio idoso (preciso de apoio)">O próprio idoso (preciso de apoio)</option>
-                    <option value="Familiar próximo (filho/a, neto/a)">Familiar próximo (filho/a, neto/a)</option>
-                    <option value="Vizinho ou amigo">Vizinho ou amigo</option>
-                    <option value="Membro da comunidade paroquial">Membro da comunidade paroquial</option>
-                  </select>
+
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                    <input
+                      type="checkbox"
+                      value="digital"
+                      :checked="form.helpTypes.includes('digital')"
+                      class="rounded text-violet-900 focus:ring-violet-600"
+                      @change="toggleHelpType('digital')"
+                    />
+                    <span>Apoio simples no telemóvel</span>
+                  </label>
+
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                    <input
+                      type="checkbox"
+                      value="passeios"
+                      :checked="form.helpTypes.includes('passeios')"
+                      class="rounded text-violet-900 focus:ring-violet-600"
+                      @change="toggleHelpType('passeios')"
+                    />
+                    <span>Pequenos passeios na paróquia</span>
+                  </label>
+
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                    <input
+                      type="checkbox"
+                      value="outro"
+                      :checked="form.helpTypes.includes('outro')"
+                      class="rounded text-violet-900 focus:ring-violet-600"
+                      @change="toggleHelpType('outro')"
+                    />
+                    <span>Outro apoio / Dúvida geral</span>
+                  </label>
                 </div>
               </div>
 
-              <div class="form-field">
-                <label for="seniorLocation" class="field-label">
-                  Localização aproximada em Sermonde
-                </label>
-                <input
-                  id="seniorLocation"
-                  v-model="form.seniorLocation"
-                  type="text"
-                  class="field-input"
-                  placeholder="Ex: Próximo da Igreja / Lugar do Monte"
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="notes" class="field-label">
-                  Como podemos ajudar melhor? <span class="opt">(Opcional)</span>
+              <!-- Mensagem / Observações -->
+              <div class="space-y-1.5 pt-1">
+                <label for="notes" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                  Detalhes adicionais ou localização em Sermonde (Opcional)
                 </label>
                 <textarea
                   id="notes"
                   v-model="form.notes"
-                  rows="3"
-                  class="field-input textarea-input"
-                  placeholder="Ex: Gostaria de ter companhia aos sábados para conversar ou aprender a ver fotografias no telemóvel..."
+                  rows="2"
+                  class="w-full p-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                  placeholder="Ex.: Rua próxima da Igreja; gostava de aprender a falar com os netos no WhatsApp..."
                 ></textarea>
               </div>
 
-              <div class="form-footer-action">
-                <button
+              <!-- Botão Submeter -->
+              <div class="pt-2">
+                <Button
                   type="submit"
-                  class="submit-pill"
+                  size="lg"
                   :disabled="isSubmitting"
+                  class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold"
                 >
-                  <Send :size="15" aria-hidden="true" />
-                  <span>{{ isSubmitting ? 'A registar pedido...' : 'Enviar Pedido de Apoio' }}</span>
-                </button>
-
-                <div class="form-safety-badge">
-                  <ShieldCheck :size="14" class="safety-icon" />
-                  <span>Iniciativa sem fins lucrativos da Paróquia de Sermonde.</span>
-                </div>
+                  <span v-if="!isSubmitting">Enviar Pedido de Apoio</span>
+                  <span v-else>A enviar pedido...</span>
+                  <Send :size="16" />
+                </Button>
+                <p class="text-center text-2xs text-slate-500 mt-2">
+                  Total sigilo. Os seus contactos serão utilizados apenas pela equipa paroquial para agendar a visita.
+                </p>
               </div>
             </form>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
     </section>
+
   </div>
 </template>
-
-<style scoped>
-.support-page {
-  background-color: #ffffff;
-  color: #1e293b;
-  min-height: 100vh;
-}
-
-.container {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-/* ==========================================================================
-   Hero
-   ========================================================================== */
-.support-hero {
-  padding: 4rem 0 3.5rem 0;
-  background: linear-gradient(180deg, #fbfbfe 0%, #fdf4ff 100%);
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.hero-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: rgba(192, 38, 211, 0.08);
-  border: 1px solid rgba(192, 38, 211, 0.2);
-  color: #a21caf;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  padding: 0.3rem 0.85rem;
-  border-radius: 9999px;
-  margin-bottom: 1.25rem;
-}
-
-.chip-icon {
-  color: #c026d3;
-}
-
-.hero-title {
-  font-size: clamp(2rem, 3.8vw, 3.1rem);
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  max-width: 820px;
-  margin: 0 0 1.15rem 0;
-}
-
-.hero-lead {
-  font-size: 1.125rem;
-  line-height: 1.68;
-  color: #475569;
-  max-width: 720px;
-  margin: 0 0 2rem 0;
-}
-
-.hero-lead strong {
-  color: #0f172a;
-  font-weight: 700;
-}
-
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.95rem;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #334155;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.pill-icon {
-  color: #c026d3;
-}
-
-/* ==========================================================================
-   Split Layout: Canais (Esquerda) + Formulário (Direita)
-   ========================================================================== */
-.support-split-section {
-  padding: 5rem 0;
-  background-color: #fbfbfe;
-}
-
-.split-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-@media (min-width: 960px) {
-  .split-layout {
-    grid-template-columns: 1fr 1.2fr;
-    gap: 3.5rem;
-  }
-}
-
-.sub-kicker {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #7c3aed;
-  margin-bottom: 0.5rem;
-}
-
-.channels-heading {
-  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-  margin: 0.35rem 0 0.85rem 0;
-  line-height: 1.25;
-}
-
-.channels-lead {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #64748b;
-  margin: 0 0 2rem 0;
-}
-
-.channels-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.channel-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.15rem;
-  padding: 1.5rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.15rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s ease;
-}
-
-.channel-card:hover {
-  transform: translateX(4px);
-}
-
-.channel-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.church-box {
-  background-color: #f5f3ff;
-  color: #7c3aed;
-}
-
-.phone-box {
-  background-color: #ecfdf5;
-  color: #059669;
-}
-
-.heart-box {
-  background-color: #fdf4ff;
-  color: #c026d3;
-}
-
-.channel-name {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 0.35rem 0;
-}
-
-.channel-desc {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: #64748b;
-  margin: 0;
-}
-
-/* Form Col */
-.form-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.5rem;
-  padding: 2.25rem;
-  box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.08);
-}
-
-.form-card-top {
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.form-kicker {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #7c3aed;
-  margin-bottom: 0.35rem;
-}
-
-.form-card-title {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 0.35rem 0;
-}
-
-.form-card-desc {
-  font-size: 0.875rem;
-  color: #64748b;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.support-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.15rem;
-}
-
-@media (min-width: 580px) {
-  .form-grid-2 {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.field-label {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: #334155;
-}
-
-.req {
-  color: #e11d48;
-}
-
-.opt {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #94a3b8;
-}
-
-.field-input {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.65rem;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  color: #0f172a;
-  font-size: 0.875rem;
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.field-input:focus {
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
-}
-
-.textarea-input {
-  resize: vertical;
-  min-height: 80px;
-}
-
-.form-footer-action {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 0.5rem;
-}
-
-.submit-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 0.8rem 1.5rem;
-  border-radius: 9999px;
-  background-color: #7c3aed;
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
-  transition: all 0.2s ease;
-}
-
-.submit-pill:hover:not(:disabled) {
-  background-color: #6d28d9;
-  transform: translateY(-1px);
-}
-
-.submit-pill:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.form-safety-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.75rem;
-  color: #64748b;
-}
-
-.safety-icon {
-  color: #10b981;
-}
-
-.error-alert {
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-/* Sucesso */
-.success-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  background-color: #f0fdf4;
-  border: 1px solid #bbf7d0;
-}
-
-.success-icon-box {
-  color: #16a34a;
-  flex-shrink: 0;
-}
-
-.success-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #15803d;
-  margin: 0 0 0.5rem 0;
-}
-
-.success-text {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: #166534;
-  margin: 0 0 1.25rem 0;
-}
-
-.success-reset-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: none;
-  border: none;
-  padding: 0;
-  color: #15803d;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-}
-</style>
