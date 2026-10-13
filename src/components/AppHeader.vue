@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   Church,
   PhoneCall,
-  LayoutDashboard
+  LayoutDashboard,
+  FileText
 } from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
 
@@ -29,6 +30,7 @@ const navLinks = [
   { label: 'Pedir Apoio', to: '/pedir-apoio', icon: PhoneCall }
 ]
 
+// O modo transparente flutuante é estritamente aplicado APENAS na Home ('/') quando ainda não houve scroll
 const isFloatingTransparent = computed(() => {
   return route.path === '/' && !isScrolled.value
 })
@@ -45,27 +47,39 @@ const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
 
-watch(isMobileMenuOpen, (isOpen) => {
-  if (typeof document !== 'undefined') {
-    document.body.style.overflow = isOpen ? 'hidden' : ''
-  }
-})
-
-const handleKeydown = (e: KeyboardEvent) => {
+// Fechar com a tecla Escape
+const onKeyDown = (e: KeyboardEvent) => {
   if (e.key === 'Escape' && isMobileMenuOpen.value) {
     closeMobileMenu()
   }
 }
 
+// Bloquear scroll do body quando o aside está aberto
+watch(isMobileMenuOpen, (isOpen) => {
+  if (isOpen) {
+    document.body.style.overflow = 'hidden'
+  } else {
+    document.body.style.overflow = ''
+  }
+})
+
+// Fechar automaticamente ao mudar de rota
+watch(
+  () => route.path,
+  () => {
+    closeMobileMenu()
+  }
+)
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
-  window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('keydown', onKeyDown)
   handleScroll()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
-  window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('keydown', onKeyDown)
   document.body.style.overflow = ''
 })
 </script>
@@ -74,19 +88,19 @@ onUnmounted(() => {
   <header
     class="site-header"
     :class="{
-      'is-transparent': isFloatingTransparent,
-      'is-scrolled': isScrolled || route.path !== '/'
+      'is-floating': isFloatingTransparent,
+      'is-scrolled': isScrolled
     }"
   >
-    <!-- Barra Superior Institucional -->
+    <!-- Top Bar Institucional (Sempre Sólida e Legível nas Páginas Internas) -->
     <div class="top-bar">
       <div class="container top-bar-inner">
         <p class="top-bar-text">
           <span class="desktop-text">
-            Diocese do Porto · Paróquia de São Pedro de Sermonde · Concurso <em>"Atreve-te a Sonhar!"</em>
+            Projeto Intergeracional Paroquial · Candidatura «Atreve-te a Sonhar!» · Diocese do Porto
           </span>
           <span class="mobile-text">
-            Diocese do Porto · Paróquia de Sermonde
+            Paróquia de Sermonde · Atreve-te a Sonhar!
           </span>
         </p>
         <RouterLink to="/demo" class="top-bar-demo-link">
@@ -149,51 +163,54 @@ onUnmounted(() => {
                 class="nav-item"
                 :class="{ active: route.path === link.to }"
               >
-                <span>{{ link.label }}</span>
+                {{ link.label }}
               </RouterLink>
             </li>
           </ul>
         </nav>
 
-        <!-- Ações do Cabeçalho: Botão Pílula Quero ser Voluntário -->
+        <!-- Ações do Cabeçalho e Botão Hamburger -->
         <div class="header-actions">
           <RouterLink to="/participar" class="header-pill-cta">
+            <HeartHandshake :size="16" aria-hidden="true" />
             <span>Quero ser Voluntário</span>
-            <ArrowRight :size="15" aria-hidden="true" />
           </RouterLink>
 
-          <!-- Botão Menu Móvel (Hamburger) -->
+          <!-- Botão Hamburger Minimalista -->
           <button
             type="button"
-            class="mobile-toggle"
+            class="hamburger-btn"
+            :class="{ 'is-active': isMobileMenuOpen }"
             :aria-expanded="isMobileMenuOpen"
-            aria-label="Menu de navegação lateral"
+            aria-label="Abrir menu de navegação"
             @click="toggleMobileMenu"
           >
-            <Menu :size="22" aria-hidden="true" />
+            <Menu v-if="!isMobileMenuOpen" :size="22" aria-hidden="true" />
+            <X v-else :size="22" aria-hidden="true" />
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Backdrop do Menu Lateral com Blur Suave -->
+    <!-- Backdrop Escuro Suave para Foco no Aside -->
     <Transition name="fade-backdrop">
       <div
         v-if="isMobileMenuOpen"
         class="aside-backdrop"
-        @click="closeMobileMenu"
         aria-hidden="true"
+        @click="closeMobileMenu"
       ></div>
     </Transition>
 
-    <!-- ASIDE DRAWER: Desliza da direita para a esquerda -->
+    <!-- ASIDE MODERNO ESTILO SLIDE-OVER (Abre da Direita para a Esquerda) -->
     <aside
       class="aside-drawer"
       :class="{ 'is-open': isMobileMenuOpen }"
+      role="dialog"
       aria-label="Menu de Navegação Lateral"
-      :aria-hidden="!isMobileMenuOpen"
+      aria-modal="true"
     >
-      <!-- Topo do Aside: Logos & Botão Fechar -->
+      <!-- Cabeçalho do Aside: Card com Logótipo Institucional -->
       <div class="aside-top-card">
         <div class="aside-brand-lockup">
           <div class="aside-logo-box" aria-hidden="true">
@@ -251,6 +268,18 @@ onUnmounted(() => {
             <span class="aside-nav-label">Área de Demonstração</span>
             <span class="aside-demo-badge">Piloto</span>
           </RouterLink>
+
+          <a
+            href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="aside-nav-item aside-nav-pdf"
+            @click="closeMobileMenu"
+          >
+            <FileText :size="17" class="aside-nav-icon" aria-hidden="true" />
+            <span class="aside-nav-label">Dossiê do Projeto</span>
+            <span class="aside-pdf-badge">PDF</span>
+          </a>
         </div>
       </nav>
 
@@ -277,8 +306,8 @@ onUnmounted(() => {
           class="aside-cta-btn"
           @click="closeMobileMenu"
         >
-          <span>Quero ser Voluntário</span>
-          <ArrowRight :size="15" aria-hidden="true" />
+          <HeartHandshake :size="15" aria-hidden="true" />
+          <span>Quero Ser Voluntário</span>
         </RouterLink>
       </div>
     </aside>
@@ -286,186 +315,24 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* ==========================================================================
+   Header Base — Sólido e Oculto de Inconsistências Visuais
+   ========================================================================== */
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  z-index: 1000;
-  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.site-header :deep(.container),
-.top-bar-inner,
-.main-bar-inner {
-  max-width: 1260px;
-}
-
-/* ==========================================================================
-   Modo 1: Header Flutuante Transparente (Clean & Sem ruído visual)
-   ========================================================================== */
-.site-header.is-transparent {
-  background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: none;
-}
-
-.site-header.is-transparent .top-bar {
-  background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.site-header.is-transparent .top-bar-text {
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
-
-.site-header.is-transparent .top-bar-text em {
-  color: #fde047;
-  font-weight: 600;
-}
-
-.site-header.is-transparent .top-bar-demo-link {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.12);
-  padding: 0.22rem 0.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.site-header.is-transparent .top-bar-demo-link:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-  border-color: #ffffff;
-}
-
-.site-header.is-transparent .main-bar {
-  background-color: transparent;
-}
-
-.site-header.is-transparent .brand-name {
-  color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-}
-
-.site-header.is-transparent .brand-subtitle {
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-
-.site-header.is-transparent .gjs-name {
-  color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-}
-
-.site-header.is-transparent .gjs-sub {
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-
-.site-header.is-transparent .divider-plus {
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.site-header.is-transparent .logo-box-entrenos {
-  background-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-}
-
-.site-header.is-transparent .logo-box-gjs {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.site-header.is-transparent .nav-item {
-  color: rgba(255, 255, 255, 0.92) !important;
-  background-color: transparent !important;
-  font-weight: 600;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-  position: relative;
-  padding: 0.5rem 0.25rem;
-}
-
-.site-header.is-transparent .nav-item:hover {
-  color: #ffffff !important;
-}
-
-.site-header.is-transparent .nav-item.active {
-  color: #ffffff !important;
-  font-weight: 700;
-}
-
-.site-header.is-transparent .nav-item.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0.25rem;
-  right: 0.25rem;
-  height: 2px;
+  z-index: 100;
   background-color: #ffffff;
-  border-radius: 2px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-.site-header.is-transparent .header-pill-cta {
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-}
-
-.site-header.is-transparent .header-pill-cta:hover {
-  background-color: #f8fafc;
-  color: #4c1d95;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-}
-
-.site-header.is-transparent .mobile-toggle {
-  background-color: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
-}
-
-/* ==========================================================================
-   Modo 2: Header com Background (Ao fazer scrolldown ou páginas internas)
-   ========================================================================== */
-.site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
-}
-
-.site-header.is-scrolled .top-bar {
-  background-color: var(--color-brand-dark);
-}
-
-.site-header.is-scrolled .main-bar {
-  background-color: transparent;
-}
-
-.site-header.is-scrolled .header-pill-cta {
-  background-color: var(--color-brand);
-  color: #ffffff;
-}
-
-.site-header.is-scrolled .header-pill-cta:hover {
-  background-color: var(--color-brand-dark);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==========================================================================
-   Top Bar Institucional
+   Top Bar Institucional (Sempre Sólida por defeito)
    ========================================================================== */
 .top-bar {
+  background-color: var(--color-brand-dark, #3b0764);
   color: #f5f3ff;
   font-size: 0.8125rem;
   padding: 0.38rem 0;
@@ -480,7 +347,7 @@ onUnmounted(() => {
 }
 
 .top-bar-text {
-  color: #e9d5ff;
+  color: rgba(255, 255, 255, 0.92);
   font-size: 0.8125rem;
   margin: 0;
   white-space: nowrap;
@@ -492,11 +359,9 @@ onUnmounted(() => {
 
 .mobile-text {
   display: inline;
-  font-weight: 500;
-  font-size: 0.775rem;
 }
 
-@media (min-width: 680px) {
+@media (min-width: 768px) {
   .desktop-text {
     display: inline;
   }
@@ -505,51 +370,51 @@ onUnmounted(() => {
   }
 }
 
-.top-bar-text em {
-  font-style: italic;
-  color: #fef08a;
-}
-
 .top-bar-demo-link {
-  color: #d8b4fe;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.75rem;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  text-decoration: none;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .top-bar-demo-link:hover {
-  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
 /* ==========================================================================
-   Main Bar
+   Main Navigation Bar
    ========================================================================== */
 .main-bar {
-  transition: background-color 0.3s ease;
+  padding: 0.65rem 0;
+  background-color: #ffffff;
+  transition: padding 0.2s ease, background-color 0.2s ease;
 }
 
 .main-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.25rem;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
-@media (min-width: 768px) {
-  .main-bar-inner {
-    min-height: 4.65rem;
-    gap: 1.5rem;
-  }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
-/* Junção dos dois Logótipos */
+/* ==========================================================================
+   Dois Logótipos em Co-Branding Harmonioso
+   ========================================================================== */
 .logos-lockup {
   display: flex;
   align-items: center;
@@ -557,7 +422,7 @@ onUnmounted(() => {
   text-decoration: none;
   color: inherit;
   flex-shrink: 0;
-  white-space: nowrap;
+  padding: 0.2rem 0;
 }
 
 .brand-item {
@@ -569,14 +434,19 @@ onUnmounted(() => {
 .logo-box-entrenos {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-brand);
-  color: #ffffff;
+  border-radius: 10px;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logos-lockup:hover .logo-box-entrenos {
+  transform: scale(1.05);
 }
 
 .brand-titles {
@@ -586,103 +456,92 @@ onUnmounted(() => {
 
 .brand-name {
   font-family: var(--font-sans);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--color-brand);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  transition: color 0.3s ease;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .brand-subtitle {
-  display: none;
   font-size: 0.6875rem;
-  color: var(--color-text-muted);
   font-weight: 600;
-  margin-top: 0.15rem;
-  white-space: nowrap;
-  transition: color 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  line-height: 1.15;
 }
 
-@media (min-width: 768px) {
-  .brand-subtitle {
-    display: block;
-  }
-}
-
+/* Separador Sutil Entre os Logos */
 .logos-divider {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 300;
+  user-select: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 0.1rem;
 }
 
 .divider-plus {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-brand-border);
-  line-height: 1;
-  transition: color 0.3s ease;
-}
-
-.brand-gjs {
-  display: flex;
+  opacity: 0.6;
 }
 
 .logo-box-gjs {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   background-color: #ffffff;
   border: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logos-lockup:hover .logo-box-gjs {
+  transform: scale(1.05);
 }
 
 .gjs-logo-img {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
-}
-
-.gjs-titles {
-  display: flex;
-  flex-direction: column;
 }
 
 .gjs-name {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-text);
-  line-height: 1.05;
+  line-height: 1.15;
   white-space: nowrap;
-  transition: color 0.3s ease;
-}
-
-@media (min-width: 640px) {
-  .gjs-name {
-    font-size: 0.875rem;
-  }
 }
 
 .gjs-sub {
   font-size: 0.6875rem;
-  color: var(--color-brand);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 0.15rem;
-  white-space: nowrap;
-  transition: color 0.3s ease;
+  letter-spacing: 0.04em;
+  color: var(--color-brand);
+  line-height: 1.15;
 }
 
-/* Navegação Desktop */
+@media (max-width: 639px) {
+  .brand-subtitle {
+    display: none;
+  }
+  .gjs-sub {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Desktop Navigation — Links com Alta Legibilidade
+   ========================================================================== */
 .desktop-nav {
   display: none;
 }
@@ -708,23 +567,23 @@ onUnmounted(() => {
   padding: 0.5rem 0.25rem;
   font-size: 0.925rem;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: #334155;
   text-decoration: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
-.site-header.is-scrolled .nav-item:hover {
+.nav-item:hover {
   color: var(--color-brand);
 }
 
-.site-header.is-scrolled .nav-item.active {
+.nav-item.active {
   color: var(--color-brand);
   font-weight: 700;
   position: relative;
 }
 
-.site-header.is-scrolled .nav-item.active::after {
+.nav-item.active::after {
   content: '';
   position: absolute;
   bottom: -4px;
@@ -748,60 +607,188 @@ onUnmounted(() => {
   gap: 0.5rem;
   font-size: 0.9rem;
   font-weight: 700;
-  padding: 0.65rem 1.45rem;
+  padding: 0.55rem 1.15rem;
   border-radius: 9999px;
+  background-color: var(--color-brand);
+  color: #ffffff;
   text-decoration: none;
   white-space: nowrap;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 640px) {
+.header-pill-cta:hover {
+  background-color: var(--color-brand-dark);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
   .header-pill-cta {
     display: inline-flex;
   }
 }
 
-/* Botão Menu Móvel */
-.mobile-toggle {
+/* Botão Hamburger */
+.hamburger-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  background-color: rgba(255, 255, 255, 0.9);
-  color: var(--color-text);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   cursor: pointer;
   padding: 0;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.15s ease;
 }
 
-.mobile-toggle:hover {
-  transform: scale(1.04);
+.hamburger-btn:hover {
+  background-color: var(--color-brand-subtle);
   color: var(--color-brand);
   border-color: var(--color-brand-border);
 }
 
 @media (min-width: 1024px) {
-  .mobile-toggle {
+  .hamburger-btn {
     display: none;
   }
 }
 
 /* ==========================================================================
-   ASIDE DRAWER: Animação fluida da Direita para a Esquerda
+   Modo Flutuante e Transparente — APENAS na Home antes do Scroll
+   ========================================================================== */
+.site-header.is-floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-header.is-floating .top-bar {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.site-header.is-floating .top-bar-text {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.site-header.is-floating .top-bar-demo-link {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.site-header.is-floating .top-bar-demo-link:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.site-header.is-floating .main-bar {
+  background-color: transparent !important;
+}
+
+.site-header.is-floating .brand-name {
+  color: #ffffff !important;
+}
+
+.site-header.is-floating .brand-subtitle {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.site-header.is-floating .logo-box-entrenos {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.site-header.is-floating .logos-divider {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.site-header.is-floating .gjs-name {
+  color: #ffffff !important;
+}
+
+.site-header.is-floating .gjs-sub {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.site-header.is-floating .nav-item {
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 9999px;
+  background-color: transparent !important;
+}
+
+.site-header.is-floating .nav-item:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.site-header.is-floating .nav-item.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background-color: transparent !important;
+  position: relative;
+}
+
+.site-header.is-floating .nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0.25rem;
+  right: 0.25rem;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+.site-header.is-floating .header-pill-cta {
+  background-color: #ffffff !important;
+  color: var(--color-brand) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+}
+
+.site-header.is-floating .header-pill-cta:hover {
+  background-color: #f8fafc !important;
+  color: var(--color-brand-dark) !important;
+  transform: translateY(-1px);
+}
+
+.site-header.is-floating .hamburger-btn {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ==========================================================================
+   Modo com Scroll (Scrolled State)
+   ========================================================================== */
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   Backdrop para Slide-Over
    ========================================================================== */
 .aside-backdrop {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 10000;
+  background-color: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 150;
 }
 
 .fade-backdrop-enter-active,
@@ -814,6 +801,9 @@ onUnmounted(() => {
   opacity: 0;
 }
 
+/* ==========================================================================
+   Aside Slide-Over Drawer Moderno (Direita para a Esquerda)
+   ========================================================================== */
 .aside-drawer {
   position: fixed;
   top: 0;
@@ -821,28 +811,23 @@ onUnmounted(() => {
   bottom: 0;
   height: 100vh;
   height: 100dvh;
-  width: 295px;
-  max-width: 88vw;
+  width: 320px;
+  max-width: 86vw;
   background-color: #ffffff;
-  z-index: 10001;
+  box-shadow: -10px 0 35px -5px rgba(15, 23, 42, 0.2);
+  z-index: 200;
   display: flex;
   flex-direction: column;
-  padding: 0.85rem;
-  gap: 0.75rem;
-  box-shadow: -10px 0 35px -5px rgba(15, 23, 42, 0.2);
-  transform: translateX(100%);
-  visibility: hidden;
-  pointer-events: none;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.28s ease;
+  justify-content: space-between;
+  padding: 1rem;
   overflow-y: auto;
-  border-left: 1px solid var(--color-border);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .aside-drawer.is-open {
   transform: translateX(0);
-  visibility: visible;
-  pointer-events: auto;
 }
 
 /* Topo do Aside */
@@ -851,9 +836,9 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 0.85rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
   border-radius: 1rem;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
 }
 
 .aside-brand-lockup {
@@ -863,9 +848,9 @@ onUnmounted(() => {
 }
 
 .aside-logo-box {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   background-color: var(--color-brand);
   color: #ffffff;
   display: flex;
@@ -880,27 +865,26 @@ onUnmounted(() => {
 }
 
 .aside-brand-name {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--color-brand);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .aside-brand-sub {
   font-size: 0.65rem;
-  color: var(--color-text-muted);
   font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .aside-close-btn {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border);
+  border-radius: 8px;
   background-color: #ffffff;
-  color: var(--color-text-muted);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -909,29 +893,29 @@ onUnmounted(() => {
 }
 
 .aside-close-btn:hover {
-  background-color: #f1f5f9;
-  color: #0f172a;
-  transform: scale(1.05);
+  background-color: #fee2e2;
+  color: #dc2626;
+  border-color: #fecaca;
 }
 
-/* Navegação do Aside */
+/* Corpo da Navegação */
 .aside-nav-body {
-  flex: 1;
+  margin-top: 1.25rem;
   display: flex;
   flex-direction: column;
-  padding: 0.25rem 0.15rem;
+  flex-grow: 1;
 }
 
 .aside-section-tag {
   font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   font-weight: 700;
-  color: var(--color-text-muted);
-  padding: 0.5rem 0.65rem 0.35rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  padding: 0.5rem 0.75rem 0.25rem 0.75rem;
 }
 
-.mt-section {
+.aside-section-tag.mt-section {
   margin-top: 1rem;
 }
 
@@ -947,12 +931,11 @@ onUnmounted(() => {
   gap: 0.75rem;
   padding: 0.65rem 0.85rem;
   border-radius: 0.75rem;
+  color: #334155;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #334155;
   text-decoration: none;
   transition: all 0.15s ease;
-  position: relative;
 }
 
 .aside-nav-icon {
@@ -962,11 +945,11 @@ onUnmounted(() => {
 }
 
 .aside-nav-label {
-  flex: 1;
+  flex-grow: 1;
 }
 
 .aside-nav-item:hover {
-  background-color: var(--color-bg);
+  background-color: #f8fafc;
   color: var(--color-brand);
 }
 
@@ -1002,15 +985,26 @@ onUnmounted(() => {
   border-radius: 9999px;
 }
 
+.aside-pdf-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+}
+
 /* Rodapé do Aside */
 .aside-footer-card {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   padding: 0.85rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
   border-radius: 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-top: 1rem;
 }
 
 .aside-footer-profile {
@@ -1020,11 +1014,11 @@ onUnmounted(() => {
 }
 
 .aside-avatar-circle {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background-color: #ffffff;
-  border: 1px solid var(--color-border);
+  border: 1px solid #cbd5e1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1033,33 +1027,26 @@ onUnmounted(() => {
 }
 
 .aside-avatar-img {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 
 .aside-profile-info {
   display: flex;
   flex-direction: column;
-  min-width: 0;
 }
 
 .aside-profile-name {
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--color-text);
+  color: #0f172a;
   line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .aside-profile-sub {
   font-size: 0.6875rem;
-  color: var(--color-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #64748b;
 }
 
 .aside-cta-btn {
@@ -1067,20 +1054,18 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  width: 100%;
   padding: 0.65rem 1rem;
   border-radius: 9999px;
   background-color: var(--color-brand);
   color: #ffffff;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.25);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
+  transition: all 0.15s ease;
 }
 
 .aside-cta-btn:hover {
   background-color: var(--color-brand-dark);
-  transform: translateY(-1px);
 }
 </style>

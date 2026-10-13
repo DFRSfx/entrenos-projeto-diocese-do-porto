@@ -1,135 +1,157 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import SectionTitle from '@/components/SectionTitle.vue'
-import { SAFETY_RULES } from '@/data/siteContent'
 import {
   ShieldCheck,
   Users,
   FileCheck,
-  HeartHandshake,
   AlertTriangle,
   ArrowRight,
   ShieldAlert,
   CheckCircle2,
-  Award
+  Lock,
+  HeartHandshake,
+  PhoneCall,
+  FileText
 } from 'lucide-vue-next'
 
-const categoryMeta = {
-  menores: {
-    title: 'Proteção de Jovens e Menores',
+const trianglePillars = [
+  {
+    target: 'Para a Pessoa Sénior',
+    icon: HeartHandshake,
+    accent: '#059669',
+    bg: '#ecfdf5',
+    title: 'Respeito e Dignidade no Lar',
+    points: [
+      'Nenhum voluntário entra sem autorização prévia e expressa do idoso ou da família.',
+      'Total sigilo sobre conversas íntimas, rotinas e situação sociofamiliar.',
+      'Proibição absoluta de manusear cartões bancários, dinheiro vivo ou heranças.'
+    ]
+  },
+  {
+    target: 'Para o Jovem Voluntário',
     icon: Users,
-    colorClass: 'cat-purple'
+    accent: '#7c3aed',
+    bg: '#f5f3ff',
+    title: 'Ambiente Seguro e Apoiado',
+    points: [
+      'Visitas estritamente em duplas identificadas (nunca um jovem sozinho).',
+      'Para menores de 18 anos: autorização escrita e presencial dos encarregados.',
+      'Linha de apoio direto com o adulto de referência e animador da paróquia.'
+    ]
   },
-  procedimento: {
-    title: 'Procedimentos e Validação Paroquial',
-    icon: FileCheck,
-    colorClass: 'cat-blue'
-  },
-  limites: {
-    title: 'Limites de Atuação e Salvaguardas',
-    icon: AlertTriangle,
-    colorClass: 'cat-amber'
+  {
+    target: 'Para a Família e Paróquia',
+    icon: ShieldCheck,
+    accent: '#0284c7',
+    bg: '#f0f9ff',
+    title: 'Transparência e Supervisão',
+    points: [
+      'Canal de contacto permanente com o coordenador paroquial responsável.',
+      'Registo de presenças e sumário informal de cada sessão realizada.',
+      'Reuniões quinzenais de avaliação e salvaguarda do bem-estar comunitário.'
+    ]
   }
-}
+]
 
-const operationalPrerequisites = [
-  'Reunião preparatória com os pais e encarregados de educação de todos os voluntários menores.',
-  'Assinatura de termo de consentimento informado para participação no voluntariado paroquial.',
-  'Registo e validação prévia de todos os seniores apoiados, com acolhimento pela coordenação.',
-  'Realização de visitas exclusivamente em duplas ou em espaços comunitários visíveis.',
-  'Supervisão e contacto permanente com adultos e animadores responsáveis da paróquia.',
-  'Reuniões quinzenais de avaliação e reflexão com os voluntários e equipa pastoral.'
+const goldenRules = [
+  {
+    num: '01',
+    title: 'Duplas Obrigatórias',
+    desc: 'Nenhuma visita domiciliária se realiza com apenas um voluntário. A presença em dupla garante conforto emocional e segurança mútua.'
+  },
+  {
+    num: '02',
+    title: 'Zero Gestão Financeira',
+    desc: 'Os jovens não fazem pagamentos, não recebem gratificações monetárias nem acedem a contas bancárias ou cadernetas.'
+  },
+  {
+    num: '03',
+    title: 'Sem Intervenção Médica',
+    desc: 'O voluntariado foca-se na companhia e apoio digital. Não administramos comprimidos nem tratamentos de enfermagem.'
+  },
+  {
+    num: '04',
+    title: 'Consentimento Livre e Informado',
+    desc: 'Tanto o idoso como a família têm total liberdade para pausar ou cancelar o apoio a qualquer momento sem justificação.'
+  },
+  {
+    num: '05',
+    title: 'Supervisão Ativa de Adultos',
+    desc: 'A equipa coordenadora da Paróquia de Sermonde acompanha a evolução das duplas e mantém reuniões de suporte contínuo.'
+  },
+  {
+    num: '06',
+    title: 'Sigilo e Proteção de Dados',
+    desc: 'Fotografias e registos só são recolhidos com autorização explícita para o arquivo paroquial e relatório de candidatura.'
+  }
 ]
 </script>
 
 <template>
   <div class="safety-page">
-    <!-- Cabeçalho Hero Minimalista (2026) -->
-    <section class="page-hero">
+    <!-- Hero Reafirmador e Confiável -->
+    <header class="safety-hero">
       <div class="container hero-container">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          <span>Salvaguarda e Confiança Comunitária · Sermonde</span>
+        <div class="hero-chip">
+          <ShieldCheck :size="15" class="chip-icon" />
+          <span>Salvaguardas & Código Ético · Sermonde</span>
         </div>
 
-        <h1 class="page-title">
-          Segurança, proteção e respeito absoluto.
+        <h1 class="hero-title">
+          Confiança total para quem acolhe e para quem visita.
         </h1>
-        <p class="page-intro">
-          O projeto <strong>EntreNós</strong> coloca o bem-estar dos idosos e dos jovens voluntários no centro de todas as decisões. Conheça as normas rigorosas que garantem a tranquilidade de todas as famílias da paróquia.
+
+        <p class="hero-lead">
+          Nenhuma visita acontece ao acaso. O <strong>EntreNós</strong> baseia-se num protocolo paroquial rigoroso que protege a intimidade dos idosos, orienta os voluntários e descansa as famílias.
         </p>
+
+        <div class="hero-tags">
+          <div class="tag-badge">
+            <Lock :size="14" class="tag-icon" />
+            <span>Consentimento Informado</span>
+          </div>
+          <div class="tag-badge">
+            <Users :size="14" class="tag-icon" />
+            <span>Visitas em Dupla</span>
+          </div>
+          <div class="tag-badge">
+            <FileCheck :size="14" class="tag-icon" />
+            <span>Supervisão Paroquial</span>
+          </div>
+        </div>
       </div>
-    </section>
+    </header>
 
-    <!-- Regras e Normas de Segurança (Cards 21st.dev) -->
-    <section class="safety-rules-section">
+    <!-- O Triângulo de Salvaguarda (3 Colunas Temáticas) -->
+    <section class="triangle-section">
       <div class="container">
-        <SectionTitle
-          kicker="Diretrizes do Piloto"
-          title="Regras operacionais claras"
-          subtitle="Cada voluntário e cada família participante conhece de antemão os procedimentos que regem as nossas atividades."
-        />
+        <div class="section-intro">
+          <span class="sub-kicker">O Triângulo da Salvaguarda</span>
+          <h2 class="section-title">Proteção estruturada para todas as partes envolvidas</h2>
+          <p class="section-desc">
+            Cada pilar responde a preocupações reais com medidas preventivas concretas.
+          </p>
+        </div>
 
-        <div class="rules-categories-grid">
-          <!-- Categoria: Menores -->
-          <article class="category-card">
-            <div class="category-header">
-              <div class="category-icon-box cat-purple" aria-hidden="true">
-                <Users :size="20" />
+        <div class="triangle-grid">
+          <article
+            v-for="p in trianglePillars"
+            :key="p.target"
+            class="triangle-card"
+            :style="{ '--accent-color': p.accent }"
+          >
+            <div class="card-top">
+              <div class="target-tag" :style="{ backgroundColor: p.bg, color: p.accent }">
+                <component :is="p.icon" :size="15" />
+                <span>{{ p.target }}</span>
               </div>
-              <h2 class="category-title">{{ categoryMeta.menores.title }}</h2>
+              <h3 class="card-main-title">{{ p.title }}</h3>
             </div>
 
-            <ul class="rules-list">
-              <li
-                v-for="rule in SAFETY_RULES.filter(r => r.category === 'menores')"
-                :key="rule.id"
-                class="rule-item"
-              >
-                <CheckCircle2 :size="16" class="rule-check text-purple" aria-hidden="true" />
-                <span>{{ rule.text }}</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Categoria: Procedimento -->
-          <article class="category-card">
-            <div class="category-header">
-              <div class="category-icon-box cat-blue" aria-hidden="true">
-                <FileCheck :size="20" />
-              </div>
-              <h2 class="category-title">{{ categoryMeta.procedimento.title }}</h2>
-            </div>
-
-            <ul class="rules-list">
-              <li
-                v-for="rule in SAFETY_RULES.filter(r => r.category === 'procedimento')"
-                :key="rule.id"
-                class="rule-item"
-              >
-                <CheckCircle2 :size="16" class="rule-check text-blue" aria-hidden="true" />
-                <span>{{ rule.text }}</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Categoria: Limites -->
-          <article class="category-card">
-            <div class="category-header">
-              <div class="category-icon-box cat-amber" aria-hidden="true">
-                <AlertTriangle :size="20" />
-              </div>
-              <h2 class="category-title">{{ categoryMeta.limites.title }}</h2>
-            </div>
-
-            <ul class="rules-list">
-              <li
-                v-for="rule in SAFETY_RULES.filter(r => r.category === 'limites')"
-                :key="rule.id"
-                class="rule-item"
-              >
-                <CheckCircle2 :size="16" class="rule-check text-amber" aria-hidden="true" />
-                <span>{{ rule.text }}</span>
+            <ul class="points-stack">
+              <li v-for="(pt, idx) in p.points" :key="idx" class="point-stack-item">
+                <CheckCircle2 :size="16" class="point-bullet" :style="{ color: p.accent }" />
+                <span>{{ pt }}</span>
               </li>
             </ul>
           </article>
@@ -137,90 +159,62 @@ const operationalPrerequisites = [
       </div>
     </section>
 
-    <!-- Lista de Pré-requisitos Operacionais (Card Estilo shadcn/ui) -->
-    <section class="prerequisites-section">
+    <!-- As 6 Regras de Ouro Invioláveis -->
+    <section class="golden-rules-section">
       <div class="container">
-        <div class="prereq-box">
-          <div class="prereq-header">
-            <span class="prereq-badge">
-              <Award :size="13" />
-              Garantia de Qualidade
-            </span>
-            <h2 class="prereq-title">Condições do arranque do piloto</h2>
-            <p class="prereq-intro">
-              Para garantir que a iniciativa decorre com o máximo rigor em Sermonde, definimos esta lista de verificação prévia:
-            </p>
-          </div>
+        <div class="section-intro">
+          <span class="sub-kicker">Diretrizes Práticas</span>
+          <h2 class="section-title">As 6 regras de ouro que orientam cada encontro</h2>
+          <p class="section-desc">
+            Princípios simples e diretos partilhados com todos os voluntários na sessão de formação prévia.
+          </p>
+        </div>
 
-          <div class="prereq-grid">
-            <div v-for="item in operationalPrerequisites" :key="item" class="prereq-item">
-              <div class="prereq-icon-box">
-                <CheckCircle2 :size="17" class="prereq-check" aria-hidden="true" />
-              </div>
-              <span class="prereq-text">{{ item }}</span>
+        <div class="rules-grid">
+          <div v-for="rule in goldenRules" :key="rule.num" class="rule-box">
+            <div class="rule-num-box">{{ rule.num }}</div>
+            <div class="rule-content">
+              <h3 class="rule-heading">{{ rule.title }}</h3>
+              <p class="rule-text">{{ rule.desc }}</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chamada para Ação e Esclarecimentos -->
-    <section class="safety-cta-section">
+    <!-- Protocolo de Emergência e Articulação Local -->
+    <section class="protocol-section">
       <div class="container">
-        <div class="safety-banner">
-          <div class="safety-banner-icon" aria-hidden="true">
-            <HeartHandshake :size="28" />
-          </div>
-
-          <div class="safety-banner-content">
-            <h2 class="banner-title">Tens dúvidas ou queres falar com os responsáveis?</h2>
+        <div class="protocol-banner">
+          <div class="banner-left">
+            <div class="banner-badge">
+              <AlertTriangle :size="15" />
+              <span>Protocolo de Salvaguarda</span>
+            </div>
+            <h3 class="banner-title">O que fazemos perante uma urgência imprevista?</h3>
             <p class="banner-desc">
-              A equipa do projeto e o pároco de Sermonde estão disponíveis para esclarecer qualquer questão com pais, jovens ou seniores interessados.
+              Se durante uma visita os voluntários identificarem uma indisposição de saúde, queda ou situação de perigo iminente, o procedimento é claro: contactam de imediato o <strong>112 (Emergência Nacional)</strong> e comunicam de seguida à equipa paroquial e aos familiares sinalizados.
             </p>
           </div>
 
-          <div class="banner-actions">
-            <RouterLink to="/pedir-apoio" class="action-pill-primary">
-              <span>Falar com a equipa</span>
-              <ArrowRight :size="15" aria-hidden="true" />
-            </RouterLink>
-            <RouterLink to="/sobre" class="action-pill-secondary">
-              <span>Conhecer o projeto</span>
-            </RouterLink>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contactos de Emergência Nacional (Pílulas Diretas de Ação) -->
-    <section class="emergency-contacts-section">
-      <div class="container">
-        <div class="emergency-wrapper">
-          <div class="emergency-header">
-            <div class="alert-icon-circle" aria-hidden="true">
-              <ShieldAlert :size="20" />
+          <div class="banner-right">
+            <div class="emergency-card">
+              <div class="em-title">Contactos de Apoio Imediato</div>
+              <ul class="em-list">
+                <li><strong>Emergência Nacional:</strong> 112</li>
+                <li><strong>GNR Grijó / Sermonde:</strong> 227 458 100</li>
+                <li><strong>Paróquia de Sermonde:</strong> Contacto de apoio pastoral</li>
+              </ul>
+              <a
+                href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="em-pdf-link"
+              >
+                <FileText :size="14" />
+                <span>Ver Matriz de Riscos no PDF Oficial</span>
+              </a>
             </div>
-            <div>
-              <h3 class="emergency-box-title">Linhas Nacionais de Emergência</h3>
-              <p class="emergency-box-desc">
-                Em qualquer situação urgente de saúde ou proteção que ultrapasse o apoio voluntário comunitário:
-              </p>
-            </div>
-          </div>
-
-          <div class="emergency-pills-row">
-            <a href="tel:112" class="emergency-pill pill-red">
-              <span class="pill-bold">112</span>
-              <span>Emergência Nacional</span>
-            </a>
-            <a href="tel:808242424" class="emergency-pill pill-blue">
-              <span class="pill-bold">808 24 24 24</span>
-              <span>Linha SNS 24</span>
-            </a>
-            <a href="tel:144" class="emergency-pill pill-purple">
-              <span class="pill-bold">144</span>
-              <span>Emergência Social</span>
-            </a>
           </div>
         </div>
       </div>
@@ -229,502 +223,367 @@ const operationalPrerequisites = [
 </template>
 
 <style scoped>
-/* ==========================================================================
-   Base e Layout da Página (Design 2026 Minimalista & Editorial)
-   ========================================================================== */
 .safety-page {
-  background-color: transparent;
-  color: var(--color-text);
+  background-color: #ffffff;
+  color: #1e293b;
+  min-height: 100vh;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
 }
 
 /* ==========================================================================
-   Page Hero Minimalista
+   Hero
    ========================================================================== */
-.page-hero {
-  padding: 4.5rem 0 3.5rem 0;
-  border-bottom: 1px solid var(--color-border);
+.safety-hero {
+  padding: 4rem 0 3.5rem 0;
+  background: linear-gradient(180deg, #fbfbfe 0%, #f0fdf4 100%);
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.hero-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-badge {
+.hero-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--color-brand-subtle);
-  color: var(--color-brand);
+  background-color: rgba(5, 150, 105, 0.08);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+  color: #047857;
   font-size: 0.8125rem;
   font-weight: 700;
-  padding: 0.35rem 0.85rem;
+  padding: 0.3rem 0.85rem;
   border-radius: 9999px;
-  border: 1px solid var(--color-brand-border);
   margin-bottom: 1.25rem;
 }
 
-.badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--color-brand);
-}
-
-.page-title {
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
-  font-weight: 800;
-  color: var(--color-text);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  margin: 0 0 1rem 0;
-}
-
-.page-intro {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  max-width: 740px;
-  margin: 0;
-  line-height: 1.65;
-}
-
-.page-intro strong {
-  color: var(--color-brand);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   Regras de Segurança (Cards 21st.dev)
-   ========================================================================== */
-.safety-rules-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.rules-categories-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 2.75rem;
-}
-
-@media (min-width: 1024px) {
-  .rules-categories-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.category-card {
-  position: relative;
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-  padding: 2rem 1.75rem;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s ease;
-}
-
-.category-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-brand-border);
-  box-shadow: 0 14px 30px -8px rgba(76, 29, 149, 0.08);
-}
-
-.category-header {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1.75rem;
-}
-
-.category-icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.cat-purple {
-  background-color: #f5f3ff;
-  color: #7c3aed;
-  border: 1px solid #ddd6fe;
-}
-
-.cat-blue {
-  background-color: #eff6ff;
-  color: #2563eb;
-  border: 1px solid #bfdbfe;
-}
-
-.cat-amber {
-  background-color: #fffbeb;
-  color: #d97706;
-  border: 1px solid #fde68a;
-}
-
-.category-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 0;
-  line-height: 1.3;
-}
-
-.rules-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-}
-
-.rule-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  font-size: 0.875rem;
-  color: #475569;
-  line-height: 1.55;
-}
-
-.rule-check {
-  flex-shrink: 0;
-  margin-top: 0.2rem;
-}
-
-.text-purple { color: #8b5cf6; }
-.text-blue { color: #3b82f6; }
-.text-amber { color: #f59e0b; }
-
-/* ==========================================================================
-   Pré-requisitos Operacionais (Card Estilo shadcn/ui)
-   ========================================================================== */
-.prerequisites-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.prereq-box {
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.75rem;
-  padding: 2.25rem 2rem;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
-}
-
-@media (min-width: 768px) {
-  .prereq-box {
-    padding: 3rem 2.75rem;
-  }
-}
-
-.prereq-header {
-  margin-bottom: 2rem;
-}
-
-.prereq-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.chip-icon {
   color: #059669;
-  background-color: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  padding: 0.25rem 0.7rem;
-  border-radius: 9999px;
-  margin-bottom: 0.75rem;
 }
 
-.prereq-title {
-  font-size: 1.5rem;
+.hero-title {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
   font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: -0.02em;
-  margin: 0 0 0.5rem 0;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  max-width: 820px;
+  margin: 0 0 1.15rem 0;
 }
 
-.prereq-intro {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin: 0;
+.hero-lead {
+  font-size: 1.125rem;
+  line-height: 1.68;
+  color: #475569;
+  max-width: 720px;
+  margin: 0 0 2rem 0;
 }
 
-.prereq-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .prereq-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.prereq-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  padding: 1.15rem 1.25rem;
-}
-
-.prereq-icon-box {
-  color: #10b981;
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-}
-
-.prereq-text {
-  font-size: 0.875rem;
-  color: #334155;
-  line-height: 1.55;
-}
-
-/* ==========================================================================
-   Banner CTA Minimalista
-   ========================================================================== */
-.safety-cta-section {
-  padding: 4.5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.safety-banner {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--color-brand-border);
-  border-radius: 1.75rem;
-  padding: 2.25rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  align-items: flex-start;
-  box-shadow: 0 16px 36px -12px rgba(76, 29, 149, 0.08);
-}
-
-@media (min-width: 1024px) {
-  .safety-banner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2.5rem 3rem;
-  }
-}
-
-.safety-banner-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  color: var(--color-brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.safety-banner-content {
-  flex: 1;
-}
-
-.banner-title {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: -0.02em;
-  margin: 0 0 0.35rem 0;
-}
-
-.banner-desc {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  line-height: 1.55;
-  margin: 0;
-}
-
-.banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  align-items: center;
-}
-
-.action-pill-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 9999px;
-  background-color: var(--color-brand);
-  color: #ffffff;
-  font-size: 0.875rem;
+.hero-lead strong {
+  color: #0f172a;
   font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.action-pill-primary:hover {
-  background-color: var(--color-brand-dark);
-  transform: translateY(-1px);
-}
-
-.action-pill-secondary {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
-  background-color: #ffffff;
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.action-pill-secondary:hover {
-  background-color: var(--color-bg);
-  border-color: var(--color-brand-border);
-}
-
-/* ==========================================================================
-   Contactos de Emergência
-   ========================================================================== */
-.emergency-contacts-section {
-  padding: 4.5rem 0 5.5rem 0;
-}
-
-.emergency-wrapper {
-  background-color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  padding: 2rem 1.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .emergency-wrapper {
-    padding: 2.25rem 2.5rem;
-  }
-}
-
-.emergency-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.alert-icon-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background-color: #fee2e2;
-  color: #dc2626;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.emergency-box-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 0 0 0.35rem 0;
-}
-
-.emergency-box-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.emergency-pills-row {
+.hero-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-.emergency-pill {
+.tag-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 1.15rem;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-.pill-bold {
+.tag-icon {
+  color: #059669;
+}
+
+/* ==========================================================================
+   Secções Gerais
+   ========================================================================== */
+.section-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem auto;
+}
+
+.sub-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
   font-weight: 800;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #059669;
+  margin-bottom: 0.5rem;
 }
 
-.pill-red {
-  background-color: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+.section-title {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 0.75rem 0;
 }
 
-.pill-red:hover {
-  background-color: #fee2e2;
-  transform: translateY(-1px);
+.section-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
 }
 
-.pill-blue {
-  background-color: #f0f9ff;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
+/* ==========================================================================
+   O Triângulo de Salvaguarda
+   ========================================================================== */
+.triangle-section {
+  padding: 5rem 0;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.pill-blue:hover {
-  background-color: #e0f2fe;
-  transform: translateY(-1px);
+.triangle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
 }
 
-.pill-purple {
-  background-color: #faf5ff;
-  color: #6b21a8;
-  border: 1px solid #e9d5ff;
+@media (min-width: 860px) {
+  .triangle-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.pill-purple:hover {
-  background-color: #f3e8ff;
-  transform: translateY(-1px);
+.triangle-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--accent-color);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  margin-bottom: 1.5rem;
+}
+
+.target-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+}
+
+.card-main-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.points-stack {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.point-stack-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.point-bullet {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   As 6 Regras de Ouro
+   ========================================================================== */
+.golden-rules-section {
+  padding: 5rem 0;
+  background-color: #fbfbfe;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .rules-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rule-box {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.rule-num-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rule-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.rule-heading {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+}
+
+.rule-text {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Protocolo de Emergência
+   ========================================================================== */
+.protocol-section {
+  padding: 4.5rem 0;
+  background-color: #ffffff;
+}
+
+.protocol-banner {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1.5rem;
+  padding: 2.75rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .protocol-banner {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f59e0b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+}
+
+.banner-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.85rem 0;
+}
+
+.banner-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.banner-desc strong {
+  color: #ffffff;
+}
+
+.emergency-card {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.em-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.85rem;
+}
+
+.em-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.em-list strong {
+  color: #f8fafc;
+}
+
+.em-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fbbf24;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.em-pdf-link:hover {
+  color: #f59e0b;
+  text-decoration: underline;
 }
 </style>
