@@ -254,21 +254,21 @@ onUnmounted(() => {
         </div>
       </nav>
 
-      <!-- Rodapé do Aside: Card da Comunidade e Ação Principal -->
+      <!-- Rodapé do Aside: Card Oficial do Grupo de Jovens de Sermonde -->
       <div class="aside-footer-card">
         <div class="aside-footer-profile">
           <div class="aside-avatar-circle">
             <img
               :src="logoGjs"
-              alt="Brasão do Grupo de Jovens de Sermonde"
+              alt="Logótipo do Grupo de Jovens de Sermonde"
               class="aside-avatar-img"
               width="28"
               height="28"
             />
           </div>
           <div class="aside-profile-info">
-            <div class="aside-profile-name">Paróquia de Sermonde</div>
-            <div class="aside-profile-sub">Diocese do Porto · Atreve-te a Sonhar!</div>
+            <div class="aside-profile-name">Grupo de Jovens de Sermonde</div>
+            <div class="aside-profile-sub">Paróquia de Sermonde · Diocese do Porto</div>
           </div>
         </div>
 
