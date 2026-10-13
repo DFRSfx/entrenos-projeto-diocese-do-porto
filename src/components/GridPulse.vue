@@ -10,7 +10,7 @@ interface Props {
   ambient?: number
   /** A lid, so a fast sweep cannot light the whole field at once. */
   maxLit?: number
-  /** Elements whose lines of text the light holds back from, looked up inside the grid's parent. */
+  /** Elements whose lines of text the light holds back from */
   avoid?: string
   /** Whether the grid pulse should stay fixed covering the entire window across all pages */
   fixed?: boolean
@@ -21,21 +21,26 @@ const props = withDefaults(defineProps<Props>(), {
   reach: 2.5,
   ambient: 2,
   maxLit: 180,
-  avoid: '[data-grid-avoid], h1, h2, h3, .btn',
+  avoid: 'h1, h2, h3, h4, h5, h6, p, a, button, label, figcaption, blockquote, [data-grid-avoid], .card-content-overlay, .lz-text, .site-header',
   fixed: true
 })
 
 const box = ref<HTMLDivElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 
-/** Tons roxos e dourados sofisticados alinhados à identidade do EntreNós */
+/** Tons roxos e ametista da identidade do EntreNós */
 const HUE_TOP = 275
-const HUE_SPAN = 50
-const TINTS = [88, 80, 72, 64, 56]
-const TINTS_DARK = [72, 65, 58, 51, 44]
-const FAINT = 0.15
-const FADE = 2.2
-const PAD = 6
+const HUE_SPAN = 35
+const TINTS = [86, 78, 70, 62, 54]
+const TINTS_DARK = [70, 62, 55, 48, 40]
+
+/** 
+ * Quando passa por trás de um texto, fica completamente invisível (0 de opacidade)
+ * garantindo que todo o texto seja lido com máxima clareza e sem qualquer interferência.
+ */
+const FAINT = 0.0
+const FADE = 2.5
+const PAD = 10
 const FADE_IN = 160
 const FADE_OUT = 750
 
@@ -83,24 +88,29 @@ onMounted(() => {
   }
 
   const measureText = () => {
-    const bounds = el.getBoundingClientRect()
-    clear = [...document.querySelectorAll(props.avoid)].flatMap((node) => {
-      const range = document.createRange()
-      range.selectNodeContents(node)
-      const lines = [...range.getClientRects()].filter(
-        (r) => r.width > 0 && r.height > 0
+    const nodes = document.querySelectorAll(props.avoid)
+    const viewH = window.innerHeight
+    const viewW = window.innerWidth
+    clear = []
+
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i]
+      const rect = node.getBoundingClientRect()
+      
+      // Apenas processar elementos próximos do viewport
+      if (rect.width <= 0 || rect.height <= 0 || rect.bottom < -40 || rect.top > viewH + 40 || rect.right < -40 || rect.left > viewW + 40) {
+        continue
+      }
+
+      clear.push(
+        new DOMRect(
+          rect.left - PAD,
+          rect.top - PAD,
+          rect.width + PAD * 2,
+          rect.height + PAD * 2
+        )
       )
-      const boxes = lines.length > 0 ? lines : [node.getBoundingClientRect()]
-      return boxes.map(
-        (r) =>
-          new DOMRect(
-            r.left - bounds.left - PAD,
-            r.top - bounds.top - PAD,
-            r.width + PAD * 2,
-            r.height + PAD * 2
-          )
-      )
-    })
+    }
   }
 
   const measure = () => {
@@ -121,21 +131,31 @@ onMounted(() => {
     const x = col * props.cell + props.cell / 2
     const y = row * props.cell + props.cell / 2
     let nearest = Number.POSITIVE_INFINITY
-    for (const r of clear) {
+
+    for (let i = 0; i < clear.length; i++) {
+      const r = clear[i]
       const dx = Math.max(r.left - x, 0, x - r.right)
       const dy = Math.max(r.top - y, 0, y - r.bottom)
-      nearest = Math.min(nearest, Math.hypot(dx, dy))
-      if (nearest === 0) break
+      const dist = Math.hypot(dx, dy)
+      if (dist < nearest) {
+        nearest = dist
+        if (nearest === 0) break
+      }
     }
+
+    if (nearest === 0) return 0
     if (nearest === Number.POSITIVE_INFINITY) return 1
-    return FAINT + (1 - FAINT) * Math.min(1, nearest / (FADE * props.cell))
+
+    const span = FADE * props.cell
+    if (nearest >= span) return 1
+    return FAINT + (1 - FAINT) * (nearest / span)
   }
 
   const ink = (row: number) => {
     const t = rows > 1 ? Math.min(1, row / (rows - 1)) : 0
     const hue = (((HUE_TOP - t * HUE_SPAN) % 360) + 360) % 360
     const tint = tints[Math.floor(Math.random() * tints.length)]
-    return `hsl(${Math.round(hue)} 82% ${tint}%)`
+    return `hsl(${Math.round(hue)} 85% ${tint}%)`
   }
 
   let frame = 0
@@ -154,7 +174,11 @@ onMounted(() => {
         }
         alpha = 1 - easeIn(t)
       }
-      ctx.globalAlpha = alpha * c.dim
+
+      const finalAlpha = alpha * c.dim
+      if (finalAlpha <= 0.01) continue
+
+      ctx.globalAlpha = finalAlpha
       ctx.fillStyle = c.colour
       ctx.fillRect(
         c.col * props.cell + 1,
@@ -174,6 +198,10 @@ onMounted(() => {
   const light = (col: number, row: number, hold: number) => {
     if (col < 0 || row < 0 || col >= cols || row >= rows) return
     if (cells.size >= props.maxLit) return
+
+    const dim = brightness(col, row)
+    if (dim <= 0.02) return
+
     const key = `${col},${row}`
     const now = performance.now()
     const lit = cells.get(key)
@@ -187,7 +215,7 @@ onMounted(() => {
       col,
       row,
       colour: lit?.colour ?? ink(row),
-      dim: brightness(col, row),
+      dim,
       born,
       until: now + hold
     })
@@ -218,6 +246,19 @@ onMounted(() => {
     if (!pending) pending = requestAnimationFrame(paint)
   }
 
+  let scrollThrottle = 0
+  const onScroll = () => {
+    if (!scrollThrottle) {
+      scrollThrottle = requestAnimationFrame(() => {
+        scrollThrottle = 0
+        measureText()
+        for (const c of cells.values()) {
+          c.dim = brightness(c.col, c.row)
+        }
+      })
+    }
+  }
+
   let beat = 0
   const drift = () => {
     beat = window.setTimeout(drift, 1400 + Math.random() * 1800)
@@ -233,6 +274,8 @@ onMounted(() => {
   beat = window.setTimeout(drift, 500)
 
   window.addEventListener('resize', measure, { passive: true })
+  window.addEventListener('scroll', onScroll, { passive: true })
+
   let recheck = 0
   const copy = new MutationObserver(() => {
     if (!recheck) {
@@ -254,55 +297,50 @@ onMounted(() => {
 
   cleanup = () => {
     window.removeEventListener('resize', measure)
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('pointermove', onMove)
     copy.disconnect()
     cancelAnimationFrame(recheck)
     cancelAnimationFrame(frame)
     cancelAnimationFrame(pending)
-    clearTimeout(beat)
-    window.removeEventListener('pointermove', onMove)
+    cancelAnimationFrame(scrollThrottle)
+    window.clearTimeout(beat)
   }
 })
 
 onUnmounted(() => {
-  if (cleanup) cleanup()
+  cleanup?.()
 })
 </script>
 
 <template>
   <div
     ref="box"
-    aria-hidden="true"
-    data-slot="grid-pulse"
-    class="grid-pulse-container"
+    class="grid-pulse-root"
     :class="{ 'is-fixed': fixed }"
-    :style="{
-      '--grid-pulse-cell': `${cell}px`
-    }"
+    aria-hidden="true"
   >
     <canvas ref="canvas" class="grid-pulse-canvas"></canvas>
   </div>
 </template>
 
 <style scoped>
-.grid-pulse-container {
-  pointer-events: none;
+.grid-pulse-root {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  --grid-pulse-line: rgba(147, 51, 234, 0.05);
-  background-image:
-    linear-gradient(to right, var(--grid-pulse-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-pulse-line) 1px, transparent 1px);
-  background-size: var(--grid-pulse-cell) var(--grid-pulse-cell);
+  pointer-events: none;
   z-index: 0;
 }
 
-.grid-pulse-container.is-fixed {
+.grid-pulse-root.is-fixed {
   position: fixed;
-  inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .grid-pulse-canvas {
@@ -310,5 +348,6 @@ onUnmounted(() => {
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
 }
 </style>

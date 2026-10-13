@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import HeroSection from '@/components/HeroSection.vue'
+import LensZoomCarousel from '@/components/LensZoomCarousel.vue'
 import ProblemSection from '@/components/ProblemSection.vue'
 import HowItWorksSteps from '@/components/HowItWorksSteps.vue'
 import SupportCards from '@/components/SupportCards.vue'
@@ -12,7 +12,9 @@ import CallToAction from '@/components/CallToAction.vue'
 
 <template>
   <div class="home-view">
-    <HeroSection />
+    <!-- Hero Cinematográfico com Lens Zoom Carousel (21st.dev Kedhareswer Naidu) -->
+    <LensZoomCarousel height="100svh" />
+    
     <ProblemSection />
     <HowItWorksSteps />
     <SupportCards />

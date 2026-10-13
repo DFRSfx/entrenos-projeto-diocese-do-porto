@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import { useRoute, RouterView } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import GridPulse from '@/components/GridPulse.vue'
+
+const route = useRoute()
 </script>
 
 <template>
@@ -16,7 +18,12 @@ import GridPulse from '@/components/GridPulse.vue'
     
     <AppHeader />
     
-    <main id="main-content" class="main-content relative z-10" tabindex="-1">
+    <main
+      id="main-content"
+      class="main-content relative z-10"
+      :class="{ 'has-header-offset': route.path !== '/' }"
+      tabindex="-1"
+    >
       <RouterView />
     </main>
     
@@ -35,6 +42,16 @@ import GridPulse from '@/components/GridPulse.vue'
 .main-content {
   flex: 1;
   outline: none;
+}
+
+.main-content.has-header-offset {
+  padding-top: 6.25rem;
+}
+
+@media (min-width: 768px) {
+  .main-content.has-header-offset {
+    padding-top: 6.85rem;
+  }
 }
 
 .skip-to-content {

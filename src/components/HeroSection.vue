@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { ArrowRight, MapPin, CheckCircle2, Heart } from 'lucide-vue-next'
-import encounterImg from '@/assets/intergenerational-encounter.svg'
+
+const encounterImg = 'https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=1200&q=85'
 
 const commitments = [
   'Visitas semanais e conversas de proximidade',
@@ -65,7 +66,7 @@ const commitments = [
         <figure class="editorial-figure">
           <img
             :src="encounterImg"
-            alt="Jovem voluntário e senhora idosa conversando amigavelmente num banco de jardim junto ao adro da Igreja Paroquial de São Pedro de Sermonde"
+            alt="Jovem voluntário e senhora idosa conversando amigavelmente com afeto e proximidade humana"
             class="editorial-img"
             width="800"
             height="520"
@@ -118,7 +119,7 @@ const commitments = [
   align-items: center;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 992px) {
   .hero-layout {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 4rem;
@@ -128,86 +129,72 @@ const commitments = [
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
 }
 
 .hero-tag-group {
-  display: flex;
+  margin-bottom: 1.25rem;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background-color: var(--color-brand-subtle);
-  color: var(--color-brand);
-  border: 1px solid var(--color-brand-border);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-full);
+  gap: 0.35rem;
   font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.badge-mobile {
-  display: inline;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 0.35rem 0.75rem;
 }
 
 .badge-desktop {
   display: none;
 }
 
+.badge-mobile {
+  display: inline;
+}
+
 @media (min-width: 640px) {
-  .badge-mobile {
-    display: none;
-  }
   .badge-desktop {
     display: inline;
   }
-}
-
-.badge-icon {
-  flex-shrink: 0;
+  .badge-mobile {
+    display: none;
+  }
 }
 
 .hero-title {
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
-  font-weight: 800;
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
   line-height: 1.15;
+  font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--color-text);
-  margin: 0;
+  margin-bottom: 1.25rem;
 }
 
 .hero-intro {
-  font-size: 1.0625rem;
-  line-height: 1.68;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.6;
   color: var(--color-text-muted);
-  margin: 0;
+  margin-bottom: 1.75rem;
   max-width: 580px;
-}
-
-.hero-intro strong {
-  color: var(--color-brand);
-  font-weight: 700;
 }
 
 .hero-commitments {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 2rem 0;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .commitment-item {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.9375rem;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--color-text);
-  font-weight: 500;
 }
 
 .check-icon {
@@ -218,11 +205,11 @@ const commitments = [
 .hero-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
 }
 
-@media (min-width: 540px) {
+@media (min-width: 480px) {
   .hero-actions {
     flex-direction: row;
     align-items: center;
@@ -230,35 +217,30 @@ const commitments = [
 }
 
 .hero-btn {
-  width: 100%;
   justify-content: center;
-  min-height: 48px;
-}
-
-@media (min-width: 540px) {
-  .hero-btn {
-    width: auto;
-  }
+  font-size: 0.95rem;
+  padding: 0.8rem 1.6rem;
 }
 
 .hero-context-note {
-  font-size: 0.8125rem;
-  color: var(--color-text-subtle);
+  padding-top: 1.25rem;
   border-top: 1px solid var(--color-border);
-  padding-top: 1rem;
 }
 
 .hero-context-note p {
-  margin: 0;
+  font-size: 0.8125rem;
   line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
 }
 
 .hero-context-note em {
   font-style: italic;
-  color: var(--color-text);
+  font-weight: 600;
+  color: var(--color-brand-dark);
 }
 
-/* Coluna de Mídia */
+/* Coluna de Mídia Estruturada */
 .hero-media-wrapper {
   display: flex;
   flex-direction: column;
@@ -267,95 +249,98 @@ const commitments = [
 
 .editorial-figure {
   margin: 0;
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
 }
 
 .editorial-img {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 320px;
   object-fit: cover;
-  background-color: var(--color-bg-alt);
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .editorial-img {
+    height: 380px;
+  }
 }
 
 .editorial-caption {
-  padding: 0.875rem 1.25rem;
-  background-color: #ffffff;
-  border-top: 1px solid var(--color-border);
+  padding: 1rem 1.25rem;
+  background-color: var(--color-surface);
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 1rem;
+  border-top: 1px solid var(--color-border);
 }
 
 .editorial-caption strong {
   display: block;
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
   color: var(--color-text);
+  margin-bottom: 0.2rem;
 }
 
 .caption-text {
-  font-size: 0.775rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
-  margin: 0.15rem 0 0 0;
+  margin: 0;
 }
 
 .editorial-caption-meta {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-brand);
-  background-color: var(--color-brand-subtle);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-sm);
   white-space: nowrap;
 }
 
-/* Subcard de Apoio Paroquial */
+/* Subcard Rápido */
 .hero-subcard {
   display: flex;
   gap: 1rem;
-  align-items: flex-start;
-  padding: 1.15rem 1.25rem;
-  background-color: #ffffff;
+  padding: 1.25rem;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-brand);
+  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 .subcard-icon {
-  color: var(--color-brand);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(225, 29, 72, 0.1);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  margin-top: 0.1rem;
-}
-
-.subcard-text {
-  font-size: 0.845rem;
 }
 
 .subcard-text strong {
   display: block;
+  font-size: 0.875rem;
   color: var(--color-text);
   margin-bottom: 0.25rem;
 }
 
 .subcard-text p {
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
   margin: 0 0 0.5rem 0;
-  line-height: 1.45;
 }
 
 .subcard-link {
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--color-brand);
   text-decoration: none;
-  font-size: 0.8125rem;
-  display: inline-block;
 }
 
 .subcard-link:hover {
