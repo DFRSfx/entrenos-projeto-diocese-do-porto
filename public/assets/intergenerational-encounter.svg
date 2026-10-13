@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" fill="none" role="img" aria-label="Jovem voluntário e senhora idosa conversando num banco de jardim em frente à Igreja Paroquial de São Pedro de Sermonde">
+  <title>Encontro Intergeracional em Sermonde</title>
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="60%" stop-color="#f4efe6"/>
+      <stop offset="100%" stop-color="#e9dfd0"/>
+    </linearGradient>
+    <linearGradient id="hillsGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d6ccb9"/>
+      <stop offset="100%" stop-color="#c5ba9f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo: Céu quente e suave da tarde do Norte de Portugal -->
+  <rect width="800" height="520" fill="url(#skyGrad)"/>
+
+  <!-- Colinas e Arvoredo de Sermonde (Vila Nova de Gaia) -->
+  <path d="M0,320 Q220,270 420,300 T800,280 L800,520 L0,520 Z" fill="url(#hillsGrad)" opacity="0.6"/>
+  <path d="M0,360 Q280,310 520,340 T800,330 L800,520 L0,520 Z" fill="#b8ab8d" opacity="0.5"/>
+
+  <!-- Silhueta Distante da Torre da Igreja de São Pedro de Sermonde -->
+  <g opacity="0.45" fill="#8f8065">
+    <rect x="580" y="210" width="46" height="110" rx="3"/>
+    <polygon points="575,210 603,165 631,210"/>
+    <!-- Cruz da torre -->
+    <rect x="601" y="148" width="4" height="20"/>
+    <rect x="596" y="154" width="14" height="4"/>
+    <!-- Sineira -->
+    <rect x="595" y="222" width="16" height="26" rx="8" fill="#fdfbf7"/>
+    <!-- Corpo da igreja -->
+    <path d="M626,245 L710,265 L710,320 L626,320 Z"/>
+  </g>
+
+  <!-- Pavimento de Granito Português do Centro Cívico / Adro -->
+  <path d="M0,400 Q400,380 800,400 L800,520 L0,520 Z" fill="#ded7c8"/>
+  <path d="M0,430 C260,420 540,420 800,430 L800,520 L0,520 Z" fill="#cfc6b2"/>
+
+  <!-- Banco de Madeira e Ferro Forjado -->
+  <rect x="180" y="380" width="440" height="14" rx="4" fill="#6d543e"/>
+  <rect x="180" y="398" width="440" height="12" rx="3" fill="#58422f"/>
+  <rect x="180" y="414" width="440" height="10" rx="3" fill="#433123"/>
+  <!-- Pés do banco -->
+  <rect x="220" y="385" width="14" height="85" rx="3" fill="#2d2926"/>
+  <rect x="566" y="385" width="14" height="85" rx="3" fill="#2d2926"/>
+  <rect x="393" y="385" width="14" height="85" rx="3" fill="#2d2926"/>
+
+  <!-- Figura 1: Senhora Idosa de Sermonde (D. Maria, sentada à direita) -->
+  <g id="senhora-idosa">
+    <!-- Cabelo grisalho apanhado -->
+    <ellipse cx="495" cy="275" rx="20" ry="22" fill="#d1d5db"/>
+    <ellipse cx="488" cy="265" rx="14" ry="12" fill="#9ca3af"/>
+    <!-- Rosto de perfil / três quartos -->
+    <ellipse cx="498" cy="282" rx="16" ry="18" fill="#fcd3b8"/>
+    <!-- Óculos finos de leitura -->
+    <circle cx="504" cy="280" r="5" stroke="#4b5563" stroke-width="1.5" fill="none"/>
+    <path d="M499,280 L496,280" stroke="#4b5563" stroke-width="1.5"/>
+    <!-- Sorriso sereno -->
+    <path d="M504,291 Q509,294 513,290" stroke="#b91c1c" stroke-width="1.8" fill="none"/>
+    <!-- Xaile / Casaco de malha azul escuro tradicional -->
+    <path d="M472,302 C455,325 450,375 452,435 L545,435 C552,385 540,325 524,302 Z" fill="#27364a"/>
+    <path d="M480,305 C492,340 502,370 500,430" stroke="#37485f" stroke-width="2"/>
+    <!-- Mãos no colo segurando um terço ou xaile -->
+    <ellipse cx="485" cy="380" rx="12" ry="9" fill="#fcd3b8"/>
+    <ellipse cx="475" cy="382" rx="10" ry="8" fill="#fcd3b8"/>
+  </g>
+
+  <!-- Figura 2: Jovem Voluntário do Grupo de Jovens (Tiago, sentado à esquerda a ouvir com atenção) -->
+  <g id="jovem-voluntario">
+    <!-- Cabelo castanho moderno -->
+    <path d="M305,255 C305,242 322,238 335,242 C345,245 352,255 352,268 L305,268 Z" fill="#4a2e1b"/>
+    <!-- Cabeça e rosto virado para a senhora -->
+    <ellipse cx="328" cy="272" rx="17" ry="19" fill="#f9c89b"/>
+    <!-- Expressão calorosa de escuta atenta -->
+    <ellipse cx="337" cy="270" rx="2.5" ry="3" fill="#2d2926"/>
+    <path d="M333,283 Q340,287 345,283" stroke="#b45309" stroke-width="1.8" fill="none"/>
+    <!-- Camisola Roxo Nobre Institucional EntreNós / Paróquia -->
+    <path d="M295,296 C280,320 272,375 274,435 L372,435 C375,375 365,320 348,296 Z" fill="#4c1d95"/>
+    <path d="M312,296 L330,325 L346,296" fill="#f9c89b"/>
+    <!-- Distintivo sutil EntreNós na camisola -->
+    <circle cx="318" cy="336" r="6" fill="#7e22ce" stroke="#c084fc" stroke-width="1"/>
+    <!-- Braço amigável apoiado no encosto do banco -->
+    <path d="M352,320 C375,322 410,328 425,335" stroke="#4c1d95" stroke-width="16" stroke-linecap="round"/>
+    <!-- Mão jovem -->
+    <ellipse cx="430" cy="338" rx="8" ry="7" fill="#f9c89b"/>
+    <!-- Caderno de apontamentos / tablet discreto de apoio -->
+    <rect x="290" y="380" width="34" height="42" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" transform="rotate(-10 290 380)"/>
+  </g>
+
+  <!-- Pássaro / Andorinha no céu de Sermonde (símbolo de regresso a casa e cuidado) -->
+  <path d="M240,160 Q252,150 262,156 Q272,150 284,160 Q268,155 262,165 Q256,155 240,160 Z" fill="#58422f" opacity="0.6"/>
+  <path d="M275,145 Q283,138 290,142 Q298,138 306,145 Q295,142 290,149 Q286,142 275,145 Z" fill="#58422f" opacity="0.45"/>
+
+  <!-- Placa comemorativa discreta de granito no canto -->
+  <g transform="translate(40, 460)">
+    <rect width="210" height="42" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+    <circle cx="20" cy="21" r="9" fill="#f5f3ff"/>
+    <path d="M16 21 H24 M20 17 V25" stroke="#4c1d95" stroke-width="2"/>
+    <text x="36" y="18" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#111827">Paróquia de São Pedro de Sermonde</text>
+    <text x="36" y="32" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#6b7280">Encontros Semanais de Proximidade</text>
+  </g>
+</svg>

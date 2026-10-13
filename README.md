@@ -1,6 +1,6 @@
 # EntreNós — documentação do repositório
 
-Este diretório reúne o conteúdo, as decisões de produto e as regras necessárias para desenvolver o website demonstrativo do projeto **EntreNós** em Vue 3 + TypeScript.
+Este repositório reúne o conteúdo, as decisões de produto e as regras necessárias para desenvolver o website demonstrativo do projeto **EntreNós** em Vue 3 + TypeScript.
 
 > **EntreNós — Rede de proximidade para combater a solidão e a exclusão digital**
 >
@@ -8,20 +8,20 @@ Este diretório reúne o conteúdo, as decisões de produto e as regras necessá
 
 ## Finalidade do website
 
-O website é um **protótipo de demonstração** para a candidatura. O objetivo é tornar visível o funcionamento do projeto e reforçar a sua viabilidade, sem substituir a intervenção humana, a validação institucional ou os serviços sociais e de saúde existentes.
+O website é um **protótipo de demonstração** para a candidatura. O seu objetivo é tornar visível o funcionamento do projeto e reforçar a sua viabilidade, sem substituir a intervenção humana, a validação institucional ou os serviços sociais e de saúde existentes.
 
-O projeto não deve ser apresentado como uma aplicação operacional de acompanhamento de pessoas vulneráveis. A versão inicial deve ser sobretudo informativa, responsiva e segura por defeito.
+O projeto não deve ser apresentado como uma aplicação operacional de acompanhamento de pessoas vulneráveis. A versão inicial é informativa, acessível, responsiva e segura por defeito.
 
 ## Estado do projeto
 
-- Público: demonstração da ideia e divulgação futura, após validação por entidade parceira.
-- Dados: não recolher nem guardar dados pessoais reais nesta fase.
-- Área de gestão: apenas demonstração com dados fictícios, se for implementada.
-- Parceiro social: por confirmar antes de divulgar qualquer formulário funcional.
-- Adulto de referência: por preencher antes da candidatura.
-- Membros do grupo: por preencher antes da candidatura.
+- **Público:** Demonstração da ideia e divulgação futura, após validação por entidade parceira.
+- **Dados:** Não recolhe nem guarda dados pessoais reais nesta fase.
+- **Área de gestão:** Apenas demonstração com dados fictícios.
+- **Parceiro social:** Em fase de articulação antes de divulgar qualquer formulário funcional.
+- **Adulto de referência:** A preencher antes da candidatura.
+- **Membros do grupo:** A preencher antes da candidatura.
 
-## Documentos
+## Documentação de referência
 
 | Documento | Conteúdo |
 |---|---|
@@ -36,4 +36,4 @@ O projeto não deve ser apresentado como uma aplicação operacional de acompanh
 
 ## Regra principal
 
-A tecnologia organiza e apoia a resposta; não substitui a presença humana. O foco do projeto é a relação entre pessoas, com acompanhamento de uma entidade de referência.
+A tecnologia organiza e apoia a resposta; **não substitui a presença humana**. O foco do projeto é a relação entre pessoas, com acompanhamento de uma entidade de referência.
