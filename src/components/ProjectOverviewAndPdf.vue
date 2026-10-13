@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   FileText,
@@ -8,7 +9,10 @@ import {
   Smartphone,
   Users,
   ShieldCheck,
-  ArrowRight
+  CheckCircle2,
+  BookOpen,
+  ArrowUpRight,
+  Sparkle
 } from 'lucide-vue-next'
 
 const pdfPath = '/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf'
@@ -30,6 +34,34 @@ const corePillars = [
     desc: 'Os jovens ensinam o digital e acolhem as histórias, saberes e memórias vivas da freguesia de Sermonde.'
   }
 ]
+
+const dossierChapters = [
+  {
+    num: '01',
+    title: 'Diagnóstico Comunitário',
+    desc: 'Isolamento sénior e necessidades reais em Sermonde'
+  },
+  {
+    num: '02',
+    title: 'Metas do Piloto',
+    desc: '15 voluntários e 10 famílias idosas acompanhadas'
+  },
+  {
+    num: '03',
+    title: 'Metodologia & Kit EntreNós',
+    desc: 'O roteiro em 4 fases e materiais práticos de visita'
+  },
+  {
+    num: '04',
+    title: 'Salvaguardas Éticas & RGPD',
+    desc: 'Proteção de menores, sigilo e consentimento formal'
+  },
+  {
+    num: '05',
+    title: 'Continuidade & Articulação',
+    desc: 'Parceria com a Paróquia e sustentabilidade a longo prazo'
+  }
+]
 </script>
 
 <template>
@@ -40,7 +72,7 @@ const corePillars = [
         <div class="overview-narrative">
           <div class="overview-badge">
             <span class="badge-dot"></span>
-            <span>A Missão em Resumo</span>
+            <span>A Missão em Resumo · Sermonde</span>
           </div>
 
           <h2 id="overview-heading" class="overview-title">
@@ -51,7 +83,7 @@ const corePillars = [
             O <strong>EntreNós</strong> é uma iniciativa intergeracional do <strong>Grupo de Jovens de Sermonde</strong> (Paróquia de Sermonde) concebida para a 4.ª edição do concurso <em>«Atreve-te a Sonhar!»</em> da Diocese do Porto.
           </p>
 
-          <!-- 3 Pilares Concisos (Sem Ruído) -->
+          <!-- 3 Pilares Concisos com Craftmanship -->
           <div class="pillars-list">
             <div v-for="pillar in corePillars" :key="pillar.title" class="pillar-item">
               <div class="pillar-icon-box" aria-hidden="true">
@@ -65,67 +97,96 @@ const corePillars = [
           </div>
         </div>
 
-        <!-- Coluna Direita: Cartão do Dossiê PDF Oficial (2026 Editorial) -->
+        <!-- Coluna Direita: Cartão do Dossiê PDF Oficial (Refinado & Editorial) -->
         <aside class="pdf-card-wrapper">
-          <div class="pdf-card">
-            <div class="pdf-card-glow" aria-hidden="true"></div>
-
-            <div class="pdf-badge-row">
-              <span class="pdf-tag">Documento Oficial</span>
-              <span class="pdf-meta-pill">PDF · 6 Páginas · 234 KB</span>
-            </div>
-
-            <div class="pdf-icon-banner">
-              <div class="pdf-icon-circle">
-                <FileText :size="32" class="pdf-icon-svg" />
+          <div class="pdf-folio-card">
+            <!-- Barra Superior com Metadados e Selo -->
+            <div class="folio-header-row">
+              <div class="folio-badge-official">
+                <span class="official-dot"></span>
+                <span>Documento Oficial</span>
               </div>
-              <div>
-                <span class="pdf-kicker">Diocese do Porto · Concurso de Ideias</span>
-                <h3 class="pdf-title">Proposta de Projeto EntreNós</h3>
-                <p class="pdf-subtitle">Rede de proximidade para combater a solidão e a exclusão digital</p>
+              <div class="folio-meta-tags">
+                <span class="meta-tag format">PDF</span>
+                <span class="meta-tag pages">6 Páginas</span>
+                <span class="meta-tag size">234 KB</span>
               </div>
             </div>
 
-            <!-- Tópicos Abordados no Documento -->
-            <div class="pdf-index-box">
-              <span class="index-label">Conteúdo do Dossiê:</span>
-              <ul class="index-list">
-                <li><span>1. Enquadramento e Diagnóstico em Sermonde</span></li>
-                <li><span>2. Metas do Piloto (15 voluntários · 10 idosos)</span></li>
-                <li><span>3. Metodologia das 4 Fases e Kit EntreNós</span></li>
-                <li><span>4. Salvaguardas, RGPD e Regras de Segurança</span></li>
-                <li><span>5. Continuidade e Articulação Institucional</span></li>
-              </ul>
+            <!-- Identidade da Candidatura -->
+            <div class="folio-identity">
+              <div class="folio-doc-icon-box">
+                <div class="doc-icon-layer">
+                  <FileText :size="26" class="doc-icon-main" />
+                </div>
+                <div class="doc-folded-corner" aria-hidden="true"></div>
+              </div>
+
+              <div class="folio-headings">
+                <span class="folio-eyebrow">Diocese do Porto · Concurso de Ideias</span>
+                <h3 class="folio-title">Proposta de Projeto EntreNós</h3>
+                <p class="folio-subtitle">
+                  Rede de proximidade para combater a solidão e a exclusão digital
+                </p>
+              </div>
             </div>
 
-            <!-- Botões de Ação do PDF -->
-            <div class="pdf-actions">
+            <!-- Índice Estruturado do Dossiê (Editorial Table of Contents) -->
+            <div class="folio-index-container">
+              <div class="index-header">
+                <span class="index-caption">Conteúdo do Dossiê</span>
+                <span class="index-count">5 Capítulos</span>
+              </div>
+
+              <div class="index-items-list">
+                <div
+                  v-for="chap in dossierChapters"
+                  :key="chap.num"
+                  class="index-row-item"
+                >
+                  <span class="index-mono-num">{{ chap.num }}</span>
+                  <div class="index-row-text">
+                    <strong class="index-row-title">{{ chap.title }}</strong>
+                    <span class="index-row-desc">{{ chap.desc }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botões de Ação Perfeitamente Equilibrados (Sem Quebras Estranhas de Linha) -->
+            <div class="folio-actions-cluster">
               <a
                 :href="pdfPath"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="pdf-btn-primary"
-                title="Abrir proposta completa em formato PDF"
+                class="folio-primary-btn"
+                title="Abrir o dossiê oficial completo em PDF num novo separador"
               >
-                <ExternalLink :size="16" aria-hidden="true" />
-                <span>Consultar Documento Completo</span>
+                <BookOpen :size="16" aria-hidden="true" />
+                <span>Abrir Dossiê Completo</span>
+                <ArrowUpRight :size="15" class="btn-arrow" aria-hidden="true" />
               </a>
 
               <a
                 :href="pdfPath"
                 download="Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
-                class="pdf-btn-download"
-                title="Descarregar PDF para o teu computador"
+                class="folio-secondary-btn"
+                title="Descarregar ficheiro PDF para guardar no computador"
               >
-                <Download :size="16" aria-hidden="true" />
+                <Download :size="15" aria-hidden="true" />
                 <span>Descarregar PDF</span>
               </a>
             </div>
 
-            <div class="pdf-footer-note">
-              <ShieldCheck :size="14" class="note-shield" aria-hidden="true" />
-              <span>Candidatura oficial elaborada pelo Grupo de Jovens de Sermonde (Outubro 2026).</span>
-            </div>
+            <!-- Rodapé de Validação Paroquial -->
+            <footer class="folio-footer-strip">
+              <div class="footer-seal-icon" aria-hidden="true">
+                <ShieldCheck :size="15" />
+              </div>
+              <p class="footer-seal-text">
+                Candidatura oficial elaborada pelo <strong>Grupo de Jovens de Sermonde</strong> (Outubro 2026).
+              </p>
+            </footer>
           </div>
         </aside>
       </div>
@@ -266,76 +327,103 @@ const corePillars = [
   margin: 0;
 }
 
-/* Coluna Cartão PDF */
+/* ==========================================================================
+   CARTÃO EDITORIAL DO DOSSIÊ PDF (Folio Card 2026)
+   ========================================================================== */
 .pdf-card-wrapper {
   width: 100%;
 }
 
-.pdf-card {
+.pdf-folio-card {
   position: relative;
-  background-color: #ffffff;
-  border: 1px solid rgba(76, 29, 149, 0.15);
+  background: #ffffff;
+  border: 1px solid rgba(124, 58, 237, 0.16);
   border-radius: 1.75rem;
-  padding: 2.25rem 2rem;
-  box-shadow: 0 24px 50px -15px rgba(76, 29, 149, 0.12),
-              0 0 1px 1px rgba(15, 23, 42, 0.03);
+  padding: 2rem 1.85rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset,
+              0 20px 48px -12px rgba(76, 29, 149, 0.1),
+              0 4px 16px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  overflow: hidden;
+  gap: 1.4rem;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.pdf-card-glow {
-  position: absolute;
-  top: -80px;
-  right: -80px;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
-  pointer-events: none;
+.pdf-folio-card:hover {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset,
+              0 28px 56px -12px rgba(76, 29, 149, 0.16),
+              0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
-.pdf-badge-row {
+/* Barra Superior com Selo e Metadados */
+.folio-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.65rem;
+  padding-bottom: 0.5rem;
 }
 
-.pdf-tag {
+.folio-badge-official {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-brand);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  padding: 0.25rem 0.7rem;
+  color: #6b21a8;
+  background-color: #f5f3ff;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  padding: 0.3rem 0.75rem;
   border-radius: 9999px;
 }
 
-.pdf-meta-pill {
+.official-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+}
+
+.folio-meta-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.meta-tag {
   font-size: 0.75rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 600;
-  color: #64748b;
+  color: #475569;
   background-color: #f1f5f9;
-  padding: 0.25rem 0.65rem;
-  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.pdf-icon-banner {
+.meta-tag.format {
+  font-weight: 800;
+  color: #7c3aed;
+  background-color: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.18);
+}
+
+/* Identidade / Cabeçalho do Dossiê */
+.folio-identity {
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
-.pdf-icon-circle {
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
+.folio-doc-icon-box {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
   background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
   color: #ffffff;
   display: flex;
@@ -345,143 +433,233 @@ const corePillars = [
   box-shadow: 0 8px 20px -4px rgba(76, 29, 149, 0.35);
 }
 
-.pdf-kicker {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
-  display: block;
-  margin-bottom: 0.2rem;
+.doc-icon-layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.pdf-title {
+.doc-icon-main {
+  color: #ffffff;
+}
+
+.folio-headings {
+  display: flex;
+  flex-direction: column;
+}
+
+.folio-eyebrow {
+  font-size: 0.725rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.folio-title {
   font-size: 1.25rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
-  margin: 0 0 0.25rem 0;
-  line-height: 1.3;
+  line-height: 1.25;
+  margin: 0 0 0.3rem 0;
 }
 
-.pdf-subtitle {
+.folio-subtitle {
   font-size: 0.875rem;
-  color: #64748b;
+  color: #475569;
   line-height: 1.45;
   margin: 0;
 }
 
-.pdf-index-box {
-  background-color: #f8fafc;
+/* ==========================================================================
+   Índice Estruturado (Editorial Table of Contents)
+   ========================================================================== */
+.folio-index-container {
+  background: #fbfbfe;
   border: 1px solid #e2e8f0;
-  border-radius: 1rem;
+  border-radius: 1.15rem;
   padding: 1.15rem 1.25rem;
-}
-
-.index-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-brand);
-  display: block;
-  margin-bottom: 0.65rem;
-}
-
-.index-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.85rem;
 }
 
-.index-list li {
-  font-size: 0.8125rem;
-  color: #334155;
-  line-height: 1.4;
-  position: relative;
-  padding-left: 1rem;
+.index-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.5rem;
 }
 
-.index-list li::before {
-  content: '•';
-  position: absolute;
-  left: 0;
-  color: var(--color-brand);
-  font-weight: bold;
+.index-caption {
+  font-size: 0.725rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7c3aed;
 }
 
-.pdf-actions {
+.index-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.index-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.index-row-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.15s ease;
+}
+
+.index-row-item:hover {
+  background-color: #f1f5f9;
+}
+
+.index-mono-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #7c3aed;
+  background-color: #f5f3ff;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  line-height: 1.2;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.index-row-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.index-row-title {
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.index-row-desc {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.1rem;
+}
+
+/* ==========================================================================
+   Botões de Ação Perfeitamente Proporcionados
+   ========================================================================== */
+.folio-actions-cluster {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  width: 100%;
 }
 
-@media (min-width: 480px) {
-  .pdf-actions {
+@media (min-width: 520px) {
+  .folio-actions-cluster {
     flex-direction: row;
+    align-items: stretch;
   }
 }
 
-.pdf-btn-primary {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 0.85rem 1.4rem;
-  border-radius: 9999px;
-  background-color: var(--color-brand);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.25);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pdf-btn-primary:hover {
-  background-color: var(--color-brand-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(76, 29, 149, 0.35);
-}
-
-.pdf-btn-download {
+.folio-primary-btn {
+  flex: 1.3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.85rem 1.25rem;
   border-radius: 9999px;
+  background: linear-gradient(135deg, #7c3aed 0%, #581c87 100%);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folio-primary-btn:hover {
+  background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn-arrow {
+  color: #e9d5ff;
+  transition: transform 0.2s ease;
+}
+
+.folio-primary-btn:hover .btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+.folio-secondary-btn {
+  flex: 0.9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 9999px;
   background-color: #ffffff;
   color: #334155;
   border: 1px solid #cbd5e1;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
-.pdf-btn-download:hover {
+.folio-secondary-btn:hover {
   background-color: #f8fafc;
-  border-color: var(--color-brand-border);
-  color: var(--color-brand);
+  border-color: #7c3aed;
+  color: #7c3aed;
+  transform: translateY(-1px);
 }
 
-.pdf-footer-note {
+/* ==========================================================================
+   Rodapé de Autenticidade
+   ========================================================================== */
+.folio-footer-strip {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.75rem;
-  color: #64748b;
-  border-top: 1px solid #f1f5f9;
+  align-items: flex-start;
+  gap: 0.6rem;
   padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
 }
 
-.note-shield {
+.footer-seal-icon {
   color: #10b981;
   flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.footer-seal-text {
+  font-size: 0.775rem;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 0;
+}
+
+.footer-seal-text strong {
+  color: #1e293b;
 }
 </style>
