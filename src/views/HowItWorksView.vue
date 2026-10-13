@@ -2,18 +2,11 @@
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
-  Search,
-  Users,
-  Compass,
   Heart,
   CheckCircle2,
   XCircle,
   Clock,
-  ShieldCheck,
-  FileText,
   AlertTriangle,
-  ArrowRight,
-  BookOpen,
   ChevronRight
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
@@ -238,7 +231,7 @@ const whatWeDoNot = [
     </section>
 
     <!-- Secção Limites de Atuação: O Que Fazemos vs O Que NÃO Fazemos (Shadcn Cards) -->
-    <section class="py-16 md:py-20 bg-slate-50 border-b border-slate-200">
+    <section class="py-16 md:py-20 bg-slate-50">
       <div class="content-wrap space-y-10">
         <div class="max-w-2xl">
           <Badge variant="outline" class="mb-2">Transparência Total</Badge>
@@ -296,33 +289,6 @@ const whatWeDoNot = [
               </div>
             </CardContent>
           </Card>
-        </div>
-      </div>
-    </section>
-
-    <!-- Call to Action Final com Shadcn -->
-    <section class="py-16 bg-white">
-      <div class="content-wrap max-w-5xl">
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 text-white p-8 sm:p-12 shadow-xl">
-          <div class="space-y-4 max-w-2xl">
-            <Badge variant="brand" class="bg-violet-800 text-violet-100 border-violet-700">Dossiê Completo</Badge>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
-              Quer consultar o documento oficial de candidatura?
-            </h3>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Todos os procedimentos éticos, formulários de consentimento informado, matriz de riscos e métricas do piloto de Sermonde estão disponíveis no PDF oficial submetido à Diocese do Porto.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf" target="_blank" size="lg" class="bg-white hover:bg-slate-100 text-slate-950 font-bold">
-                <FileText :size="16" />
-                <span>Descarregar PDF Oficial</span>
-              </Button>
-              <Button as="a" href="/participar" variant="outline" size="lg" class="border-white/30 text-white hover:bg-white/10 font-semibold">
-                <span>Inscrever-se como Voluntário</span>
-                <ArrowRight :size="16" />
-              </Button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
