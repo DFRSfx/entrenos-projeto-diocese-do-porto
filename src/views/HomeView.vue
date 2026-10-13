@@ -3,7 +3,6 @@ import LensZoomCarousel from '@/components/LensZoomCarousel.vue'
 import ProjectOverviewAndPdf from '@/components/ProjectOverviewAndPdf.vue'
 import SupportCards from '@/components/SupportCards.vue'
 import PilotMetrics from '@/components/PilotMetrics.vue'
-import CallToAction from '@/components/CallToAction.vue'
 </script>
 
 <template>
@@ -14,14 +13,11 @@ import CallToAction from '@/components/CallToAction.vue'
     <!-- A Essência da Missão e Acesso Direto ao Dossiê PDF Oficial -->
     <ProjectOverviewAndPdf />
 
-    <!-- 3 Formas de Apoio de Proximidade em Sermonde -->
+    <!-- 2 Eixos de Apoio de Proximidade em Sermonde -->
     <SupportCards />
 
-    <!-- Metas Claras e Mensuráveis do Piloto -->
+    <!-- Metas Claras e Mensuráveis do Piloto (3 Meses) -->
     <PilotMetrics />
-
-    <!-- Convite de Envolvimento Comunitário -->
-    <CallToAction />
   </div>
 </template>
 
