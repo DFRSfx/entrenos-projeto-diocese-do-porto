@@ -65,14 +65,14 @@ const dossierChapters = [
 </script>
 
 <template>
-  <section class="py-16 md:py-24 bg-slate-50/60 border-y border-slate-200/80" aria-labelledby="overview-heading">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="py-16 md:py-24 bg-slate-50 border-y border-slate-200" aria-labelledby="overview-heading">
+    <div class="content-wrap">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         
         <!-- Coluna Esquerda: A Essência do Projeto em Componentes Shadcn -->
         <div class="lg:col-span-7 space-y-6">
           <div class="space-y-3">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <Badge variant="brand">Candidatura Oficial · Diocese do Porto</Badge>
               <Badge variant="outline">Paróquia de Sermonde</Badge>
             </div>
@@ -91,7 +91,7 @@ const dossierChapters = [
             <Card
               v-for="pillar in corePillars"
               :key="pillar.title"
-              class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-sm"
+              class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-xs"
             >
               <CardContent class="p-4 sm:p-5 flex items-start gap-4">
                 <div class="p-2.5 rounded-lg bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
@@ -112,7 +112,7 @@ const dossierChapters = [
 
         <!-- Coluna Direita: Cartão do Dossiê em Shadcn Card -->
         <div class="lg:col-span-5">
-          <Card class="border-slate-300/80 shadow-md bg-white">
+          <Card class="border-slate-300 shadow-md bg-white">
             <CardHeader class="p-6 pb-4 space-y-3">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <Badge variant="brand">Dossiê de Candidatura</Badge>
@@ -173,11 +173,11 @@ const dossierChapters = [
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="default"
-                class="flex-1 bg-violet-900 hover:bg-violet-950 text-white font-semibold"
+                class="flex-1 bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center justify-center gap-2"
               >
-                <FileText :size="16" />
-                <span>Abrir Dossiê Completo</span>
-                <ExternalLink :size="14" class="opacity-75" />
+                <FileText :size="16" class="text-white" />
+                <span class="text-white">Abrir Dossiê Completo</span>
+                <ExternalLink :size="14" class="text-white/80" />
               </Button>
 
               <Button
@@ -185,7 +185,7 @@ const dossierChapters = [
                 :href="pdfPath"
                 download="Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
                 variant="outline"
-                class="font-semibold text-slate-700"
+                class="font-semibold text-slate-700 inline-flex items-center justify-center gap-2"
               >
                 <Download :size="16" />
                 <span>Descarregar PDF</span>

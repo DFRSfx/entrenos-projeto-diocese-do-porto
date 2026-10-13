@@ -70,8 +70,8 @@ const resetForm = () => {
   <div class="bg-white min-h-screen">
     
     <!-- Hero com Formato de Balcão Comunitário de Acolhimento -->
-    <header class="py-16 md:py-20 bg-slate-50/70 border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="content-wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           <!-- Coluna Esquerda: Mensagem de Acolhimento e Ação -->
@@ -82,7 +82,7 @@ const resetForm = () => {
                 <Badge variant="outline">Paróquia de Sermonde</Badge>
               </div>
               
-              <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 Estamos aqui para acompanhar quem mais precisa.
               </h1>
               
@@ -92,9 +92,9 @@ const resetForm = () => {
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="#formulario" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold">
-                <span>Pedir Apoio Online</span>
-                <ArrowRight :size="16" />
+              <Button as="a" href="#formulario" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                <span class="text-white">Pedir Apoio Online</span>
+                <ArrowRight :size="16" class="text-white" />
               </Button>
               <Button as="a" href="#canais" variant="outline" size="lg" class="text-slate-700 font-semibold">
                 <span>Contactos Presenciais</span>
@@ -156,8 +156,8 @@ const resetForm = () => {
     </header>
 
     <!-- Secção Canais de Proximidade (Shadcn Cards) -->
-    <section id="canais" class="py-16 bg-white border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section id="canais" class="py-16 bg-white border-b border-slate-200">
+      <div class="content-wrap space-y-10">
         <div class="max-w-2xl">
           <Badge variant="outline" class="mb-2">Canais de Proximidade</Badge>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -215,8 +215,8 @@ const resetForm = () => {
     </section>
 
     <!-- Secção Formulário de Pedido em Shadcn Card -->
-    <section id="formulario" class="py-16 md:py-20 bg-slate-50/60">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="formulario" class="py-16 md:py-20 bg-slate-50">
+      <div class="content-wrap max-w-3xl">
         <Card class="border-slate-300 shadow-md bg-white">
           <CardHeader class="p-6 sm:p-8 pb-4">
             <div class="flex items-center justify-between">
@@ -379,11 +379,11 @@ const resetForm = () => {
                   type="submit"
                   size="lg"
                   :disabled="isSubmitting"
-                  class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold"
+                  class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2"
                 >
-                  <span v-if="!isSubmitting">Enviar Pedido de Apoio</span>
-                  <span v-else>A enviar pedido...</span>
-                  <Send :size="16" />
+                  <span v-if="!isSubmitting" class="text-white">Enviar Pedido de Apoio</span>
+                  <span v-else class="text-white">A enviar pedido...</span>
+                  <Send :size="16" class="text-white" />
                 </Button>
                 <p class="text-center text-2xs text-slate-500 mt-2">
                   Total sigilo. Os seus contactos serão utilizados apenas pela equipa paroquial para agendar a visita.

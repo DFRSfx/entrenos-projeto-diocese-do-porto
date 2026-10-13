@@ -129,11 +129,11 @@ const whatWeDoNot = [
   <div class="bg-white min-h-screen">
     
     <!-- Hero com Formato de Roteiro / Pipeline Metodológico -->
-    <header class="py-16 md:py-20 bg-slate-50/70 border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <header class="py-14 md:py-18 bg-slate-50 border-b border-slate-200">
+      <div class="content-wrap space-y-8">
         <div class="max-w-3xl space-y-3">
           <Badge variant="brand">Metodologia Paroquial · 4 Fases</Badge>
-          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
             Como funciona o projeto EntreNós.
           </h1>
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -142,17 +142,17 @@ const whatWeDoNot = [
         </div>
 
         <!-- Indicador Rápido de 4 Fases em Cards Shadcn -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
           <div
             v-for="(st, idx) in steps"
             :key="st.num"
             class="p-4 rounded-xl border transition-all cursor-pointer select-none"
-            :class="activeStep === idx ? 'bg-violet-900 text-white border-violet-900 shadow-sm' : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'"
+            :class="activeStep === idx ? 'bg-violet-900 text-white border-violet-900 shadow-md ring-2 ring-violet-900 ring-offset-2' : 'bg-white text-slate-800 border-slate-200 hover:border-violet-300 hover:bg-slate-50/50'"
             @click="activeStep = idx"
           >
-            <div class="flex items-center justify-between text-xs font-mono font-bold mb-1" :class="activeStep === idx ? 'text-violet-200' : 'text-slate-400'">
+            <div class="flex items-center justify-between text-xs font-mono font-bold mb-1.5" :class="activeStep === idx ? 'text-violet-200' : 'text-slate-400'">
               <span>FASE {{ st.num }}</span>
-              <span class="text-2xs font-sans font-semibold px-1.5 py-0.5 rounded" :class="activeStep === idx ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">{{ st.timing }}</span>
+              <span class="text-2xs font-sans font-semibold px-2 py-0.5 rounded" :class="activeStep === idx ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'">{{ st.timing }}</span>
             </div>
             <h4 class="text-sm font-bold leading-snug line-clamp-2" :class="activeStep === idx ? 'text-white' : 'text-slate-900'">
               {{ st.title }}
@@ -163,9 +163,9 @@ const whatWeDoNot = [
     </header>
 
     <!-- Secção de Destaque da Fase Ativa (Card Shadcn) -->
-    <section class="py-16 bg-white border-b border-slate-200/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Card class="border-slate-300 shadow-md bg-white">
+    <section class="py-14 md:py-18 bg-white border-b border-slate-200">
+      <div class="content-wrap max-w-5xl">
+        <Card class="border-slate-300 shadow-sm bg-white">
           <CardHeader class="p-6 sm:p-8 pb-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="flex items-center gap-2">
@@ -225,7 +225,7 @@ const whatWeDoNot = [
               type="button"
               variant="default"
               size="sm"
-              class="bg-violet-900 hover:bg-violet-950 text-white"
+              class="bg-violet-900 hover:bg-violet-950 text-white font-semibold"
               :disabled="activeStep === steps.length - 1"
               @click="activeStep = Math.min(steps.length - 1, activeStep + 1)"
             >
@@ -238,8 +238,8 @@ const whatWeDoNot = [
     </section>
 
     <!-- Secção Limites de Atuação: O Que Fazemos vs O Que NÃO Fazemos (Shadcn Cards) -->
-    <section class="py-16 md:py-20 bg-slate-50/60 border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section class="py-16 md:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="content-wrap space-y-10">
         <div class="max-w-2xl">
           <Badge variant="outline" class="mb-2">Transparência Total</Badge>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -302,10 +302,10 @@ const whatWeDoNot = [
 
     <!-- Call to Action Final com Shadcn -->
     <section class="py-16 bg-white">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Card class="border-slate-300 bg-gradient-to-br from-slate-900 to-violet-950 text-white p-8 sm:p-10">
+      <div class="content-wrap max-w-5xl">
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 text-white p-8 sm:p-12 shadow-xl">
           <div class="space-y-4 max-w-2xl">
-            <Badge variant="brand" class="bg-violet-800/80 text-violet-100 border-violet-700">Dossiê Completo</Badge>
+            <Badge variant="brand" class="bg-violet-800 text-violet-100 border-violet-700">Dossiê Completo</Badge>
             <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
               Quer consultar o documento oficial de candidatura?
             </h3>
@@ -313,7 +313,7 @@ const whatWeDoNot = [
               Todos os procedimentos éticos, formulários de consentimento informado, matriz de riscos e métricas do piloto de Sermonde estão disponíveis no PDF oficial submetido à Diocese do Porto.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf" target="_blank" size="lg" class="bg-white hover:bg-slate-100 text-slate-900 font-bold">
+              <Button as="a" href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf" target="_blank" size="lg" class="bg-white hover:bg-slate-100 text-slate-950 font-bold">
                 <FileText :size="16" />
                 <span>Descarregar PDF Oficial</span>
               </Button>
@@ -323,7 +323,7 @@ const whatWeDoNot = [
               </Button>
             </div>
           </div>
-        </Card>
+        </div>
       </div>
     </section>
 
