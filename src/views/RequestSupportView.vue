@@ -133,8 +133,8 @@ const resetForm = () => {
                     <Mail :size="17" />
                   </div>
                   <div>
-                    <h4 class="text-sm font-bold text-slate-900">Email da Coordenação</h4>
-                    <p class="text-xs font-mono text-slate-700">jovens.sermonde@gmail.com</p>
+                    <h4 class="text-sm font-bold text-slate-900">Email da Paróquia</h4>
+                    <p class="text-xs font-mono text-slate-700">paroquia@sermonde.pt</p>
                   </div>
                 </div>
 

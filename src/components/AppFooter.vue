@@ -80,10 +80,10 @@ const currentYear = computed(() => new Date().getFullYear())
               </div>
 
               <div class="contact-entry">
-                <span class="contact-label">Contacto da Equipa de Jovens:</span>
-                <a href="mailto:jovens.sermonde@gmail.com" class="contact-email">
+                <span class="contact-label">Contacto da Paróquia:</span>
+                <a href="mailto:paroquia@sermonde.pt" class="contact-email">
                   <Mail :size="14" aria-hidden="true" />
-                  <span>jovens.sermonde@gmail.com</span>
+                  <span>paroquia@sermonde.pt</span>
                 </a>
               </div>
 
