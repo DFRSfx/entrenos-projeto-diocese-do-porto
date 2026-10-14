@@ -19,78 +19,47 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 
-const trianglePillars = [
-  {
-    target: 'Para os Seniores e Famílias',
-    icon: HeartHandshake,
-    title: 'Respeito absoluto pela intimidade do lar',
-    accent: '#4c1d95',
-    bg: '#f5f3ff',
-    points: [
-      'Visita prévia de apresentação com a coordenação paroquial',
-      'Consentimento informado por escrito antes da primeira visita',
-      'Direito de suspender ou reagendar encontros em qualquer altura',
-      'Proibição estrita de pedidos monetários, donativos ou chaves'
-    ]
-  },
-  {
-    target: 'Para os Jovens Voluntários',
-    icon: Users,
-    title: 'Ambiente seguro e acompanhado',
-    accent: '#0284c7',
-    bg: '#f0f9ff',
-    points: [
-      'Visitas realizadas obrigatoriamente em duplas (nunca sozinhos)',
-      'Autorização formal escrita dos pais para menores de 18 anos',
-      'Formação prévia sobre comunicação, limites e resolução de dúvidas',
-      'Linha aberta de contacto permanente com animadores adultos'
-    ]
-  },
-  {
-    target: 'Para a Comunidade de Sermonde',
-    icon: ShieldCheck,
-    title: 'Transparência institucional total',
-    accent: '#15803d',
-    bg: '#f0fdf4',
-    points: [
-      'Enquadramento pastoral e ético pela Paróquia de Sermonde',
-      'Fichas de contacto resumidas arquivadas sem dados clínicos',
-      'Articulação responsável com os serviços locais de apoio',
-      'Prestação de contas contínua no âmbito da Diocese do Porto'
-    ]
-  }
-]
-
-const safetyMeasures = [
+// Baseado estritamente na Secção 6 do PDF Oficial ("Segurança e acompanhamento")
+const officialSafetyRules = [
   {
     num: '01',
-    title: 'Consentimento Informado Escrito',
-    desc: 'Antes do início das visitas, o sénior ou familiar responsável assina um termo simples de autorização e consentimento.'
+    title: 'Visitas Acompanhadas para Menores',
+    desc: 'Os menores de 18 anos não realizarão visitas individuais, participando em atividades em grupo, em dupla ou com a presença de um adulto responsável.'
   },
   {
     num: '02',
-    title: 'Visitas Exclusivamente em Duplas',
-    desc: 'Nenhum voluntário visita sozinho. A dupla assegura suporte mútuo, segurança acrescida e maior riqueza de conversa.'
+    title: 'Autorização dos Encarregados de Educação',
+    desc: 'Será solicitada autorização formal dos encarregados de educação para a participação de voluntários menores de idade.'
   },
   {
     num: '03',
-    title: 'Autorização Parental Obrigatória',
-    desc: 'Jovens com menos de 18 anos só participam após entrega de termo de responsabilidade assinado pelos encarregados de educação.'
+    title: 'Integração Institucional dos Idosos',
+    desc: 'Cada pessoa idosa será integrada através da instituição parceira ou do adulto de referência responsável pelo projeto.'
   },
   {
     num: '04',
-    title: 'Proibição de Movimentação Financeira',
-    desc: 'Os voluntários estão formalmente impedidos de aceitar gorjetas, manusear cartões bancários ou gerir dinheiro do idoso.'
+    title: 'Validação e Acompanhamento de Contactos',
+    desc: 'Os primeiros contactos serão validados e, sempre que possível, acompanhados pela instituição parceira local.'
   },
   {
     num: '05',
-    title: 'Supervisão Semanal Paroquial',
-    desc: 'A equipa coordenadora da Paróquia de Sermonde acompanha a evolução das duplas e mantém reuniões de suporte contínuo.'
+    title: 'Orientação e Formação Prévia',
+    desc: 'Os voluntários receberão orientação sobre confidencialidade, limites da intervenção, comunicação e identificação de situações de risco.'
   },
   {
     num: '06',
-    title: 'Sigilo e Proteção de Dados (RGPD)',
-    desc: 'Fotografias e registos só são recolhidos com autorização explícita para o arquivo paroquial e relatório de candidatura.'
+    title: 'Limites Rígidos de Intervenção',
+    desc: 'Não será permitido aos voluntários emprestar dinheiro, gerir contas bancárias ou administrar medicação.'
+  },
+  {
+    num: '07',
+    title: 'Proteção e Limitação de Dados',
+    desc: 'Os dados pessoais serão recolhidos apenas quando estritamente necessários, com acesso limitado aos responsáveis e tratamento legal.'
+  },
+  {
+    num: '08',
+    title: 'Idoneidade dos Adultos Envolvidos',
+    desc: 'Quando aplicável às funções desempenhadas, serão cumpridos os requisitos legais relativos à idoneidade dos adultos envolvidos.'
   }
 ]
 </script>
@@ -98,7 +67,7 @@ const safetyMeasures = [
 <template>
   <div class="bg-white min-h-screen">
     
-    <!-- Hero no Formato de Carta de Salvaguardas & Protocolo Oficial -->
+    <!-- Hero com Formato de Carta de Salvaguardas Oficial -->
     <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
       <div class="content-wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -107,8 +76,8 @@ const safetyMeasures = [
           <div class="lg:col-span-7 space-y-6">
             <div class="space-y-3">
               <div class="flex items-center gap-2 flex-wrap">
-                <Badge variant="outline" class="font-mono text-2xs">PROT-2026-SERMONDE</Badge>
-                <Badge variant="brand">Protocolo Paroquial de Salvaguarda</Badge>
+                <Badge variant="brand">Secção 6 do PDF Oficial</Badge>
+                <Badge variant="outline">Segurança e Acompanhamento</Badge>
               </div>
               
               <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -116,13 +85,13 @@ const safetyMeasures = [
               </h1>
               
               <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                Nenhuma visita acontece ao acaso. O <strong class="text-slate-900 font-semibold">EntreNós</strong> assenta num compromisso rigoroso de proteção, respeito pela intimidade e acompanhamento permanente de todas as famílias e voluntários.
+                O <strong class="text-slate-900 font-semibold">EntreNós</strong> assenta num compromisso rigoroso de segurança, supervisão contínua e limites claros de intervenção, salvaguardando integralmente as pessoas idosas, as suas famílias e os jovens voluntários.
               </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="#triangulo" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
-                <span class="text-white">Ver Pilares de Segurança</span>
+              <Button as="a" href="#regras" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                <span class="text-white">Consultar as 8 Regras Oficiais</span>
                 <ArrowRight :size="16" class="text-white" />
               </Button>
               <Button as="a" href="/pedir-apoio" variant="outline" size="lg" class="text-slate-700 font-semibold">
@@ -131,41 +100,37 @@ const safetyMeasures = [
             </div>
           </div>
 
-          <!-- Coluna Direita: Certidão de Conformidade em Shadcn Card -->
+          <!-- Coluna Direita: Síntese de Salvaguardas em Shadcn Card -->
           <div class="lg:col-span-5">
             <Card class="border-slate-300 shadow-sm bg-white">
               <CardHeader class="p-6 pb-4">
                 <div class="flex items-center justify-between">
                   <CardTitle class="text-lg font-bold text-slate-900">
-                    Garantias Institucionais
+                    Salvaguardas do Projeto
                   </CardTitle>
-                  <Badge variant="success" class="text-2xs font-semibold">Protocolo Ativo</Badge>
+                  <Badge variant="success" class="text-2xs font-semibold">Conforme PDF Oficial</Badge>
                 </div>
                 <CardDescription class="text-xs text-slate-500 mt-1">
-                  Salvaguardas formalmente auditadas para o projeto piloto.
+                  Princípios essenciais de atuação definidos na candidatura.
                 </CardDescription>
               </CardHeader>
               <Separator />
               <CardContent class="p-6 py-4 space-y-3">
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="17" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs sm:text-sm text-slate-700">Consentimento informado assinado previamente</p>
+                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
+                  <p class="text-xs text-slate-700"><strong>Menores protegidos:</strong> Nunca realizam visitas individuais.</p>
                 </div>
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="17" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs sm:text-sm text-slate-700">Visitas obrigatoriamente efetuadas em duplas</p>
+                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
+                  <p class="text-xs text-slate-700"><strong>Autorização parental:</strong> Obrigatória para todos os voluntários menores.</p>
                 </div>
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="17" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs sm:text-sm text-slate-700">Autorização parental obrigatória para menores</p>
+                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
+                  <p class="text-xs text-slate-700"><strong>Validação de contactos:</strong> Primeiras visitas acompanhadas pela entidade parceira.</p>
                 </div>
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="17" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs sm:text-sm text-slate-700">Proibição estrita de movimentações de dinheiro</p>
-                </div>
-                <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="17" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs sm:text-sm text-slate-700">Supervisão contínua da Paróquia de Sermonde</p>
+                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
+                  <p class="text-xs text-slate-700"><strong>Sem dinheiro nem medicação:</strong> Interdita a gestão financeira e cuidados médicos.</p>
                 </div>
               </CardContent>
             </Card>
@@ -175,79 +140,50 @@ const safetyMeasures = [
       </div>
     </header>
 
-    <!-- Secção O Triângulo da Salvaguarda (3 Cards Shadcn) -->
-    <section id="triangulo" class="py-16 md:py-20 bg-white border-b border-slate-200">
+    <!-- Secção das 8 Regras Oficiais do PDF (Shadcn Cards) -->
+    <section id="regras" class="py-16 md:py-24 bg-white">
       <div class="content-wrap space-y-10">
-        <div class="max-w-2xl">
-          <Badge variant="outline" class="mb-2">O Triângulo da Salvaguarda</Badge>
+        <div class="max-w-3xl">
+          <Badge variant="outline" class="mb-2">Secção 6 do Documento de Candidatura</Badge>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Proteção estruturada para todas as partes envolvidas
+            As 8 Regras Oficiais de Segurança e Acompanhamento
           </h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
-            Cada pilar responde a preocupações reais com medidas preventivas concretas e verificáveis.
+            Transcrição direta das normas de salvaguarda constantes na proposta oficial de projeto do Grupo de Jovens de Sermonde.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Card
-            v-for="p in trianglePillars"
-            :key="p.target"
-            class="border-slate-200 hover:border-slate-300 transition-all hover:shadow-xs"
+            v-for="rule in officialSafetyRules"
+            :key="rule.num"
+            class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-xs"
           >
-            <CardHeader class="p-6 pb-4 space-y-3">
+            <CardHeader class="p-5 pb-2">
               <div class="flex items-center justify-between">
-                <div class="p-2.5 rounded-lg" :style="{ backgroundColor: p.bg, color: p.accent }">
-                  <component :is="p.icon" :size="20" />
-                </div>
-                <Badge variant="secondary" class="text-2xs font-semibold">{{ p.target }}</Badge>
+                <Badge variant="brand" class="font-mono text-2xs">{{ rule.num }}</Badge>
+                <ShieldCheck :size="16" class="text-violet-900" />
               </div>
-              <CardTitle class="text-lg font-bold text-slate-900">{{ p.title }}</CardTitle>
-            </CardHeader>
-            <Separator />
-            <CardContent class="p-6 space-y-3">
-              <div v-for="(pt, idx) in p.points" :key="idx" class="flex items-start gap-2.5 text-xs text-slate-700">
-                <CheckCircle2 :size="15" class="text-slate-400 shrink-0 mt-0.5" />
-                <span>{{ pt }}</span>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </section>
-
-    <!-- Secção As 6 Medidas de Salvaguarda Ética (Grid Shadcn Cards) -->
-    <section class="py-16 md:py-20 bg-slate-50">
-      <div class="content-wrap space-y-10">
-        <div class="max-w-2xl">
-          <Badge variant="brand" class="mb-2">Diretrizes Operacionais</Badge>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            As 6 garantias éticas que cumprem o nosso código de conduta
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-2">
-            Medidas formalizadas no dossiê de candidatura à Diocese do Porto para assegurar a tranquilidade de todos.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card
-            v-for="m in safetyMeasures"
-            :key="m.num"
-            class="border-slate-200 bg-white"
-          >
-            <CardHeader class="p-6 pb-2">
-              <span class="font-mono text-xs font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded w-max border border-violet-100 mb-2">
-                REGRA {{ m.num }}
-              </span>
-              <CardTitle class="text-base font-bold text-slate-900">
-                {{ m.title }}
+              <CardTitle class="text-base font-bold text-slate-900 mt-2">
+                {{ rule.title }}
               </CardTitle>
             </CardHeader>
-            <CardContent class="p-6 pt-2">
+            <CardContent class="p-5 pt-1">
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {{ m.desc }}
+                {{ rule.desc }}
               </p>
             </CardContent>
           </Card>
+        </div>
+
+        <!-- Banner com a citação da proposta -->
+        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center max-w-2xl mx-auto space-y-2">
+          <p class="text-sm font-semibold text-slate-800 italic">
+            «O centro do projeto será o contacto humano: conversar, acompanhar, ensinar, ouvir e criar relações de confiança.»
+          </p>
+          <p class="text-xs text-slate-500">
+            — Secção 1 (Enquadramento) do PDF Oficial EntreNós
+          </p>
         </div>
       </div>
     </section>

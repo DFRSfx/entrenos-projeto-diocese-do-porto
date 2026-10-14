@@ -32,9 +32,9 @@ const odsColorMap: Record<string, string> = {
     <div class="container">
       <SectionTitle
         id="ods-heading"
-        kicker="Impacto Social & Sustentabilidade"
-        title="Alinhamento com os Objetivos Globais da ONU"
-        subtitle="A solidariedade em Sermonde traduz-se no cumprimento prático dos grandes compromissos de desenvolvimento humano e coesão social."
+        kicker="Secção 10 do PDF Oficial"
+        title="Contributo para os ODS e Laudato Si"
+        subtitle="Alinhamento oficial da proposta com os Objetivos de Desenvolvimento Sustentável e a encíclica Laudato Si."
       />
 
       <!-- Grelha com os Ícones e Imagens Oficiais das ODS -->
@@ -82,7 +82,7 @@ const odsColorMap: Record<string, string> = {
         </article>
       </div>
 
-      <!-- Caixa Inspiracional: Laudato Si' com Fundo Sólido Nobre -->
+      <!-- Caixa Inspiracional: Laudato Si' com Texto Exato do PDF Oficial -->
       <div class="laudato-box">
         <div class="laudato-inner">
           <div class="laudato-icon-wrapper" aria-hidden="true">
@@ -90,11 +90,10 @@ const odsColorMap: Record<string, string> = {
           </div>
 
           <div class="laudato-content">
-            <span class="laudato-tag">Ecologia Humana Integral</span>
-            <h3 class="laudato-title">Inspirados na Encíclica <em>Laudato Si'</em> (Papa Francisco)</h3>
+            <span class="laudato-tag">Secção 10 do Documento de Candidatura</span>
+            <h3 class="laudato-title">Relação com os Objetivos Laudato Si</h3>
             <p class="laudato-text">
-              Uma comunidade sustentável é aquela que não descarta os seus membros mais frágeis.
-              Cuidar dos idosos da nossa freguesia é cuidar da memória viva, da dignidade humana e do futuro comum.
+              O projeto está também relacionado com os Objetivos Laudato Si, especialmente com o cuidado dos mais vulneráveis, o clamor dos pobres, a construção de comunidades participativas e a promoção de estilos de vida mais solidários. A reutilização de equipamentos contribui para uma utilização mais responsável dos recursos e para a redução do desperdício tecnológico.
             </p>
           </div>
         </div>
@@ -118,50 +117,28 @@ const odsColorMap: Record<string, string> = {
 
 .ods-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
-  margin-top: 2.75rem;
-  margin-bottom: 3.5rem;
-}
-
-@media (min-width: 640px) {
-  .ods-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .ods-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1200px) {
-  .ods-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.25rem;
-  }
+  margin-top: 3.5rem;
 }
 
 .ods-card {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s ease;
 }
 
 .ods-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-  border-color: rgba(148, 163, 184, 0.5);
+  transform: translateY(-4px);
+  border-color: rgba(142, 60, 204, 0.35);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.08);
 }
 
 .ods-color-bar {
@@ -170,117 +147,126 @@ const odsColorMap: Record<string, string> = {
 }
 
 .ods-card-body {
-  padding: 1.5rem 1.25rem;
+  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  gap: 1.15rem;
+  gap: 1.25rem;
 }
 
 .ods-image-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
 }
 
 .ods-img {
-  width: 76px;
-  height: 76px;
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .ods-text-content {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  flex-grow: 1;
 }
 
 .ods-badge {
-  align-self: flex-start;
+  font-family: var(--font-mono, monospace);
   font-size: 0.75rem;
-  font-weight: 800;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  width: fit-content;
+  margin-bottom: 0.65rem;
 }
 
 .ods-title {
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--color-text);
-  line-height: 1.35;
-  margin: 0;
+  color: var(--color-ink);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
 }
 
 .ods-desc {
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
+  font-size: 0.9rem;
   line-height: 1.55;
+  color: var(--color-ink-light);
   margin: 0;
 }
 
-/* Caixa Inspiracional: Laudato Si' */
 .laudato-box {
-  background-color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
+  margin-top: 3.5rem;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 4px solid #16a34a;
   border-radius: var(--radius-md);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-sm);
+  padding: 2.25rem;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.04);
 }
 
 .laudato-inner {
   display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .laudato-inner {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
 }
 
 .laudato-icon-wrapper {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: #dcfce7;
-  color: #16a34a;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
   flex-shrink: 0;
+}
+
+.laudato-icon {
+  color: #059669;
 }
 
 .laudato-content {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
 }
 
 .laudato-tag {
+  font-family: var(--font-mono, monospace);
   font-size: 0.75rem;
   font-weight: 700;
+  color: #059669;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #16a34a;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
 }
 
 .laudato-title {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-text);
-  margin: 0;
-}
-
-.laudato-title em {
-  color: #15803d;
-  font-style: italic;
+  color: var(--color-ink);
+  margin-bottom: 0.65rem;
 }
 
 .laudato-text {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
+  font-size: 0.95rem;
   line-height: 1.6;
+  color: var(--color-ink-light);
   margin: 0;
+  max-width: 72ch;
 }
 </style>

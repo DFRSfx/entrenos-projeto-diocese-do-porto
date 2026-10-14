@@ -5,9 +5,9 @@ import { ArrowRight, MapPin, CheckCircle2, Heart } from 'lucide-vue-next'
 const encounterImg = 'https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=1200&q=85'
 
 const commitments = [
-  'Visitas semanais e conversas de proximidade',
-  'Ajuda paciente com videochamadas e telemóvel',
-  'Totalmente gratuito e com supervisão paroquial'
+  'Apoio humano: visitas, companhia e caminhadas',
+  'Apoio digital: telemóveis, chamadas e segurança',
+  '100% gratuito e com supervisão comunitária'
 ]
 </script>
 
@@ -19,7 +19,7 @@ const commitments = [
         <div class="hero-tag-group" data-grid-avoid>
           <span class="badge-clean hero-badge">
             <MapPin :size="13" class="badge-icon" aria-hidden="true" />
-            <span class="badge-desktop">Paróquia de São Pedro de Sermonde · Diocese do Porto</span>
+            <span class="badge-desktop">Paróquia de Sermonde (São Pedro) · Diocese do Porto</span>
             <span class="badge-mobile">Paróquia de Sermonde · Diocese do Porto</span>
           </span>
         </div>
@@ -29,8 +29,7 @@ const commitments = [
         </h1>
 
         <p class="hero-intro" data-grid-avoid>
-          O <strong>EntreNós</strong> é um projeto de voluntariado paroquial que combate o isolamento social
-          dos seniores em Sermonde através de encontros semanais, partilha de histórias e apoio descomplicado no uso do telemóvel.
+          O <strong>EntreNós</strong> é uma proposta de intervenção comunitária do <strong>Grupo de Jovens de Sermonde</strong> para combater a solidão e a exclusão digital através do contacto humano, visitas de proximidade e entreajuda intergeracional.
         </p>
 
         <!-- Lista de Compromissos Rápidos -->
@@ -55,8 +54,8 @@ const commitments = [
 
         <div class="hero-context-note" data-grid-avoid>
           <p>
-            Proposta apresentada pelo Grupo de Jovens de Sermonde ao concurso
-            <em>"Atreve-te a Sonhar!"</em> do Secretariado Diocesano da Pastoral Juvenil (SDPJ Porto).
+            Proposta apresentada pelo Grupo de Jovens de Sermonde à 4.ª edição do concurso
+            <em>«Atreve-te a Sonhar!»</em>, promovido pelo <strong>Secretariado da Pastoral Social da Diocese do Porto</strong>.
           </p>
         </div>
       </div>
@@ -75,25 +74,11 @@ const commitments = [
           <figcaption class="editorial-caption">
             <div>
               <strong>Encontros de Proximidade</strong>
-              <p class="caption-text">Visitas regulares em duplas de voluntários para escuta e companhia.</p>
+              <p class="caption-text">Visitas regulares em duplas ou grupo para escuta e companhia.</p>
             </div>
-            <span class="editorial-caption-meta">Sermonde · 2025</span>
+            <span class="editorial-caption-meta">Sermonde · Paróquia</span>
           </figcaption>
         </figure>
-
-        <!-- Cartão de Apoio Paroquial Rápido -->
-        <div class="hero-subcard">
-          <div class="subcard-icon" aria-hidden="true">
-            <Heart :size="20" />
-          </div>
-          <div class="subcard-text">
-            <strong>Conhece um idoso que viva sozinho em Sermonde?</strong>
-            <p>A família ou vizinhos podem sinalizar com discrição e apoio da paróquia.</p>
-            <RouterLink to="/pedir-apoio" class="subcard-link">
-              Pedir apoio ou sinalizar familiar →
-            </RouterLink>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -101,21 +86,22 @@ const commitments = [
 
 <style scoped>
 .hero-section {
-  padding: 3.25rem 0 3.75rem 0;
-  background-color: transparent;
+  position: relative;
+  background-color: var(--color-bg);
+  padding: 3.5rem 0 4rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .hero-section {
-    padding: 5.5rem 0 6rem 0;
+    padding: 5rem 0 5.5rem 0;
   }
 }
 
 .hero-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.75rem;
+  gap: 2.5rem;
   align-items: center;
 }
 
@@ -129,6 +115,7 @@ const commitments = [
 .hero-content {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-tag-group {
@@ -138,45 +125,48 @@ const commitments = [
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  padding: 0.35rem 0.75rem;
-}
-
-.badge-desktop {
-  display: none;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  background-color: rgba(142, 60, 204, 0.08);
+  border: 1px solid rgba(142, 60, 204, 0.2);
 }
 
 .badge-mobile {
   display: inline;
 }
 
+.badge-desktop {
+  display: none;
+}
+
 @media (min-width: 640px) {
-  .badge-desktop {
-    display: inline;
-  }
   .badge-mobile {
     display: none;
+  }
+  .badge-desktop {
+    display: inline;
   }
 }
 
 .hero-title {
-  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--color-text);
   margin-bottom: 1.25rem;
+  color: var(--color-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 
 .hero-intro {
-  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-size: 1.125rem;
   line-height: 1.6;
-  color: var(--color-text-muted);
+  color: var(--color-ink-light);
   margin-bottom: 1.75rem;
-  max-width: 580px;
+  max-width: 58ch;
+}
+
+.hero-intro strong {
+  color: var(--color-ink);
 }
 
 .hero-commitments {
@@ -185,7 +175,7 @@ const commitments = [
   margin: 0 0 2rem 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .commitment-item {
@@ -193,157 +183,104 @@ const commitments = [
   align-items: center;
   gap: 0.65rem;
   font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-text);
+  font-weight: 500;
+  color: var(--color-ink);
 }
 
 .check-icon {
-  color: var(--color-brand);
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 
 .hero-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-bottom: 1.75rem;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 @media (min-width: 480px) {
   .hero-actions {
     flex-direction: row;
     align-items: center;
+    width: auto;
   }
 }
 
 .hero-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
-  padding: 0.8rem 1.6rem;
+  gap: 0.5rem;
+  padding: 0.85rem 1.65rem;
 }
 
 .hero-context-note {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border);
+  margin-top: 1.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  border-left: 2px solid var(--color-border);
+  padding-left: 0.85rem;
 }
 
 .hero-context-note p {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-text-muted);
   margin: 0;
 }
 
-.hero-context-note em {
-  font-style: italic;
-  font-weight: 600;
-  color: var(--color-brand-dark);
-}
-
-/* Coluna de Mídia Estruturada */
 .hero-media-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  position: relative;
+  width: 100%;
 }
 
 .editorial-figure {
   margin: 0;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.12);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-md);
 }
 
 .editorial-img {
   width: 100%;
-  height: 320px;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
 }
 
-@media (min-width: 768px) {
-  .editorial-img {
-    height: 380px;
-  }
-}
-
 .editorial-caption {
-  padding: 1rem 1.25rem;
-  background-color: var(--color-surface);
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--color-surface);
   border-top: 1px solid var(--color-border);
+  font-size: 0.825rem;
 }
 
 .editorial-caption strong {
   display: block;
-  font-size: 0.9375rem;
-  color: var(--color-text);
-  margin-bottom: 0.2rem;
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 .caption-text {
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
   margin: 0;
+  color: var(--color-ink-light);
+  font-size: 0.775rem;
 }
 
 .editorial-caption-meta {
+  font-family: var(--font-mono, monospace);
   font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-brand);
-  white-space: nowrap;
-}
-
-/* Subcard Rápido */
-.hero-subcard {
-  display: flex;
-  gap: 1rem;
-  padding: 1.25rem;
-  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  background-color: var(--color-bg);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-accent);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-
-.subcard-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: rgba(225, 29, 72, 0.1);
-  color: var(--color-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.subcard-text strong {
-  display: block;
-  font-size: 0.875rem;
-  color: var(--color-text);
-  margin-bottom: 0.25rem;
-}
-
-.subcard-text p {
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-  margin: 0 0 0.5rem 0;
-}
-
-.subcard-link {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--color-brand);
-  text-decoration: none;
-}
-
-.subcard-link:hover {
-  text-decoration: underline;
+  white-space: nowrap;
 }
 </style>

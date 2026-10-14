@@ -1,58 +1,40 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { NAVIGATION_ITEMS } from '@/data/siteContent'
-import {
-  HeartHandshake,
-  MapPin,
-  Mail,
-  ExternalLink,
-  ShieldCheck,
-  FileText
-} from 'lucide-vue-next'
+import { NAVIGATION_ITEMS, SITE_INFO } from '@/data/siteContent'
+import { ShieldCheck, Mail, MapPin, Heart, FileText } from 'lucide-vue-next'
 
 const currentYear = computed(() => new Date().getFullYear())
 </script>
 
 <template>
-  <footer class="app-footer" role="contentinfo">
-    <div class="footer-main">
-      <div class="content-wrap footer-container">
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="content-wrap">
         <div class="footer-grid">
           <!-- Coluna 1: Identidade e Missão -->
           <div class="footer-col brand-col">
-            <div class="footer-brand">
-              <div class="brand-icon-box" aria-hidden="true">
-                <HeartHandshake :size="20" />
-              </div>
-              <div>
-                <span class="brand-title">EntreNós</span>
-                <span class="brand-tagline">Estar presente também é cuidar</span>
-              </div>
+            <div class="footer-logo">
+              <span class="logo-text">EntreNós</span>
             </div>
 
-            <p class="brand-desc">
-              Iniciativa de combate à solidão sénior e literacia digital prática, promovida pelo <strong>Grupo de Jovens de Sermonde</strong> no âmbito do concurso <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
+            <p class="footer-mission">
+              {{ SITE_INFO.description }}
             </p>
 
-            <div class="location-info">
-              <MapPin :size="15" class="loc-icon" aria-hidden="true" />
-              <span>Sermonde · Vila Nova de Gaia · Diocese do Porto</span>
+            <div class="footer-badges">
+              <span class="parish-tag">Paróquia de Sermonde (São Pedro)</span>
+              <span class="contest-tag">Atreve-te a Sonhar! — 4.ª edição</span>
             </div>
           </div>
 
-          <!-- Coluna 2: Acesso Rápido -->
-          <div class="footer-col links-col">
+          <!-- Coluna 2: Navegação Rápida -->
+          <div class="footer-col nav-col">
             <h2 class="footer-title">Navegação</h2>
-            <ul class="footer-links-list">
-              <li v-for="item in NAVIGATION_ITEMS" :key="item.href">
-                <RouterLink :to="item.href" class="footer-link">
+            <ul class="footer-nav-list" role="list">
+              <li v-for="item in NAVIGATION_ITEMS" :key="item.to">
+                <RouterLink :to="item.to" class="footer-link">
                   {{ item.label }}
-                </RouterLink>
-              </li>
-              <li>
-                <RouterLink to="/demo" class="footer-link demo-link">
-                  Ver Demonstração do Piloto
                 </RouterLink>
               </li>
               <li>
@@ -63,7 +45,7 @@ const currentYear = computed(() => new Date().getFullYear())
                   class="footer-link pdf-highlight"
                 >
                   <FileText :size="13" class="pdf-link-icon" aria-hidden="true" />
-                  <span>Dossiê do Projeto (PDF)</span>
+                  <span>Dossiê do Projeto (PDF Oficial)</span>
                 </a>
               </li>
             </ul>
@@ -80,17 +62,17 @@ const currentYear = computed(() => new Date().getFullYear())
               </div>
 
               <div class="contact-entry">
-                <span class="contact-label">Contacto da Equipa de Jovens:</span>
-                <a href="mailto:jovens.sermonde@gmail.com" class="contact-email">
+                <span class="contact-label">Contacto Oficial:</span>
+                <a href="mailto:paroquia@sermonde.pt" class="contact-email">
                   <Mail :size="14" aria-hidden="true" />
-                  <span>jovens.sermonde@gmail.com</span>
+                  <span>paroquia@sermonde.pt</span>
                 </a>
               </div>
 
               <div class="contact-entry context-entry">
                 <span class="contact-label">Enquadramento Diocesano:</span>
                 <p class="context-note">
-                  Candidatura ao concurso de ideias <em>"Atreve-te a Sonhar!"</em> do Secretariado Diocesano da Pastoral da Juventude (SDPJ Porto).
+                  Concurso de Ideias <em>«Atreve-te a Sonhar!» (4.ª edição)</em> promovido pelo <strong>Secretariado da Pastoral Social da Diocese do Porto</strong>.
                 </p>
               </div>
             </div>
@@ -100,12 +82,12 @@ const currentYear = computed(() => new Date().getFullYear())
         <!-- Rodapé Inferior (Direitos e Isenção Limpa) -->
         <div class="footer-bottom">
           <p class="copyright">
-            © {{ currentYear }} EntreNós · Paróquia de São Pedro de Sermonde · Diocese do Porto.
+            © {{ currentYear }} EntreNós · Paróquia de Sermonde (São Pedro) · Diocese do Porto.
           </p>
 
           <div class="footer-disclaimer">
             <ShieldCheck :size="14" class="disc-shield" aria-hidden="true" />
-            <span>Iniciativa de voluntariado paroquial. Não substitui os serviços formais de emergência ou saúde.</span>
+            <span>Iniciativa de voluntariado comunitário. Não substitui as respostas profissionais das instituições sociais.</span>
           </div>
         </div>
       </div>
@@ -114,165 +96,132 @@ const currentYear = computed(() => new Date().getFullYear())
 </template>
 
 <style scoped>
-.app-footer {
+.site-footer {
+  width: 100%;
+  background-color: var(--color-ink);
+  color: var(--color-ink-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4.5rem 0 3rem 0;
   margin-top: auto;
-  background-color: #0f172a;
-  color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.footer-main {
-  padding: 5rem 0 2.5rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 3rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1.3fr;
-    gap: 3.5rem;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 4rem;
   }
 }
 
-.footer-col {
+.brand-col {
   display: flex;
   flex-direction: column;
+  gap: 1.25rem;
 }
 
-/* Brand Col */
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-
-.brand-icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
-}
-
-.brand-title {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.brand-tagline {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #a78bfa;
-  letter-spacing: 0.02em;
-}
-
-.brand-desc {
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: #cbd5e1;
-  margin: 0 0 1.5rem;
-}
-
-.brand-desc strong {
-  color: #ffffff;
-}
-
-.brand-desc em {
-  color: #fde047;
-  font-style: normal;
-}
-
-.location-info {
+.footer-logo {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
-  color: #94a3b8;
 }
 
-.loc-icon {
-  color: #a78bfa;
-  flex-shrink: 0;
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
 }
 
-/* Titles */
-.footer-title {
-  font-family: var(--font-sans);
+.footer-mission {
   font-size: 0.875rem;
-  font-weight: 700;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 32ch;
+}
+
+.footer-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.parish-tag,
+.contest-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.parish-tag {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.contest-tag {
+  background-color: rgba(142, 60, 204, 0.25);
+  color: #d8b4fe;
+  border: 1px solid rgba(142, 60, 204, 0.4);
+  font-weight: 600;
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  font-weight: 700;
   color: #ffffff;
-  margin: 0 0 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
-/* Links */
-.footer-links-list {
+.footer-nav-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .footer-link {
   font-size: 0.875rem;
-  color: #cbd5e1;
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition: color 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 .footer-link:hover {
   color: #ffffff;
-  transform: translateX(2px);
-}
-
-.demo-link {
-  color: #c4b5fd;
-  font-weight: 600;
-}
-
-.demo-link:hover {
-  color: #ffffff;
 }
 
 .pdf-highlight {
-  color: #fde047;
-  font-weight: 600;
+  color: #c4b5fd;
+  font-weight: 500;
 }
 
 .pdf-highlight:hover {
-  color: #fef08a;
+  color: #ffffff;
 }
 
-.pdf-link-icon {
-  color: #fde047;
-}
-
-/* Contact */
 .contact-details {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .contact-entry {
@@ -283,21 +232,20 @@ const currentYear = computed(() => new Date().getFullYear())
 
 .contact-label {
   font-size: 0.75rem;
-  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #64748b;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .contact-value {
   font-size: 0.875rem;
-  font-weight: 600;
   color: #ffffff;
+  font-weight: 500;
 }
 
 .contact-sub {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .contact-email {
@@ -307,63 +255,47 @@ const currentYear = computed(() => new Date().getFullYear())
   font-size: 0.875rem;
   color: #c4b5fd;
   text-decoration: none;
+  font-weight: 500;
   transition: color 0.15s ease;
 }
 
 .contact-email:hover {
   color: #ffffff;
-  text-decoration: underline;
-}
-
-.context-entry {
-  margin-top: 0.25rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .context-note {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.5;
-  color: #94a3b8;
-  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.25rem;
 }
 
-.context-note em {
-  color: #fde047;
-  font-style: normal;
-}
-
-/* Bottom Bar */
 .footer-bottom {
-  margin-top: 4rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8125rem;
-  color: #64748b;
+  padding-top: 2rem;
+  font-size: 0.75rem;
 }
 
 @media (min-width: 768px) {
   .footer-bottom {
     flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 }
 
 .copyright {
   margin: 0;
-  color: #94a3b8;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .footer-disclaimer {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: #64748b;
-  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .disc-shield {

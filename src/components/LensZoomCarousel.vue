@@ -34,32 +34,32 @@ const props = withDefaults(defineProps<Props>(), {
   ink: '#ffffff',
   slides: () => [
     {
-      title: 'Aproximamos os jovens e os mais velhos na nossa freguesia.',
-      caption: 'Visitas semanais e conversas acolhedoras que quebram o isolamento social dos seniores de Sermonde através do encontro humano autêntico.',
+      title: 'Rede de proximidade para combater a solidão e a exclusão digital.',
+      caption: 'A iniciativa aproxima jovens voluntários, instituições sociais, paróquia e entidades locais, criando uma rede simples de acompanhamento e apoio de proximidade em Sermonde.',
       image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1920&q=85',
       primaryAction: { label: 'Quero Ser Voluntário', to: '/participar' },
       secondaryAction: { label: 'Como Funciona o Apoio', to: '/como-funciona' }
     },
     {
-      title: 'Apoio digital paciente, sem pressas nem receios.',
-      caption: 'Aprender a fazer videochamadas com a família, rever os netos e guardar contactos essenciais com o apoio dedicado dos nossos jovens voluntários.',
+      title: 'A tecnologia como instrumento; o contacto humano no centro.',
+      caption: 'Conversar, acompanhar, ensinar, ouvir e criar relações de confiança. Apoio prático com telemóveis, serviços online, chamadas e segurança digital.',
       image: 'https://images.unsplash.com/photo-1620856902651-ce18d6d31d42?auto=format&fit=crop&w=1920&q=85',
       primaryAction: { label: 'Sinalizar ou Pedir Apoio', to: '/pedir-apoio' },
-      secondaryAction: { label: 'Ver Medidas de Segurança', to: '/seguranca' }
+      secondaryAction: { label: 'Ver Regras de Segurança', to: '/seguranca' }
     },
     {
-      title: 'Ouvir memórias que constroem a história de Sermonde.',
-      caption: 'Cada conversa aos sábados é uma partilha valiosa de tradições locais, momentos marcantes e afetos que fortalecem toda a nossa comunidade.',
+      title: 'Uma relação intergeracional bidirecional.',
+      caption: 'Os jovens apoiam as pessoas idosas, mas também aprendem com as suas histórias, conhecimentos e experiências de vida.',
       image: 'https://images.unsplash.com/photo-1773227055597-dcee26f392f0?auto=format&fit=crop&w=1920&q=85',
       primaryAction: { label: 'Conhecer o Projeto', to: '/sobre' },
-      secondaryAction: { label: 'Área de Demonstração', to: '/demo' }
+      secondaryAction: { label: 'Ver Indicadores do Piloto', to: '/impacto' }
     },
     {
-      title: 'Voluntariado paroquial com energia jovem e coração.',
-      caption: 'Uma iniciativa do Grupo de Jovens de Sermonde acolhida no concurso "Atreve-te a Sonhar!" do SDPJ Porto para cuidar de quem mais precisa.',
+      title: 'Grupo de Jovens da Paróquia de Sermonde (São Pedro).',
+      caption: 'Candidatura à 4.ª edição do concurso de ideias «Atreve-te a Sonhar!», promovido pelo Secretariado da Pastoral Social da Diocese do Porto.',
       image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1920&q=85',
       primaryAction: { label: 'Fazer Parte Desta Missão', to: '/participar' },
-      secondaryAction: { label: 'Sobre Nós', to: '/sobre' }
+      secondaryAction: { label: 'Sobre o Projeto', to: '/sobre' }
     }
   ]
 })
@@ -120,522 +120,453 @@ const onKeyDown = (e: KeyboardEvent) => {
   }
 }
 
-let observer: IntersectionObserver | null = null
-
-const syncVisibility = () => {
-  isPaused.value = document.hidden
+let timer: number | null = null
+const startAutoplay = () => {
+  if (props.autoplay > 0) {
+    stopAutoplay()
+    timer = window.setInterval(() => {
+      if (!isPaused.value && !transition.value) {
+        go(1)
+      }
+    }, props.autoplay)
+  }
+}
+const stopAutoplay = () => {
+  if (timer !== null) {
+    clearInterval(timer)
+    timer = null
+  }
 }
 
 onMounted(() => {
-  if (rootRef.value) {
-    observer = new IntersectionObserver(([entry]) => {
-      isPaused.value = !entry.isIntersecting || document.hidden
-    })
-    observer.observe(rootRef.value)
-  }
-  document.addEventListener('visibilitychange', syncVisibility)
+  startAutoplay()
 })
-
 onUnmounted(() => {
-  if (observer) observer.disconnect()
-  document.removeEventListener('visibilitychange', syncVisibility)
+  stopAutoplay()
 })
 </script>
 
 <template>
   <div
     ref="rootRef"
-    class="lz-root"
-    :data-moving="transition ? '1' : '0'"
-    :data-paused="isPaused ? '1' : '0'"
-    :style="{
-      height: height,
-      '--lz-ink': ink,
-      '--lz-d': `${duration}ms`,
-      '--lz-auto': `${autoplay}ms`
-    }"
+    class="lens-carousel-root"
+    :style="{ height: props.height }"
     role="region"
-    aria-roledescription="carousel"
-    aria-label="EntreNós — Voluntariado Intergeracional de Sermonde"
+    aria-label="Destaques do Projeto EntreNós"
     tabindex="0"
-    @keydown="onKeyDown"
     @pointerdown="onPointerDown"
     @pointerup="onPointerUp"
+    @keydown="onKeyDown"
+    @mouseenter="isPaused = true"
+    @mouseleave="isPaused = false"
   >
-    <!-- Imagem Base (Slide Atual) -->
-    <div class="lz-base">
-      <img
-        v-if="slides[currentIndex]"
-        :src="slides[currentIndex].image"
-        :alt="slides[currentIndex].title"
-        class="lz-img"
-        draggable="false"
-      />
-    </div>
-
-    <!-- Imagem Entrante com Efeito Lens Zoom e Ghosts -->
-    <div
-      v-if="transition"
-      :key="transition.id"
-      class="lz-in"
-      :style="{
-        '--lz-depth': String(transition.dir >= 0 ? depth : 1 / depth)
-      }"
-      aria-hidden="true"
-      @animationend="commit"
-    >
-      <!-- Imagem Principal com Zoom Blur Ótico -->
-      <img
-        :src="slides[transition.to].image"
-        alt=""
-        class="lz-img lz-main"
-        draggable="false"
-      />
-      <!-- Elementos Ghost com Atraso Progressivo (Reflexo de Lente Fotográfica) -->
-      <img
-        v-for="p in [1, 0]"
-        :key="p"
-        :src="slides[transition.to].image"
-        alt=""
-        class="lz-img lz-ghost"
-        draggable="false"
-        :style="{
-          '--lz-g': String(ghostScale(transition.dir >= 0 ? depth : 1 / depth, p)),
-          animationDelay: `${p * 40}ms`
+    <!-- Camadas de Imagem com Lens Zoom Transform -->
+    <div class="lens-stage">
+      <div
+        v-for="(slide, idx) in props.slides"
+        :key="slide.title"
+        class="lens-layer"
+        :class="{
+          'is-active': idx === currentIndex && !transition,
+          'is-incoming': transition && idx === transition.to,
+          'is-outgoing': transition && idx === currentIndex
         }"
-      />
-    </div>
-
-    <!-- Gradiente Escuro Cinematográfico (Garante Contraste WCAG AAA no Texto) -->
-    <div class="lz-shade" aria-hidden="true"></div>
-
-    <!-- Conteúdo Textual com Animação de Surgimento (lz-rise) -->
-    <div :key="`slide-content-${activeSlideIndex}`" class="lz-text" data-grid-avoid>
-      <!-- Título de Alto Impacto em Branco Puro -->
-      <h1 class="lz-line lz-title">
-        <span>{{ activeSlide.title }}</span>
-      </h1>
-
-      <!-- Legenda Editorial Humana -->
-      <p v-if="activeSlide.caption" class="lz-line lz-cap">
-        <span>{{ activeSlide.caption }}</span>
-      </p>
-
-      <!-- Botões de Ação na Base -->
-      <div class="lz-actions">
-        <RouterLink
-          v-if="activeSlide.primaryAction"
-          :to="activeSlide.primaryAction.to"
-          class="lz-btn-primary"
-        >
-          <span>{{ activeSlide.primaryAction.label }}</span>
-          <ArrowRight :size="16" aria-hidden="true" />
-        </RouterLink>
-
-        <RouterLink
-          v-if="activeSlide.secondaryAction"
-          :to="activeSlide.secondaryAction.to"
-          class="lz-btn-secondary"
-        >
-          <span>{{ activeSlide.secondaryAction.label }}</span>
-        </RouterLink>
+        :style="{
+          '--duration': `${props.duration}ms`,
+          '--zoom-scale': props.depth
+        }"
+      >
+        <img
+          :src="slide.image"
+          :alt="slide.title"
+          class="lens-media"
+          loading="eager"
+        />
+        <div class="lens-scrim"></div>
       </div>
     </div>
 
-    <!-- Navegação Numérica e Setas Circulares -->
-    <div class="lz-nav">
-      <span class="lz-count" aria-hidden="true">
-        {{ pad2(activeSlideIndex + 1) }} / {{ pad2(totalSlides) }}
-      </span>
+    <!-- Conteúdo Tipográfico Editorial -->
+    <div class="lens-content-wrap">
+      <div class="content-wrap lens-content-grid">
+        <div class="lens-copy-box">
+          <!-- Kicker de Contexto Paroquial -->
+          <div class="lens-kicker">
+            <span class="lens-kicker-dot"></span>
+            <span>Paróquia de Sermonde (São Pedro) · Diocese do Porto</span>
+          </div>
 
-      <button
-        type="button"
-        class="lz-nav-btn"
-        aria-label="Slide anterior"
-        @click="go(-1)"
-        @pointerdown.stop
-      >
-        <ChevronLeft :size="20" aria-hidden="true" />
-      </button>
+          <!-- Título com Transição de Desvanecimento -->
+          <h1 class="lens-title" :key="`title-${activeSlideIndex}`">
+            {{ activeSlide.title }}
+          </h1>
 
-      <button
-        type="button"
-        class="lz-nav-btn"
-        aria-label="Próximo slide"
-        @click="go(1)"
-        @pointerdown.stop
-      >
-        <ChevronRight :size="20" aria-hidden="true" />
-      </button>
-    </div>
+          <!-- Legenda Informativa -->
+          <p class="lens-caption" :key="`cap-${activeSlideIndex}`">
+            {{ activeSlide.caption }}
+          </p>
 
-    <!-- Barra de Progresso do Autoplay -->
-    <div class="lz-track" aria-hidden="true">
-      <div
-        :key="`fill-${currentIndex}`"
-        class="lz-fill"
-        :data-run="autoplay > 0 && totalSlides > 1 && !transition ? '1' : '0'"
-        @animationend="go(1)"
-      ></div>
-    </div>
+          <!-- Ações Primárias e Secundárias -->
+          <div class="lens-actions">
+            <RouterLink
+              v-if="activeSlide.primaryAction"
+              :to="activeSlide.primaryAction.to"
+              class="lens-btn-primary"
+            >
+              <span>{{ activeSlide.primaryAction.label }}</span>
+              <ArrowRight :size="16" aria-hidden="true" />
+            </RouterLink>
 
-    <!-- Anúncio de Acessibilidade para Leitores de Ecrã -->
-    <div class="lz-sr" aria-live="polite">
-      Slide {{ activeSlideIndex + 1 }} de {{ totalSlides }}: {{ activeSlide.title }}
+            <RouterLink
+              v-if="activeSlide.secondaryAction"
+              :to="activeSlide.secondaryAction.to"
+              class="lens-btn-secondary"
+            >
+              {{ activeSlide.secondaryAction.label }}
+            </RouterLink>
+          </div>
+        </div>
+
+        <!-- Barra Lateral de Paginação & Navegação Editorial -->
+        <div class="lens-pagination-bar">
+          <div class="lens-counter">
+            <span class="lens-count-active">{{ pad2(activeSlideIndex + 1) }}</span>
+            <span class="lens-count-sep">/</span>
+            <span class="lens-count-total">{{ pad2(totalSlides) }}</span>
+          </div>
+
+          <div class="lens-dots" role="tablist" aria-label="Slides do carrossel">
+            <button
+              v-for="(_, idx) in props.slides"
+              :key="idx"
+              type="button"
+              class="lens-dot"
+              :class="{ 'is-dot-active': idx === activeSlideIndex }"
+              :aria-label="`Ir para slide ${idx + 1}`"
+              @click="go(idx - currentIndex)"
+            ></button>
+          </div>
+
+          <div class="lens-nav-buttons">
+            <button
+              type="button"
+              class="lens-nav-arrow"
+              aria-label="Slide anterior"
+              @click="go(-1)"
+            >
+              <ChevronLeft :size="18" />
+            </button>
+            <button
+              type="button"
+              class="lens-nav-arrow"
+              aria-label="Slide seguinte"
+              @click="go(1)"
+            >
+              <ChevronRight :size="18" />
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-/* ==========================================================================
-   LensZoomCarousel — Design Puro e Editorial (21st.dev Kedhareswer Naidu)
-   ========================================================================== */
-.lz-root {
+.lens-carousel-root {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background-color: #0b0c10;
-  color: var(--lz-ink);
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
+  background-color: #0b0713;
+  color: #ffffff;
   outline: none;
 }
 
-.lz-root:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--lz-ink);
-}
-
-.lz-base {
-  position: absolute;
-  inset: 0;
-  transition: filter 0.9s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.lz-root[data-moving='1'] .lz-base {
-  filter: brightness(0.42);
-  transform: scale(1.04);
-}
-
-.lz-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center 38%;
-  display: block;
-  pointer-events: none;
-}
-
-.lz-in {
+.lens-stage {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  animation: lz-show var(--lz-d) cubic-bezier(0.2, 0.75, 0.2, 1) both;
 }
 
-.lz-main {
-  animation: lz-zoom var(--lz-d) cubic-bezier(0.16, 0.8, 0.2, 1) both;
-}
-
-.lz-ghost {
+.lens-layer {
+  position: absolute;
+  inset: 0;
   opacity: 0;
-  mix-blend-mode: screen;
-  animation: lz-ghost var(--lz-d) cubic-bezier(0.16, 0.8, 0.2, 1) both;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.02);
+  transition: opacity var(--duration) cubic-bezier(0.16, 1, 0.3, 1),
+              transform calc(var(--duration) * 1.5) cubic-bezier(0.16, 1, 0.3, 1),
+              visibility var(--duration);
 }
 
-.lz-shade {
+.lens-layer.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.lens-layer.is-incoming {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+  transform: scale(1);
+}
+
+.lens-layer.is-outgoing {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1;
+  transform: scale(var(--zoom-scale));
+}
+
+.lens-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.72) contrast(1.08);
+}
+
+.lens-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(10, 12, 22, 0.6) 0%,
-    rgba(10, 12, 22, 0.2) 28%,
-    rgba(10, 12, 22, 0.45) 55%,
-    rgba(10, 12, 22, 0.94) 100%
+    rgba(15, 8, 30, 0.6) 0%,
+    rgba(15, 8, 30, 0.45) 40%,
+    rgba(15, 8, 30, 0.88) 100%
   );
+}
+
+.lens-content-wrap {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
   pointer-events: none;
 }
 
-.lz-text {
-  position: absolute;
-  left: clamp(20px, 6vw, 84px);
-  bottom: clamp(74px, 12vh, 120px);
-  right: clamp(20px, 18vw, 360px);
+.lens-content-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: flex-end;
+  gap: 2.5rem;
+  padding-top: 5rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .lens-content-grid {
+    grid-template-columns: 1fr auto;
+    align-items: flex-end;
+    padding-bottom: 5.5rem;
+  }
+}
+
+.lens-copy-box {
+  max-width: 44rem;
   pointer-events: auto;
-  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.lz-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.12em;
+.lens-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e9d5ff;
 }
 
-.lz-line > span {
-  display: block;
-  animation: lz-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.lens-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #a855f7;
+  box-shadow: 0 0 10px #c084fc;
 }
 
-/* Título em Branco Puro com Contraste Absoluto */
-.lz-title {
-  font-family: var(--font-sans) !important;
-  color: #ffffff !important;
-  font-weight: 800 !important;
-  font-size: clamp(2.2rem, 4.6vw, 4rem) !important;
-  line-height: 1.12 !important;
-  letter-spacing: -0.03em !important;
-  margin: 0 !important;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+.lens-title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+  text-wrap: balance;
+  animation: lensFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.lz-cap {
-  margin-top: 1.25rem;
-  font-family: var(--font-sans);
-  color: rgba(255, 255, 255, 0.94) !important;
-  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
-  line-height: 1.65;
-  max-width: 620px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+@media (min-width: 640px) {
+  .lens-title {
+    font-size: 3rem;
+  }
 }
 
-.lz-cap > span {
-  animation-delay: 0.08s;
+@media (min-width: 1024px) {
+  .lens-title {
+    font-size: 3.65rem;
+  }
 }
 
-/* Botões de Ação na Base do Slide */
-.lz-actions {
+.lens-caption {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  max-width: 38rem;
+  animation: lensFadeUp 0.7s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (min-width: 640px) {
+  .lens-caption {
+    font-size: 1.125rem;
+  }
+}
+
+.lens-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 2rem;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  animation: lensFadeUp 0.8s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.lz-btn-primary {
+.lens-btn-primary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-height: 48px;
-  padding: 0.75rem 1.6rem;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
   border-radius: 9999px;
-  background-color: #ffffff;
-  color: #0f172a;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
+  background-color: #7c3aed;
+  color: #ffffff;
+  font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.5);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.lz-btn-primary:hover {
-  background-color: #f8fafc;
-  color: #4c1d95;
+.lens-btn-primary:hover {
+  background-color: #6d28d9;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-.lz-btn-secondary {
+.lens-btn-secondary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.75rem 1.5rem;
+  padding: 0.85rem 1.5rem;
   border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.lz-btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-  border-color: #ffffff;
-  color: #ffffff;
-  transform: translateY(-2px);
+.lens-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-/* Navegação e Controlo */
-.lz-nav {
-  position: absolute;
-  right: clamp(20px, 6vw, 84px);
-  bottom: clamp(74px, 12vh, 120px);
+.lens-pagination-bar {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 12px;
-  z-index: 25;
+  gap: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: fit-content;
 }
 
-.lz-count {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.95);
-  margin-right: 0.5rem;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+.lens-counter {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
-.lz-nav-btn {
-  appearance: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+.lens-count-active {
   color: #ffffff;
-  display: grid;
-  place-items: center;
+}
+
+.lens-count-sep,
+.lens-count-total {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.lens-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lens-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.35);
+  border: none;
+  padding: 0;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.lz-nav-btn:hover {
-  background: #ffffff;
-  color: #0f172a;
-  transform: scale(1.08);
+.lens-dot.is-dot-active {
+  width: 22px;
+  background-color: #a855f7;
 }
 
-.lz-nav-btn:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+.lens-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
-/* Barra de Progresso Linear */
-.lz-track {
-  position: absolute;
-  left: clamp(20px, 6vw, 84px);
-  right: clamp(20px, 6vw, 84px);
-  bottom: clamp(24px, 4.5vh, 44px);
-  height: 2px;
-  background: rgba(255, 255, 255, 0.22);
-  z-index: 25;
-  border-radius: 2px;
-  overflow: hidden;
+.lens-nav-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-.lz-fill {
-  height: 100%;
-  background: #ffffff;
-  transform-origin: left;
-  transform: scaleX(0);
+.lens-nav-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
-.lz-fill[data-run='1'] {
-  animation: lz-fill var(--lz-auto) linear forwards;
-}
-
-.lz-root[data-paused='1'] .lz-fill {
-  animation-play-state: paused;
-}
-
-/* Acessibilidade */
-.lz-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* Keyframes */
-@keyframes lz-show {
-  from { opacity: 0; }
-  35% { opacity: 1; }
-  to { opacity: 1; }
-}
-
-@keyframes lz-zoom {
+@keyframes lensFadeUp {
   from {
-    transform: scale(var(--lz-depth));
-    filter: blur(14px) brightness(1.2);
-  }
-  to {
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes lz-ghost {
-  from {
-    transform: scale(var(--lz-g));
-    opacity: 0.45;
-    filter: blur(6px);
-  }
-  to {
-    transform: scale(1);
     opacity: 0;
-    filter: blur(0);
-  }
-}
-
-@keyframes lz-rise {
-  from {
-    transform: translateY(105%);
-    opacity: 0;
+    transform: translateY(14px);
   }
   to {
-    transform: none;
     opacity: 1;
-  }
-}
-
-@keyframes lz-fill {
-  to { transform: scaleX(1); }
-}
-
-@keyframes lz-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lz-in,
-  .lz-main {
-    animation-name: lz-fade;
-  }
-  .lz-ghost {
-    display: none;
-  }
-  .lz-line > span {
-    animation: none;
-  }
-  .lz-base {
-    transition: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .lz-text {
-    right: 20px;
-    bottom: 86px;
-  }
-  .lz-nav {
-    bottom: 24px;
-    right: 20px;
-    gap: 8px;
-  }
-  .lz-nav-btn {
-    width: 38px;
-    height: 38px;
-  }
-  .lz-count {
-    font-size: 0.75rem;
-  }
-  .lz-track {
-    bottom: 12px;
+    transform: translateY(0);
   }
 }
 </style>

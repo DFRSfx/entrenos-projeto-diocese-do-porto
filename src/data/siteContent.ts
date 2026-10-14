@@ -1,5 +1,6 @@
-// Configuração e Conteúdo Institucional do Projeto EntreNós
-// Paróquia de Sermonde · Diocese do Porto · Concurso "Atreve-te a Sonhar!"
+// Configuração e Conteúdo Oficial do Projeto EntreNós
+// Fonte: Documento Oficial de Candidatura (PDF) — Concurso «Atreve-te a Sonhar!» (4.ª edição)
+// Entidades: Secretariado da Pastoral Social da Diocese do Porto · Paróquia de Sermonde (São Pedro) · Grupo de Jovens de Sermonde
 
 import type { NavigationItem, PilotMetric, HowItWorksStep, SafetyRule, OdsItem, KeyIndicator, OdsGoal } from '@/types'
 
@@ -14,271 +15,329 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
 
 export const SITE_INFO = {
   name: 'EntreNós',
-  tagline: 'Estar presente também é cuidar',
-  parish: 'Paróquia de Sermonde',
+  tagline: 'Rede de proximidade para combater a solidão e a exclusão digital',
+  group: 'Grupo de Jovens de Sermonde',
+  parish: 'Paróquia de Sermonde (São Pedro)',
   diocese: 'Diocese do Porto',
-  program: 'Atreve-te a Sonhar!',
+  promoter: 'Secretariado da Pastoral Social da Diocese do Porto',
+  program: 'Atreve-te a Sonhar! — 4.ª edição',
   location: 'Sermonde, Vila Nova de Gaia',
-  email: 'jovens.sermonde@diocese-porto.pt',
+  email: 'paroquia@sermonde.pt',
   description:
-    'Projeto intergeracional de combate ao isolamento sénior e literacia digital na freguesia de Sermonde, concebido pelo Grupo de Jovens de Sermonde no âmbito da 4.ª edição do concurso diocesano «Atreve-te a Sonhar!».',
+    'Proposta de intervenção comunitária destinada a combater a solidão e a exclusão digital de pessoas idosas, concebida pelo Grupo de Jovens de Sermonde no âmbito da 4.ª edição do concurso de ideias «Atreve-te a Sonhar!» do Secretariado da Pastoral Social da Diocese do Porto.',
   links: {
-    sdpj: 'https://sdpj.pt',
     diocese: 'https://www.diocese-porto.pt',
     parish: '#'
   }
 }
 
-export const HERO_METRICS: KeyIndicator[] = [
+// 1. Enquadramento e Missão (Página 2, Secção 1 do PDF)
+export const CORE_MISSION = {
+  title: 'Enquadramento & Missão',
+  summary:
+    'O EntreNós é uma proposta de intervenção comunitária destinada a combater a solidão e a exclusão digital de pessoas idosas na comunidade de Sermonde.',
+  highlight:
+    'A iniciativa aproxima jovens voluntários, instituições sociais, paróquia e entidades locais, criando uma rede simples de acompanhamento e apoio de proximidade.',
+  humanFirst:
+    'O centro do projeto será o contacto humano: conversar, acompanhar, ensinar, ouvir e criar relações de confiança. A tecnologia será apenas um instrumento para aproximar gerações e facilitar o acesso a serviços úteis.'
+}
+
+// 2. Problema Identificado (Página 2, Secção 2 do PDF)
+export const PROBLEM_STATEMENT = {
+  title: 'Problema Identificado na Comunidade',
+  description:
+    'Na comunidade de Sermonde existem pessoas idosas que vivem sozinhas, têm pouco contacto regular ou sentem dificuldades na utilização do telemóvel e dos serviços digitais. Ao mesmo tempo, há jovens com disponibilidade e competências que podem ser colocadas ao serviço do outro.',
+  aspects: [
+    'Pessoas idosas que vivem sozinhas ou em situação de isolamento social',
+    'Pouco contacto relacional e afetivo no dia a dia (pobreza relacional)',
+    'Dificuldades na utilização do telemóvel e no acesso a serviços digitais básicos',
+    'Jovens locais com disponibilidade e talento que procuram causas sociais concretas'
+  ]
+}
+
+// 3. Solução Proposta: Apoio Humano + Apoio Digital (Página 2 e 3, Secção 3 do PDF)
+export const PROPOSED_SOLUTION = {
+  title: 'Solução Proposta',
+  humanSupport: {
+    title: 'Apoio Humano',
+    items: [
+      'Visitas e companhia presencial',
+      'Conversas e escuta de memórias de vida',
+      'Caminhadas e passeios de proximidade',
+      'Atividades de convívio intergeracional'
+    ]
+  },
+  digitalSupport: {
+    title: 'Apoio Digital Prático',
+    items: [
+      'Ajuda prática a aprender a utilizar o telemóvel',
+      'Realização de chamadas e videochamadas com a família',
+      'Acesso seguro a serviços online úteis',
+      'Sensibilização descomplicada para a segurança digital'
+    ]
+  },
+  requestChannels:
+    'Os pedidos de apoio podem ser realizados online, por telefone ou presencialmente através das entidades envolvidas.'
+}
+
+// 4. O que distingue o EntreNós & Kit EntreNós (Páginas 3 e 4 do PDF)
+export const WHAT_SETS_APART = [
   {
-    label: 'Duração Prevista do Piloto',
-    value: '3 Meses',
-    description: 'Fase experimental de arranque, monitorização e validação comunitária em Sermonde.'
+    title: 'Relação Intergeracional Bidirecional',
+    description:
+      'Os jovens apoiam as pessoas idosas, mas também aprendem com as suas histórias, conhecimentos e experiências de vida.'
   },
   {
-    label: 'Duplas de Jovens Voluntários',
-    value: '6 a 8',
-    description: 'Jovens organizados em duplas para visitas e acompanhamento presencial seguro.'
+    title: 'Contacto Humano no Centro',
+    description:
+      'A tecnologia é encarada como uma ponte de ligação e autonomia, e não como uma barreira que afasta.'
   },
   {
-    label: 'Idosos em Acompanhamento Inicial',
-    value: '10 a 15',
-    description: 'Séniores sinalizados prioritariamente pela comunidade e ação vicentina/paroquial.'
+    title: 'Integração em Rede Comunitária',
+    description:
+      'Trabalho articulado entre jovens, instituições de apoio social, paróquia e entidades locais.'
   },
   {
-    label: 'Custo para as Famílias',
-    value: '0 € (Gratuito)',
-    description: 'Iniciativa paroquial voluntária, sem quaisquer encargos para os participantes.'
+    title: 'Modelo Reprodutível («Kit EntreNós»)',
+    description:
+      'Criação de um conjunto de materiais e metodologias simples para partilha com outras comunidades e paróquias da diocese.'
   }
 ]
 
+export const KIT_ENTRENOS_ELEMENTS = [
+  'Guia de implementação do projeto',
+  'Formulários simples de sinalização e inscrição',
+  'Regras de segurança e salvaguarda',
+  'Materiais de formação e orientação de voluntários',
+  'Modelo de avaliação de impacto'
+]
+
+// 5. Objetivos Oficiais (Página 3, Secção 5 do PDF)
+export const PROJECT_OBJECTIVES = {
+  general:
+    'Promover a proximidade comunitária, combater o isolamento das pessoas idosas e fomentar a cidadania ativa dos jovens através do voluntariado intergeracional e da inclusão digital básica.',
+  specific: [
+    'Acompanhar pessoas idosas em situação de solidão ou isolamento',
+    'Aumentar as competências digitais básicas dos seniores',
+    'Promover a valorização das memórias e saberes dos mais velhos',
+    'Envolver jovens em ações práticas de voluntariado comunitário',
+    'Criar um modelo simples e replicável noutras realidades locais'
+  ]
+}
+
+// 6. Segurança e Acompanhamento: 8 Regras Oficiais (Página 3, Secção 6 do PDF)
+export const OFFICIAL_SAFETY_RULES: SafetyRule[] = [
+  {
+    id: 1,
+    title: 'Visitas Acompanhadas para Menores',
+    description:
+      'Os menores de 18 anos não realizarão visitas individuais, participando em atividades em grupo, em dupla ou com a presença de um adulto responsável.'
+  },
+  {
+    id: 2,
+    title: 'Autorização dos Encarregados de Educação',
+    description:
+      'Será solicitada autorização dos encarregados de educação para a participação de menores.'
+  },
+  {
+    id: 3,
+    title: 'Integração por Adulto ou Instituição de Referência',
+    description:
+      'Cada pessoa idosa será integrada através da instituição ou do adulto de referência responsável pelo projeto.'
+  },
+  {
+    id: 4,
+    title: 'Validação e Supervisão dos Contactos',
+    description:
+      'Os primeiros contactos serão validados e, sempre que possível, acompanhados pela instituição parceira.'
+  },
+  {
+    id: 5,
+    title: 'Orientação e Formação Prévia',
+    description:
+      'Os voluntários receberão orientação sobre confidencialidade, limites da intervenção, comunicação e identificação de situações de risco.'
+  },
+  {
+    id: 6,
+    title: 'Limites Rígidos de Intervenção',
+    description:
+      'Não será permitido aos voluntários emprestar dinheiro, gerir contas bancárias ou administrar medicação.'
+  },
+  {
+    id: 7,
+    title: 'Proteção e Limitação de Dados Pessoais',
+    description:
+      'Os dados pessoais serão recolhidos apenas quando necessários, com acesso limitado aos responsáveis pelo projeto e tratamento de acordo com a legislação aplicável.'
+  },
+  {
+    id: 8,
+    title: 'Idoneidade dos Adultos Envolvidos',
+    description:
+      'Quando aplicável às funções desempenhadas, serão cumpridos os requisitos legais relativos à idoneidade dos adultos envolvidos, de acordo com a orientação da entidade parceira.'
+  }
+]
+
+// 7. Público-Alvo Oficial (Página 3, Secção 7 do PDF)
+export const TARGET_AUDIENCE = {
+  seniors:
+    'Pessoas idosas da comunidade de Sermonde que vivem sozinhas, com fraca rede de apoio familiar ou com necessidades de apoio e inclusão digital básica.',
+  youth:
+    'Jovens voluntários, preferencialmente entre os 13 e os 30 anos, com acompanhamento adequado à sua idade e às atividades realizadas.'
+}
+
+// 8. Metas do Piloto de 3 Meses em Sermonde (Página 4, Secção 8 do PDF)
 export const PILOT_METRICS: PilotMetric[] = [
   {
-    id: 'volunteers',
-    label: 'Jovens Voluntários',
+    id: 'voluntarios',
     value: '15',
-    description: 'Jovens com formação paroquial disponíveis para visitas semanais em duplas.'
+    target: 'Jovens',
+    label: 'Jovens Voluntários',
+    description: 'Jovens voluntários participantes, preferencialmente entre os 13 e os 30 anos.'
   },
   {
-    id: 'seniors',
-    label: 'Pessoas Idosas Acompanhadas',
+    id: 'idosos',
     value: '10',
-    description: 'Relações de confiança e companhia regular a quem vive isolado na freguesia.'
+    target: 'Idosos',
+    label: 'Pessoas Acompanhadas',
+    description: 'Pessoas idosas acompanhadas em Sermonde durante a fase piloto de 3 meses.'
   },
   {
-    id: 'duration',
-    label: 'Duração da Fase Piloto',
-    value: '3',
-    target: 'meses',
-    description: 'Período inicial de experimentação, aprendizagem prática e validação comunitária.'
-  },
-  {
-    id: 'contacts',
-    label: 'Momentos de Encontro',
+    id: 'contactos',
     value: '100–120',
-    description: 'Visitas presenciais, conversas calorosas, pequenos passeios e chamadas de apoio.'
+    target: 'Momentos',
+    label: 'Momentos de Contacto',
+    description: 'Entre 100 e 120 contactos entre visitas, chamadas, caminhadas e sessões digitais.'
   },
   {
-    id: 'sessions',
-    label: 'Oficinas Digitais Práticas',
+    id: 'sessoes-digitais',
     value: '4',
-    description: 'Sessões simples para videochamadas com a família e uso do telemóvel sem medos.'
+    target: 'Sessões',
+    label: 'Inclusão Digital',
+    description: 'Sessões de inclusão digital prática (telemóvel, serviços úteis e segurança).'
   },
   {
-    id: 'partners',
-    label: 'Articulação Comunitária',
+    id: 'parcerias',
     value: '1+',
-    target: 'parceria',
-    description: 'Cooperação com a Paróquia, Centro Social e entidades de proximidade local.'
+    target: 'Entidade',
+    label: 'Parceria Local',
+    description: 'Colaboração com pelo menos uma instituição ou entidade local de referência.'
   }
 ]
 
-export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
+// 9. Fases Oficiais de Implementação (Página 4, Secção 9 do PDF)
+export const OFFICIAL_PHASES: HowItWorksStep[] = [
   {
-    step: 1,
-    title: 'Sinalizar',
+    number: '01',
+    title: 'Fase 1 — Preparação',
     description:
-      'Identificação respeitosa e discreta de idosos com necessidade de companhia ou literacia digital, através da paróquia ou familiares.',
-    iconName: 'Search'
+      'Identificação da entidade parceira, definição do adulto de referência, criação das regras de segurança e recrutamento dos voluntários.',
+    details: [
+      'Identificação de instituição de apoio social parceira',
+      'Definição e nomeação do adulto de referência',
+      'Formalização das regras de segurança e proteção',
+      'Recrutamento de jovens voluntários (13–30 anos)'
+    ]
   },
   {
-    step: 2,
-    title: 'Acolher e Validar',
+    number: '02',
+    title: 'Fase 2 — Organização',
     description:
-      'Avaliação atenta pela coordenação de adultos da paróquia para definir a melhor forma de apoio e garantir todas as salvaguardas.',
-    iconName: 'ShieldCheck'
+      'Utilização de formulários simples, uma folha de acompanhamento com acesso restrito, contacto telefónico e uma agenda partilhada entre os responsáveis.',
+    details: [
+      'Recolha de pedidos de apoio (online, telefone ou presencial)',
+      'Inscrição de voluntários e disponibilidades',
+      'Folha de registo e acompanhamento com acesso restrito',
+      'Agenda partilhada para coordenação dos momentos de contacto'
+    ]
   },
   {
-    step: 3,
-    title: 'Conectar em Dupla',
+    number: '03',
+    title: 'Fase 3 — Execução',
     description:
-      'Jovens voluntários participam em atividades de companhia, apoio digital e momentos de encontro entre gerações.',
-    iconName: 'HeartHandshake'
+      'Realização de visitas, chamadas, sessões digitais e atividades intergeracionais ao longo de três meses.',
+    details: [
+      'Visitas e companhia presencial (menores sempre em grupo/dupla/com adulto)',
+      'Chamadas regulares de acompanhamento telefónico',
+      '4 sessões práticas de inclusão digital com equipamentos',
+      'Caminhadas e convívio intergeracional na comunidade'
+    ]
   },
   {
-    step: 4,
-    title: 'Acompanhar',
+    number: '04',
+    title: 'Fase 4 — Avaliação',
     description:
-      'A comunidade acompanha as atividades, recolhe aprendizagens e avalia o impacto humano e social do projeto.',
-    iconName: 'Award'
+      'Aplicação de questionários simples, recolha de indicadores e preparação de um relatório com os resultados, melhorias futuras e Kit EntreNós.',
+    details: [
+      'Aplicação de questionários simples aos idosos e jovens',
+      'Registo de indicadores (15 voluntários, 10 idosos, 100-120 contactos)',
+      'Elaboração de relatório final com resultados e propostas de melhoria',
+      'Compilação do Kit EntreNós para replicação diocesana'
+    ]
   }
 ]
 
-export const SUPPORT_TYPES = [
-  {
-    title: 'Conversas e companhia',
-    description: 'Momentos de escuta, conversas e chamadas telefónicas de acompanhamento regular.',
-    icon: 'MessageCircle'
-  },
-  {
-    title: 'Caminhadas e comunidade',
-    description: 'Passeios de proximidade, convívios e participação em atividades comunitárias locais.',
-    icon: 'Users'
-  },
-  {
-    title: 'Apoio no telemóvel',
-    description: 'Apoio básico e descomplicado na utilização do smartphone e de funcionalidades úteis.',
-    icon: 'Smartphone'
-  },
-  {
-    title: 'Comunicação familiar',
-    description: 'Ajuda prática para videochamadas, mensagens e contacto regular com familiares distantes.',
-    icon: 'PhoneCall'
-  },
-  {
-    title: 'Literacia digital',
-    description: 'Pequenas sessões práticas de aprendizagem digital ao ritmo de cada pessoa.',
-    icon: 'BookOpen'
-  },
-  {
-    title: 'Partilha de memórias',
-    description: 'Troca mútua de histórias, memórias de vida, saberes e competências entre gerações.',
-    icon: 'Heart'
-  }
-]
-
-export const SAFETY_RULES: SafetyRule[] = [
-  {
-    id: 'rule-1',
-    text: 'Menores de 18 anos não realizam visitas individuais.',
-    category: 'menores'
-  },
-  {
-    id: 'rule-2',
-    text: 'Todas as atividades decorrem em duplas ou em espaços comunitários visíveis.',
-    category: 'menores'
-  },
-  {
-    id: 'rule-3',
-    text: 'Autorização escrita expressa dos pais ou encarregados de educação para todos os voluntários menores.',
-    category: 'menores'
-  },
-  {
-    id: 'rule-4',
-    text: 'Validação e registo prévio de todas as pessoas seniores apoiadas com consentimento informado.',
-    category: 'procedimento'
-  },
-  {
-    id: 'rule-5',
-    text: 'Supervisão regular por adultos de referência e responsáveis da Paróquia de Sermonde.',
-    category: 'procedimento'
-  },
-  {
-    id: 'rule-6',
-    text: 'Não são realizados quaisquer procedimentos médicos, administração de medicamentos ou cuidados de enfermagem.',
-    category: 'limites'
-  },
-  {
-    id: 'rule-7',
-    text: 'Não é permitida a gestão de dinheiro, acesso a contas bancárias ou guarda de bens de valor.',
-    category: 'limites'
-  },
-  {
-    id: 'rule-8',
-    text: 'Salvaguarda rigorosa da privacidade pessoal e proteção de dados (RGPD) em todos os registos paroquiais.',
-    category: 'limites'
-  }
-]
-
-export const ODS_GOALS: OdsGoal[] = [
-  {
-    number: 3,
-    title: 'Saúde de Qualidade',
-    description: 'Promoção do bem-estar emocional, alívio da solidão e apoio ao envelhecimento ativo na freguesia.',
-    color: '#4C9F38'
-  },
-  {
-    number: 4,
-    title: 'Educação de Qualidade',
-    description: 'Literacia digital prática, inclusiva e acessível para a terceira idade sem termos complicados.',
-    color: '#C5192D'
-  },
-  {
-    number: 10,
-    title: 'Reduzir as Desigualdades',
-    description: 'Combate à exclusão digital e ao isolamento dos idosos face ao avanço tecnológico acelerado.',
-    color: '#DD1367'
-  },
-  {
-    number: 11,
-    title: 'Cidades e Comunidades Sustentáveis',
-    description: 'Fortalecimento da rede comunitária, da cidadania paroquial ativa e da coesão social de Sermonde.',
-    color: '#FD6925'
-  },
-  {
-    number: 17,
-    title: 'Parcerias para a Implementação dos Objetivos',
-    description: 'Articulação entre o Grupo de Jovens, a Paróquia de Sermonde, a Ação Social local e a Diocese do Porto.',
-    color: '#19486A'
-  }
-]
-
+// 10. Contributo para os ODS (Página 4, Secção 10 do PDF)
 export const ODS_ITEMS: OdsItem[] = [
   {
     code: 'ODS 10',
     title: 'Redução das desigualdades',
     description:
-      'Apoio a pessoas que enfrentam exclusão social ou digital no acesso a informação, serviços e vida cívica.',
-    accentColor: '#E01A59'
+      'Reduz a exclusão social e digital, garantindo apoio a quem tem dificuldades no acesso a serviços e informação.'
   },
   {
     code: 'ODS 3',
     title: 'Saúde de qualidade e bem-estar',
     description:
-      'Combate ao isolamento social e promoção de relações humanas de afeto, escuta ativa e bem-estar integral.',
-    accentColor: '#4C9F38'
+      'Combate a solidão e promove relações sociais, acompanhamento e bem-estar.'
   },
   {
     code: 'ODS 4',
     title: 'Educação de qualidade',
     description:
-      'Promoção da literacia digital intergeracional, autonomia e valorização da aprendizagem ao longo da vida.',
-    accentColor: '#C5192D'
+      'Promove literacia digital e aprendizagem ao longo da vida.'
   },
   {
     code: 'ODS 11',
     title: 'Cidades e comunidades sustentáveis',
     description:
-      'Fortalecimento de redes de apoio vicinais, coesão comunitária e espaços de acolhimento em Sermonde.',
-    accentColor: '#FD9D24'
+      'Fortalece redes de apoio e cria comunidades mais inclusivas.'
   },
   {
     code: 'ODS 17',
-    title: 'Parcerias para o desenvolvimento',
+    title: 'Parcerias',
     description:
-      'Colaboração próxima entre jovens, famílias, paróquia, instituições sociais e entidades autárquicas locais.',
-    accentColor: '#19486A'
+      'Junta jovens, instituições, paróquias, famílias e entidades locais.'
   }
 ]
 
-export const INSTITUTIONAL_INFO = {
-  group: 'Grupo de Jovens de Sermonde',
-  parish: 'Paróquia de Sermonde (São Pedro)',
-  municipality: 'Vila Nova de Gaia · Diocese do Porto',
-  community: 'Sermonde',
-  contest: 'Concurso de Ideias "Atreve-te a Sonhar!" — 4.ª edição',
-  organizer: 'Diocese do Porto',
-  members: 'A preencher antes da candidatura',
-  referenceAdult: 'A preencher antes da candidatura',
-  partnerStatus: 'Em fase de articulação institucional local'
-}
+export const LAUDATO_SI_TEXT =
+  'O projeto está também relacionado com os Objetivos Laudato Si, especialmente com o cuidado dos mais vulneráveis, o clamor dos pobres, a construção de comunidades participativas e a promoção de estilos de vida mais solidários. A reutilização de equipamentos contribui para uma utilização mais responsável dos recursos e para a redução do desperdício tecnológico.'
+
+// 12. Utilização do Prémio: 1.500 € Orçamentados (Página 5, Secção 12 do PDF)
+export const PRIZE_BUDGET_ITEMS = [
+  {
+    phase: 'Fase 1 — Preparação',
+    amount: '200 €',
+    description: 'Materiais de formação, identificação de voluntários e divulgação inicial do projeto.'
+  },
+  {
+    phase: 'Fase 2 e 3 — Implementação',
+    amount: '500 €',
+    description: 'Apoio logístico, seguros ou despesas associadas ao voluntariado e pequenos materiais de apoio.'
+  },
+  {
+    phase: 'Fase 3 — Inclusão Digital',
+    amount: '450 €',
+    description: 'Aquisição de cerca de 3 computadores portáteis ou tablets recondicionados, de acordo com as necessidades identificadas pela entidade parceira.'
+  },
+  {
+    phase: 'Fase 4 — Avaliação',
+    amount: '150 €',
+    description: 'Preparação do Kit EntreNós, questionários e relatório final.'
+  },
+  {
+    phase: 'Reserva e Imprevistos',
+    amount: '200 €',
+    description: 'Fundo de maneio para eventuais custos não previstos durante a fase piloto.'
+  }
+]

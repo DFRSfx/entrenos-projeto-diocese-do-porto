@@ -17,50 +17,42 @@ import { Separator } from '@/components/ui/separator'
 
 const pdfPath = '/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf'
 
+// Pilares baseados estritamente nas secções 1, 2, 3 e 4 do PDF oficial
 const corePillars = [
   {
     icon: HeartHandshake,
-    title: 'Combate à Solidão Sénior',
-    desc: 'Visitas regulares em duplas e contacto próximo, quebrando o silêncio da casa através da escuta com respeito e afeto.'
+    title: 'Combate à Solidão e Exclusão Social',
+    desc: 'Visitas, companhia, caminhadas e atividades intergeracionais que quebram o isolamento através de relações de afeto e confiança.'
   },
   {
     icon: Smartphone,
-    title: 'Literacia Digital Prática',
-    desc: 'Apoio descomplicado no telemóvel para aproximar os idosos de familiares distantes, netos e da vida comunitária.'
+    title: 'Apoio e Inclusão Digital Prática',
+    desc: 'Ajuda descomplicada com telemóveis, chamadas, serviços online e segurança digital para promover a autonomia das pessoas idosas.'
   },
   {
     icon: Users,
     title: 'Relação Intergeracional Bidirecional',
-    desc: 'Os jovens ensinam a tecnologia e acolhem os saberes, vivências e tradições orais que formam a memória de Sermonde.'
+    desc: 'Os jovens apoiam as pessoas idosas, mas também aprendem com as suas histórias, conhecimentos e experiências de vida.'
   }
 ]
 
-const dossierChapters = [
-  {
-    num: '01',
-    title: 'Diagnóstico Comunitário',
-    desc: 'Levantamento das necessidades reais e isolamento sénior na freguesia'
-  },
-  {
-    num: '02',
-    title: 'Metas do Piloto Trimestral',
-    desc: 'Mobilização de 15 jovens voluntários e 10 famílias idosas acompanhadas'
-  },
-  {
-    num: '03',
-    title: 'Metodologia & Kit EntreNós',
-    desc: 'Roteiro de 4 fases de visita, diário de contacto e guia de literacia digital'
-  },
-  {
-    num: '04',
-    title: 'Salvaguardas Éticas & RGPD',
-    desc: 'Consentimento informado, proteção de dados e acompanhamento paroquial'
-  },
-  {
-    num: '05',
-    title: 'Continuidade & Sustentabilidade',
-    desc: 'Articulação duradoura com a Paróquia de Sermonde e instituições locais'
-  }
+// As 15 secções oficiais do documento de candidatura de 6 páginas
+const dossierSections = [
+  { num: '01', title: 'Enquadramento & Missão' },
+  { num: '02', title: 'Problema Identificado na Comunidade' },
+  { num: '03', title: 'Solução Proposta (Apoio Humano e Digital)' },
+  { num: '04', title: 'O que distingue o EntreNós & Kit EntreNós' },
+  { num: '05', title: 'Objetivo Geral e Objetivos Específicos' },
+  { num: '06', title: 'Segurança, Menores e Acompanhamento' },
+  { num: '07', title: 'Público-alvo (Idosos e Jovens 13–30 anos)' },
+  { num: '08', title: 'Metas do Piloto (15 Jovens, 10 Idosos, 3 Meses)' },
+  { num: '09', title: 'As 4 Fases de Implementação' },
+  { num: '10', title: 'Contributo para os ODS e Laudato Si' },
+  { num: '11', title: 'Critérios de Avaliação do Concurso' },
+  { num: '12', title: 'Utilização do Prémio (1.500 € orçamentados)' },
+  { num: '13', title: 'Avaliação de Impacto e Indicadores' },
+  { num: '14', title: 'Sustentabilidade e Continuidade' },
+  { num: '15', title: 'Conclusão' }
 ]
 </script>
 
@@ -69,12 +61,13 @@ const dossierChapters = [
     <div class="content-wrap">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         
-        <!-- Coluna Esquerda: A Essência do Projeto em Componentes Shadcn -->
+        <!-- Coluna Esquerda: A Essência do Projeto -->
         <div class="lg:col-span-7 space-y-6">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
-              <Badge variant="brand">Candidatura Oficial · Diocese do Porto</Badge>
-              <Badge variant="outline">Paróquia de Sermonde</Badge>
+              <Badge variant="brand">Secretariado da Pastoral Social</Badge>
+              <Badge variant="outline">Diocese do Porto</Badge>
+              <Badge variant="secondary">Paróquia de Sermonde (São Pedro)</Badge>
             </div>
             
             <h2 id="overview-heading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -82,7 +75,7 @@ const dossierChapters = [
             </h2>
             
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-              O <strong class="text-slate-900 font-semibold">EntreNós</strong> é uma iniciativa intergeracional criada pelo <strong class="text-violet-900 font-semibold">Grupo de Jovens de Sermonde</strong> para a 4.ª edição do concurso diocesano <em>«Atreve-te a Sonhar!»</em>.
+              O <strong class="text-slate-900 font-semibold">EntreNós</strong> é uma proposta de intervenção comunitária concebida pelo <strong class="text-violet-900 font-semibold">Grupo de Jovens de Sermonde</strong> para a 4.ª edição do concurso de ideias <em>«Atreve-te a Sonhar!»</em>, promovido pelo Secretariado da Pastoral Social da Diocese do Porto.
             </p>
           </div>
 
@@ -115,11 +108,10 @@ const dossierChapters = [
           <Card class="border-slate-300 shadow-md bg-white">
             <CardHeader class="p-6 pb-4 space-y-3">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <Badge variant="brand">Dossiê de Candidatura</Badge>
+                <Badge variant="brand">Dossiê de Candidatura Oficial</Badge>
                 <div class="flex items-center gap-1.5">
-                  <Badge variant="secondary" class="font-mono text-2xs">PDF</Badge>
+                  <Badge variant="secondary" class="font-mono text-2xs">PDF Oficial</Badge>
                   <Badge variant="outline" class="font-mono text-2xs">6 Páginas</Badge>
-                  <Badge variant="outline" class="font-mono text-2xs">234 KB</Badge>
                 </div>
               </div>
 
@@ -128,56 +120,45 @@ const dossierChapters = [
                   Proposta de Projeto EntreNós
                 </CardTitle>
                 <CardDescription class="text-sm text-slate-600 mt-1">
-                  Rede de proximidade intergeracional para combater o isolamento sénior e promover a literacia digital em Sermonde.
+                  Rede de proximidade para combater a solidão e a exclusão digital · Paróquia de Sermonde (São Pedro).
                 </CardDescription>
               </div>
             </CardHeader>
 
             <Separator />
 
-            <!-- Índice do Dossiê -->
-            <CardContent class="p-6 py-5 space-y-3.5">
+            <!-- Índice Oficial do Dossiê (15 Secções) -->
+            <CardContent class="p-6 py-4 space-y-3">
               <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
-                <span>Estrutura do Documento</span>
-                <span>5 Capítulos</span>
+                <span>Secções do Documento Oficial</span>
+                <span>15 Secções</span>
               </div>
 
-              <div class="space-y-2.5">
+              <div class="max-h-[260px] overflow-y-auto space-y-1.5 pr-1 divide-y divide-slate-100">
                 <div
-                  v-for="chap in dossierChapters"
-                  :key="chap.num"
-                  class="flex items-start gap-3 p-2 rounded-md hover:bg-slate-50 transition-colors"
+                  v-for="item in dossierSections"
+                  :key="item.num"
+                  class="flex items-center gap-2.5 py-1.5 text-xs text-slate-700"
                 >
-                  <span class="font-mono text-xs font-bold text-violet-900 bg-violet-50 px-1.5 py-0.5 rounded border border-violet-100 shrink-0 mt-0.5">
-                    {{ chap.num }}
-                  </span>
-                  <div class="min-w-0">
-                    <p class="text-sm font-semibold text-slate-900 leading-snug">
-                      {{ chap.title }}
-                    </p>
-                    <p class="text-xs text-slate-500 leading-normal truncate">
-                      {{ chap.desc }}
-                    </p>
-                  </div>
+                  <span class="font-mono font-bold text-violet-900 w-5 shrink-0">{{ item.num }}.</span>
+                  <span class="truncate">{{ item.title }}</span>
                 </div>
               </div>
             </CardContent>
 
             <Separator />
 
-            <!-- Ações do Cartão em Botões Shadcn -->
-            <CardFooter class="p-6 pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <CardFooter class="p-6 pt-4 flex flex-col gap-2.5">
               <Button
                 as="a"
                 :href="pdfPath"
                 target="_blank"
-                rel="noopener noreferrer"
-                variant="default"
-                class="flex-1 bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center justify-center gap-2"
+                size="lg"
+                class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2"
               >
                 <FileText :size="16" class="text-white" />
-                <span class="text-white">Abrir Dossiê Completo</span>
-                <ExternalLink :size="14" class="text-white/80" />
+                <span class="text-white">Abrir Documento PDF Oficial</span>
+                <ExternalLink :size="14" class="text-white opacity-80" />
               </Button>
 
               <Button
@@ -185,18 +166,14 @@ const dossierChapters = [
                 :href="pdfPath"
                 download="Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
                 variant="outline"
-                class="font-semibold text-slate-700 inline-flex items-center justify-center gap-2"
+                size="sm"
+                class="w-full text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
               >
-                <Download :size="16" />
-                <span>Descarregar PDF</span>
+                <Download :size="14" />
+                <span>Descarregar PDF para leitura offline</span>
               </Button>
             </CardFooter>
           </Card>
-
-          <p class="mt-3 text-center text-xs text-slate-500 flex items-center justify-center gap-1.5">
-            <CheckCircle2 :size="13" class="text-emerald-600" />
-            <span>Documento oficial elaborado pelo Grupo de Jovens de Sermonde (Outubro 2026).</span>
-          </p>
         </div>
 
       </div>
