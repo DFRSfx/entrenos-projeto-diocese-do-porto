@@ -1,520 +1,219 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import SectionTitle from '@/components/SectionTitle.vue'
 import {
   Church,
-  Users,
-  Compass,
   Heart,
-  ShieldCheck,
+  MapPin,
+  Calendar,
+  Award,
+  Sparkles,
   ArrowRight,
-  PhoneCall,
+  FileText,
+  Users,
   CheckCircle2
 } from 'lucide-vue-next'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
+import logoGjs from '@/assets/grupodejovens.png'
 
-const values = [
+import ods3 from '@/assets/ods/03.png'
+import ods10 from '@/assets/ods/10.png'
+import ods11 from '@/assets/ods/11.png'
+import ods17 from '@/assets/ods/17.png'
+
+const milestones = [
   {
-    icon: Heart,
-    title: 'Presença e Escuta',
-    desc: 'Ouvir com carinho, dar atenção plena e partilhar tempo sem pressas nem distrações.'
+    year: 'Diagnóstico',
+    title: 'A constatação da solidão no quotidiano da paróquia',
+    desc: 'Nas conversas após as celebrações e no contacto com familiares, os jovens perceberam que muitos idosos de Sermonde passavam dias inteiros sem companhia nem apoio com a tecnologia moderna.'
   },
   {
-    icon: Users,
-    title: 'Aproximação Entre Gerações',
-    desc: 'Unir a alegria e a familiaridade digital dos jovens à sabedoria e memórias dos mais velhos.'
+    year: 'Iniciativa',
+    title: 'A mobilização do Grupo de Jovens',
+    desc: 'Em vez de teorizar, o grupo decidiu criar uma proposta concreta de visitas em duplas com um kit prático de escuta e literacia digital para submeter ao concurso «Atreve-te a Sonhar!», da Diocese do Porto.'
   },
   {
-    icon: Compass,
-    title: 'Cidadania Ativa',
-    desc: 'Estimular a responsabilidade social da juventude de Sermonde como força viva de transformação.'
+    year: 'Piloto',
+    title: 'O compromisso de avançar no terreno',
+    desc: 'Com o apoio da paróquia e sob supervisão adulta, o projeto está estruturado para arrancar como piloto em Sermonde, com metas auditadas de 15 jovens voluntários e 10 famílias idosas acompanhadas.'
+  }
+]
+
+const odsItems = [
+  {
+    img: ods3,
+    title: 'Saúde de Qualidade',
+    code: 'ODS 3',
+    desc: 'Promoção da saúde mental e redução da solidão involuntária nos seniores.'
   },
   {
-    icon: ShieldCheck,
-    title: 'Respeito e Dignidade',
-    desc: 'Preservar a intimidade do lar, a autonomia individual e as decisões de cada pessoa sénior.'
+    img: ods10,
+    title: 'Reduzir as Desigualdades',
+    code: 'ODS 10',
+    desc: 'Literacia digital inclusiva que aproxima os idosos do mundo contemporâneo.'
+  },
+  {
+    img: ods11,
+    title: 'Comunidades Sustentáveis',
+    code: 'ODS 11',
+    desc: 'Uma freguesia de Sermonde mais unida, coesa e atenta a quem vive sozinho.'
+  },
+  {
+    img: ods17,
+    title: 'Parcerias para as Metas',
+    code: 'ODS 17',
+    desc: 'Cooperação ativa entre Paróquia de Sermonde, Diocese do Porto e famílias.'
   }
 ]
 </script>
 
 <template>
-  <div class="about-page">
-    <!-- Cabeçalho Hero Minimalista (2026) -->
-    <section class="page-hero">
-      <div class="container hero-container">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          <span>Identidade e Raízes Comunitárias · Sermonde</span>
-        </div>
-
-        <h1 class="page-title">
-          Um projeto com raízes profundas na nossa terra.
-        </h1>
-        <p class="page-intro">
-          O <strong>EntreNós</strong> nasce do olhar atento do Grupo de Jovens de Sermonde sobre os idosos da sua freguesia. Uma resposta solidária, humana e sustentável para o concurso <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
-        </p>
-      </div>
-    </section>
-
-    <!-- Contexto e Ficha de Enquadramento (Card Estilo shadcn/ui) -->
-    <section class="context-section">
-      <div class="container context-grid">
-        <article class="text-block">
-          <SectionTitle
-            kicker="A Origem da Ideia"
-            title="Porquê o EntreNós em Sermonde?"
-            subtitle="Uma resposta concreta a um desafio partilhado por muitas famílias na nossa comunidade."
-          />
-
-          <div class="prose">
-            <p>
-              Sermonde é uma freguesia acolhedora de Vila Nova de Gaia com uma população sénior significativa. Muitos dos nossos idosos vivem sozinhos durante o dia, enfrentando não apenas a solidão, mas também a barreira crescente do acesso às novas tecnologias.
-            </p>
-            <p>
-              Em vez de encarar a juventude e a velhice como mundos distantes, o projeto <strong>EntreNós</strong> propõe uma ponte: os jovens levam carinho, escuta e literacia digital descomplicada; os idosos partilham sabedoria, tradições e as memórias da nossa terra.
-            </p>
-            <p>
-              Apoiado pela Paróquia de Sermonde e pelos seus animadores pastorais, o projeto cumpre todas as salvaguardas de proteção, consentimento e supervisão adulta contínua.
-            </p>
-          </div>
-        </article>
-
-        <!-- Ficha Resumo do Projeto (Card Glassmorphic) -->
-        <aside class="project-card">
-          <div class="card-top">
-            <div class="card-badge">Ficha do Projeto</div>
-            <h2 class="card-title">EntreNós · Sermonde</h2>
-            <p class="card-meta">Projeto Intergeracional Paroquial</p>
-          </div>
-
-          <div class="card-details">
-            <div class="detail-item">
-              <span class="detail-label">Promotor</span>
-              <span class="detail-value">Grupo de Jovens de Sermonde</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-label">Enquadramento</span>
-              <span class="detail-value">Paróquia de Sermonde · Diocese do Porto</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-label">Iniciativa</span>
-              <span class="detail-value">4.ª Edição «Atreve-te a Sonhar!» (SDPJ Porto)</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-label">Localização</span>
-              <span class="detail-value">Sermonde, Vila Nova de Gaia</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-label">Fase Operacional</span>
-              <span class="detail-value text-emerald">Piloto de 3 Meses (Sem Custos)</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Valores Fundamentais (Cards 21st.dev) -->
-    <section class="values-section">
-      <div class="container">
-        <SectionTitle
-          kicker="Pilares de Atuação"
-          title="Os nossos valores orientadores"
-          subtitle="Os princípios humanos que orientam cada visita, cada chamada e cada encontro."
-        />
-
-        <div class="values-grid">
-          <article v-for="val in values" :key="val.title" class="value-card">
-            <div class="value-card-body">
-              <div class="value-icon-box">
-                <component :is="val.icon" :size="20" class="value-icon" aria-hidden="true" />
+  <div class="bg-white min-h-screen">
+    
+    <!-- Hero em Formato de Crónica & Masthead Editorial -->
+    <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="content-wrap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Coluna Esquerda: A História & A Missão -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <Badge variant="brand">Paróquia de Sermonde · Diocese do Porto</Badge>
+                <Badge variant="outline">Iniciativa Intergeracional</Badge>
               </div>
-              <h3 class="value-title">{{ val.title }}</h3>
-              <p class="value-desc">{{ val.desc }}</p>
+              
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Nascido da juventude de Sermonde para a nossa terra.
+              </h1>
+              
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                O <strong class="text-slate-900 font-semibold">EntreNós</strong> não é uma aplicação distante: é uma iniciativa viva do <strong class="text-violet-900 font-semibold">Grupo de Jovens de Sermonde</strong> que une gerações, resgata memórias locais e combate o isolamento através do afeto e da presença humana.
+              </p>
             </div>
-          </article>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <Button as="a" href="/participar" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                <span class="text-white">Juntar-se à Equipa</span>
+                <ArrowRight :size="16" class="text-white" />
+              </Button>
+              <Button as="a" href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf" target="_blank" variant="outline" size="lg" class="text-slate-700 font-semibold">
+                <FileText :size="16" />
+                <span>Consultar Dossiê Oficial</span>
+              </Button>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Identidade da Entidade Promotora em Shadcn Card -->
+          <div class="lg:col-span-5">
+            <Card class="border-slate-300 shadow-sm bg-white">
+              <CardHeader class="p-6 pb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-violet-50 border border-violet-100 flex items-center justify-center overflow-hidden shrink-0">
+                    <img :src="logoGjs" alt="Logótipo GJS" class="w-9 h-9 object-contain" />
+                  </div>
+                  <div>
+                    <CardTitle class="text-base font-bold text-slate-900">
+                      Grupo de Jovens de Sermonde
+                    </CardTitle>
+                    <CardDescription class="text-xs text-slate-500">
+                      Paróquia de São Pedro de Sermonde
+                    </CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <Separator />
+              <CardContent class="p-6 py-4 space-y-3">
+                <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100">
+                  <span class="text-slate-500">Localização</span>
+                  <span class="font-semibold text-slate-800">Sermonde, Vila Nova de Gaia</span>
+                </div>
+                <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100">
+                  <span class="text-slate-500">Enquadramento</span>
+                  <span class="font-semibold text-slate-800">Diocese do Porto (SDPJ)</span>
+                </div>
+                <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100">
+                  <span class="text-slate-500">Concurso</span>
+                  <span class="font-semibold text-violet-900">«Atreve-te a Sonhar!» (4.ª Edição)</span>
+                </div>
+                <div class="flex items-center justify-between text-xs py-1">
+                  <span class="text-slate-500">Coordenação</span>
+                  <span class="font-semibold text-slate-800">Equipa Jovem + Supervisores Adultos</span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Secção Raízes do Projeto em 3 Marcos (Shadcn Cards) -->
+    <section class="py-16 md:py-20 bg-white border-b border-slate-200">
+      <div class="content-wrap space-y-10">
+        <div class="max-w-2xl">
+          <Badge variant="outline" class="mb-2">Origem e Percurso</Badge>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Como uma inquietação se transformou numa resposta concreta
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Três momentos que deram vida à proposta comunitária agora em avaliação diocesana.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card
+            v-for="m in milestones"
+            :key="m.year"
+            class="border-slate-200 hover:border-slate-300 transition-all hover:shadow-xs"
+          >
+            <CardHeader class="p-6 pb-2">
+              <Badge variant="brand" class="w-max mb-2 font-mono text-2xs">{{ m.year }}</Badge>
+              <CardTitle class="text-base font-bold text-slate-900">{{ m.title }}</CardTitle>
+            </CardHeader>
+            <CardContent class="p-6 pt-2">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ m.desc }}</p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
 
-    <!-- Apelo à Ação / Envolvimento Comunitário -->
-    <section class="about-cta-section">
-      <div class="container">
-        <div class="cta-banner">
-          <div class="cta-content">
-            <h2 class="cta-title">Queres apoiar ou participar nesta missão?</h2>
-            <p class="cta-desc">
-              Se és jovem em Sermonde e queres doar parte do teu tempo, ou se conheces um idoso que beneficiaria da nossa companhia, junta-te a nós.
-            </p>
-          </div>
+    <!-- Secção ODS (Cards Shadcn) -->
+    <section class="py-16 md:py-20 bg-slate-50">
+      <div class="content-wrap space-y-10">
+        <div class="max-w-2xl">
+          <Badge variant="brand" class="mb-2">Alinhamento Global</Badge>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Objetivos de Desenvolvimento Sustentável
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Uma iniciativa local de freguesia que responde diretamente a metas globais da ONU.
+          </p>
+        </div>
 
-          <div class="cta-actions">
-            <RouterLink to="/participar" class="action-pill-primary">
-              <span>Quero ser Voluntário</span>
-              <ArrowRight :size="15" aria-hidden="true" />
-            </RouterLink>
-            <RouterLink to="/pedir-apoio" class="action-pill-secondary">
-              <PhoneCall :size="14" aria-hidden="true" />
-              <span>Pedir Apoio</span>
-            </RouterLink>
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card
+            v-for="ods in odsItems"
+            :key="ods.code"
+            class="border-slate-200 bg-white hover:border-slate-300 transition-all"
+          >
+            <CardContent class="p-6 space-y-4">
+              <div class="w-14 h-14 rounded-lg overflow-hidden border border-slate-200">
+                <img :src="ods.img" :alt="ods.title" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <Badge variant="outline" class="font-mono text-2xs mb-1.5">{{ ods.code }}</Badge>
+                <h4 class="text-sm font-bold text-slate-900">{{ ods.title }}</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">{{ ods.desc }}</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
+
   </div>
 </template>
-
-<style scoped>
-/* ==========================================================================
-   Base e Layout da Página (Design 2026 Minimalista & Editorial)
-   ========================================================================== */
-.about-page {
-  background-color: transparent;
-  color: var(--color-text);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-/* ==========================================================================
-   Page Hero Minimalista
-   ========================================================================== */
-.page-hero {
-  padding: 4.5rem 0 3.5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.hero-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--color-brand-subtle);
-  color: var(--color-brand);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  border: 1px solid var(--color-brand-border);
-  margin-bottom: 1.25rem;
-}
-
-.badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--color-brand);
-}
-
-.page-title {
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
-  font-weight: 800;
-  color: var(--color-text);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  margin: 0 0 1rem 0;
-}
-
-.page-intro {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  max-width: 740px;
-  margin: 0;
-  line-height: 1.65;
-}
-
-.page-intro strong {
-  color: var(--color-brand);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   Contexto e Ficha de Enquadramento (Grid Editorial)
-   ========================================================================== */
-.context-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.context-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3.5rem;
-  align-items: start;
-}
-
-@media (min-width: 1024px) {
-  .context-grid {
-    grid-template-columns: 1.2fr 0.8fr;
-  }
-}
-
-.prose {
-  font-size: 1rem;
-  color: #334155;
-  line-height: 1.75;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-}
-
-.project-card {
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.75rem;
-  padding: 2.25rem 2rem;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
-}
-
-.card-top {
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.card-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-brand);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  padding: 0.22rem 0.65rem;
-  border-radius: 9999px;
-  margin-bottom: 0.75rem;
-}
-
-.card-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--color-text);
-  margin: 0;
-}
-
-.card-meta {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  margin: 0.25rem 0 0 0;
-}
-
-.card-details {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.detail-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.detail-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
-}
-
-.detail-value {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #1e293b;
-}
-
-.text-emerald {
-  color: #059669;
-}
-
-/* ==========================================================================
-   Valores (Cards Minimalistas 21st.dev)
-   ========================================================================== */
-.values-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.values-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 2.75rem;
-}
-
-@media (min-width: 640px) {
-  .values-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .values-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.value-card {
-  position: relative;
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s ease;
-}
-
-.value-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-brand-border);
-  box-shadow: 0 14px 30px -8px rgba(76, 29, 149, 0.08);
-}
-
-.value-card-body {
-  padding: 2rem 1.75rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.value-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  color: var(--color-brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.25rem;
-  flex-shrink: 0;
-}
-
-.value-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 0 0 0.5rem 0;
-  line-height: 1.35;
-}
-
-.value-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* ==========================================================================
-   Banner CTA Minimalista
-   ========================================================================== */
-.about-cta-section {
-  padding: 5rem 0 6rem 0;
-}
-
-.cta-banner {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--color-brand-border);
-  border-radius: 1.75rem;
-  padding: 2.5rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  box-shadow: 0 16px 36px -12px rgba(76, 29, 149, 0.08);
-}
-
-@media (min-width: 1024px) {
-  .cta-banner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 3rem 3.5rem;
-  }
-}
-
-.cta-content {
-  flex: 1;
-}
-
-.cta-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: -0.02em;
-  margin: 0 0 0.4rem 0;
-}
-
-.cta-desc {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  align-items: center;
-}
-
-.action-pill-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 9999px;
-  background-color: var(--color-brand);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.action-pill-primary:hover {
-  background-color: var(--color-brand-dark);
-  transform: translateY(-1px);
-}
-
-.action-pill-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
-  background-color: #ffffff;
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.action-pill-secondary:hover {
-  background-color: var(--color-bg);
-  border-color: var(--color-brand-border);
-}
-</style>

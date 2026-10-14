@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import SectionTitle from '@/components/SectionTitle.vue'
 import {
   Users,
   Smartphone,
@@ -10,45 +9,51 @@ import {
   ShieldCheck,
   Award,
   Send,
-  Info,
   ArrowRight,
+  Clock,
+  FileCheck,
   Check,
-  MessageSquare,
   Footprints,
-  CalendarHeart
+  CalendarCheck
 } from 'lucide-vue-next'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 
-const volunteerRoles = [
+const volunteerStories = [
   {
     icon: Heart,
-    title: 'Companhia e Conversa Regular',
-    desc: 'Visitas em duplas e chamadas telefónicas para conversar, ouvir histórias e partilhar momentos alegres com quem vive sozinho.'
+    title: 'Conversa & Escuta Atenta',
+    badge: 'Relação Humana',
+    desc: 'Ouvir memórias de outros tempos, fazer companhia num final de tarde e criar um laço genuíno de afeto entre gerações.'
   },
   {
     icon: Smartphone,
-    title: 'Apoio no Telemóvel e Digital',
-    desc: 'Ensinar a fazer videochamadas com os netos, ver fotografias e esclarecer dúvidas simples no telemóvel sem pressas nem complicações.'
+    title: 'Literacia Digital Prática',
+    badge: 'Apoio Útil',
+    desc: 'Ajudar a fazer uma videochamada no WhatsApp com os netos, rever fotografias de família e tirar dúvidas simples no telemóvel.'
   },
   {
-    icon: Users,
-    title: 'Caminhadas e Encontros no Centro',
-    desc: 'Acompanhar passeios suaves pelo centro de Sermonde e colaborar na dinamização dos pequenos encontros comunitários na paróquia.'
+    icon: Footprints,
+    title: 'Passeios & Convívio',
+    badge: 'Vida Local',
+    desc: 'Dar uma caminhada calma pelo centro de Sermonde ou colaborar nos pequenos lanches intergeracionais organizados na paróquia.'
   }
 ]
 
 const requirements = [
-  'Vontade de escutar com respeito, carinho e paciência',
-  'Disponibilidade de cerca de 2 horas por semana ou quinzenalmente',
-  'Respeito pelas regras de segurança e privacidade dos idosos e da comunidade',
-  'Para menores de 18 anos: autorização escrita dos pais ou encarregados de educação',
-  'Gosto por trabalhar em equipa com outros jovens do Grupo de Jovens de Sermonde'
+  'Vontade sincera de escutar com respeito e afeto',
+  'Disponibilidade de ~2 horas por semana (habitualmente aos sábados)',
+  'Para menores de 18 anos: autorização escrita dos pais/encarregados',
+  'Gosto por trabalhar em equipa (as visitas são sempre em duplas)'
 ]
 
 const benefits = [
-  'Certificado oficial de participação em voluntariado comunitário paroquial',
-  'Formação prática em escuta ativa, relacionamento interpessoal e cidadania',
-  'Acompanhamento contínuo por animadores e adultos de referência da paróquia',
-  'Uma experiência humana enriquecedora com criação de laços intergeracionais únicos'
+  'Certificado oficial de voluntariado emitido pela paróquia',
+  'Formação prévia em escuta ativa e relacionamento humano',
+  'Acompanhamento contínuo por animadores adultos da comunidade',
+  'Uma experiência marcante que enriquece o teu percurso pessoal'
 ]
 
 // Formulário de Inscrição
@@ -58,7 +63,7 @@ const form = ref({
   phone: '',
   email: '',
   availability: 'Fins de semana (Sábado/Domingo)',
-  interests: ['digital', 'conversa'],
+  interests: ['conversa', 'digital'],
   notes: ''
 })
 
@@ -86,7 +91,7 @@ const handleSubmit = () => {
   setTimeout(() => {
     isSubmitting.value = false
     isSubmitted.value = true
-  }, 500)
+  }, 400)
 }
 
 const resetForm = () => {
@@ -96,7 +101,7 @@ const resetForm = () => {
     phone: '',
     email: '',
     availability: 'Fins de semana (Sábado/Domingo)',
-    interests: ['digital', 'conversa'],
+    interests: ['conversa', 'digital'],
     notes: ''
   }
   isSubmitted.value = false
@@ -104,855 +109,380 @@ const resetForm = () => {
 </script>
 
 <template>
-  <div class="participate-page">
-    <!-- Cabeçalho Hero Minimalista (2026) -->
-    <section class="page-hero">
-      <div class="container hero-container">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          <span>Voluntariado Jovem · Sermonde</span>
-        </div>
-
-        <h1 class="page-title">Faz a diferença na vida de quem precisa.</h1>
-        <p class="page-intro">
-          O projeto <strong>EntreNós</strong> reúne jovens dispostos a doar cerca de 2 horas por semana para quebrar a solidão dos idosos da freguesia através da amizade, escuta atenta e inclusão digital.
-        </p>
-      </div>
-    </section>
-
-    <!-- O Que Faz um Voluntário (Cards Minimalistas 21st.dev) -->
-    <section class="roles-section">
-      <div class="container">
-        <SectionTitle
-          kicker="Funções do Voluntário"
-          title="Como podes ajudar na prática"
-          subtitle="Não precisas de conhecimentos especiais: a simpatia, a atenção e a paciência são tudo o que é necessário."
-        />
-
-        <div class="roles-grid">
-          <article v-for="role in volunteerRoles" :key="role.title" class="role-card">
-            <div class="role-card-body">
-              <div class="role-icon-box">
-                <component :is="role.icon" :size="20" class="role-icon" aria-hidden="true" />
-              </div>
-              <h3 class="role-title">{{ role.title }}</h3>
-              <p class="role-desc">{{ role.desc }}</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Requisitos e Benefícios -->
-    <section class="details-section">
-      <div class="container details-grid">
-        <!-- Requisitos (Card shadcn/ui) -->
-        <article class="details-card">
-          <div class="card-header-line">
-            <div class="card-icon-box box-purple" aria-hidden="true">
-              <ShieldCheck :size="20" />
-            </div>
-            <div>
-              <h2 class="card-heading">O que procuramos num voluntário</h2>
-              <span class="card-sub">Requisitos simples de adesão</span>
-            </div>
-          </div>
-
-          <ul class="clean-list">
-            <li v-for="item in requirements" :key="item" class="clean-list-item">
-              <CheckCircle2 :size="17" class="check-icon icon-purple" aria-hidden="true" />
-              <span>{{ item }}</span>
-            </li>
-          </ul>
-        </article>
-
-        <!-- Benefícios (Card shadcn/ui) -->
-        <article class="details-card">
-          <div class="card-header-line">
-            <div class="card-icon-box box-emerald" aria-hidden="true">
-              <Award :size="20" />
-            </div>
-            <div>
-              <h2 class="card-heading">O que ganhas nesta experiência</h2>
-              <span class="card-sub">Desenvolvimento pessoal e comunitário</span>
-            </div>
-          </div>
-
-          <ul class="clean-list">
-            <li v-for="item in benefits" :key="item" class="clean-list-item">
-              <CheckCircle2 :size="17" class="check-icon icon-emerald" aria-hidden="true" />
-              <span>{{ item }}</span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Formulário de Inscrição (Card Estilo shadcn/ui) -->
-    <section id="inscricao" class="form-section">
-      <div class="container">
-        <div class="form-wrapper">
-          <div class="form-header">
-            <span class="form-badge">Ficha de Inscrição</span>
-            <h2 class="form-title">Quero ser voluntário no EntreNós</h2>
-            <p class="form-desc">
-              Preenche os teus dados abaixo. A equipa do Grupo de Jovens e da Paróquia de Sermonde entrará em contacto contigo para uma breve conversa de acolhimento.
-            </p>
-          </div>
-
-          <!-- Mensagem de Sucesso Acessível -->
-          <div v-if="isSubmitted" class="success-box" role="alert">
-            <div class="success-icon-box" aria-hidden="true">
-              <CheckCircle2 :size="24" />
-            </div>
-            <div class="success-content">
-              <h3 class="success-title">Obrigado pela tua inscrição, {{ form.fullName }}!</h3>
-              <p class="success-text">
-                Recebemos o teu interesse em colaborar no EntreNós. Como este projeto se encontra na fase piloto do concurso <em>"Atreve-te a Sonhar!"</em>, entraremos em contacto através do número <strong>{{ form.phone }}</strong> para agendar a tua breve sessão de apresentação.
+  <div class="bg-white min-h-screen">
+    
+    <!-- Hero com Layout Asimétrico e Ação Imediata -->
+    <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="content-wrap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Coluna Esquerda: Texto Direto e Ação -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-3">
+              <Badge variant="brand">Voluntariado Paroquial · Sermonde</Badge>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                2 horas por semana podem transformar o dia de alguém.
+              </h1>
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                Não precisas de competências especiais: um sorriso sincero, paciência para escutar e vontade de aprender chegam para quebrar o isolamento de um sénior na nossa freguesia.
               </p>
-              <button type="button" class="btn success-reset-btn" @click="resetForm">
-                <span>Fazer outra inscrição ou alterar dados</span>
-                <ArrowRight :size="14" aria-hidden="true" />
-              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <Button as="a" href="#inscricao" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                <span class="text-white">Quero ser Voluntário</span>
+                <ArrowRight :size="16" class="text-white" />
+              </Button>
+              <Button as="a" href="/como-funciona" variant="outline" size="lg" class="text-slate-700 font-semibold">
+                <span>Ver Como Funciona</span>
+              </Button>
             </div>
           </div>
 
-          <!-- Formulário Ativo -->
-          <form v-else class="registration-form" @submit.prevent="handleSubmit">
-            <div v-if="errorMessage" class="error-alert" role="alert">
-              {{ errorMessage }}
-            </div>
+          <!-- Coluna Direita: Card Shadcn de Compromisso Rápido -->
+          <div class="lg:col-span-5">
+            <Card class="border-slate-300 shadow-sm bg-white">
+              <CardHeader class="p-6 pb-4">
+                <div class="flex items-center justify-between">
+                  <CardTitle class="text-lg font-bold text-slate-900">
+                    O que esperar do voluntariado
+                  </CardTitle>
+                  <Badge variant="secondary" class="font-semibold text-xs">Simples & Seguro</Badge>
+                </div>
+                <CardDescription class="text-xs text-slate-500 mt-1">
+                  Diretrizes fundamentais para todos os jovens participantes.
+                </CardDescription>
+              </CardHeader>
+              <Separator />
+              <CardContent class="p-6 py-4 space-y-3.5">
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
+                    <Users :size="17" />
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">Sempre em Duplas</h4>
+                    <p class="text-xs text-slate-600">Nunca visitas sozinho. Vais sempre acompanhado por outro jovem voluntário.</p>
+                  </div>
+                </div>
 
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="fullName" class="form-label">
-                  Nome Completo <span class="req">*</span>
-                </label>
-                <input
-                  id="fullName"
-                  v-model="form.fullName"
-                  type="text"
-                  class="form-control"
-                  placeholder="Ex: Maria João Silva"
-                  required
-                />
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
+                    <Clock :size="17" />
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">2 Horas por Semana</h4>
+                    <p class="text-xs text-slate-600">Habitualmente aos sábados à tarde, sem comprometer a escola ou a família.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
+                    <ShieldCheck :size="17" />
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">Acompanhamento Paroquial</h4>
+                    <p class="text-xs text-slate-600">Supervisão contínua e apoio permanente de animadores adultos responsáveis.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
+                    <FileCheck :size="17" />
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">Certificado Oficial</h4>
+                    <p class="text-xs text-slate-600">Certificação formal de voluntariado paroquial com horas reconhecidas.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Secção O que vais viver (Cards Shadcn) -->
+    <section class="py-16 bg-white border-b border-slate-200">
+      <div class="content-wrap space-y-10">
+        <div class="max-w-2xl">
+          <Badge variant="outline" class="mb-2">A Experiência no Terreno</Badge>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Como é uma tarde de voluntariado no EntreNós?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Cada encontro é simples, acolhedor e focado no bem-estar mútuo de quem visita e de quem recebe.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card
+            v-for="story in volunteerStories"
+            :key="story.title"
+            class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-xs"
+          >
+            <CardHeader class="p-6 pb-3 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="p-2.5 rounded-lg bg-violet-50 text-violet-900 border border-violet-100">
+                  <component :is="story.icon" :size="20" />
+                </div>
+                <Badge variant="secondary" class="text-2xs font-semibold">{{ story.badge }}</Badge>
               </div>
-
-              <div class="form-group">
-                <label for="age" class="form-label">
-                  Idade <span class="req">*</span>
-                </label>
-                <input
-                  id="age"
-                  v-model="form.age"
-                  type="number"
-                  min="14"
-                  max="35"
-                  class="form-control"
-                  placeholder="Ex: 17"
-                  required
-                />
-                <span v-if="Number(form.age) > 0 && Number(form.age) < 18" class="field-hint">
-                  <Info :size="13" aria-hidden="true" />
-                  Menor de 18 anos: será necessária autorização escrita dos teus pais.
-                </span>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="phone" class="form-label">
-                  Telefone / WhatsApp <span class="req">*</span>
-                </label>
-                <input
-                  id="phone"
-                  v-model="form.phone"
-                  type="tel"
-                  class="form-control"
-                  placeholder="Ex: 912 345 678"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="email" class="form-label">
-                  E-mail (Opcional)
-                </label>
-                <input
-                  id="email"
-                  v-model="form.email"
-                  type="email"
-                  class="form-control"
-                  placeholder="Ex: maria.silva@email.com"
-                />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="availability" class="form-label">
-                Disponibilidade Habitual
-              </label>
-              <div class="select-wrapper">
-                <select id="availability" v-model="form.availability" class="form-control select-control">
-                  <option value="Fins de semana (Sábado/Domingo)">Fins de semana (Sábado/Domingo)</option>
-                  <option value="Dias de semana ao final da tarde">Dias de semana ao final da tarde</option>
-                  <option value="Horário flexível conforme necessidade">Horário flexível conforme necessidade</option>
-                  <option value="Apenas em atividades pontuais de grupo">Apenas em atividades pontuais de grupo</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Interesses em Chips Clicáveis com Ícones Profissionais (Sem Emojis) -->
-            <div class="form-group">
-              <label class="form-label">
-                Em que áreas gostarias de ajudar mais?
-              </label>
-              <div class="interests-chips">
-                <button
-                  type="button"
-                  class="chip-btn"
-                  :class="{ active: form.interests.includes('conversa') }"
-                  @click="toggleInterest('conversa')"
-                >
-                  <Check v-if="form.interests.includes('conversa')" :size="14" class="chip-check" />
-                  <MessageSquare v-else :size="14" class="chip-icon" />
-                  <span>Conversa e Companhia</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="chip-btn"
-                  :class="{ active: form.interests.includes('digital') }"
-                  @click="toggleInterest('digital')"
-                >
-                  <Check v-if="form.interests.includes('digital')" :size="14" class="chip-check" />
-                  <Smartphone v-else :size="14" class="chip-icon" />
-                  <span>Apoio no Telemóvel</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="chip-btn"
-                  :class="{ active: form.interests.includes('caminhadas') }"
-                  @click="toggleInterest('caminhadas')"
-                >
-                  <Check v-if="form.interests.includes('caminhadas')" :size="14" class="chip-check" />
-                  <Footprints v-else :size="14" class="chip-icon" />
-                  <span>Caminhadas Ligeiras</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="chip-btn"
-                  :class="{ active: form.interests.includes('eventos') }"
-                  @click="toggleInterest('eventos')"
-                >
-                  <Check v-if="form.interests.includes('eventos')" :size="14" class="chip-check" />
-                  <CalendarHeart v-else :size="14" class="chip-icon" />
-                  <span>Encontros Comunitários</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="notes" class="form-label">
-                Alguma nota ou mensagem adicional? <span class="optional-tag">(Opcional)</span>
-              </label>
-              <textarea
-                id="notes"
-                v-model="form.notes"
-                rows="3"
-                class="form-control textarea"
-                placeholder="Ex: Já participo no Grupo de Jovens de Sermonde..."
-              ></textarea>
-            </div>
-
-            <div class="form-footer">
-              <button
-                type="submit"
-                class="submit-pill-btn"
-                :disabled="isSubmitting"
-              >
-                <Send :size="15" aria-hidden="true" />
-                <span>{{ isSubmitting ? 'A enviar...' : 'Enviar Inscrição de Voluntário' }}</span>
-              </button>
-
-              <span class="privacy-note">
-                <ShieldCheck :size="14" class="privacy-icon" />
-                <span>Dados protegidos pelo sigilo e supervisão paroquial.</span>
-              </span>
-            </div>
-          </form>
+              <CardTitle class="text-lg font-bold text-slate-900">{{ story.title }}</CardTitle>
+            </CardHeader>
+            <CardContent class="p-6 pt-0">
+              <p class="text-sm text-slate-600 leading-relaxed">{{ story.desc }}</p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
+
+    <!-- Split Section: Requisitos (Esquerda) + Formulário Direto (Direita) -->
+    <section id="inscricao" class="py-16 md:py-20 bg-slate-50">
+      <div class="content-wrap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Coluna Esquerda: Requisitos e Benefícios -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2">
+              <Badge variant="outline">Guia de Adesão</Badge>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                O que deves saber antes de dar o primeiro passo
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Queremos que te sintas totalmente apoiado. Antes da primeira visita, terás uma sessão de acolhimento e preparação com a equipa paroquial.
+              </p>
+            </div>
+
+            <!-- Card Requisitos -->
+            <Card class="border-slate-200 bg-white">
+              <CardHeader class="p-5 pb-3">
+                <CardTitle class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <ShieldCheck :size="18" class="text-violet-900" />
+                  <span>O que procuramos</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent class="p-5 pt-0 space-y-2.5">
+                <div v-for="req in requirements" :key="req" class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                  <CheckCircle2 :size="16" class="text-violet-900 shrink-0 mt-0.5" />
+                  <span>{{ req }}</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <!-- Card Benefícios -->
+            <Card class="border-slate-200 bg-white">
+              <CardHeader class="p-5 pb-3">
+                <CardTitle class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Award :size="18" class="text-emerald-700" />
+                  <span>O que ganhas nesta missão</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent class="p-5 pt-0 space-y-2.5">
+                <div v-for="ben in benefits" :key="ben" class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{{ ben }}</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div class="p-4 rounded-lg bg-violet-50/70 border border-violet-100 text-xs text-violet-950 italic">
+              "No EntreNós aprendemos que estar presente e ouvir com atenção é a maior ajuda que podemos dar a quem vive só."
+              <span class="block mt-1 font-semibold not-italic text-violet-900">— Equipa do Grupo de Jovens de Sermonde</span>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: O Formulário de Inscrição em Shadcn Card -->
+          <div class="lg:col-span-7">
+            <Card class="border-slate-300 shadow-md bg-white">
+              <CardHeader class="p-6 sm:p-8 pb-4">
+                <div class="flex items-center justify-between">
+                  <CardTitle class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    Ficha de Inscrição de Voluntário
+                  </CardTitle>
+                  <Badge variant="brand">Piloto 2026</Badge>
+                </div>
+                <CardDescription class="text-sm text-slate-600 mt-1">
+                  Preenche os teus dados. Entraremos em contacto nos próximos dias para agendar a conversa de boas-vindas.
+                </CardDescription>
+              </CardHeader>
+
+              <Separator />
+
+              <CardContent class="p-6 sm:p-8 pt-6">
+                <!-- Mensagem de Sucesso -->
+                <div v-if="isSubmitted" class="p-6 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-4" role="alert">
+                  <div class="flex items-center gap-3">
+                    <CheckCircle2 :size="28" class="text-emerald-600 shrink-0" />
+                    <div>
+                      <h4 class="text-lg font-bold text-emerald-950">Obrigado pela tua disponibilidade, {{ form.fullName }}!</h4>
+                      <p class="text-sm text-emerald-800 mt-1">
+                        Recebemos a tua inscrição. Iremos contactar-te através de <strong>{{ form.phone }}</strong> para combinar a primeira reunião com a equipa paroquial.
+                      </p>
+                    </div>
+                  </div>
+                  <Button type="button" variant="outline" class="border-emerald-300 text-emerald-900 hover:bg-emerald-100" @click="resetForm">
+                    <span>Submeter outra inscrição</span>
+                    <ArrowRight :size="14" />
+                  </Button>
+                </div>
+
+                <!-- Formulário Ativo -->
+                <form v-else class="space-y-5" @submit.prevent="handleSubmit">
+                  <div v-if="errorMessage" class="p-3.5 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs font-semibold" role="alert">
+                    {{ errorMessage }}
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5 sm:col-span-2">
+                      <label for="fullName" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                        Nome Completo <span class="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="fullName"
+                        v-model="form.fullName"
+                        type="text"
+                        required
+                        class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                        placeholder="Ex.: Maria Francisca Soares"
+                      />
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <label for="age" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                        Idade <span class="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="age"
+                        v-model="form.age"
+                        type="number"
+                        min="14"
+                        max="35"
+                        required
+                        class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                        placeholder="Ex.: 17"
+                      />
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <label for="phone" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                        Telemóvel <span class="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="phone"
+                        v-model="form.phone"
+                        type="tel"
+                        required
+                        class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                        placeholder="912 345 678"
+                      />
+                    </div>
+
+                    <div class="space-y-1.5 sm:col-span-2">
+                      <label for="email" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                        Email
+                      </label>
+                      <input
+                        id="email"
+                        v-model="form.email"
+                        type="email"
+                        class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                        placeholder="teu.email@exemplo.pt"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Interesses -->
+                  <div class="space-y-2 pt-2">
+                    <label class="text-xs font-bold text-slate-900 uppercase tracking-wide block">
+                      Em que áreas gostarias mais de colaborar?
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                        <input
+                          type="checkbox"
+                          value="conversa"
+                          :checked="form.interests.includes('conversa')"
+                          class="rounded text-violet-900 focus:ring-violet-600"
+                          @change="toggleInterest('conversa')"
+                        />
+                        <span>Conversa e escuta com afeto</span>
+                      </label>
+
+                      <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                        <input
+                          type="checkbox"
+                          value="digital"
+                          :checked="form.interests.includes('digital')"
+                          class="rounded text-violet-900 focus:ring-violet-600"
+                          @change="toggleInterest('digital')"
+                        />
+                        <span>Apoio simples no telemóvel</span>
+                      </label>
+
+                      <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                        <input
+                          type="checkbox"
+                          value="passeios"
+                          :checked="form.interests.includes('passeios')"
+                          class="rounded text-violet-900 focus:ring-violet-600"
+                          @change="toggleInterest('passeios')"
+                        />
+                        <span>Pequenos passeios na freguesia</span>
+                      </label>
+
+                      <label class="flex items-center gap-2.5 p-2.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-800">
+                        <input
+                          type="checkbox"
+                          value="encontros"
+                          :checked="form.interests.includes('encontros')"
+                          class="rounded text-violet-900 focus:ring-violet-600"
+                          @change="toggleInterest('encontros')"
+                        />
+                        <span>Organização de lanches comunitários</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Notas / Mensagem -->
+                  <div class="space-y-1.5 pt-1">
+                    <label for="notes" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                      Tens alguma mensagem ou nota que queiras partilhar? (Opcional)
+                    </label>
+                    <textarea
+                      id="notes"
+                      v-model="form.notes"
+                      rows="2"
+                      class="w-full p-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
+                      placeholder="Ex.: Tenho um amigo que também quer vir comigo na dupla..."
+                    ></textarea>
+                  </div>
+
+                  <!-- Botão de Submissão -->
+                  <div class="pt-2">
+                    <Button
+                      type="submit"
+                      size="lg"
+                      :disabled="isSubmitting"
+                      class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2"
+                    >
+                      <span v-if="!isSubmitting" class="text-white">Enviar Inscrição de Voluntário</span>
+                      <span v-else class="text-white">A processar inscrição...</span>
+                      <Send :size="16" class="text-white" />
+                    </Button>
+                    <p class="text-center text-2xs text-slate-500 mt-2">
+                      Os teus dados são estritamente confidenciais e utilizados apenas pela equipa paroquial do EntreNós.
+                    </p>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </div>
 </template>
-
-<style scoped>
-/* ==========================================================================
-   Base e Layout da Página (Design 2026 Minimalista & Editorial)
-   ========================================================================== */
-.participate-page {
-  background-color: transparent;
-  color: var(--color-text);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-/* ==========================================================================
-   Page Hero
-   ========================================================================== */
-.page-hero {
-  padding: 4.5rem 0 3.5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.hero-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--color-brand-subtle);
-  color: var(--color-brand);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  border: 1px solid var(--color-brand-border);
-  margin-bottom: 1.25rem;
-}
-
-.badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--color-brand);
-}
-
-.page-title {
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
-  font-weight: 800;
-  color: var(--color-text);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  margin: 0 0 1rem 0;
-}
-
-.page-intro {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  max-width: 740px;
-  margin: 0;
-  line-height: 1.65;
-}
-
-.page-intro strong {
-  color: var(--color-brand);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   Funções do Voluntário (Cards Minimalistas 21st.dev)
-   ========================================================================== */
-.roles-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.roles-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 2.75rem;
-}
-
-@media (min-width: 768px) {
-  .roles-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.role-card {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s ease;
-}
-
-.role-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-brand-border);
-  box-shadow: 0 14px 30px -8px rgba(76, 29, 149, 0.08);
-}
-
-.role-card-body {
-  padding: 2rem 1.75rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.role-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  color: var(--color-brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.25rem;
-  flex-shrink: 0;
-}
-
-.role-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 0 0 0.5rem 0;
-  line-height: 1.35;
-}
-
-.role-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* ==========================================================================
-   Requisitos e Benefícios (Cards Estilo shadcn/ui)
-   ========================================================================== */
-.details-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.details-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 768px) {
-  .details-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.details-card {
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.75rem;
-  padding: 2.25rem 2rem;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
-}
-
-.card-header-line {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1.75rem;
-}
-
-.card-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.box-purple {
-  background-color: #f5f3ff;
-  color: #7c3aed;
-  border: 1px solid #ddd6fe;
-}
-
-.box-emerald {
-  background-color: #ecfdf5;
-  color: #059669;
-  border: 1px solid #a7f3d0;
-}
-
-.card-heading {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--color-text);
-  margin: 0;
-  line-height: 1.25;
-}
-
-.card-sub {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.clean-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.clean-list-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  font-size: 0.875rem;
-  color: #475569;
-  line-height: 1.55;
-}
-
-.check-icon {
-  flex-shrink: 0;
-  margin-top: 0.2rem;
-}
-
-.icon-purple {
-  color: #8b5cf6;
-}
-
-.icon-emerald {
-  color: #10b981;
-}
-
-/* ==========================================================================
-   Formulário de Inscrição (Card Estilo shadcn/ui)
-   ========================================================================== */
-.form-section {
-  padding: 5.5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.form-wrapper {
-  max-width: 780px;
-  margin: 0 auto;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
-  border-radius: 1.75rem;
-  padding: 2.25rem 1.75rem;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06),
-              0 0 1px 1px rgba(15, 23, 42, 0.02);
-}
-
-@media (min-width: 640px) {
-  .form-wrapper {
-    padding: 3rem 2.75rem;
-  }
-}
-
-.form-header {
-  margin-bottom: 2rem;
-}
-
-.form-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-brand);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  padding: 0.22rem 0.65rem;
-  border-radius: 9999px;
-  margin-bottom: 0.75rem;
-}
-
-.form-title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: -0.02em;
-  margin: 0 0 0.5rem 0;
-  line-height: 1.25;
-}
-
-.form-desc {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.registration-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
-}
-
-.error-alert {
-  padding: 0.75rem 1rem;
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
-  font-size: 0.875rem;
-  border-radius: 0.75rem;
-}
-
-.form-row-2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .form-row-2 {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.form-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.req {
-  color: #ef4444;
-}
-
-.optional-tag {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
-
-.field-hint {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  color: #d97706;
-  margin-top: 0.2rem;
-}
-
-.form-control {
-  width: 100%;
-  padding: 0.7rem 0.95rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.75rem;
-  font-family: inherit;
-  font-size: 0.9375rem;
-  color: var(--color-text);
-  background-color: #ffffff;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-sizing: border-box;
-}
-
-.form-control:focus {
-  border-color: var(--color-brand);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.12);
-}
-
-.select-control {
-  cursor: pointer;
-}
-
-.textarea {
-  resize: vertical;
-  min-height: 88px;
-}
-
-/* Interesses em Chips Interativos com Ícones Profissionais */
-.interests-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.2rem;
-}
-
-.chip-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: 9999px;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  color: #334155;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.chip-btn:hover {
-  background-color: #f1f5f9;
-  border-color: var(--color-brand-border);
-  color: var(--color-brand);
-}
-
-.chip-btn.active {
-  background-color: var(--color-brand-subtle);
-  border-color: var(--color-brand);
-  color: var(--color-brand);
-  font-weight: 700;
-}
-
-.chip-check {
-  color: var(--color-brand);
-}
-
-.chip-icon {
-  color: #64748b;
-  flex-shrink: 0;
-}
-
-.chip-btn.active .chip-icon {
-  color: var(--color-brand);
-}
-
-.form-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 0.75rem;
-  align-items: flex-start;
-}
-
-@media (min-width: 640px) {
-  .form-footer {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-.submit-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 0.75rem 1.6rem;
-  border-radius: 9999px;
-  background-color: var(--color-brand);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.25);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.submit-pill-btn:hover:not(:disabled) {
-  background-color: var(--color-brand-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(76, 29, 149, 0.35);
-}
-
-.submit-pill-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.privacy-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
-
-.privacy-icon {
-  color: #10b981;
-  flex-shrink: 0;
-}
-
-/* Sucesso Minimalista */
-.success-box {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-  padding: 1.75rem;
-  background-color: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 1.25rem;
-}
-
-.success-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: #dcfce7;
-  color: #16a34a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.success-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #166534;
-  margin: 0 0 0.4rem 0;
-}
-
-.success-text {
-  font-size: 0.9rem;
-  color: #15803d;
-  line-height: 1.6;
-  margin: 0 0 1rem 0;
-}
-
-.success-reset-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #166534;
-  background-color: #ffffff;
-  border: 1px solid #86efac;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.success-reset-btn:hover {
-  background-color: #f0fdf4;
-}
-</style>

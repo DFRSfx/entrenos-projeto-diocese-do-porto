@@ -29,6 +29,7 @@ const navLinks = [
   { label: 'Pedir Apoio', to: '/pedir-apoio', icon: PhoneCall }
 ]
 
+// Modo transparente flutuante apenas no topo da página inicial
 const isFloatingTransparent = computed(() => {
   return route.path === '/' && !isScrolled.value
 })
@@ -45,28 +46,37 @@ const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
 
+const onKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    closeMobileMenu()
+  }
+}
+
 watch(isMobileMenuOpen, (isOpen) => {
   if (typeof document !== 'undefined') {
     document.body.style.overflow = isOpen ? 'hidden' : ''
   }
 })
 
-const handleKeydown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+watch(
+  () => route.path,
+  () => {
     closeMobileMenu()
   }
-}
+)
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
-  window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('keydown', onKeyDown)
   handleScroll()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
-  window.removeEventListener('keydown', handleKeydown)
-  document.body.style.overflow = ''
+  window.removeEventListener('keydown', onKeyDown)
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
 })
 </script>
 
@@ -78,15 +88,15 @@ onUnmounted(() => {
       'is-scrolled': isScrolled || route.path !== '/'
     }"
   >
-    <!-- Barra Superior Institucional -->
+    <!-- Top Bar Institucional -->
     <div class="top-bar">
-      <div class="container top-bar-inner">
+      <div class="top-bar-inner">
         <p class="top-bar-text">
           <span class="desktop-text">
-            Diocese do Porto · Paróquia de São Pedro de Sermonde · Concurso <em>"Atreve-te a Sonhar!"</em>
+            Diocese do Porto · Paróquia de São Pedro de Sermonde · Concurso <em>«Atreve-te a Sonhar!»</em>
           </span>
           <span class="mobile-text">
-            Diocese do Porto · Paróquia de Sermonde
+            Paróquia de Sermonde · Atreve-te a Sonhar!
           </span>
         </p>
         <RouterLink to="/demo" class="top-bar-demo-link">
@@ -98,18 +108,18 @@ onUnmounted(() => {
 
     <!-- Barra de Navegação Principal -->
     <div class="main-bar">
-      <div class="container main-bar-inner">
-        <!-- Junção dos dois Logótipos Perfeitamente Harmonizados -->
+      <div class="main-bar-inner">
+        <!-- Logótipos Harmonizados -->
         <RouterLink
           to="/"
           class="logos-lockup"
           @click="closeMobileMenu"
           title="Página Inicial — EntreNós e Grupo de Jovens de Sermonde"
         >
-          <!-- Logo 1: EntreNós (36px ótico) -->
+          <!-- Logo 1: EntreNós -->
           <div class="brand-item brand-entrenos">
             <div class="logo-box-entrenos" aria-hidden="true">
-              <HeartHandshake :size="19" />
+              <HeartHandshake :size="18" />
             </div>
             <div class="brand-titles">
               <span class="brand-name">EntreNós</span>
@@ -117,20 +127,20 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <!-- Separador Visual Sutil -->
+          <!-- Separador -->
           <div class="logos-divider" aria-hidden="true">
             <span class="divider-plus">+</span>
           </div>
 
-          <!-- Logo 2: Grupo de Jovens de Sermonde (36px ótico) -->
+          <!-- Logo 2: Grupo de Jovens de Sermonde -->
           <div class="brand-item brand-gjs">
             <div class="logo-box-gjs">
               <img
                 :src="logoGjs"
-                alt="Logótipo Oficial do Grupo de Jovens de Sermonde"
+                alt="Logótipo do Grupo de Jovens de Sermonde"
                 class="gjs-logo-img"
-                width="34"
-                height="34"
+                width="30"
+                height="30"
               />
             </div>
             <div class="brand-titles gjs-titles">
@@ -140,7 +150,7 @@ onUnmounted(() => {
           </div>
         </RouterLink>
 
-        <!-- Navegação Desktop com Respiração Aumentada -->
+        <!-- Navegação Desktop -->
         <nav class="desktop-nav" aria-label="Navegação principal">
           <ul class="nav-menu">
             <li v-for="link in navLinks" :key="link.to">
@@ -155,28 +165,30 @@ onUnmounted(() => {
           </ul>
         </nav>
 
-        <!-- Ações do Cabeçalho: Botão Pílula Quero ser Voluntário -->
+        <!-- Ações do Cabeçalho -->
         <div class="header-actions">
           <RouterLink to="/participar" class="header-pill-cta">
+            <HeartHandshake :size="16" aria-hidden="true" />
             <span>Quero ser Voluntário</span>
-            <ArrowRight :size="15" aria-hidden="true" />
           </RouterLink>
 
-          <!-- Botão Menu Móvel (Hamburger) -->
+          <!-- Botão Hamburger -->
           <button
             type="button"
-            class="mobile-toggle"
+            class="hamburger-btn"
+            :class="{ 'is-active': isMobileMenuOpen }"
             :aria-expanded="isMobileMenuOpen"
-            aria-label="Menu de navegação lateral"
+            aria-label="Menu de navegação"
             @click="toggleMobileMenu"
           >
-            <Menu :size="22" aria-hidden="true" />
+            <Menu v-if="!isMobileMenuOpen" :size="20" aria-hidden="true" />
+            <X v-else :size="20" aria-hidden="true" />
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Backdrop do Menu Lateral com Blur Suave -->
+    <!-- Backdrop do Menu Móvel -->
     <Transition name="fade-backdrop">
       <div
         v-if="isMobileMenuOpen"
@@ -186,14 +198,14 @@ onUnmounted(() => {
       ></div>
     </Transition>
 
-    <!-- ASIDE DRAWER: Desliza da direita para a esquerda -->
+    <!-- Slide-Over Drawer Móvel -->
     <aside
       class="aside-drawer"
       :class="{ 'is-open': isMobileMenuOpen }"
       aria-label="Menu de Navegação Lateral"
       :aria-hidden="!isMobileMenuOpen"
     >
-      <!-- Topo do Aside: Logos & Botão Fechar -->
+      <!-- Topo do Aside -->
       <div class="aside-top-card">
         <div class="aside-brand-lockup">
           <div class="aside-logo-box" aria-hidden="true">
@@ -215,12 +227,9 @@ onUnmounted(() => {
         </button>
       </div>
 
-      <!-- Corpo da Navegação com Secções Estilizadas -->
+      <!-- Links do Aside -->
       <nav class="aside-nav-body">
-        <div class="aside-section-tag">
-          Navegação Principal
-        </div>
-
+        <div class="aside-section-tag">Navegação Principal</div>
         <div class="aside-links-group">
           <RouterLink
             v-for="link in navLinks"
@@ -236,10 +245,7 @@ onUnmounted(() => {
           </RouterLink>
         </div>
 
-        <div class="aside-section-tag mt-section">
-          Validação & Concurso
-        </div>
-
+        <div class="aside-section-tag mt-section">Concurso & Demonstração</div>
         <div class="aside-links-group">
           <RouterLink
             to="/demo"
@@ -254,7 +260,7 @@ onUnmounted(() => {
         </div>
       </nav>
 
-      <!-- Rodapé do Aside: Card Oficial do Grupo de Jovens de Sermonde -->
+      <!-- Rodapé do Aside -->
       <div class="aside-footer-card">
         <div class="aside-footer-profile">
           <div class="aside-avatar-circle">
@@ -262,8 +268,8 @@ onUnmounted(() => {
               :src="logoGjs"
               alt="Logótipo do Grupo de Jovens de Sermonde"
               class="aside-avatar-img"
-              width="28"
-              height="28"
+              width="26"
+              height="26"
             />
           </div>
           <div class="aside-profile-info">
@@ -286,6 +292,9 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* ==========================================================================\
+   Header Base — Fixo e Centralizado em Qualquer Resolução
+   ========================================================================== */
 .site-header {
   position: fixed;
   top: 0;
@@ -293,49 +302,59 @@ onUnmounted(() => {
   right: 0;
   width: 100%;
   z-index: 1000;
-  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.site-header :deep(.container),
 .top-bar-inner,
 .main-bar-inner {
-  max-width: 1260px;
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
-/* ==========================================================================
-   Modo 1: Header Flutuante Transparente (Clean & Sem ruído visual)
+@media (min-width: 1024px) {
+  .top-bar-inner,
+  .main-bar-inner {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ==========================================================================\
+   Modo 1: Header Flutuante Transparente com Vidro Fosco Escuro (Home topo)
+   Garante 100% de contraste sobre qualquer foto de fundo
    ========================================================================== */
 .site-header.is-transparent {
-  background-color: transparent;
+  background-color: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 .site-header.is-transparent .top-bar {
-  background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .site-header.is-transparent .top-bar-text {
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .site-header.is-transparent .top-bar-text em {
   color: #fde047;
-  font-weight: 600;
+  font-style: italic;
 }
 
 .site-header.is-transparent .top-bar-demo-link {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.12);
-  padding: 0.22rem 0.75rem;
-  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .site-header.is-transparent .top-bar-demo-link:hover {
@@ -343,133 +362,160 @@ onUnmounted(() => {
   border-color: #ffffff;
 }
 
-.site-header.is-transparent .main-bar {
-  background-color: transparent;
-}
-
 .site-header.is-transparent .brand-name {
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .site-header.is-transparent .brand-subtitle {
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.site-header.is-transparent .gjs-name {
+.site-header.is-transparent .logo-box-entrenos {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-}
-
-.site-header.is-transparent .gjs-sub {
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 .site-header.is-transparent .divider-plus {
   color: rgba(255, 255, 255, 0.45);
 }
 
-.site-header.is-transparent .logo-box-entrenos {
-  background-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+.site-header.is-transparent .gjs-name {
   color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
-.site-header.is-transparent .logo-box-gjs {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: rgba(255, 255, 255, 0.4);
+.site-header.is-transparent .gjs-sub {
+  color: #d8b4fe;
 }
 
 .site-header.is-transparent .nav-item {
-  color: rgba(255, 255, 255, 0.92) !important;
-  background-color: transparent !important;
-  font-weight: 600;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-  position: relative;
-  padding: 0.5rem 0.25rem;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.site-header.is-transparent .nav-item:hover {
-  color: #ffffff !important;
-}
-
+.site-header.is-transparent .nav-item:hover,
 .site-header.is-transparent .nav-item.active {
-  color: #ffffff !important;
-  font-weight: 700;
+  color: #ffffff;
 }
 
-.site-header.is-transparent .nav-item.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0.25rem;
-  right: 0.25rem;
-  height: 2px;
+.site-header.is-transparent .nav-item::after {
   background-color: #ffffff;
-  border-radius: 2px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .site-header.is-transparent .header-pill-cta {
   background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  color: #4c1d95;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .site-header.is-transparent .header-pill-cta:hover {
   background-color: #f8fafc;
-  color: #4c1d95;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: #3b0764;
 }
 
-.site-header.is-transparent .mobile-toggle {
-  background-color: rgba(255, 255, 255, 0.15);
+.site-header.is-transparent .hamburger-btn {
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
-/* ==========================================================================
-   Modo 2: Header com Background (Ao fazer scrolldown ou páginas internas)
+/* ==========================================================================\
+   Modo 2: Header Sólido Branco (Ao fazer scroll OU em páginas secundárias)
    ========================================================================== */
 .site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid #e2e8f0;
   box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
 }
 
 .site-header.is-scrolled .top-bar {
-  background-color: var(--color-brand-dark);
+  background-color: #3b0764;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.site-header.is-scrolled .main-bar {
-  background-color: transparent;
+.site-header.is-scrolled .top-bar-text {
+  color: #e9d5ff;
 }
 
-.site-header.is-scrolled .header-pill-cta {
-  background-color: var(--color-brand);
+.site-header.is-scrolled .top-bar-demo-link {
+  color: #e9d5ff;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.site-header.is-scrolled .top-bar-demo-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.site-header.is-scrolled .brand-name {
+  color: #4c1d95;
+}
+
+.site-header.is-scrolled .brand-subtitle {
+  color: #64748b;
+}
+
+.site-header.is-scrolled .logo-box-entrenos {
+  background-color: #4c1d95;
+  border-color: #4c1d95;
   color: #ffffff;
 }
 
-.site-header.is-scrolled .header-pill-cta:hover {
-  background-color: var(--color-brand-dark);
+.site-header.is-scrolled .divider-plus {
+  color: #cbd5e1;
 }
 
-/* ==========================================================================
-   Top Bar Institucional
+.site-header.is-scrolled .gjs-name {
+  color: #0f172a;
+}
+
+.site-header.is-scrolled .gjs-sub {
+  color: #4c1d95;
+}
+
+.site-header.is-scrolled .nav-item {
+  color: #334155;
+}
+
+.site-header.is-scrolled .nav-item:hover,
+.site-header.is-scrolled .nav-item.active {
+  color: #4c1d95;
+}
+
+.site-header.is-scrolled .nav-item::after {
+  background-color: #4c1d95;
+}
+
+.site-header.is-scrolled .header-pill-cta {
+  background-color: #4c1d95;
+  color: #ffffff;
+  border-color: #4c1d95;
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
+}
+
+.site-header.is-scrolled .header-pill-cta:hover {
+  background-color: #3b0764;
+  color: #ffffff;
+}
+
+.site-header.is-scrolled .hamburger-btn {
+  color: #0f172a;
+  border-color: #e2e8f0;
+  background-color: #ffffff;
+}
+
+/* ==========================================================================\
+   Top Bar
    ========================================================================== */
 .top-bar {
-  color: #f5f3ff;
   font-size: 0.8125rem;
-  padding: 0.38rem 0;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  padding: 0.35rem 0;
+  transition: background-color 0.3s ease;
 }
 
 .top-bar-inner {
@@ -480,7 +526,6 @@ onUnmounted(() => {
 }
 
 .top-bar-text {
-  color: #e9d5ff;
   font-size: 0.8125rem;
   margin: 0;
   white-space: nowrap;
@@ -492,11 +537,9 @@ onUnmounted(() => {
 
 .mobile-text {
   display: inline;
-  font-weight: 500;
-  font-size: 0.775rem;
 }
 
-@media (min-width: 680px) {
+@media (min-width: 768px) {
   .desktop-text {
     display: inline;
   }
@@ -505,51 +548,35 @@ onUnmounted(() => {
   }
 }
 
-.top-bar-text em {
-  font-style: italic;
-  color: #fef08a;
-}
-
 .top-bar-demo-link {
-  color: #d8b4fe;
-  text-decoration: none;
-  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
   font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  flex-shrink: 0;
-  white-space: nowrap;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
-.top-bar-demo-link:hover {
-  color: #ffffff;
-}
-
-/* ==========================================================================
+/* ==========================================================================\
    Main Bar
    ========================================================================== */
 .main-bar {
-  transition: background-color 0.3s ease;
+  padding: 0.65rem 0;
+  transition: padding 0.2s ease;
 }
 
 .main-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.25rem;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
-@media (min-width: 768px) {
-  .main-bar-inner {
-    min-height: 4.65rem;
-    gap: 1.5rem;
-  }
-}
-
-/* Junção dos dois Logótipos */
+/* Logos Lockup */
 .logos-lockup {
   display: flex;
   align-items: center;
@@ -557,7 +584,7 @@ onUnmounted(() => {
   text-decoration: none;
   color: inherit;
   flex-shrink: 0;
-  white-space: nowrap;
+  padding: 0.2rem 0;
 }
 
 .brand-item {
@@ -569,14 +596,13 @@ onUnmounted(() => {
 .logo-box-entrenos {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-brand);
-  color: #ffffff;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
 }
 
 .brand-titles {
@@ -586,67 +612,52 @@ onUnmounted(() => {
 
 .brand-name {
   font-family: var(--font-sans);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  color: var(--color-brand);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  transition: color 0.3s ease;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  transition: color 0.2s ease;
 }
 
 .brand-subtitle {
-  display: none;
   font-size: 0.6875rem;
-  color: var(--color-text-muted);
   font-weight: 600;
-  margin-top: 0.15rem;
-  white-space: nowrap;
-  transition: color 0.3s ease;
-}
-
-@media (min-width: 768px) {
-  .brand-subtitle {
-    display: block;
-  }
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  transition: color 0.2s ease;
 }
 
 .logos-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 0.1rem;
 }
 
 .divider-plus {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-brand-border);
-  line-height: 1;
-  transition: color 0.3s ease;
-}
-
-.brand-gjs {
-  display: flex;
+  font-size: 0.85rem;
+  font-weight: 300;
+  user-select: none;
+  transition: color 0.2s ease;
 }
 
 .logo-box-gjs {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   background-color: #ffffff;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
-  transition: all 0.3s ease;
 }
 
 .gjs-logo-img {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
@@ -657,32 +668,30 @@ onUnmounted(() => {
 
 .gjs-name {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-text);
-  line-height: 1.05;
+  line-height: 1.15;
   white-space: nowrap;
-  transition: color 0.3s ease;
-}
-
-@media (min-width: 640px) {
-  .gjs-name {
-    font-size: 0.875rem;
-  }
+  transition: color 0.2s ease;
 }
 
 .gjs-sub {
   font-size: 0.6875rem;
-  color: var(--color-brand);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 0.15rem;
-  white-space: nowrap;
-  transition: color 0.3s ease;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  transition: color 0.2s ease;
 }
 
-/* Navegação Desktop */
+@media (max-width: 639px) {
+  .brand-subtitle,
+  .gjs-sub {
+    display: none;
+  }
+}
+
+/* Desktop Nav — Links Sem Pílula, com Linha Animada da Esquerda para a Direita */
 .desktop-nav {
   display: none;
 }
@@ -699,208 +708,176 @@ onUnmounted(() => {
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 0.25rem;
 }
 
 .nav-item {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.25rem;
-  font-size: 0.925rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-text-muted);
   text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  position: relative;
+  transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
-.site-header.is-scrolled .nav-item:hover {
-  color: var(--color-brand);
-}
-
-.site-header.is-scrolled .nav-item.active {
-  color: var(--color-brand);
-  font-weight: 700;
-  position: relative;
-}
-
-.site-header.is-scrolled .nav-item.active::after {
+/* Linha inferior animada da esquerda para a direita (zero pill / zero bubble) */
+.nav-item::after {
   content: '';
   position: absolute;
-  bottom: -4px;
-  left: 0.25rem;
-  right: 0.25rem;
-  height: 2px;
-  background-color: var(--color-brand);
-  border-radius: 2px;
+  bottom: 0px;
+  left: 0.65rem;
+  right: 0.65rem;
+  height: 2.5px;
+  border-radius: 9999px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Ações e Botão Pílula */
+.nav-item:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-item.active {
+  font-weight: 700;
+}
+
+.nav-item.active::after {
+  transform: scaleX(1);
+}
+
+/* Header Actions */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .header-pill-cta {
   display: none;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  padding: 0.65rem 1.45rem;
+  padding: 0.55rem 1.15rem;
   border-radius: 9999px;
   text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .header-pill-cta {
     display: inline-flex;
   }
 }
 
-/* Botão Menu Móvel */
-.mobile-toggle {
+.hamburger-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  background-color: rgba(255, 255, 255, 0.9);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
   cursor: pointer;
-  padding: 0;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
-.mobile-toggle:hover {
-  transform: scale(1.04);
-  color: var(--color-brand);
-  border-color: var(--color-brand-border);
+  transition: all 0.2s ease;
 }
 
 @media (min-width: 1024px) {
-  .mobile-toggle {
+  .hamburger-btn {
     display: none;
   }
 }
 
-/* ==========================================================================
-   ASIDE DRAWER: Animação fluida da Direita para a Esquerda
+/* ==========================================================================\
+   Slide-Over Drawer Móvel & Backdrop
    ========================================================================== */
 .aside-backdrop {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 10000;
-}
-
-.fade-backdrop-enter-active,
-.fade-backdrop-leave-active {
-  transition: opacity 0.25s ease;
-}
-
-.fade-backdrop-enter-from,
-.fade-backdrop-leave-to {
-  opacity: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1099;
 }
 
 .aside-drawer {
   position: fixed;
   top: 0;
-  right: 0;
   bottom: 0;
-  height: 100vh;
-  height: 100dvh;
-  width: 295px;
-  max-width: 88vw;
+  right: 0;
+  width: 100%;
+  max-width: 340px;
   background-color: #ffffff;
-  z-index: 10001;
+  z-index: 1100;
+  box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
-  padding: 0.85rem;
-  gap: 0.75rem;
-  box-shadow: -10px 0 35px -5px rgba(15, 23, 42, 0.2);
   transform: translateX(100%);
-  visibility: hidden;
-  pointer-events: none;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.28s ease;
-  overflow-y: auto;
-  border-left: 1px solid var(--color-border);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .aside-drawer.is-open {
   transform: translateX(0);
-  visibility: visible;
-  pointer-events: auto;
 }
 
-/* Topo do Aside */
 .aside-top-card {
+  padding: 1.25rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 0.85rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .aside-brand-lockup {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .aside-logo-box {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-brand);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: #4c1d95;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-
-.aside-brand-text {
-  display: flex;
-  flex-direction: column;
 }
 
 .aside-brand-name {
   font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 800;
-  color: var(--color-brand);
+  color: #4c1d95;
+  display: block;
   line-height: 1.1;
-  letter-spacing: -0.02em;
 }
 
 .aside-brand-sub {
-  font-size: 0.65rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
+  font-size: 0.6875rem;
+  color: #64748b;
+  display: block;
 }
 
 .aside-close-btn {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border);
-  background-color: #ffffff;
-  color: var(--color-text-muted);
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -909,36 +886,33 @@ onUnmounted(() => {
 }
 
 .aside-close-btn:hover {
-  background-color: #f1f5f9;
+  background-color: #e2e8f0;
   color: #0f172a;
-  transform: scale(1.05);
 }
 
-/* Navegação do Aside */
 .aside-nav-body {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 0.25rem 0.15rem;
+  padding: 1.5rem;
+  overflow-y: auto;
 }
 
 .aside-section-tag {
   font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   font-weight: 700;
-  color: var(--color-text-muted);
-  padding: 0.5rem 0.65rem 0.35rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
 }
 
-.mt-section {
-  margin-top: 1rem;
+.aside-section-tag.mt-section {
+  margin-top: 1.5rem;
 }
 
 .aside-links-group {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
 .aside-nav-item {
@@ -946,71 +920,56 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.75rem;
   padding: 0.65rem 0.85rem;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  border-radius: 8px;
   color: #334155;
   text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
   transition: all 0.15s ease;
-  position: relative;
-}
-
-.aside-nav-icon {
-  color: #64748b;
-  flex-shrink: 0;
-  transition: color 0.15s ease;
-}
-
-.aside-nav-label {
-  flex: 1;
 }
 
 .aside-nav-item:hover {
-  background-color: var(--color-bg);
-  color: var(--color-brand);
-}
-
-.aside-nav-item:hover .aside-nav-icon {
-  color: var(--color-brand);
+  background-color: #f5f3ff;
+  color: #4c1d95;
 }
 
 .aside-nav-item.active {
-  background-color: var(--color-brand-subtle);
-  color: var(--color-brand);
+  background-color: #f5f3ff;
+  color: #4c1d95;
   font-weight: 700;
-}
-
-.aside-nav-item.active .aside-nav-icon {
-  color: var(--color-brand);
 }
 
 .aside-active-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-brand);
-  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #4c1d95;
+  margin-left: auto;
+}
+
+.aside-nav-demo {
+  color: #0f172a;
 }
 
 .aside-demo-badge {
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 700;
   text-transform: uppercase;
-  background-color: rgba(14, 165, 233, 0.12);
-  color: #0284c7;
-  padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
+  letter-spacing: 0.05em;
+  background-color: #4c1d95;
+  color: #ffffff;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-left: auto;
 }
 
-/* Rodapé do Aside */
 .aside-footer-card {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  background-color: #fafafa;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.85rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  gap: 1rem;
 }
 
 .aside-footer-profile {
@@ -1020,46 +979,28 @@ onUnmounted(() => {
 }
 
 .aside-avatar-circle {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background-color: #ffffff;
-  border: 1px solid var(--color-border);
+  border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  flex-shrink: 0;
-}
-
-.aside-avatar-img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-}
-
-.aside-profile-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
 }
 
 .aside-profile-name {
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--color-text);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #0f172a;
+  line-height: 1.1;
 }
 
 .aside-profile-sub {
   font-size: 0.6875rem;
-  color: var(--color-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #64748b;
+  line-height: 1.1;
 }
 
 .aside-cta-btn {
@@ -1067,20 +1008,28 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  width: 100%;
-  padding: 0.65rem 1rem;
-  border-radius: 9999px;
-  background-color: var(--color-brand);
+  background-color: #4c1d95;
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 700;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.25);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s ease;
 }
 
 .aside-cta-btn:hover {
-  background-color: var(--color-brand-dark);
-  transform: translateY(-1px);
+  background-color: #3b0764;
+}
+
+/* Animação Fade Backdrop */
+.fade-backdrop-enter-active,
+.fade-backdrop-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.fade-backdrop-enter-from,
+.fade-backdrop-leave-to {
+  opacity: 0;
 }
 </style>

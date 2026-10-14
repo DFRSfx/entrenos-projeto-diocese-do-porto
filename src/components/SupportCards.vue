@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-vue-next'
 
 <template>
   <section class="support-craft-section" aria-labelledby="craft-heading">
-    <div class="container craft-container">
+    <div class="content-wrap craft-container">
       
       <!-- Top Grid: Título Expressivo e Prova Social Humana -->
       <div class="craft-top-grid">
@@ -123,6 +123,10 @@ import { ArrowRight } from 'lucide-vue-next'
 }
 
 .craft-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
@@ -134,7 +138,7 @@ import { ArrowRight } from 'lucide-vue-next'
   }
 }
 
-/* ==========================================================================
+/* ==========================================================================\
    Top Grid: Título e Descrição Perfeitamente Balanceados
    ========================================================================== */
 .craft-top-grid {
@@ -237,7 +241,7 @@ import { ArrowRight } from 'lucide-vue-next'
   object-fit: cover;
 }
 
-/* ==========================================================================
+/* ==========================================================================\
    Bottom Grid: Cartões 16/10 com 100% Contraste e Ergonomia
    ========================================================================== */
 .craft-cards-grid {
@@ -258,30 +262,31 @@ import { ArrowRight } from 'lucide-vue-next'
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: 430px;
-  border-radius: 1.15rem;
+  aspect-ratio: 16 / 10;
+  min-height: 360px;
+  border-radius: 1.25rem;
   overflow: hidden;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.18),
+              0 2px 6px -1px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 768px) {
-  .craft-photo-card {
-    min-height: 450px;
-  }
+.craft-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.28),
+              0 4px 12px -2px rgba(15, 23, 42, 0.12);
 }
 
 .card-bg-image {
   position: absolute;
   inset: 0;
-  z-index: -10;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  object-position: center 25%;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .craft-photo-card:hover .card-bg-image {
@@ -291,83 +296,75 @@ import { ArrowRight } from 'lucide-vue-next'
 .card-dark-gradient {
   position: absolute;
   inset: 0;
-  z-index: -5;
   background: linear-gradient(
     180deg,
-    rgba(10, 15, 30, 0.12) 0%,
-    rgba(10, 15, 30, 0.45) 40%,
-    rgba(10, 15, 30, 0.88) 75%,
-    rgba(10, 15, 30, 0.98) 100%
+    rgba(15, 23, 42, 0.12) 0%,
+    rgba(15, 23, 42, 0.45) 45%,
+    rgba(15, 23, 42, 0.88) 80%,
+    rgba(15, 23, 42, 0.96) 100%
   );
+  pointer-events: none;
 }
 
 .card-content-overlay {
-  position: relative;
-  z-index: 10;
-  padding: 2.25rem 2rem;
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1.75rem;
+  z-index: 2;
 }
 
 @media (min-width: 640px) {
   .card-content-overlay {
-    padding: 2.75rem 2.25rem;
+    padding: 2.25rem;
   }
 }
 
 .card-title {
+  font-family: var(--font-sans);
   color: #ffffff !important;
-  font-family: var(--font-sans) !important;
-  font-size: clamp(1.4rem, 2.2vw, 1.85rem) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
-  line-height: 1.25 !important;
-  margin: 0 0 0.65rem 0 !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .card-desc {
-  color: rgba(255, 255, 255, 0.92) !important;
-  font-size: 0.95rem !important;
-  line-height: 1.62 !important;
-  max-width: 460px !important;
-  margin: 0 0 1.5rem 0 !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.925rem;
+  line-height: 1.55;
+  margin: 0 0 1.25rem 0;
+  max-width: 44ch;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .card-action-wrap {
-  width: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .craft-pill-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.6rem !important;
-  white-space: nowrap !important;
-  font-family: var(--font-sans) !important;
-  font-size: 0.925rem !important;
-  font-weight: 700 !important;
-  min-height: 44px !important;
-  padding: 0.65rem 1.45rem !important;
-  border-radius: 9999px !important;
-  background-color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
   color: #0f172a !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
-  text-decoration: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.4) !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .craft-pill-btn:hover {
-  background-color: #f8fafc !important;
-  color: #4c1d95 !important;
-  transform: translateY(-2px) scale(1.02) !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
-}
-
-.craft-pill-btn:active {
-  transform: scale(0.98) !important;
+  background-color: var(--color-brand);
+  color: #ffffff !important;
+  transform: translateX(3px);
+  box-shadow: 0 6px 16px rgba(76, 29, 149, 0.35);
 }
 </style>

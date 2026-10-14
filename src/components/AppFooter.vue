@@ -1,51 +1,38 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { NAVIGATION_ITEMS } from '@/data/siteContent'
 import {
   HeartHandshake,
   MapPin,
   Mail,
-  Plus
+  ExternalLink,
+  ShieldCheck,
+  FileText
 } from 'lucide-vue-next'
-import logoGjs from '@/assets/grupodejovens.png'
 
-const currentYear = new Date().getFullYear()
+const currentYear = computed(() => new Date().getFullYear())
 </script>
 
 <template>
-  <footer class="site-footer">
-    <div class="footer-main-bg">
-      <div class="container footer-container">
-        <!-- Grelha Principal do Rodapé -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-main">
+      <div class="content-wrap footer-container">
         <div class="footer-grid">
-          <!-- Coluna 1: Identidade e Logótipos Paroquiais -->
+          <!-- Coluna 1: Identidade e Missão -->
           <div class="footer-col brand-col">
-            <div class="footer-brand-lockup">
-              <div class="footer-logos">
-                <div class="brand-logo-mini" aria-hidden="true">
-                  <HeartHandshake :size="18" />
-                </div>
-                <span class="brand-name">EntreNós</span>
-
-                <div class="brand-plus-badge" aria-hidden="true">
-                  <Plus :size="12" stroke-width="3" />
-                </div>
-
-                <div class="gjs-badge-mini">
-                  <img
-                    :src="logoGjs"
-                    alt="Logótipo do Grupo de Jovens de Sermonde"
-                    class="gjs-footer-img"
-                    width="32"
-                    height="32"
-                  />
-                </div>
+            <div class="footer-brand">
+              <div class="brand-icon-box" aria-hidden="true">
+                <HeartHandshake :size="20" />
               </div>
-              <p class="gjs-label">Grupo de Jovens de Sermonde</p>
+              <div>
+                <span class="brand-title">EntreNós</span>
+                <span class="brand-tagline">Estar presente também é cuidar</span>
+              </div>
             </div>
 
             <p class="brand-desc">
-              Rede de proximidade e voluntariado intergeracional entre jovens e seniores, promovida com afeto na freguesia pela Paróquia de São Pedro de Sermonde.
+              Iniciativa de combate à solidão sénior e literacia digital prática, promovida pelo <strong>Grupo de Jovens de Sermonde</strong> no âmbito do concurso <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
             </p>
 
             <div class="location-info">
@@ -54,24 +41,30 @@ const currentYear = new Date().getFullYear()
             </div>
           </div>
 
-          <!-- Coluna 2: Navegação Rápida -->
+          <!-- Coluna 2: Acesso Rápido -->
           <div class="footer-col links-col">
             <h2 class="footer-title">Navegação</h2>
-            <ul class="footer-list">
-              <li v-for="item in NAVIGATION_ITEMS" :key="item.to">
-                <RouterLink :to="item.to" class="footer-link">
+            <ul class="footer-links-list">
+              <li v-for="item in NAVIGATION_ITEMS" :key="item.href">
+                <RouterLink :to="item.href" class="footer-link">
                   {{ item.label }}
                 </RouterLink>
               </li>
               <li>
-                <RouterLink to="/pedir-apoio" class="footer-link highlight-link">
-                  Pedir Apoio
+                <RouterLink to="/demo" class="footer-link demo-link">
+                  Ver Demonstração do Piloto
                 </RouterLink>
               </li>
               <li>
-                <RouterLink to="/demo" class="footer-link demo-highlight">
-                  Ver Demonstração do Piloto
-                </RouterLink>
+                <a
+                  href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-link pdf-highlight"
+                >
+                  <FileText :size="13" class="pdf-link-icon" aria-hidden="true" />
+                  <span>Dossiê do Projeto (PDF)</span>
+                </a>
               </li>
             </ul>
           </div>
@@ -110,9 +103,10 @@ const currentYear = new Date().getFullYear()
             © {{ currentYear }} EntreNós · Paróquia de São Pedro de Sermonde · Diocese do Porto.
           </p>
 
-          <p class="disclaimer">
-            Projeto de voluntariado cívico e comunitário paroquial. Não substitui os cuidados de saúde nem os serviços oficiais de emergência médica.
-          </p>
+          <div class="footer-disclaimer">
+            <ShieldCheck :size="14" class="disc-shield" aria-hidden="true" />
+            <span>Iniciativa de voluntariado paroquial. Não substitui os serviços formais de emergência ou saúde.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -120,22 +114,15 @@ const currentYear = new Date().getFullYear()
 </template>
 
 <style scoped>
-.site-footer {
-  border-top: 1px solid var(--color-border);
-  background-color: #0b0c10;
+.app-footer {
+  margin-top: auto;
+  background-color: #0f172a;
   color: #94a3b8;
-  position: relative;
-  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.footer-main-bg {
-  padding: 4.5rem 0 3rem 0;
-}
-
-.footer-container {
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
+.footer-main {
+  padding: 5rem 0 2.5rem;
 }
 
 .footer-grid {
@@ -156,82 +143,58 @@ const currentYear = new Date().getFullYear()
   flex-direction: column;
 }
 
-/* Coluna 1: Marca e Logos */
-.footer-brand-lockup {
+/* Brand Col */
+.footer-brand {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
   margin-bottom: 1.25rem;
 }
 
-.footer-logos {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.brand-logo-mini {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-brand);
+.brand-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
 }
 
-.brand-name {
+.brand-title {
+  display: block;
   font-family: var(--font-sans);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
   color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-.brand-plus-badge {
-  color: #64748b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0.1rem;
-}
-
-.gjs-badge-mini {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  flex-shrink: 0;
-}
-
-.gjs-footer-img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-}
-
-.gjs-label {
+.brand-tagline {
+  display: block;
   font-size: 0.75rem;
-  color: #c084fc;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 0;
+  font-weight: 500;
+  color: #a78bfa;
+  letter-spacing: 0.02em;
 }
 
 .brand-desc {
   font-size: 0.875rem;
-  line-height: 1.6;
-  color: #94a3b8;
-  margin-bottom: 1.5rem;
-  max-width: 340px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0 0 1.5rem;
+}
+
+.brand-desc strong {
+  color: #ffffff;
+}
+
+.brand-desc em {
+  color: #fde047;
+  font-style: normal;
 }
 
 .location-info {
@@ -239,25 +202,27 @@ const currentYear = new Date().getFullYear()
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8125rem;
-  color: #cbd5e1;
+  color: #94a3b8;
 }
 
 .loc-icon {
-  color: #a855f7;
+  color: #a78bfa;
   flex-shrink: 0;
 }
 
-/* Coluna 2: Navegação */
+/* Titles */
 .footer-title {
+  font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: #ffffff;
-  margin: 0 0 1.25rem 0;
+  margin: 0 0 1.25rem;
 }
 
-.footer-list {
+/* Links */
+.footer-links-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -268,35 +233,42 @@ const currentYear = new Date().getFullYear()
 
 .footer-link {
   font-size: 0.875rem;
-  color: #94a3b8;
+  color: #cbd5e1;
   text-decoration: none;
-  transition: color 0.15s ease;
-  display: inline-block;
+  transition: color 0.15s ease, transform 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .footer-link:hover {
   color: #ffffff;
+  transform: translateX(2px);
 }
 
-.highlight-link {
-  color: #c084fc;
+.demo-link {
+  color: #c4b5fd;
   font-weight: 600;
 }
 
-.highlight-link:hover {
-  color: #e9d5ff;
+.demo-link:hover {
+  color: #ffffff;
 }
 
-.demo-highlight {
-  color: #38bdf8;
+.pdf-highlight {
+  color: #fde047;
   font-weight: 600;
 }
 
-.demo-highlight:hover {
-  color: #7dd3fc;
+.pdf-highlight:hover {
+  color: #fef08a;
 }
 
-/* Coluna 3: Contacto */
+.pdf-link-icon {
+  color: #fde047;
+}
+
+/* Contact */
 .contact-details {
   display: flex;
   flex-direction: column;
@@ -312,20 +284,20 @@ const currentYear = new Date().getFullYear()
 .contact-label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  color: #64748b;
 }
 
 .contact-value {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #ffffff;
 }
 
 .contact-sub {
-  font-size: 0.8125rem;
-  color: #64748b;
+  font-size: 0.75rem;
+  color: #94a3b8;
 }
 
 .contact-email {
@@ -333,68 +305,69 @@ const currentYear = new Date().getFullYear()
   align-items: center;
   gap: 0.4rem;
   font-size: 0.875rem;
-  font-weight: 600;
-  color: #c084fc;
+  color: #c4b5fd;
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .contact-email:hover {
-  color: #e9d5ff;
+  color: #ffffff;
   text-decoration: underline;
 }
 
 .context-entry {
-  padding-top: 0.5rem;
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .context-note {
   font-size: 0.8125rem;
-  color: #94a3b8;
   line-height: 1.5;
+  color: #94a3b8;
   margin: 0;
 }
 
 .context-note em {
-  color: #fef08a;
-  font-style: italic;
+  color: #fde047;
+  font-style: normal;
 }
 
-/* Rodapé Inferior */
+/* Bottom Bar */
 .footer-bottom {
-  padding-top: 2rem;
+  margin-top: 4rem;
+  padding-top: 1.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #64748b;
 }
 
 @media (min-width: 768px) {
   .footer-bottom {
     flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
   }
 }
 
 .copyright {
-  font-size: 0.8125rem;
+  margin: 0;
+  color: #94a3b8;
+}
+
+.footer-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   color: #64748b;
-  margin: 0;
-}
-
-.disclaimer {
   font-size: 0.75rem;
-  color: #475569;
-  margin: 0;
-  max-width: 480px;
-  line-height: 1.5;
 }
 
-@media (min-width: 768px) {
-  .disclaimer {
-    text-align: right;
-  }
+.disc-shield {
+  color: #a78bfa;
+  flex-shrink: 0;
 }
 </style>

@@ -55,40 +55,41 @@ export const HERO_METRICS: KeyIndicator[] = [
 export const PILOT_METRICS: PilotMetric[] = [
   {
     id: 'volunteers',
-    label: 'Jovens voluntários',
+    label: 'Jovens Voluntários',
     value: '15',
-    description: 'Envolvimento ativo de jovens em ações de proximidade acompanhadas'
+    description: 'Jovens com formação paroquial disponíveis para visitas semanais em duplas.'
   },
   {
     id: 'seniors',
-    label: 'Pessoas idosas acompanhadas',
+    label: 'Pessoas Idosas Acompanhadas',
     value: '10',
-    description: 'Relações de confiança e acompanhamento regular em Sermonde'
+    description: 'Relações de confiança e companhia regular a quem vive isolado na freguesia.'
   },
   {
     id: 'duration',
-    label: 'Duração do projeto-piloto',
+    label: 'Duração da Fase Piloto',
     value: '3',
     target: 'meses',
-    description: 'Fase inicial de experimentação, validação e aprendizagem'
+    description: 'Período inicial de experimentação, aprendizagem prática e validação comunitária.'
   },
   {
     id: 'contacts',
-    label: 'Momentos de contacto',
+    label: 'Momentos de Encontro',
     value: '100–120',
-    description: 'Conversas, chamadas telefónicas, caminhadas e partilha'
+    description: 'Visitas presenciais, conversas calorosas, pequenos passeios e chamadas de apoio.'
   },
   {
     id: 'sessions',
-    label: 'Sessões de inclusão digital',
+    label: 'Oficinas Digitais Práticas',
     value: '4',
-    description: 'Literacia digital básica, telemóvel e contacto com a família'
+    description: 'Sessões simples para videochamadas com a família e uso do telemóvel sem medos.'
   },
   {
     id: 'partners',
-    label: 'Entidade parceira',
-    value: 'Pelo menos 1',
-    description: 'Articulação social e institucional de referência local'
+    label: 'Articulação Comunitária',
+    value: '1+',
+    target: 'parceria',
+    description: 'Cooperação com a Paróquia, Centro Social e entidades de proximidade local.'
   }
 ]
 

@@ -1,237 +1,126 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-brand: #4c1d95;
-  --color-brand-dark: #3b0764;
-  --color-brand-light: #6b21a8;
-  --color-brand-subtle: #f5f3ff;
-  --color-brand-border: #e9d5ff;
+/* Fontes Locais com Font-Display Swap */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-variable.woff2') format('woff2');
 }
+
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/lora-variable.woff2') format('woff2');
+}
+
+@source "../**/*.vue";
+@source "../**/*.ts";
+@source "../../index.html";
 
 :root {
-  /* Identidade Roxo Nobre / Diocesano + Branco Puro */
-  --color-brand: #4c1d95;          /* Roxo Principal Nobre */
-  --color-brand-dark: #3b0764;     /* Roxo Profundo */
-  --color-brand-light: #6b21a8;    /* Roxo Médio */
-  --color-brand-subtle: rgba(245, 243, 255, 0.7);   /* Fundo Lavanda Quase Branco */
-  --color-brand-border: #ddd6fe;   /* Borda Lavanda Sutil */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
 
-  --color-accent: #9f1239;         /* Carmim Sóbrio */
-  --color-accent-subtle: #fff1f2;
+  /* Cores Globais da Marca EntreNós (Paróquia de Sermonde) */
+  --color-brand: #4c1d95;
+  --color-brand-light: #5b21b6;
+  --color-brand-dark: #3b0764;
+  --color-brand-subtle: #f5f3ff;
+  --color-brand-border: #ddd6fe;
 
-  --color-bg: transparent;         /* Fundo Primário: Deixa ver o GridPulse global */
-  --color-bg-alt: rgba(248, 250, 252, 0.75); /* Fundo Secundário: Translúcido sutil */
-  --color-bg-warm: rgba(250, 247, 242, 0.8); /* Fundo Editorial Acolhedor */
-  --color-surface: rgba(255, 255, 255, 0.95);
+  --color-accent: #f59e0b;
+  --color-accent-subtle: #fffbeb;
 
-  --color-text: #0f172a;           /* Slate 900: Máximo Contraste WCAG AAA */
-  --color-text-muted: #334155;     /* Slate 700: Legibilidade Perfeita */
-  --color-text-light: #64748b;     /* Slate 500: Apoio & Metadados */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #fafafa;
+  --color-surface: #ffffff;
+  --color-border: #f1f5f9;
+  --color-border-dark: #e2e8f0;
 
-  --color-border: #e2e8f0;         /* Linhas nítidas de 1px */
-  --color-border-subtle: rgba(15, 23, 42, 0.08);
-  --color-border-hover: #cbd5e1;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-dim: #64748b;
 
   --color-success: #15803d;
-  --color-success-bg: #f0fdf4;
-  --color-success-border: #bbf7d0;
-
-  --color-warning: #b45309;
-  --color-warning-bg: #fffbeb;
-  --color-warning-border: #fde68a;
-
-  /* Tipografia Unificada: Plus Jakarta Sans */
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-  /* Geometria Precisa e Sóbria */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-full: 9999px;
-
-  /* Sombras Quase Impercetíveis (Zero Efeitos Vidro ou Borrões Artificiais) */
-  --shadow-subtle: 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
-
-  /* Acessibilidade */
-  --focus-ring: 0 0 0 3px rgba(76, 29, 149, 0.25);
-  --touch-target-min: 44px;
+  --color-success-subtle: #f0fdf4;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Focus visível acessível */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    color: inherit;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    line-height: 1.68;
+  }
 }
 
-html {
-  font-family: var(--font-sans);
-  color: var(--color-text);
-  background-color: #fafafa;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: #fafafa;
-  color: var(--color-text);
-  font-family: var(--font-sans);
-}
-
-/* Indicador de Foco Acessível (WCAG AA/AAA) */
-:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
-}
-
-/* Títulos Expressivos em Plus Jakarta Sans com Alto Contraste */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-/* Parágrafos e Leitura Humana */
-p {
-  color: var(--color-text-muted);
-  line-height: 1.68;
-}
-
-/* Links Textuais */
-a {
-  color: var(--color-brand);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: color 0.15s ease;
-}
-
-a:hover {
-  color: var(--color-brand-light);
-}
-
-/* Estrutura de Layout e Containers */
-.container {
+/* Utilitários de Content Centering Confiáveis */
+.container,
+.content-wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1240px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .container {
-    padding-left: 1.75rem;
-    padding-right: 1.75rem;
-  }
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 @media (min-width: 1024px) {
-  .container {
-    padding-left: 2.25rem;
-    padding-right: 2.25rem;
+  .container,
+  .content-wrap {
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
-/* Botões com Ergonomia e Peso Visual Humano */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.45rem;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.25;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
-  white-space: nowrap;
-  min-height: var(--touch-target-min);
-  border: 1px solid transparent;
-}
-
-.btn:active {
-  transform: scale(0.985);
-}
-
-.btn-primary {
-  background-color: var(--color-brand);
-  color: #ffffff;
-  border-color: var(--color-brand);
-}
-
-.btn-primary:hover {
-  background-color: var(--color-brand-dark);
-  border-color: var(--color-brand-dark);
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.btn-secondary {
-  background-color: #ffffff;
-  color: var(--color-text);
-  border-color: var(--color-border);
-  box-shadow: var(--shadow-subtle);
-}
-
-.btn-secondary:hover {
-  background-color: var(--color-bg-alt);
-  border-color: var(--color-border-hover);
-  color: var(--color-brand);
-  text-decoration: none;
-}
-
-.btn-subtle {
-  background-color: var(--color-brand-subtle);
-  color: var(--color-brand);
-  border-color: var(--color-brand-border);
-}
-
-.btn-subtle:hover {
-  background-color: #ede9fe;
-  color: var(--color-brand-dark);
-  text-decoration: none;
-}
-
-/* Badges e Pílulas de Contexto */
-.badge-clean {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-radius: var(--radius-full);
-}
-
-/* Utilitários de Acessibilidade */
-.sr-only {
+.skip-to-content {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
+  top: -100px;
+  left: 1rem;
+  background-color: var(--color-brand);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  z-index: 9999;
+  transition: top 0.2s ease;
+}
+
+.skip-to-content:focus {
+  top: 0;
 }
