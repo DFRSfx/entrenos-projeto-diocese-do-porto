@@ -17,7 +17,7 @@ const currentYear = computed(() => new Date().getFullYear())
 <template>
   <footer class="app-footer" role="contentinfo">
     <div class="footer-main">
-      <div class="container">
+      <div class="content-wrap footer-container">
         <div class="footer-grid">
           <!-- Coluna 1: Identidade e Missão -->
           <div class="footer-col brand-col">
@@ -41,22 +41,17 @@ const currentYear = computed(() => new Date().getFullYear())
             </div>
           </div>
 
-          <!-- Coluna 2: Navegação Rápida -->
+          <!-- Coluna 2: Acesso Rápido -->
           <div class="footer-col links-col">
             <h2 class="footer-title">Navegação</h2>
-            <ul class="footer-list">
-              <li v-for="item in NAVIGATION_ITEMS" :key="item.to">
-                <RouterLink :to="item.to" class="footer-link">
+            <ul class="footer-links-list">
+              <li v-for="item in NAVIGATION_ITEMS" :key="item.href">
+                <RouterLink :to="item.href" class="footer-link">
                   {{ item.label }}
                 </RouterLink>
               </li>
               <li>
-                <RouterLink to="/pedir-apoio" class="footer-link highlight-link">
-                  Pedir Apoio
-                </RouterLink>
-              </li>
-              <li>
-                <RouterLink to="/demo" class="footer-link demo-highlight">
+                <RouterLink to="/demo" class="footer-link demo-link">
                   Ver Demonstração do Piloto
                 </RouterLink>
               </li>
@@ -120,28 +115,20 @@ const currentYear = computed(() => new Date().getFullYear())
 
 <style scoped>
 .app-footer {
+  margin-top: auto;
   background-color: #0f172a;
   color: #94a3b8;
-  font-size: 0.875rem;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-main {
-  padding: 4.5rem 0 2rem 0;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 5rem 0 2.5rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 3rem;
-  padding-bottom: 3.5rem;
-  border-bottom: 1px solid #1e293b;
 }
 
 @media (min-width: 768px) {
@@ -151,63 +138,63 @@ const currentYear = computed(() => new Date().getFullYear())
   }
 }
 
-.footer-title {
-  color: #f8fafc;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 0 0 1.25rem 0;
+.footer-col {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Coluna Brand */
+/* Brand Col */
 .footer-brand {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .brand-icon-box {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
-  background: rgba(124, 58, 237, 0.2);
-  border: 1px solid rgba(124, 58, 237, 0.4);
-  color: #c4b5fd;
+  background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
 }
 
 .brand-title {
   display: block;
-  font-size: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
   font-weight: 800;
-  color: #f8fafc;
+  color: #ffffff;
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .brand-tagline {
   display: block;
   font-size: 0.75rem;
-  color: #a78bfa;
   font-weight: 500;
+  color: #a78bfa;
+  letter-spacing: 0.02em;
 }
 
 .brand-desc {
   font-size: 0.875rem;
   line-height: 1.65;
-  color: #94a3b8;
-  margin: 0 0 1.25rem 0;
+  color: #cbd5e1;
+  margin: 0 0 1.5rem;
 }
 
 .brand-desc strong {
-  color: #e2e8f0;
+  color: #ffffff;
 }
 
 .brand-desc em {
-  color: #cbd5e1;
+  color: #fde047;
+  font-style: normal;
 }
 
 .location-info {
@@ -215,7 +202,7 @@ const currentYear = computed(() => new Date().getFullYear())
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8125rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .loc-icon {
@@ -223,63 +210,65 @@ const currentYear = computed(() => new Date().getFullYear())
   flex-shrink: 0;
 }
 
-/* Coluna Links */
-.footer-list {
+/* Titles */
+.footer-title {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin: 0 0 1.25rem;
+}
+
+/* Links */
+.footer-links-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .footer-link {
-  color: #94a3b8;
-  text-decoration: none;
   font-size: 0.875rem;
-  transition: color 0.15s ease;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.15s ease, transform 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .footer-link:hover {
-  color: #f8fafc;
+  color: #ffffff;
+  transform: translateX(2px);
 }
 
-.highlight-link {
-  color: #38bdf8;
-  font-weight: 600;
-}
-
-.highlight-link:hover {
-  color: #7dd3fc;
-}
-
-.demo-highlight {
-  color: #a78bfa;
-  font-weight: 600;
-}
-
-.demo-highlight:hover {
+.demo-link {
   color: #c4b5fd;
+  font-weight: 600;
+}
+
+.demo-link:hover {
+  color: #ffffff;
 }
 
 .pdf-highlight {
-  color: #fbbf24;
+  color: #fde047;
   font-weight: 600;
 }
 
 .pdf-highlight:hover {
-  color: #fde68a;
+  color: #fef08a;
 }
 
 .pdf-link-icon {
-  color: #fbbf24;
-  flex-shrink: 0;
+  color: #fde047;
 }
 
-/* Coluna Contactos */
+/* Contact */
 .contact-details {
   display: flex;
   flex-direction: column;
@@ -294,83 +283,91 @@ const currentYear = computed(() => new Date().getFullYear())
 
 .contact-label {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: #64748b;
 }
 
 .contact-value {
-  color: #e2e8f0;
-  font-weight: 600;
   font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
 }
 
 .contact-sub {
-  color: #64748b;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
 }
 
 .contact-email {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #a78bfa;
-  text-decoration: none;
   font-size: 0.875rem;
-  font-weight: 600;
+  color: #c4b5fd;
+  text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .contact-email:hover {
-  color: #c4b5fd;
+  color: #ffffff;
   text-decoration: underline;
+}
+
+.context-entry {
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .context-note {
   font-size: 0.8125rem;
-  color: #64748b;
-  line-height: 1.55;
+  line-height: 1.5;
+  color: #94a3b8;
   margin: 0;
 }
 
 .context-note em {
-  color: #94a3b8;
+  color: #fde047;
+  font-style: normal;
 }
 
-/* Rodapé Inferior */
+/* Bottom Bar */
 .footer-bottom {
-  padding-top: 2rem;
+  margin-top: 4rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  align-items: flex-start;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #64748b;
 }
 
 @media (min-width: 768px) {
   .footer-bottom {
     flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
   }
 }
 
 .copyright {
-  font-size: 0.8125rem;
-  color: #64748b;
   margin: 0;
+  color: #94a3b8;
 }
 
 .footer-disclaimer {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
   color: #64748b;
+  font-size: 0.75rem;
 }
 
 .disc-shield {
-  color: #10b981;
+  color: #a78bfa;
   flex-shrink: 0;
 }
 </style>
