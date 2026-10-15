@@ -16,7 +16,7 @@ const router = createRouter({
             behavior: 'smooth',
             top: 90
           })
-        }, 120)
+        }, 80)
       })
     }
     return { top: 0 }
@@ -93,13 +93,13 @@ const router = createRouter({
   ]
 })
 
-// Loader default de 2 segundos para transição entre páginas acessível
+// Transição rápida e acessível entre páginas (300ms)
 router.beforeEach(async (to, from) => {
   // Ativar loader apenas quando estamos a mudar de página (paths diferentes) e não no primeiro arranque
   if (from.name && to.path !== from.path) {
     const rawTitle = (to.meta.title as string) || 'Página'
     const shortTitle = rawTitle.split('|')[0].replace(/—.*$/, '').trim()
-    await startPageTransition(shortTitle, 2000)
+    await startPageTransition(shortTitle, 300)
   }
 })
 
@@ -134,7 +134,7 @@ router.afterEach((to, from) => {
       if (mainEl) {
         mainEl.focus({ preventScroll: true })
       }
-    }, 220)
+    }, 100)
   } else if (to.hash) {
     // Navegação com âncora na mesma página (sem mudar de rota)
     setTimeout(() => {
@@ -146,7 +146,7 @@ router.afterEach((to, from) => {
           focusable.focus({ preventScroll: true })
         }
       }
-    }, 50)
+    }, 40)
   }
 })
 
