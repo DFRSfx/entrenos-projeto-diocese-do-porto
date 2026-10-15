@@ -145,7 +145,7 @@ onUnmounted(() => {
             </div>
             <div class="brand-titles gjs-titles">
               <span class="gjs-name">Grupo de Jovens</span>
-              <span class="gjs-sub">Sermonde</span>
+              <span class="gjs-sub">de Sermonde</span>
             </div>
           </a>
         </div>
@@ -457,8 +457,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
   width: 100%;
+}
+
+@media (min-width: 640px) {
+  .main-bar-inner {
+    gap: 0.75rem;
+  }
 }
 
 /* ==========================================================================
@@ -467,10 +473,16 @@ onUnmounted(() => {
 .logos-lockup {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
   flex-shrink: 1;
   min-width: 0;
   padding: 0.15rem 0;
+}
+
+@media (min-width: 480px) {
+  .logos-lockup {
+    gap: 0.5rem;
+  }
 }
 
 @media (min-width: 640px) {
@@ -483,12 +495,19 @@ onUnmounted(() => {
 .brand-item {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
   touch-action: manipulation;
   transition: opacity 0.15s ease;
+  min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .brand-item {
+    gap: 0.45rem;
+  }
 }
 
 @media (min-width: 640px) {
@@ -502,9 +521,9 @@ onUnmounted(() => {
 }
 
 .logo-box-entrenos {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background-color: #4c1d95;
   border: 1px solid #4c1d95;
   color: #ffffff;
@@ -513,6 +532,14 @@ onUnmounted(() => {
   justify-content: center;
   flex-shrink: 0;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .logo-box-entrenos {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
 }
 
 .brand-item.brand-entrenos:hover .logo-box-entrenos {
@@ -526,11 +553,12 @@ onUnmounted(() => {
 .brand-titles {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-sans);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: #4c1d95;
   letter-spacing: -0.02em;
@@ -554,23 +582,37 @@ onUnmounted(() => {
   line-height: 1.15;
 }
 
+/* Subtítulo longo do EntreNós só visível em desktop largo */
+@media (max-width: 1023px) {
+  .brand-subtitle {
+    display: none;
+  }
+}
+
 .logos-divider {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 0.05rem;
 }
 
 .divider-plus {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 400;
   color: #cbd5e1;
   user-select: none;
 }
 
+@media (min-width: 640px) {
+  .divider-plus {
+    font-size: 0.85rem;
+  }
+}
+
 .logo-box-gjs {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   display: flex;
@@ -580,6 +622,14 @@ onUnmounted(() => {
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .logo-box-gjs {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
 }
 
 .brand-item.brand-gjs:hover .logo-box-gjs {
@@ -592,19 +642,27 @@ onUnmounted(() => {
 }
 
 .gjs-logo-img {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .gjs-logo-img {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 .gjs-titles {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .gjs-name {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #0f172a;
   line-height: 1.15;
@@ -613,26 +671,22 @@ onUnmounted(() => {
 }
 
 .gjs-sub {
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: #4c1d95;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
-/* Responsividade do Co-branding no mobile */
-@media (max-width: 539px) {
-  .brand-subtitle,
-  .gjs-titles {
-    display: none;
+@media (min-width: 640px) {
+  .gjs-name {
+    font-size: 0.875rem;
   }
-}
-
-@media (min-width: 540px) and (max-width: 1023px) {
-  .brand-subtitle,
   .gjs-sub {
-    display: none;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
   }
 }
 

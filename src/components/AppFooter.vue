@@ -23,7 +23,7 @@ import { SITE_INFO } from '@/data/siteContent'
               <div class="brand-icon-box" aria-hidden="true">
                 <HeartHandshake :size="20" />
               </div>
-              <div>
+              <div class="brand-texts">
                 <span class="brand-title">EntreNós</span>
                 <span class="brand-tagline">Estar presente também é cuidar</span>
               </div>
@@ -42,7 +42,7 @@ import { SITE_INFO } from '@/data/siteContent'
               </a>
               no âmbito da 4.ª edição do concurso <em>«Atreve-te a Sonhar!»</em> do Secretariado Diocesano da Pastoral Social da Diocese do Porto.
             </p>
-            <div class="location-info">
+            <div class="location-wrapper">
               <a
                 :href="SITE_INFO.mapsUrl"
                 target="_blank"
@@ -304,6 +304,10 @@ import { SITE_INFO } from '@/data/siteContent'
   flex-shrink: 0;
 }
 
+.location-wrapper {
+  display: flex;
+}
+
 .location-info {
   display: inline-flex;
   align-items: center;
@@ -517,5 +521,98 @@ import { SITE_INFO } from '@/data/siteContent'
 .disc-shield {
   color: #10b981;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Centralização Mobile (< 768px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-title {
+    text-align: center;
+  }
+
+  .footer-brand {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .brand-desc {
+    text-align: center;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .location-wrapper {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .location-info {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-links-list {
+    align-items: center;
+    width: 100%;
+  }
+
+  .footer-link {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .contact-details {
+    align-items: center;
+    width: 100%;
+  }
+
+  .contact-entry {
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-map-link {
+    align-items: center;
+    text-align: center;
+  }
+
+  .map-hint {
+    justify-content: center;
+  }
+
+  .contact-email {
+    justify-content: center;
+  }
+
+  .context-note {
+    text-align: center;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-bottom {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .copyright {
+    text-align: center;
+  }
+
+  .footer-disclaimer {
+    justify-content: center;
+    text-align: center;
+  }
 }
 </style>
