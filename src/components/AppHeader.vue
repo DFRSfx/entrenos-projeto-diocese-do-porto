@@ -81,7 +81,7 @@ onUnmounted(() => {
             Diocese do Porto · Paróquia de São Pedro de Sermonde · Concurso <em>«Atreve-te a Sonhar!»</em>
           </span>
           <span class="mobile-text">
-            Paróquia de Sermonde · Atreve-te a Sonhar!
+            Sermonde · Atreve-te a Sonhar!
           </span>
         </p>
         <RouterLink
@@ -89,8 +89,9 @@ onUnmounted(() => {
           class="top-bar-demo-link"
           aria-label="Ir para a área de demonstração do projeto-piloto"
         >
-          <span>Área de Demonstração</span>
-          <ArrowRight :size="13" aria-hidden="true" />
+          <span class="demo-full-text">Área de Demonstração</span>
+          <span class="demo-short-text">Demo</span>
+          <ArrowRight :size="12" aria-hidden="true" />
         </RouterLink>
       </div>
     </div>
@@ -129,8 +130,8 @@ onUnmounted(() => {
                 :src="logoGjs"
                 alt="Logótipo do Grupo de Jovens de Sermonde"
                 class="gjs-logo-img"
-                width="30"
-                height="30"
+                width="28"
+                height="28"
               />
             </div>
             <div class="brand-titles gjs-titles">
@@ -167,7 +168,7 @@ onUnmounted(() => {
             <span>Quero ser Voluntário</span>
           </RouterLink>
 
-          <!-- Botão Hamburger Mobile -->
+          <!-- Botão Hamburger Mobile (WCAG 44x44px touch target) -->
           <button
             type="button"
             class="hamburger-btn"
@@ -177,8 +178,8 @@ onUnmounted(() => {
             aria-label="Menu de navegação"
             @click="toggleMobileMenu"
           >
-            <Menu v-if="!isMobileMenuOpen" :size="20" aria-hidden="true" />
-            <X v-else :size="20" aria-hidden="true" />
+            <Menu v-if="!isMobileMenuOpen" :size="22" aria-hidden="true" />
+            <X v-else :size="22" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -239,7 +240,7 @@ onUnmounted(() => {
             :aria-current="route.path === link.to ? 'page' : undefined"
             @click="closeMobileMenu"
           >
-            <component :is="link.icon" :size="17" class="aside-nav-icon" aria-hidden="true" />
+            <component :is="link.icon" :size="18" class="aside-nav-icon" aria-hidden="true" />
             <span class="aside-nav-label">{{ link.label }}</span>
             <span v-if="route.path === link.to" class="aside-active-dot" aria-hidden="true"></span>
           </RouterLink>
@@ -253,7 +254,7 @@ onUnmounted(() => {
             :class="{ active: route.path === '/demo' }"
             @click="closeMobileMenu"
           >
-            <LayoutDashboard :size="17" class="aside-nav-icon" aria-hidden="true" />
+            <LayoutDashboard :size="18" class="aside-nav-icon" aria-hidden="true" />
             <span class="aside-nav-label">Área de Demonstração</span>
             <span class="aside-demo-badge">Piloto</span>
           </RouterLink>
@@ -265,7 +266,7 @@ onUnmounted(() => {
             class="aside-nav-item aside-nav-pdf"
             @click="closeMobileMenu"
           >
-            <FileText :size="17" class="aside-nav-icon" aria-hidden="true" />
+            <FileText :size="18" class="aside-nav-icon" aria-hidden="true" />
             <span class="aside-nav-label">Dossiê do Projeto (PDF)</span>
             <span class="aside-pdf-badge">Oficial</span>
           </a>
@@ -313,6 +314,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   width: 100%;
+  max-width: 100vw;
   z-index: 1000;
   background-color: #ffffff;
   border-bottom: 1px solid #e2e8f0;
@@ -326,22 +328,28 @@ onUnmounted(() => {
   background-color: #3b0764;
   color: #f5f3ff;
   font-size: 0.8125rem;
-  padding: 0.38rem 0;
+  padding: 0.35rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
 }
 
 .top-bar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  width: 100%;
 }
 
 .top-bar-text {
   color: #e9d5ff;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
+  flex: 1;
 }
 
 .top-bar-text em {
@@ -358,6 +366,51 @@ onUnmounted(() => {
   display: inline;
 }
 
+.top-bar-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.top-bar-demo-link:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+}
+
+.demo-full-text {
+  display: none;
+}
+
+.demo-short-text {
+  display: inline;
+}
+
+@media (min-width: 640px) {
+  .top-bar-text {
+    font-size: 0.8125rem;
+  }
+  .demo-full-text {
+    display: inline;
+  }
+  .demo-short-text {
+    display: none;
+  }
+  .top-bar-demo-link {
+    padding: 0.2rem 0.75rem;
+  }
+}
+
 @media (min-width: 768px) {
   .desktop-text {
     display: inline;
@@ -367,40 +420,21 @@ onUnmounted(() => {
   }
 }
 
-.top-bar-demo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 0.2rem 0.75rem;
-  border-radius: 9999px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.top-bar-demo-link:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-  border-color: #ffffff;
-}
-
 /* ==========================================================================
    Barra Principal (Branco Sólido)
    ========================================================================== */
 .main-bar {
-  padding: 0.65rem 0;
+  padding: 0.6rem 0;
   background-color: #ffffff;
+  width: 100%;
 }
 
 .main-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 /* ==========================================================================
@@ -409,17 +443,31 @@ onUnmounted(() => {
 .logos-lockup {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   text-decoration: none;
   color: inherit;
-  flex-shrink: 0;
-  padding: 0.2rem 0;
+  flex-shrink: 1;
+  min-width: 0;
+  padding: 0.15rem 0;
+}
+
+@media (min-width: 640px) {
+  .logos-lockup {
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
 }
 
 .brand-item {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
+}
+
+@media (min-width: 640px) {
+  .brand-item {
+    gap: 0.55rem;
+  }
 }
 
 .logo-box-entrenos {
@@ -447,11 +495,18 @@ onUnmounted(() => {
 
 .brand-name {
   font-family: var(--font-sans);
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: #4c1d95;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .brand-name {
+    font-size: 1.25rem;
+  }
 }
 
 .brand-subtitle {
@@ -471,14 +526,14 @@ onUnmounted(() => {
 
 .divider-plus {
   font-size: 0.85rem;
-  font-weight: 300;
+  font-weight: 400;
   color: #cbd5e1;
   user-select: none;
 }
 
 .logo-box-gjs {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -496,8 +551,8 @@ onUnmounted(() => {
 }
 
 .gjs-logo-img {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
 }
 
@@ -524,7 +579,15 @@ onUnmounted(() => {
   line-height: 1.15;
 }
 
-@media (max-width: 639px) {
+/* Responsividade do Co-branding no mobile */
+@media (max-width: 539px) {
+  .brand-subtitle,
+  .gjs-titles {
+    display: none;
+  }
+}
+
+@media (min-width: 540px) and (max-width: 1023px) {
   .brand-subtitle,
   .gjs-sub {
     display: none;
@@ -592,7 +655,8 @@ onUnmounted(() => {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .header-pill-cta {
@@ -625,26 +689,36 @@ onUnmounted(() => {
   }
 }
 
-/* Hamburger */
+/* Hamburger (WCAG 44x44px Touch Target) */
 .hamburger-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cbd5e1;
   background-color: #ffffff;
   color: #0f172a;
   cursor: pointer;
   padding: 0;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: all 0.15s ease;
 }
 
-.hamburger-btn:hover {
+.hamburger-btn:hover,
+.hamburger-btn:active {
   background-color: #f5f3ff;
   color: #4c1d95;
-  border-color: #ddd6fe;
+  border-color: #c4b5fd;
+}
+
+.hamburger-btn.is-active {
+  background-color: #4c1d95;
+  color: #ffffff;
+  border-color: #4c1d95;
 }
 
 @media (min-width: 1024px) {
@@ -654,12 +728,12 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Slide-Over Drawer Móvel
+   Slide-Over Drawer Móvel Acessível
    ========================================================================== */
 .aside-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.55);
+  background-color: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   z-index: 10000;
@@ -683,15 +757,18 @@ onUnmounted(() => {
   height: 100vh;
   height: 100dvh;
   width: 320px;
-  max-width: 86vw;
+  max-width: 88vw;
   background-color: #ffffff;
-  box-shadow: -10px 0 35px -5px rgba(15, 23, 42, 0.2);
+  box-shadow: -10px 0 35px -5px rgba(15, 23, 42, 0.25);
   z-index: 10001;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1rem;
+  padding: 1.25rem 1rem;
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   transform: translateX(100%);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
@@ -751,8 +828,8 @@ onUnmounted(() => {
 }
 
 .aside-close-btn {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
@@ -761,12 +838,15 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   transition: all 0.15s ease;
 }
 
-.aside-close-btn:hover {
+.aside-close-btn:hover,
+.aside-close-btn:active {
   background-color: #f1f5f9;
   color: #0f172a;
+  border-color: #cbd5e1;
 }
 
 .aside-nav-body {
@@ -799,12 +879,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem 0.75rem;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
   border-radius: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #334155;
   text-decoration: none;
+  touch-action: manipulation;
   transition: all 0.15s ease;
 }
 
@@ -923,7 +1005,8 @@ onUnmounted(() => {
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.65rem 1rem;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
   border-radius: 9999px;
   background-color: #4c1d95;
   color: #ffffff;
@@ -931,6 +1014,7 @@ onUnmounted(() => {
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(76, 29, 149, 0.25);
+  touch-action: manipulation;
   transition: all 0.2s ease;
 }
 

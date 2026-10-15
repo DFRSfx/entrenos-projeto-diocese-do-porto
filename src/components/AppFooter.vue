@@ -1,27 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   HeartHandshake,
   MapPin,
   Mail,
-  ShieldCheck,
+  Shield,
   FileText,
-  ExternalLink
+  ExternalLink,
+  ArrowRight
 } from 'lucide-vue-next'
-
-const currentYear = computed(() => new Date().getFullYear())
-
-const footerNavLinks = [
-  { label: 'Início', to: '/' },
-  { label: 'Como Funciona', to: '/como-funciona' },
-  { label: 'Voluntariado', to: '/participar' },
-  { label: 'Segurança', to: '/seguranca' },
-  { label: 'Sobre Nós', to: '/sobre' },
-  { label: 'Pedir Apoio', to: '/pedir-apoio' }
-]
-
-const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111'
+import { SITE_INFO } from '@/data/siteContent'
 </script>
 
 <template>
@@ -29,7 +17,7 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
     <div class="footer-main">
       <div class="content-wrap footer-container">
         <div class="footer-grid">
-          <!-- Coluna 1: Identidade e Missão -->
+          <!-- Coluna 1: Identidade e Enquadramento Oficial -->
           <div class="footer-col brand-col">
             <div class="footer-brand">
               <div class="brand-icon-box" aria-hidden="true">
@@ -40,36 +28,53 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
                 <span class="brand-tagline">Estar presente também é cuidar</span>
               </div>
             </div>
-
             <p class="brand-desc">
-              Iniciativa de combate à solidão sénior e literacia digital prática, promovida pelo <strong>Grupo de Jovens de Sermonde</strong> no âmbito do concurso <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
+              Iniciativa intergeracional comunitária promovida pelo <strong>Grupo de Jovens da Paróquia de Sermonde (São Pedro)</strong> no âmbito da 4.ª edição do concurso <em>«Atreve-te a Sonhar!»</em> do Secretariado Diocesano da Pastoral Social da Diocese do Porto.
             </p>
-
-            <a
-              :href="churchMapsUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="location-info location-link"
-              title="Ver localização no Google Maps"
-            >
-              <MapPin :size="15" class="loc-icon" aria-hidden="true" />
-              <span>Sermonde · Vila Nova de Gaia · Diocese do Porto</span>
-              <ExternalLink :size="12" class="loc-ext" aria-hidden="true" />
-            </a>
+            <div class="location-info">
+              <a
+                :href="SITE_INFO.mapsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="location-info location-link"
+                title="Abrir localização no Google Maps"
+              >
+                <MapPin :size="15" class="loc-icon" aria-hidden="true" />
+                <span>{{ SITE_INFO.church }} · {{ SITE_INFO.address }}</span>
+                <ExternalLink :size="12" class="loc-ext" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          <!-- Coluna 2: Navegação Rápida -->
+          <!-- Coluna 2: Navegação & Acesso Rápido -->
           <div class="footer-col links-col">
-            <h2 class="footer-title">Navegação</h2>
-            <ul class="footer-links-list" role="list">
-              <li v-for="item in footerNavLinks" :key="item.to">
-                <RouterLink :to="item.to" class="footer-link">
-                  {{ item.label }}
-                </RouterLink>
+            <h3 class="footer-title">Navegação</h3>
+            <ul class="footer-links-list">
+              <li>
+                <RouterLink to="/" class="footer-link">Início</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/como-funciona" class="footer-link">Como Funciona</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/participar" class="footer-link">Quero ser Voluntário</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/seguranca" class="footer-link">Segurança e Salvaguarda</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/impacto" class="footer-link">Metas e Impacto</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/pedir-apoio" class="footer-link">Pedir Apoio</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/sobre" class="footer-link">Sobre o Projeto & Sermonde</RouterLink>
               </li>
               <li>
                 <RouterLink to="/demo" class="footer-link demo-link">
-                  Ver Demonstração do Piloto
+                  <span>Área de Demonstração</span>
+                  <ArrowRight :size="13" aria-hidden="true" />
                 </RouterLink>
               </li>
               <li>
@@ -78,29 +83,30 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
                   target="_blank"
                   rel="noopener noreferrer"
                   class="footer-link pdf-highlight"
+                  title="Descarregar ou consultar a proposta completa (PDF)"
                 >
-                  <FileText :size="13" class="pdf-link-icon" aria-hidden="true" />
+                  <FileText :size="14" class="pdf-link-icon" aria-hidden="true" />
                   <span>Dossiê do Projeto (PDF)</span>
                 </a>
               </li>
             </ul>
           </div>
 
-          <!-- Coluna 3: Contacto e Comunidade Paroquial -->
+          <!-- Coluna 3: Contactos e Paróquia -->
           <div class="footer-col contact-col">
-            <h2 class="footer-title">Contacto Paroquial</h2>
+            <h3 class="footer-title">Contacto & Paróquia</h3>
             <div class="contact-details">
               <div class="contact-entry">
-                <span class="contact-label">Ponto de Encontro:</span>
+                <span class="contact-label">Localização Paroquial</span>
                 <a
-                  :href="churchMapsUrl"
+                  :href="SITE_INFO.mapsUrl"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="contact-map-link"
-                  title="Abrir no Google Maps"
+                  title="Abrir Igreja Paroquial de Sermonde no Google Maps"
                 >
-                  <span class="contact-value">Igreja Paroquial de Sermonde</span>
-                  <span class="contact-sub">R. Igreja, 4415-106 Sermonde</span>
+                  <span class="contact-value">{{ SITE_INFO.church }}</span>
+                  <span class="contact-sub">{{ SITE_INFO.address }} · Vila Nova de Gaia</span>
                   <span class="map-hint">
                     <ExternalLink :size="12" aria-hidden="true" />
                     <span>Ver no Google Maps</span>
@@ -109,17 +115,17 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
               </div>
 
               <div class="contact-entry">
-                <span class="contact-label">Contacto da Paróquia:</span>
-                <a href="mailto:paroquia@sermonde.pt" class="contact-email">
+                <span class="contact-label">Contacto do Projeto</span>
+                <a :href="`mailto:${SITE_INFO.email}`" class="contact-email">
                   <Mail :size="14" aria-hidden="true" />
-                  <span>paroquia@sermonde.pt</span>
+                  <span>{{ SITE_INFO.email }}</span>
                 </a>
               </div>
 
-              <div class="contact-entry context-entry">
-                <span class="contact-label">Enquadramento Diocesano:</span>
+              <div class="contact-entry">
+                <span class="contact-label">Enquadramento Diocesano</span>
                 <p class="context-note">
-                  Candidatura ao concurso de ideias <em>"Atreve-te a Sonhar!"</em> do Secretariado Diocesano da Pastoral da Juventude (SDPJ Porto).
+                  Secretariado Diocesano da Pastoral Social · <em>Diocese do Porto</em>. Paróquia de São Pedro de Sermonde.
                 </p>
               </div>
             </div>
@@ -129,12 +135,11 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
         <!-- Rodapé Inferior -->
         <div class="footer-bottom">
           <p class="copyright">
-            © {{ currentYear }} EntreNós · Paróquia de Sermonde · Diocese do Porto.
+            © 2026 EntreNós · Grupo de Jovens da Paróquia de Sermonde (São Pedro) · Diocese do Porto.
           </p>
-
           <div class="footer-disclaimer">
-            <ShieldCheck :size="14" class="disc-shield" aria-hidden="true" />
-            <span>Iniciativa de voluntariado paroquial. Não substitui os serviços formais de emergência ou saúde.</span>
+            <Shield :size="14" class="disc-shield" aria-hidden="true" />
+            <span>Projeto desenvolvido no âmbito do concurso «Atreve-te a Sonhar!»</span>
           </div>
         </div>
       </div>
@@ -143,30 +148,45 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
 </template>
 
 <style scoped>
+/* ==========================================================================
+   Footer Dark (#0f172a) com Máxima Legibilidade e Contraste Sólido
+   ========================================================================== */
 .app-footer {
-  width: 100%;
   background-color: #0f172a;
   color: #94a3b8;
   font-size: 0.875rem;
   border-top: 1px solid #1e293b;
   margin-top: auto;
+  width: 100%;
 }
 
 .footer-main {
-  padding: 4.5rem 0 2.5rem 0;
+  padding: 3.5rem 0 2rem 0;
+}
+
+@media (min-width: 768px) {
+  .footer-main {
+    padding: 4.5rem 0 2.5rem 0;
+  }
 }
 
 .footer-container {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .footer-container {
+    padding: 0 1.5rem;
+  }
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem;
-  padding-bottom: 3.5rem;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
   border-bottom: 1px solid #1e293b;
 }
 
@@ -174,6 +194,7 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
   .footer-grid {
     grid-template-columns: 1.5fr 1fr 1.3fr;
     gap: 3.5rem;
+    padding-bottom: 3.5rem;
   }
 }
 
@@ -268,7 +289,7 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.4rem;
 }
 
 .footer-link {
@@ -279,6 +300,8 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 38px;
+  touch-action: manipulation;
 }
 
 .footer-link:hover {
@@ -338,6 +361,7 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
   margin: -0.35rem -0.5rem;
   border-radius: 6px;
   transition: background-color 0.15s ease;
+  touch-action: manipulation;
 }
 
 .contact-map-link:hover {
@@ -382,7 +406,9 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 600;
+  min-height: 38px;
   transition: color 0.15s ease;
+  touch-action: manipulation;
 }
 
 .contact-email:hover {

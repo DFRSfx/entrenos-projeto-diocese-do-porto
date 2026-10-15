@@ -64,7 +64,6 @@ const transition = ref<{ to: number; dir: number; id: number } | null>(null)
 const isPaused = ref(false)
 
 const wrap = (val: number, total: number) => (total ? (val % total + total) % total : 0)
-const ghostScale = (d: number, step: number) => d + (d - 1) * 0.6 * (step + 1)
 const pad2 = (n: number) => (n < 10 ? `0${n}` : String(n))
 
 const totalSlides = computed(() => props.slides.length)
@@ -265,11 +264,18 @@ onUnmounted(() => {
 .lens-carousel-root {
   position: relative;
   width: 100%;
+  max-width: 100%;
   overflow: hidden;
   background-color: #0b0713;
   color: #ffffff;
   user-select: none;
   touch-action: pan-y;
+}
+
+@media (max-width: 767px) {
+  .lens-carousel-root {
+    min-height: min(100svh, 580px);
+  }
 }
 
 .lens-carousel-root:focus-visible {
@@ -343,20 +349,23 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: 5.5rem;
+  padding-bottom: 2rem;
+  padding-top: 1.5rem;
 }
 
 @media (min-width: 768px) {
   .lens-content-wrap {
     padding-bottom: 6.5rem;
+    padding-top: 0;
   }
 }
 
 .lens-content-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 1.5rem;
   align-items: flex-end;
+  width: 100%;
 }
 
 @media (min-width: 992px) {
@@ -368,19 +377,28 @@ onUnmounted(() => {
 
 .lens-copy-box {
   max-width: 760px;
+  width: 100%;
 }
 
 .lens-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
+  font-size: clamp(0.6875rem, 2.5vw, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #d8b4fe;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .lens-kicker {
+    margin-bottom: 1.25rem;
+  }
 }
 
 .lens-kicker-dot {
@@ -388,48 +406,79 @@ onUnmounted(() => {
   height: 8px;
   border-radius: 50%;
   background-color: #c084fc;
+  flex-shrink: 0;
 }
 
 .lens-title {
   font-family: var(--font-display, inherit);
-  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-size: clamp(1.6rem, 5.5vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.035em;
   color: #ffffff;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.85rem;
+  word-break: break-word;
+  overflow-wrap: break-word;
   animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@media (min-width: 768px) {
+  .lens-title {
+    margin-bottom: 1.25rem;
+    line-height: 1.1;
+  }
+}
+
 .lens-caption {
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-  line-height: 1.65;
+  font-size: clamp(0.875rem, 3.2vw, 1.15rem);
+  line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   max-width: 62ch;
   animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@media (min-width: 768px) {
+  .lens-caption {
+    line-height: 1.65;
+    margin-bottom: 2rem;
+  }
+}
+
 .lens-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .lens-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    width: auto;
+  }
 }
 
 .lens-btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
-  padding: 0.85rem 1.65rem;
+  padding: 0.75rem 1.4rem;
+  min-height: 44px;
   border-radius: 9999px;
   background-color: #ffffff;
   color: #0f172a;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   text-decoration: none;
   transition: all 0.25s ease;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  touch-action: manipulation;
 }
 
 .lens-btn-primary:hover {
@@ -441,16 +490,20 @@ onUnmounted(() => {
 .lens-btn-secondary {
   display: inline-flex;
   align-items: center;
-  padding: 0.85rem 1.5rem;
+  justify-content: center;
+  padding: 0.75rem 1.35rem;
+  min-height: 44px;
   border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: all 0.25s ease;
+  touch-action: manipulation;
 }
 
 .lens-btn-secondary:hover {
@@ -461,7 +514,17 @@ onUnmounted(() => {
 .lens-pagination-bar {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .lens-pagination-bar {
+    justify-content: flex-end;
+    gap: 1.5rem;
+    width: auto;
+  }
 }
 
 .lens-counter {
@@ -490,6 +553,7 @@ onUnmounted(() => {
   border: none;
   padding: 0;
   cursor: pointer;
+  touch-action: manipulation;
   transition: all 0.3s ease;
 }
 
@@ -506,8 +570,8 @@ onUnmounted(() => {
 }
 
 .lens-nav-arrow {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -516,6 +580,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   transition: all 0.2s ease;
 }
 
