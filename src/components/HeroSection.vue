@@ -42,7 +42,7 @@ const commitments = [
 
         <!-- Botões de Ação Adaptados a Mobile & Desktop -->
         <div class="hero-actions" data-grid-avoid>
-          <RouterLink to="/participar" class="btn btn-primary hero-btn">
+          <RouterLink to="/participar#inscricao" class="btn btn-primary hero-btn">
             <span>Quero ser Voluntário</span>
             <ArrowRight :size="16" aria-hidden="true" />
           </RouterLink>

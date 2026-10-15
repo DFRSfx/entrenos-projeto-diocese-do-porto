@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { ref, onMounted, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import {
   Users,
   Smartphone,
@@ -22,6 +22,8 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import TurnstileWidget from '@/components/TurnstileWidget.vue'
 import { sendEmailNotification } from '@/services/emailService'
+
+const route = useRoute()
 
 // Baseado estritamente nas Secções 2, 3 e 4 do PDF Oficial
 const volunteerStories = [
@@ -87,6 +89,29 @@ const toggleInterest = (val: string) => {
   }
 }
 
+const handleHashScroll = () => {
+  if (route.hash === '#inscricao') {
+    setTimeout(() => {
+      const el = document.getElementById('inscricao')
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        const input = document.getElementById('fullName') as HTMLInputElement | null
+        if (input) {
+          input.focus({ preventScroll: true })
+        }
+      }
+    }, 150)
+  }
+}
+
+onMounted(() => {
+  handleHashScroll()
+})
+
+watch(() => route.hash, () => {
+  handleHashScroll()
+})
+
 const handleSubmit = async () => {
   errorMessage.value = ''
   if (!form.value.fullName || !form.value.phone || !form.value.age) {
@@ -148,102 +173,66 @@ const resetForm = () => {
   <div class="bg-white min-h-screen">
     
     <!-- Hero com Informação Estritamente Oficial -->
-    <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
+    <header class="py-12 md:py-20 border-b border-slate-200 bg-slate-50">
       <div class="content-wrap">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          
-          <!-- Coluna Esquerda: Texto Direto e Ação -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
             <div class="space-y-3">
-              <Badge variant="brand">Voluntariado Jovem · Sermonde</Badge>
+              <div class="flex items-center gap-2 flex-wrap">
+                <Badge variant="brand">Voluntariado Jovem</Badge>
+                <Badge variant="outline">Sermonde (São Pedro)</Badge>
+                <Badge variant="secondary">13 aos 30 anos</Badge>
+              </div>
+
               <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Transformar tempo disponível em presença e conhecimento em ajuda.
+                Faz a diferença na vida dos mais velhos da nossa terra.
               </h1>
+
               <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                O EntreNós aproxima jovens voluntários e pessoas idosas em Sermonde. Os jovens apoiam no combate à solidão e nas novas tecnologias, mas também aprendem com as histórias, saberes e experiências de vida dos mais velhos.
+                O <strong class="text-slate-900 font-semibold">EntreNós</strong> convida os jovens da Paróquia de Sermonde a dedicarem momentos simples do seu tempo para combater o isolamento, partilhar histórias e ensinar competências digitais úteis.
               </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="#inscricao" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
-                <span class="text-white">Ficha de Inscrição</span>
-                <ArrowRight :size="16" class="text-white" />
+              <Button as="a" href="#inscricao" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center gap-2">
+                <span>Fazer Inscrição Agora</span>
+                <ArrowRight :size="16" aria-hidden="true" />
               </Button>
-              <Button as="a" href="/seguranca" variant="outline" size="lg" class="text-slate-700 font-semibold">
-                <span>Ver Regras de Segurança (PDF)</span>
+              <Button as="a" href="/como-funciona" variant="outline" size="lg" class="text-slate-700 font-semibold">
+                <span>Conhecer o Funcionamento</span>
               </Button>
             </div>
           </div>
 
-          <!-- Coluna Direita: Metas do Piloto em Shadcn Card -->
+          <!-- Metas do Piloto (Secção 8 do PDF) -->
           <div class="lg:col-span-5">
             <Card class="border-slate-300 shadow-sm bg-white">
               <CardHeader class="p-6 pb-4">
-                <div class="flex items-center justify-between">
-                  <CardTitle class="text-lg font-bold text-slate-900">
-                    Metas do Piloto em Sermonde
-                  </CardTitle>
-                  <Badge variant="secondary" class="font-semibold text-xs">Secção 8 do PDF</Badge>
-                </div>
-                <CardDescription class="text-xs text-slate-500 mt-1">
-                  Metas oficiais definidas na proposta de candidatura diocesana.
+                <Badge variant="outline" class="w-max mb-1 font-mono text-2xs">Metas do Piloto (Secção 8 do PDF)</Badge>
+                <CardTitle class="text-lg font-bold text-slate-900">Dimensão do Projeto Inicial</CardTitle>
+                <CardDescription class="text-xs text-slate-600">
+                  Planeado para 3 meses com acompanhamento direto da comunidade e parceiros.
                 </CardDescription>
               </CardHeader>
               <Separator />
-              <CardContent class="p-6 py-4 space-y-3.5">
-                <div class="flex items-start gap-3">
-                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
-                    <Users :size="17" />
-                  </div>
-                  <div>
-                    <h4 class="text-sm font-bold text-slate-900">15 Jovens Voluntários</h4>
-                    <p class="text-xs text-slate-600">Preferencialmente entre os 13 e os 30 anos com acompanhamento adequado.</p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
-                    <Heart :size="17" />
-                  </div>
-                  <div>
-                    <h4 class="text-sm font-bold text-slate-900">10 Pessoas Idosas</h4>
-                    <p class="text-xs text-slate-600">Acompanhamento de proximidade ao longo de 3 meses de projeto-piloto.</p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
-                    <Clock :size="17" />
-                  </div>
-                  <div>
-                    <h4 class="text-sm font-bold text-slate-900">100 a 120 Momentos de Contacto</h4>
-                    <p class="text-xs text-slate-600">Visitas presenciais, chamadas telefónicas, caminhadas e sessões.</p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <div class="p-2 rounded-md bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
-                    <ShieldCheck :size="17" />
-                  </div>
-                  <div>
-                    <h4 class="text-sm font-bold text-slate-900">Salvaguarda e Segurança</h4>
-                    <p class="text-xs text-slate-600">Menores em duplas, grupo ou com adulto responsável; autorização parental obrigatória.</p>
-                  </div>
+              <CardContent class="p-6 space-y-3">
+                <div v-for="fact in pilotFacts" :key="fact" class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                  <CheckCircle2 :size="16" class="text-violet-900 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{{ fact }}</span>
                 </div>
               </CardContent>
             </Card>
           </div>
-
         </div>
       </div>
     </header>
 
-    <!-- Secção Áreas de Atuação do Projeto (Cards Shadcn) -->
-    <section class="py-16 bg-white border-b border-slate-200">
+    <!-- Secção Áreas de Atuação do Projeto -->
+    <section class="py-16 bg-white border-b border-slate-200" aria-labelledby="areas-heading">
       <div class="content-wrap space-y-10">
         <div class="max-w-2xl">
           <Badge variant="outline" class="mb-2">Âmbito de Ação</Badge>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h2 id="areas-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             As duas frentes de proximidade do EntreNós
           </h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
@@ -258,7 +247,7 @@ const resetForm = () => {
             class="border-slate-200 bg-white hover:border-violet-300 transition-all hover:shadow-xs"
           >
             <CardHeader class="p-6 pb-3">
-              <div class="w-10 h-10 rounded-lg bg-violet-50 text-violet-900 flex items-center justify-center mb-3 border border-violet-100">
+              <div class="w-10 h-10 rounded-lg bg-violet-50 text-violet-900 flex items-center justify-center mb-3 border border-violet-100" aria-hidden="true">
                 <component :is="story.icon" :size="20" />
               </div>
               <Badge variant="outline" class="w-max mb-1 font-mono text-2xs">{{ story.badge }}</Badge>
@@ -273,7 +262,7 @@ const resetForm = () => {
     </section>
 
     <!-- Secção Formulário & Requisitos do PDF -->
-    <section id="inscricao" class="py-16 md:py-24 bg-slate-50">
+    <section id="inscricao" class="py-16 md:py-24 bg-slate-50" aria-labelledby="form-heading" tabindex="-1">
       <div class="content-wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           
@@ -293,13 +282,13 @@ const resetForm = () => {
             <Card class="border-slate-200 bg-white">
               <CardHeader class="p-5 pb-3">
                 <CardTitle class="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck :size="18" class="text-violet-900" />
+                  <ShieldCheck :size="18" class="text-violet-900" aria-hidden="true" />
                   <span>Condições do Voluntariado (PDF)</span>
                 </CardTitle>
               </CardHeader>
               <CardContent class="p-5 pt-0 space-y-2.5">
                 <div v-for="req in requirements" :key="req" class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                  <CheckCircle2 :size="16" class="text-violet-900 shrink-0 mt-0.5" />
+                  <CheckCircle2 :size="16" class="text-violet-900 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{{ req }}</span>
                 </div>
               </CardContent>
@@ -316,7 +305,7 @@ const resetForm = () => {
             <Card class="border-slate-300 shadow-md bg-white">
               <CardHeader class="p-6 sm:p-8 pb-4">
                 <div class="flex items-center justify-between">
-                  <CardTitle class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  <CardTitle id="form-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
                     Ficha de Inscrição de Jovem Voluntário
                   </CardTitle>
                   <Badge variant="brand">Projeto-Piloto</Badge>
@@ -330,11 +319,16 @@ const resetForm = () => {
 
               <CardContent class="p-6 sm:p-8 pt-6">
                 <!-- Mensagem de Sucesso -->
-                <div v-if="isSubmitted" class="p-6 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-4" role="alert">
+                <div
+                  v-if="isSubmitted"
+                  class="p-6 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-4"
+                  role="status"
+                  aria-live="polite"
+                >
                   <div class="flex items-center gap-3">
-                    <CheckCircle2 :size="28" class="text-emerald-600 shrink-0" />
+                    <CheckCircle2 :size="28" class="text-emerald-600 shrink-0" aria-hidden="true" />
                     <div>
-                      <h4 class="text-lg font-bold text-emerald-950">Inscrição registada com sucesso!</h4>
+                      <h3 class="text-lg font-bold text-emerald-950">Inscrição registada com sucesso!</h3>
                       <p class="text-sm text-emerald-800 mt-1">
                         Os teus dados foram encaminhados diretamente para a <strong>Paróquia de Sermonde</strong> (paroquia@sermonde.pt). Serás contactado através de <strong>{{ form.phone }}</strong> pelo responsável do projeto.
                       </p>
@@ -342,26 +336,38 @@ const resetForm = () => {
                   </div>
                   <Button type="button" variant="outline" class="border-emerald-300 text-emerald-900 hover:bg-emerald-100" @click="resetForm">
                     <span>Submeter outra inscrição</span>
-                    <ArrowRight :size="14" />
+                    <ArrowRight :size="14" aria-hidden="true" />
                   </Button>
                 </div>
 
                 <!-- Formulário Ativo -->
-                <form v-else class="space-y-5" @submit.prevent="handleSubmit">
-                  <div v-if="errorMessage" class="p-3.5 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs font-semibold" role="alert">
+                <form
+                  v-else
+                  class="space-y-5"
+                  :aria-busy="isSubmitting"
+                  @submit.prevent="handleSubmit"
+                >
+                  <div
+                    v-if="errorMessage"
+                    class="p-3.5 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs font-semibold"
+                    role="alert"
+                    aria-live="assertive"
+                  >
                     {{ errorMessage }}
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="space-y-1.5 sm:col-span-2">
                       <label for="fullName" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                        Nome Completo <span class="text-red-500">*</span>
+                        Nome Completo <span class="text-red-500" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="fullName"
                         v-model="form.fullName"
                         type="text"
                         required
+                        aria-required="true"
+                        autocomplete="name"
                         class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
                         placeholder="Ex.: Maria Francisca Soares"
                       />
@@ -369,7 +375,7 @@ const resetForm = () => {
 
                     <div class="space-y-1.5">
                       <label for="age" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                        Idade (13–30 anos) <span class="text-red-500">*</span>
+                        Idade (13–30 anos) <span class="text-red-500" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="age"
@@ -378,21 +384,25 @@ const resetForm = () => {
                         min="13"
                         max="30"
                         required
+                        aria-required="true"
+                        aria-describedby="age-hint"
                         class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
                         placeholder="Ex.: 17"
                       />
-                      <p class="text-2xs text-slate-500">Preferencialmente entre os 13 e os 30 anos (Secção 7 do PDF).</p>
+                      <p id="age-hint" class="text-2xs text-slate-500">Preferencialmente entre os 13 e os 30 anos (Secção 7 do PDF).</p>
                     </div>
 
                     <div class="space-y-1.5">
                       <label for="phone" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                        Telemóvel <span class="text-red-500">*</span>
+                        Telemóvel <span class="text-red-500" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="phone"
                         v-model="form.phone"
                         type="tel"
                         required
+                        aria-required="true"
+                        autocomplete="tel"
                         class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
                         placeholder="912 345 678"
                       />
@@ -406,41 +416,50 @@ const resetForm = () => {
                         id="email"
                         v-model="form.email"
                         type="email"
+                        autocomplete="email"
                         class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
                         placeholder="teu.email@exemplo.pt"
                       />
                     </div>
                   </div>
 
-                  <!-- Interesses -->
-                  <div class="space-y-2 pt-2">
-                    <label class="text-xs font-bold text-slate-900 uppercase tracking-wide block">
+                  <!-- Interesses com Fieldset e Checkboxes Acessíveis -->
+                  <fieldset class="space-y-2 pt-2 border-0 p-0 m-0">
+                    <legend class="text-xs font-bold text-slate-900 uppercase tracking-wide block mb-1">
                       Áreas de Apoio Previstas no PDF
-                    </label>
+                    </legend>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <button
                         type="button"
-                        class="flex items-center gap-2 p-2.5 rounded-md border text-left text-xs transition-colors"
+                        role="checkbox"
+                        :aria-checked="form.interests.includes('conversa')"
+                        class="flex items-center gap-2 p-2.5 rounded-md border text-left text-xs transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-600"
                         :class="form.interests.includes('conversa') ? 'border-violet-600 bg-violet-50 text-violet-950 font-semibold' : 'border-slate-200 text-slate-700 hover:bg-slate-50'"
                         @click="toggleInterest('conversa')"
+                        @keydown.space.prevent="toggleInterest('conversa')"
+                        @keydown.enter.prevent="toggleInterest('conversa')"
                       >
-                        <Check v-if="form.interests.includes('conversa')" :size="14" class="text-violet-700 shrink-0" />
-                        <span v-else class="w-3.5 shrink-0"></span>
+                        <Check v-if="form.interests.includes('conversa')" :size="14" class="text-violet-700 shrink-0" aria-hidden="true" />
+                        <span v-else class="w-3.5 shrink-0" aria-hidden="true"></span>
                         <span>Apoio Humano (Visitas, conversa e caminhadas)</span>
                       </button>
 
                       <button
                         type="button"
-                        class="flex items-center gap-2 p-2.5 rounded-md border text-left text-xs transition-colors"
+                        role="checkbox"
+                        :aria-checked="form.interests.includes('digital')"
+                        class="flex items-center gap-2 p-2.5 rounded-md border text-left text-xs transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-600"
                         :class="form.interests.includes('digital') ? 'border-violet-600 bg-violet-50 text-violet-950 font-semibold' : 'border-slate-200 text-slate-700 hover:bg-slate-50'"
                         @click="toggleInterest('digital')"
+                        @keydown.space.prevent="toggleInterest('digital')"
+                        @keydown.enter.prevent="toggleInterest('digital')"
                       >
-                        <Check v-if="form.interests.includes('digital')" :size="14" class="text-violet-700 shrink-0" />
-                        <span v-else class="w-3.5 shrink-0"></span>
+                        <Check v-if="form.interests.includes('digital')" :size="14" class="text-violet-700 shrink-0" aria-hidden="true" />
+                        <span v-else class="w-3.5 shrink-0" aria-hidden="true"></span>
                         <span>Apoio Digital (Telemóvel, chamadas e serviços)</span>
                       </button>
                     </div>
-                  </div>
+                  </fieldset>
 
                   <!-- Disponibilidade -->
                   <div class="space-y-1.5 pt-2">
@@ -483,11 +502,11 @@ const resetForm = () => {
                     type="submit"
                     size="lg"
                     :disabled="isSubmitting"
-                    class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2 mt-2"
+                    class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2 mt-2 cursor-pointer"
                   >
                     <span v-if="isSubmitting">A enviar para a Paróquia de Sermonde...</span>
                     <span v-else>Submeter Inscrição</span>
-                    <Send :size="16" />
+                    <Send :size="16" aria-hidden="true" />
                   </Button>
                   
                   <p class="text-2xs text-slate-500 text-center">

@@ -1,51 +1,33 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { ArrowRight } from 'lucide-vue-next'
+import { ArrowRight, Sparkles } from 'lucide-vue-next'
 </script>
 
 <template>
-  <section class="support-craft-section" aria-labelledby="craft-heading">
-    <div class="content-wrap craft-container">
+  <section class="support-craft-section" aria-labelledby="craft-pillars-title">
+    <div class="craft-container">
       
-      <!-- Top Grid: Título Expressivo e Prova Social Humana -->
-      <div class="craft-top-grid">
-        <div class="craft-heading-col">
-          <span class="craft-kicker">
-            Eixos de Proximidade
-          </span>
-          <h2 id="craft-heading" class="craft-main-heading">
-            A presença viva e o cuidado em cada encontro
-          </h2>
+      <!-- Cabeçalho Editorial com Kicker de Estilo Suíço -->
+      <div class="craft-header-block">
+        <div class="craft-kicker-wrap">
+          <span class="craft-kicker-dot" aria-hidden="true"></span>
+          <span class="craft-kicker-label">Metodologia EntreNós · Ação Concreta</span>
         </div>
-
-        <div class="craft-desc-col">
-          <p class="craft-top-desc">
-            Atividades simples, regulares e sem burocracias para quebrar a solidão dos seniores de Sermonde, promovidas com entusiasmo pelos jovens da nossa paróquia.
-          </p>
-          <div class="craft-social-proof">
-            <p class="craft-proof-title">Grupo de Jovens de Sermonde · Presença ativa</p>
-            <div class="craft-avatars">
-              <span class="craft-avatar-wrap">
-                <img class="craft-avatar-img" alt="Voluntária da Paróquia" src="https://cdn.21st.dev/assets/mirror/35/35e88d6df4352adfe86dbd6d4e74293990ddd3badd8b317aa098176c64df65bd.jpg">
-              </span>
-              <span class="craft-avatar-wrap">
-                <img class="craft-avatar-img" alt="Voluntário Jovem" src="https://cdn.21st.dev/assets/mirror/6d/6d76c261198390e80a6448b6dd6bf68179bda789fe2ec98ae29a8127b011334d.jpg">
-              </span>
-              <span class="craft-avatar-wrap">
-                <img class="craft-avatar-img" alt="Animadora de Jovens" src="https://cdn.21st.dev/assets/mirror/3b/3b8932f3a4d8063b129c8e624a531db16ea71cdcde0555425419aef2da5615d7.jpg">
-              </span>
-            </div>
-          </div>
-        </div>
+        <h2 id="craft-pillars-title" class="craft-section-title">
+          Como cuidamos da nossa comunidade em Sermonde.
+        </h2>
+        <p class="craft-section-subtitle">
+          Uma presença serena que junta o carinho de uma visita semanal ao desbloqueio simples do mundo digital.
+        </p>
       </div>
 
-      <!-- Bottom Grid: Cartões 16/10 Rigorosamente Centrados -->
+      <!-- Grelha Editorial de 2 Cartões Fotográficos de Alta Resolução -->
       <div class="craft-cards-grid">
         
         <!-- Card 1: Encontros de Proximidade (Foto fornecida pelo utilizador) -->
         <article class="craft-photo-card group">
           <img
-            alt="Visitas amigáveis e conversas acolhedoras entre voluntários e seniores"
+            alt="Jovem voluntário e senhora idosa partilhando um momento caloroso de conversa na sala de estar"
             decoding="async"
             class="card-bg-image"
             src="https://images.unsplash.com/photo-1773227055597-dcee26f392f0?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
@@ -61,7 +43,7 @@ import { ArrowRight } from 'lucide-vue-next'
             </p>
             <div class="card-action-wrap">
               <RouterLink
-                to="/participar"
+                to="/participar#inscricao"
                 class="craft-pill-btn"
               >
                 <span>Quero Ser Voluntário</span>
@@ -130,153 +112,95 @@ import { ArrowRight } from 'lucide-vue-next'
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .craft-container {
-    gap: 4.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
-/* ==========================================================================\
-   Top Grid: Título e Descrição Perfeitamente Balanceados
-   ========================================================================== */
-.craft-top-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.25rem;
-  align-items: start;
-}
-
-@media (min-width: 992px) {
-  .craft-top-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 4.5rem;
-  }
-}
-
-.craft-heading-col {
+.craft-header-block {
+  max-width: 720px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-}
-
-.craft-kicker {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-brand-dark);
-  background-color: var(--color-brand-subtle);
-  border: 1px solid var(--color-brand-border);
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  margin-bottom: 1rem;
-}
-
-.craft-main-heading {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #0f172a;
-  font-size: clamp(2rem, 3.2vw, 2.85rem);
-  line-height: 1.16;
-  margin: 0;
-}
-
-.craft-desc-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
-.craft-top-desc {
-  color: #475569;
-  font-size: 1.05rem;
-  line-height: 1.68;
-  margin: 0;
-}
-
-.craft-social-proof {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   gap: 0.75rem;
 }
 
-.craft-proof-title {
-  color: #0f172a;
-  font-size: 0.875rem;
+.craft-kicker-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.craft-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-brand);
+}
+
+.craft-kicker-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.craft-section-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
   margin: 0;
 }
 
-.craft-avatars {
-  display: flex;
-  margin-left: 0.25rem;
+.craft-section-subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: 60ch;
 }
 
-.craft-avatar-wrap {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 9999px;
-  margin-left: -0.65rem;
-  border: 2px solid #ffffff;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.craft-avatar-wrap:first-child {
-  margin-left: 0;
-}
-
-.craft-avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ==========================================================================\
-   Bottom Grid: Cartões 16/10 com 100% Contraste e Ergonomia
-   ========================================================================== */
 .craft-cards-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
-  width: 100%;
+  gap: 2rem;
 }
 
 @media (min-width: 768px) {
   .craft-cards-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
   }
 }
 
 .craft-photo-card {
   position: relative;
-  isolation: isolate;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  min-height: 360px;
-  border-radius: 1.25rem;
   overflow: hidden;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.18),
-              0 2px 6px -1px rgba(15, 23, 42, 0.08);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 1.25rem;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #0f172a;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .craft-photo-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.28),
-              0 4px 12px -2px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.16), 0 10px 15px -5px rgba(0, 0, 0, 0.06);
 }
 
 .card-bg-image {
@@ -285,86 +209,86 @@ import { ArrowRight } from 'lucide-vue-next'
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 30%;
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .craft-photo-card:hover .card-bg-image {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .card-dark-gradient {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(15, 23, 42, 0.12) 0%,
-    rgba(15, 23, 42, 0.45) 45%,
-    rgba(15, 23, 42, 0.88) 80%,
-    rgba(15, 23, 42, 0.96) 100%
+    to top,
+    rgba(15, 23, 42, 0.94) 0%,
+    rgba(15, 23, 42, 0.75) 45%,
+    rgba(15, 23, 42, 0.2) 75%,
+    rgba(15, 23, 42, 0.05) 100%
   );
   pointer-events: none;
 }
 
 .card-content-overlay {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  z-index: 2;
+  padding: 2.25rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.75rem;
-  z-index: 2;
+  gap: 0.85rem;
 }
 
 @media (min-width: 640px) {
   .card-content-overlay {
-    padding: 2.25rem;
+    padding: 2.75rem 2.5rem 2.5rem 2.5rem;
   }
 }
 
 .card-title {
   font-family: var(--font-sans);
-  color: #ffffff !important;
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: 1.5rem;
   font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0;
   letter-spacing: -0.02em;
-  margin: 0 0 0.5rem 0;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .card-desc {
-  color: rgba(255, 255, 255, 0.95);
-  font-size: 0.925rem;
-  line-height: 1.55;
-  margin: 0 0 1.25rem 0;
-  max-width: 44ch;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  max-width: 48ch;
 }
 
 .card-action-wrap {
-  display: flex;
-  align-items: center;
+  margin-top: 0.75rem;
 }
 
 .craft-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 9999px;
   background-color: #ffffff;
-  color: #0f172a !important;
+  color: #0f172a;
+  font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 700;
-  padding: 0.65rem 1.25rem;
-  border-radius: 9999px;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .craft-pill-btn:hover {
   background-color: var(--color-brand);
-  color: #ffffff !important;
-  transform: translateX(3px);
+  color: #ffffff;
+  transform: translateX(2px);
   box-shadow: 0 6px 16px rgba(76, 29, 149, 0.35);
 }
 </style>
