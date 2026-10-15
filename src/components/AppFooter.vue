@@ -62,7 +62,7 @@ const currentYear = computed(() => new Date().getFullYear())
               </div>
 
               <div class="contact-entry">
-                <span class="contact-label">Contacto Oficial:</span>
+                <span class="contact-label">Contacto da Paróquia:</span>
                 <a href="mailto:paroquia@sermonde.pt" class="contact-email">
                   <Mail :size="14" aria-hidden="true" />
                   <span>paroquia@sermonde.pt</span>
