@@ -1,38 +1,33 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import {
   HeartHandshake,
   Menu,
   X,
   ArrowRight,
-  ShieldCheck,
-  Target,
+  Home,
+  BookOpen,
   Users,
-  Compass,
-  LayoutDashboard
+  ShieldCheck,
+  Church,
+  PhoneCall,
+  LayoutDashboard,
+  FileText
 } from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
 
 const route = useRoute()
-const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
 const navLinks = [
-  { label: 'Como Funciona', to: '/como-funciona', icon: Compass },
-  { label: 'Segurança', to: '/seguranca', icon: ShieldCheck },
-  { label: 'Metas & Impacto', to: '/impacto', icon: Target },
+  { label: 'Início', to: '/', icon: Home },
+  { label: 'Como Funciona', to: '/como-funciona', icon: BookOpen },
   { label: 'Voluntariado', to: '/participar', icon: Users },
-  { label: 'Sobre o Projeto', to: '/sobre', icon: HeartHandshake }
+  { label: 'Segurança', to: '/seguranca', icon: ShieldCheck },
+  { label: 'Sobre Nós', to: '/sobre', icon: Church },
+  { label: 'Pedir Apoio', to: '/pedir-apoio', icon: PhoneCall }
 ]
-
-const isFloatingTransparent = computed(() => {
-  return route.path === '/' && !isScrolled.value
-})
-
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 20
-}
 
 const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
@@ -62,13 +57,10 @@ watch(
 )
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('keydown', onKeyDown)
-  handleScroll()
 })
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('keydown', onKeyDown)
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
@@ -79,15 +71,11 @@ onUnmounted(() => {
 <template>
   <header
     role="banner"
-    class="site-header"
-    :class="{
-      'is-transparent': isFloatingTransparent,
-      'is-scrolled': isScrolled || route.path !== '/'
-    }"
+    class="site-header is-scrolled"
   >
-    <!-- Top Bar Institucional -->
+    <!-- Top Bar Institucional (Roxo Diocesano Sólido) -->
     <div class="top-bar">
-      <div class="top-bar-inner">
+      <div class="container top-bar-inner">
         <p class="top-bar-text">
           <span class="desktop-text">
             Diocese do Porto · Paróquia de São Pedro de Sermonde · Concurso <em>«Atreve-te a Sonhar!»</em>
@@ -107,15 +95,16 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Barra de Navegação Principal -->
+    <!-- Barra de Navegação Principal (Branco Sólido com Alta Legibilidade) -->
     <div class="main-bar">
-      <div class="main-bar-inner">
-        <!-- Logótipos Harmonizados -->
+      <div class="container main-bar-inner">
+        <!-- Logótipos Harmonizados EntreNós + Grupo de Jovens -->
         <RouterLink
           to="/"
           class="logos-lockup"
           @click="closeMobileMenu"
           aria-label="EntreNós — Voltar à página inicial"
+          title="Página Inicial — EntreNós e Grupo de Jovens de Sermonde"
         >
           <!-- Logo 1: EntreNós -->
           <div class="brand-item brand-entrenos">
@@ -128,7 +117,7 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <!-- Separador -->
+          <!-- Separador Visual (+) -->
           <div class="logos-divider" aria-hidden="true">
             <span class="divider-plus">+</span>
           </div>
@@ -151,7 +140,7 @@ onUnmounted(() => {
           </div>
         </RouterLink>
 
-        <!-- Navegação Desktop -->
+        <!-- Navegação Desktop: 6 Links Oficiais -->
         <nav class="desktop-nav" aria-label="Navegação principal">
           <ul class="nav-menu">
             <li v-for="link in navLinks" :key="link.to">
@@ -169,19 +158,23 @@ onUnmounted(() => {
 
         <!-- Ações do Cabeçalho -->
         <div class="header-actions">
-          <RouterLink to="/participar#inscricao" class="header-pill-cta">
+          <RouterLink
+            to="/participar#inscricao"
+            class="header-pill-cta"
+            aria-label="Quero ser voluntário — ir para formulário de inscrição"
+          >
             <HeartHandshake :size="16" aria-hidden="true" />
             <span>Quero ser Voluntário</span>
           </RouterLink>
 
-          <!-- Botão Hamburger -->
+          <!-- Botão Hamburger Mobile -->
           <button
             type="button"
             class="hamburger-btn"
             :class="{ 'is-active': isMobileMenuOpen }"
             :aria-expanded="isMobileMenuOpen"
-            :aria-label="isMobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
             aria-controls="mobile-nav-drawer"
+            aria-label="Menu de navegação"
             @click="toggleMobileMenu"
           >
             <Menu v-if="!isMobileMenuOpen" :size="20" aria-hidden="true" />
@@ -201,14 +194,14 @@ onUnmounted(() => {
       ></div>
     </Transition>
 
-    <!-- Slide-Over Drawer Móvel -->
+    <!-- Slide-Over Drawer Móvel Acessível -->
     <aside
       id="mobile-nav-drawer"
       role="dialog"
       aria-modal="true"
+      aria-label="Menu de navegação lateral"
       class="aside-drawer"
       :class="{ 'is-open': isMobileMenuOpen }"
-      aria-label="Menu de Navegação Móvel"
       :aria-hidden="!isMobileMenuOpen"
     >
       <!-- Topo do Aside -->
@@ -234,7 +227,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Links do Aside -->
-      <nav class="aside-nav-body" aria-label="Navegação móvel principal">
+      <nav class="aside-nav-body" aria-label="Navegação do menu móvel">
         <div class="aside-section-tag">Navegação Principal</div>
         <div class="aside-links-group">
           <RouterLink
@@ -258,23 +251,34 @@ onUnmounted(() => {
             to="/demo"
             class="aside-nav-item aside-nav-demo"
             :class="{ active: route.path === '/demo' }"
-            :aria-current="route.path === '/demo' ? 'page' : undefined"
             @click="closeMobileMenu"
           >
             <LayoutDashboard :size="17" class="aside-nav-icon" aria-hidden="true" />
             <span class="aside-nav-label">Área de Demonstração</span>
             <span class="aside-demo-badge">Piloto</span>
           </RouterLink>
+
+          <a
+            href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="aside-nav-item aside-nav-pdf"
+            @click="closeMobileMenu"
+          >
+            <FileText :size="17" class="aside-nav-icon" aria-hidden="true" />
+            <span class="aside-nav-label">Dossiê do Projeto (PDF)</span>
+            <span class="aside-pdf-badge">Oficial</span>
+          </a>
         </div>
       </nav>
 
-      <!-- Rodapé do Aside com Identificação Institucional -->
+      <!-- Rodapé do Aside -->
       <div class="aside-footer-card">
-        <div class="aside-meta-identity">
-          <div class="aside-avatar-wrap">
+        <div class="aside-footer-profile">
+          <div class="aside-avatar-circle">
             <img
               :src="logoGjs"
-              alt="Logótipo Grupo de Jovens de Sermonde"
+              alt="Logótipo do Grupo de Jovens de Sermonde"
               class="aside-avatar-img"
               width="26"
               height="26"
@@ -300,86 +304,56 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-/* ==========================================================================\
-   Header Base — Fixo e Centralizado em Qualquer Resolução
+/* ==========================================================================
+   Header Base — Sticky, Sólido e Fiel ao Design Original
    ========================================================================== */
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
   z-index: 1000;
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
-.site-header.is-transparent {
-  background-color: rgba(11, 7, 19, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-}
-
-/* ==========================================================================\
-   1. Top Bar Institucional
+/* ==========================================================================
+   Top Bar Institucional (Roxo Diocesano Rico)
    ========================================================================== */
 .top-bar {
-  width: 100%;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
+  background-color: #3b0764;
+  color: #f5f3ff;
+  font-size: 0.8125rem;
+  padding: 0.38rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s ease;
-}
-
-.is-transparent .top-bar {
-  background-color: rgba(0, 0, 0, 0.35);
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.is-scrolled .top-bar {
-  background-color: #4c1d95;
-  color: #ffffff;
-  border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
 .top-bar-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0.4rem 1.5rem;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-}
-
-@media (min-width: 1024px) {
-  .top-bar-inner {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .top-bar-text {
+  color: #e9d5ff;
+  font-size: 0.8125rem;
   margin: 0;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 500;
+}
+
+.top-bar-text em {
+  color: #ffffff;
+  font-style: italic;
+  font-weight: 600;
 }
 
 .desktop-text {
   display: none;
 }
+
 .mobile-text {
   display: inline;
 }
@@ -397,69 +371,73 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.2rem 0.75rem;
+  border-radius: 9999px;
   text-decoration: none;
-  color: inherit;
-  opacity: 0.9;
-  transition: opacity 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
 .top-bar-demo-link:hover {
-  opacity: 1;
-  transform: translateX(2px);
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
 }
 
-/* ==========================================================================\
-   2. Main Bar
+/* ==========================================================================
+   Barra Principal (Branco Sólido)
    ========================================================================== */
 .main-bar {
-  width: 100%;
+  padding: 0.65rem 0;
+  background-color: #ffffff;
 }
 
 .main-bar-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0.75rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
-@media (min-width: 1024px) {
-  .main-bar-inner {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-/* Logótipos Lockup */
+/* ==========================================================================
+   Dois Logótipos Co-Branded
+   ========================================================================== */
 .logos-lockup {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   text-decoration: none;
   color: inherit;
-  outline: none;
+  flex-shrink: 0;
+  padding: 0.2rem 0;
 }
 
 .brand-item {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .logo-box-entrenos {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #4c1d95;
+  border: 1px solid #4c1d95;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.logos-lockup:hover .logo-box-entrenos {
+  transform: scale(1.04);
 }
 
 .brand-titles {
@@ -469,188 +447,147 @@ onUnmounted(() => {
 
 .brand-name {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.18rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  transition: color 0.3s ease;
-}
-
-.is-transparent .brand-name {
-  color: #ffffff;
-}
-
-.is-scrolled .brand-name {
-  color: #0f172a;
+  color: #4c1d95;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .brand-subtitle {
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-  transition: color 0.3s ease;
-}
-
-.is-transparent .brand-subtitle {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.is-scrolled .brand-subtitle {
+  letter-spacing: 0.04em;
   color: #64748b;
+  line-height: 1.15;
 }
 
-/* Divisor Visual Suave entre Logos */
 .logos-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.3s ease;
 }
 
 .divider-plus {
   font-size: 0.85rem;
-  font-weight: 400;
-  opacity: 0.45;
+  font-weight: 300;
+  color: #cbd5e1;
+  user-select: none;
 }
 
-.is-transparent .divider-plus {
-  color: #ffffff;
-}
-
-.is-scrolled .divider-plus {
-  color: #94a3b8;
-}
-
-/* Logo GJS */
 .logo-box-gjs {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background-color: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.logos-lockup:hover .logo-box-gjs {
+  transform: scale(1.04);
 }
 
 .gjs-logo-img {
-  width: 100%;
-  height: 100%;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
 .gjs-titles {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .gjs-titles {
-    display: flex;
-  }
+  display: flex;
+  flex-direction: column;
 }
 
 .gjs-name {
   font-family: var(--font-sans);
-  font-size: 0.825rem;
+  font-size: 0.875rem;
   font-weight: 700;
+  color: #0f172a;
   line-height: 1.15;
-  transition: color 0.3s ease;
-}
-
-.is-transparent .gjs-name {
-  color: #ffffff;
-}
-
-.is-scrolled .gjs-name {
-  color: #1e293b;
+  white-space: nowrap;
 }
 
 .gjs-sub {
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: color 0.3s ease;
+  letter-spacing: 0.04em;
+  color: #4c1d95;
+  line-height: 1.15;
 }
 
-.is-transparent .gjs-sub {
-  color: rgba(255, 255, 255, 0.65);
+@media (max-width: 639px) {
+  .brand-subtitle,
+  .gjs-sub {
+    display: none;
+  }
 }
 
-.is-scrolled .gjs-sub {
-  color: #64748b;
-}
-
-/* ==========================================================================\
-   3. Desktop Nav
+/* ==========================================================================
+   Desktop Navigation
    ========================================================================== */
 .desktop-nav {
   display: none;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .desktop-nav {
     display: block;
   }
 }
 
 .nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  gap: 1.25rem;
 }
 
 .nav-item {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.85rem;
-  border-radius: 9999px;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+  padding: 0.45rem 0.4rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.is-transparent .nav-item {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.is-transparent .nav-item:hover {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-.is-transparent .nav-item.active {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.18);
-}
-
-.is-scrolled .nav-item {
   color: #334155;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+  position: relative;
 }
 
-.is-scrolled .nav-item:hover {
+.nav-item:hover {
   color: #4c1d95;
-  background-color: #f5f3ff;
 }
 
-.is-scrolled .nav-item.active {
+.nav-item.active {
   color: #4c1d95;
-  background-color: #ede9fe;
   font-weight: 700;
 }
 
-/* ==========================================================================\
-   4. Header Actions
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0.4rem;
+  right: 0.4rem;
+  height: 2px;
+  background-color: #4c1d95;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Header Actions & CTA Pílula
    ========================================================================== */
 .header-actions {
   display: flex;
@@ -659,41 +596,36 @@ onUnmounted(() => {
 }
 
 .header-pill-cta {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
-  border-radius: 9999px;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
-}
-
-.is-transparent .header-pill-cta {
-  background-color: #ffffff;
-  color: #4c1d95;
-}
-
-.is-transparent .header-pill-cta:hover {
-  background-color: #f5f3ff;
-  transform: translateY(-1px);
-}
-
-.is-scrolled .header-pill-cta {
-  background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+  padding: 0.55rem 1.2rem;
+  border-radius: 9999px;
+  background-color: #4c1d95;
   color: #ffffff;
+  border: 1px solid #4c1d95;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.is-scrolled .header-pill-cta:hover {
-  background: linear-gradient(135deg, #5b21b6 0%, #3b0764 100%);
+.header-pill-cta:hover {
+  background-color: #3b0764;
+  color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(76, 29, 149, 0.35);
+  box-shadow: 0 6px 16px rgba(76, 29, 149, 0.3);
 }
 
-/* Botão Hamburger */
+@media (min-width: 768px) {
+  .header-pill-cta {
+    display: inline-flex;
+  }
+}
+
+/* Hamburger */
 .hamburger-btn {
   display: flex;
   align-items: center;
@@ -701,38 +633,46 @@ onUnmounted(() => {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  border: none;
-  background: transparent;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #0f172a;
   cursor: pointer;
   padding: 0;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
-@media (min-width: 960px) {
+.hamburger-btn:hover {
+  background-color: #f5f3ff;
+  color: #4c1d95;
+  border-color: #ddd6fe;
+}
+
+@media (min-width: 1024px) {
   .hamburger-btn {
     display: none;
   }
 }
 
-.is-transparent .hamburger-btn {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.is-scrolled .hamburger-btn {
-  color: #0f172a;
-  background-color: #f1f5f9;
-}
-
-/* ==========================================================================\
-   5. Mobile Drawer
+/* ==========================================================================
+   Slide-Over Drawer Móvel
    ========================================================================== */
 .aside-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(4px);
-  z-index: 1040;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 10000;
+}
+
+.fade-backdrop-enter-active,
+.fade-backdrop-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.fade-backdrop-enter-from,
+.fade-backdrop-leave-to {
+  opacity: 0;
 }
 
 .aside-drawer {
@@ -740,15 +680,22 @@ onUnmounted(() => {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 100%;
-  max-width: 340px;
+  height: 100vh;
+  height: 100dvh;
+  width: 320px;
+  max-width: 86vw;
   background-color: #ffffff;
-  z-index: 1050;
+  box-shadow: -10px 0 35px -5px rgba(15, 23, 42, 0.2);
+  z-index: 10001;
   display: flex;
   flex-direction: column;
-  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+  justify-content: space-between;
+  padding: 1rem;
+  overflow-y: auto;
   transform: translateX(100%);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  border-left: 1px solid #e2e8f0;
 }
 
 .aside-drawer.is-open {
@@ -756,28 +703,31 @@ onUnmounted(() => {
 }
 
 .aside-top-card {
-  padding: 1.25rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 0.75rem 0.85rem;
+  border-radius: 1rem;
+  background-color: #f5f3ff;
+  border: 1px solid #ddd6fe;
 }
 
 .aside-brand-lockup {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .aside-logo-box {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
-  background: #4c1d95;
+  background-color: #4c1d95;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .aside-brand-text {
@@ -786,54 +736,57 @@ onUnmounted(() => {
 }
 
 .aside-brand-name {
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
   font-weight: 800;
-  color: #0f172a;
-  line-height: 1.15;
+  color: #4c1d95;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .aside-brand-sub {
-  font-size: 0.675rem;
+  font-size: 0.65rem;
   color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   font-weight: 600;
 }
 
 .aside-close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   border: 1px solid #e2e8f0;
-  background-color: #f8fafc;
-  color: #475569;
+  background-color: #ffffff;
+  color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.aside-close-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
 }
 
 .aside-nav-body {
   flex: 1;
-  padding: 1.5rem;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  padding: 1rem 0;
 }
 
 .aside-section-tag {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.675rem;
-  font-weight: 700;
+  font-size: 0.6875rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  font-weight: 700;
   color: #94a3b8;
-  margin-bottom: 0.5rem;
+  padding: 0.35rem 0.5rem;
 }
 
 .mt-section {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .aside-links-group {
@@ -845,18 +798,31 @@ onUnmounted(() => {
 .aside-nav-item {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.75rem 0.95rem;
-  border-radius: 10px;
-  font-size: 0.925rem;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #334155;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
+}
+
+.aside-nav-icon {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.aside-nav-label {
+  flex: 1;
 }
 
 .aside-nav-item:hover {
   background-color: #f8fafc;
+  color: #4c1d95;
+}
+
+.aside-nav-item:hover .aside-nav-icon {
   color: #4c1d95;
 }
 
@@ -866,50 +832,55 @@ onUnmounted(() => {
   font-weight: 700;
 }
 
-.aside-nav-icon {
-  color: #64748b;
-}
-
 .aside-nav-item.active .aside-nav-icon {
-  color: #6d28d9;
+  color: #4c1d95;
 }
 
 .aside-active-dot {
-  margin-left: auto;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #6d28d9;
+  background-color: #4c1d95;
+  flex-shrink: 0;
 }
 
 .aside-demo-badge {
-  margin-left: auto;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  font-family: var(--font-mono, monospace);
   text-transform: uppercase;
-  background-color: #ede9fe;
-  color: #5b21b6;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+}
+
+.aside-pdf-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: #fef3c7;
+  color: #b45309;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
 }
 
 .aside-footer-card {
-  padding: 1.25rem 1.5rem;
-  border-top: 1px solid #f1f5f9;
-  background-color: #fafafa;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
 }
 
-.aside-meta-identity {
+.aside-footer-profile {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-.aside-avatar-wrap {
+.aside-avatar-circle {
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -918,21 +889,31 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.aside-avatar-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 .aside-profile-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .aside-profile-name {
   font-size: 0.8125rem;
   font-weight: 700;
   color: #0f172a;
+  line-height: 1.2;
 }
 
 .aside-profile-sub {
-  font-size: 0.675rem;
+  font-size: 0.6875rem;
   color: #64748b;
 }
 
@@ -941,23 +922,20 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 9999px;
   background-color: #4c1d95;
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(76, 29, 149, 0.25);
+  transition: all 0.2s ease;
 }
 
-.fade-backdrop-enter-active,
-.fade-backdrop-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.fade-backdrop-enter-from,
-.fade-backdrop-leave-to {
-  opacity: 0;
+.aside-cta-btn:hover {
+  background-color: #3b0764;
+  transform: translateY(-1px);
 }
 </style>

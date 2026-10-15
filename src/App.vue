@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { useRoute, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import PageTransitionLoader from '@/components/PageTransitionLoader.vue'
 import { liveAnnouncement } from '@/services/navigationState'
-
-const route = useRoute()
 </script>
 
 <template>
@@ -25,7 +23,7 @@ const route = useRoute()
       {{ liveAnnouncement }}
     </div>
 
-    <!-- Loader Default de Transição de Página (2s) -->
+    <!-- Loader Default de Transição de Página (1s) -->
     <PageTransitionLoader />
     
     <AppHeader />
@@ -34,7 +32,6 @@ const route = useRoute()
       id="main-content"
       role="main"
       class="main-content"
-      :class="{ 'has-header-offset': route.path !== '/' }"
       tabindex="-1"
       aria-label="Conteúdo principal"
     >
@@ -58,16 +55,6 @@ const route = useRoute()
   outline: none;
 }
 
-.main-content.has-header-offset {
-  padding-top: 6.25rem;
-}
-
-@media (min-width: 768px) {
-  .main-content.has-header-offset {
-    padding-top: 6.85rem;
-  }
-}
-
 .skip-to-content {
   position: absolute;
   top: -100px;
@@ -80,12 +67,10 @@ const route = useRoute()
   z-index: 99999;
   text-decoration: none;
   transition: top 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .skip-to-content:focus {
   top: 1rem;
   outline: 3px solid #ffffff;
-  outline-offset: 2px;
 }
 </style>

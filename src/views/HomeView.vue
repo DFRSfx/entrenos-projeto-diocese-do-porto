@@ -8,7 +8,7 @@ import PilotMetrics from '@/components/PilotMetrics.vue'
 <template>
   <div class="home-view">
     <!-- Hero Cinematográfico com Lens Zoom Carousel -->
-    <LensZoomCarousel height="100svh" />
+    <LensZoomCarousel height="calc(100svh - 5.5rem)" />
 
     <!-- A Essência da Missão e Acesso Direto ao Dossiê PDF Oficial -->
     <ProjectOverviewAndPdf />
