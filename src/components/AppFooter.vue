@@ -6,7 +6,8 @@ import {
   MapPin,
   Mail,
   ShieldCheck,
-  FileText
+  FileText,
+  ExternalLink
 } from 'lucide-vue-next'
 
 const currentYear = computed(() => new Date().getFullYear())
@@ -19,6 +20,8 @@ const footerNavLinks = [
   { label: 'Sobre Nós', to: '/sobre' },
   { label: 'Pedir Apoio', to: '/pedir-apoio' }
 ]
+
+const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111'
 </script>
 
 <template>
@@ -42,10 +45,17 @@ const footerNavLinks = [
               Iniciativa de combate à solidão sénior e literacia digital prática, promovida pelo <strong>Grupo de Jovens de Sermonde</strong> no âmbito do concurso <em>"Atreve-te a Sonhar!"</em> da Diocese do Porto.
             </p>
 
-            <div class="location-info">
+            <a
+              :href="churchMapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="location-info location-link"
+              title="Ver localização no Google Maps"
+            >
               <MapPin :size="15" class="loc-icon" aria-hidden="true" />
               <span>Sermonde · Vila Nova de Gaia · Diocese do Porto</span>
-            </div>
+              <ExternalLink :size="12" class="loc-ext" aria-hidden="true" />
+            </a>
           </div>
 
           <!-- Coluna 2: Navegação Rápida -->
@@ -82,8 +92,20 @@ const footerNavLinks = [
             <div class="contact-details">
               <div class="contact-entry">
                 <span class="contact-label">Ponto de Encontro:</span>
-                <span class="contact-value">Igreja Paroquial de São Pedro de Sermonde</span>
-                <span class="contact-sub">Rua da Igreja, 4410-062 Sermonde, V. N. Gaia</span>
+                <a
+                  :href="churchMapsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-map-link"
+                  title="Abrir no Google Maps"
+                >
+                  <span class="contact-value">Igreja Paroquial de Sermonde</span>
+                  <span class="contact-sub">R. Igreja, 4415-106 Sermonde</span>
+                  <span class="map-hint">
+                    <ExternalLink :size="12" aria-hidden="true" />
+                    <span>Ver no Google Maps</span>
+                  </span>
+                </a>
               </div>
 
               <div class="contact-entry">
@@ -107,7 +129,7 @@ const footerNavLinks = [
         <!-- Rodapé Inferior -->
         <div class="footer-bottom">
           <p class="copyright">
-            © {{ currentYear }} EntreNós · Paróquia de São Pedro de Sermonde · Diocese do Porto.
+            © {{ currentYear }} EntreNós · Paróquia de Sermonde · Diocese do Porto.
           </p>
 
           <div class="footer-disclaimer">
@@ -216,16 +238,27 @@ const footerNavLinks = [
 }
 
 .location-info {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8125rem;
-  color: #64748b;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.location-link:hover {
+  color: #f8fafc;
 }
 
 .loc-icon {
   color: #a78bfa;
   flex-shrink: 0;
+}
+
+.loc-ext {
+  color: #64748b;
+  opacity: 0.8;
 }
 
 /* Coluna Links */
@@ -285,7 +318,7 @@ const footerNavLinks = [
 .contact-entry {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .contact-label {
@@ -296,15 +329,49 @@ const footerNavLinks = [
   color: #64748b;
 }
 
+.contact-map-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-decoration: none;
+  padding: 0.35rem 0.5rem;
+  margin: -0.35rem -0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.contact-map-link:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
 .contact-value {
-  color: #e2e8f0;
+  color: #f8fafc;
   font-weight: 600;
   font-size: 0.875rem;
 }
 
+.contact-map-link:hover .contact-value {
+  color: #c4b5fd;
+}
+
 .contact-sub {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.8125rem;
+}
+
+.map-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: #a78bfa;
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+.contact-map-link:hover .map-hint {
+  color: #d8b4fe;
+  text-decoration: underline;
 }
 
 .contact-email {
@@ -331,7 +398,7 @@ const footerNavLinks = [
 }
 
 .context-note em {
-  color: #94a3b8;
+  color: #cbd5e1;
 }
 
 /* Rodapé Inferior */

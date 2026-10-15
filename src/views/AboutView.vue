@@ -13,7 +13,8 @@ import {
   ExternalLink,
   Target,
   Banknote,
-  Leaf
+  Leaf,
+  MapPin
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -63,6 +64,8 @@ const kitElements = [
   { title: 'Materiais de formação', desc: 'Conteúdos sobre escuta ativa, combate ao isolamento e paciência pedagógica digital.' },
   { title: 'Modelo de avaliação', desc: 'Questionários e indicadores para medir o impacto comunitário.' }
 ]
+
+const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111'
 </script>
 
 <template>
@@ -128,7 +131,20 @@ const kitElements = [
             <CardContent class="p-6 space-y-4 text-xs sm:text-sm text-slate-700">
               <div class="space-y-1">
                 <span class="font-bold text-slate-900 block">Enquadramento Paroquial</span>
-                <p class="text-slate-600">Paróquia de Sermonde (São Pedro), concelho de Vila Nova de Gaia, Diocese do Porto.</p>
+                <p class="text-slate-600">Paróquia de Sermonde, concelho de Vila Nova de Gaia, Diocese do Porto.</p>
+                <div class="pt-0.5">
+                  <a
+                    :href="churchMapsUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-violet-700 hover:text-violet-900 inline-flex items-center gap-1 font-medium group"
+                    title="Ver localização da Igreja Paroquial de Sermonde no Google Maps"
+                  >
+                    <MapPin :size="13" class="text-violet-600 shrink-0" aria-hidden="true" />
+                    <span class="underline underline-offset-2">Igreja Paroquial de Sermonde · R. Igreja, 4415-106 Sermonde</span>
+                    <ExternalLink :size="11" class="opacity-70 group-hover:opacity-100 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
 
               <div class="space-y-1">
