@@ -93,13 +93,13 @@ const router = createRouter({
   ]
 })
 
-// Transição rápida e acessível entre páginas (300ms)
+// Transição default de 1 segundo (1000ms) entre páginas para acessibilidade
 router.beforeEach(async (to, from) => {
   // Ativar loader apenas quando estamos a mudar de página (paths diferentes) e não no primeiro arranque
   if (from.name && to.path !== from.path) {
     const rawTitle = (to.meta.title as string) || 'Página'
     const shortTitle = rawTitle.split('|')[0].replace(/—.*$/, '').trim()
-    await startPageTransition(shortTitle, 300)
+    await startPageTransition(shortTitle, 1000)
   }
 })
 
@@ -134,7 +134,7 @@ router.afterEach((to, from) => {
       if (mainEl) {
         mainEl.focus({ preventScroll: true })
       }
-    }, 100)
+    }, 120)
   } else if (to.hash) {
     // Navegação com âncora na mesma página (sem mudar de rota)
     setTimeout(() => {

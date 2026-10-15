@@ -12,20 +12,20 @@ export function announceToScreenReader(message: string) {
   liveAnnouncement.value = ''
   setTimeout(() => {
     liveAnnouncement.value = message
-  }, 40)
+  }, 50)
 }
 
-export function startPageTransition(title: string, durationMs = 300): Promise<void> {
+export function startPageTransition(title: string, durationMs = 1000): Promise<void> {
   targetPageTitle.value = title
   isPageLoading.value = true
-  loadingProgress.value = 15
-  announceToScreenReader(`A abrir: ${title}.`)
+  loadingProgress.value = 10
+  announceToScreenReader(`A mudar para a página: ${title}. Aguarde um momento.`)
 
   if (progressInterval) {
     clearInterval(progressInterval)
   }
 
-  const stepTime = 20
+  const stepTime = 25
   const totalSteps = Math.max(1, Math.round(durationMs / stepTime))
   let currentStep = 0
 
@@ -50,5 +50,5 @@ export function finishPageTransition(title: string) {
   setTimeout(() => {
     isPageLoading.value = false
     announceToScreenReader(`Página carregada: ${title}.`)
-  }, 60)
+  }, 80)
 }
