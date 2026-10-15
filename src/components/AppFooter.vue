@@ -29,7 +29,18 @@ import { SITE_INFO } from '@/data/siteContent'
               </div>
             </div>
             <p class="brand-desc">
-              Iniciativa intergeracional comunitária promovida pelo <strong>Grupo de Jovens da Paróquia de Sermonde (São Pedro)</strong> no âmbito da 4.ª edição do concurso <em>«Atreve-te a Sonhar!»</em> do Secretariado Diocesano da Pastoral Social da Diocese do Porto.
+              Iniciativa intergeracional comunitária promovida pelo
+              <a
+                :href="SITE_INFO.gjsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-gjs-link"
+                title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+              >
+                <strong>Grupo de Jovens da Paróquia de Sermonde (São Pedro)</strong>
+                <ExternalLink :size="11" class="footer-inline-ext" aria-hidden="true" />
+              </a>
+              no âmbito da 4.ª edição do concurso <em>«Atreve-te a Sonhar!»</em> do Secretariado Diocesano da Pastoral Social da Diocese do Porto.
             </p>
             <div class="location-info">
               <a
@@ -135,7 +146,17 @@ import { SITE_INFO } from '@/data/siteContent'
         <!-- Rodapé Inferior -->
         <div class="footer-bottom">
           <p class="copyright">
-            © 2026 EntreNós · Grupo de Jovens da Paróquia de Sermonde (São Pedro) · Diocese do Porto.
+            © 2026 EntreNós ·
+            <a
+              :href="SITE_INFO.gjsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-gjs-inline"
+              title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+            >
+              Grupo de Jovens da Paróquia de Sermonde (São Pedro)
+            </a>
+            · Diocese do Porto.
           </p>
           <div class="footer-disclaimer">
             <Shield :size="14" class="disc-shield" aria-hidden="true" />
@@ -256,6 +277,31 @@ import { SITE_INFO } from '@/data/siteContent'
 
 .brand-desc em {
   color: #cbd5e1;
+}
+
+.footer-gjs-link {
+  color: #c4b5fd;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  transition: color 0.15s ease;
+}
+
+.footer-gjs-link strong {
+  color: #c4b5fd;
+  transition: color 0.15s ease;
+}
+
+.footer-gjs-link:hover,
+.footer-gjs-link:hover strong {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-inline-ext {
+  opacity: 0.7;
+  flex-shrink: 0;
 }
 
 .location-info {
@@ -448,6 +494,16 @@ import { SITE_INFO } from '@/data/siteContent'
   font-size: 0.8125rem;
   color: #64748b;
   margin: 0;
+}
+
+.footer-gjs-inline {
+  color: #94a3b8;
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.footer-gjs-inline:hover {
+  color: #f8fafc;
 }
 
 .footer-disclaimer {

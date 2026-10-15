@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import OdsGrid from '@/components/OdsGrid.vue'
 import logoGjs from '@/assets/grupodejovens.png'
+import { SITE_INFO } from '@/data/siteContent'
 
 // Metodologia em 4 fases sequenciais da Secção 9 do PDF oficial
 const projectPhases = [
@@ -65,7 +66,7 @@ const kitElements = [
   { title: 'Modelo de avaliação', desc: 'Questionários e indicadores para medir o impacto comunitário.' }
 ]
 
-const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111'
+const churchMapsUrl = SITE_INFO.mapsUrl
 </script>
 
 <template>
@@ -88,7 +89,7 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
             </h1>
             
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              O <strong class="text-slate-900 font-semibold">EntreNós</strong> é uma proposta de intervenção comunitária do <strong class="text-violet-900 font-semibold">Grupo de Jovens de Sermonde</strong> para combater a solidão e a exclusão digital de pessoas idosas, colocando o contacto humano no centro e utilizando a tecnologia como instrumento simples e seguro.
+              O <strong class="text-slate-900 font-semibold">EntreNós</strong> é uma proposta de intervenção comunitária do <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer" class="text-violet-900 hover:text-violet-700 underline font-semibold" title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)">Grupo de Jovens de Sermonde</a> para combater a solidão e a exclusão digital de pessoas idosas, colocando o contacto humano no centro e utilizando a tecnologia como instrumento simples e seguro.
             </p>
           </div>
 
@@ -118,12 +119,27 @@ const churchMapsUrl = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247
           <Card class="border-slate-300 shadow-sm bg-white">
             <CardHeader class="p-6 pb-4">
               <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center p-2 border border-violet-100 shrink-0">
+                <a
+                  :href="SITE_INFO.gjsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center p-2 border border-violet-100 shrink-0 hover:scale-105 hover:border-violet-300 transition-all"
+                  title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+                >
                   <img :src="logoGjs" alt="Logótipo Grupo de Jovens de Sermonde" class="w-full h-full object-contain" />
-                </div>
+                </a>
                 <div>
                   <Badge variant="outline" class="font-mono text-2xs mb-1">Candidato Oficial (PDF)</Badge>
-                  <CardTitle class="text-lg font-bold text-slate-900">Grupo de Jovens de Sermonde</CardTitle>
+                  <a
+                    :href="SITE_INFO.gjsUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center gap-1.5 hover:text-violet-700 transition-colors"
+                    title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+                  >
+                    <CardTitle class="text-lg font-bold text-slate-900 group-hover:text-violet-700 transition-colors">Grupo de Jovens de Sermonde</CardTitle>
+                    <ExternalLink :size="13" class="text-slate-400 group-hover:text-violet-700 opacity-70 group-hover:opacity-100 shrink-0" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </CardHeader>

@@ -17,6 +17,7 @@ export const SITE_INFO = {
   name: 'EntreNós',
   tagline: 'Rede de proximidade para combater a solidão e a exclusão digital',
   group: 'Grupo de Jovens de Sermonde',
+  gjsUrl: 'https://paroquia.sermonde.pt/grupodejovens',
   parish: 'Paróquia de Sermonde',
   church: 'Igreja Paroquial de Sermonde',
   address: 'R. Igreja, 4415-106 Sermonde',
@@ -31,7 +32,8 @@ export const SITE_INFO = {
   links: {
     diocese: 'https://www.diocese-porto.pt',
     parish: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111',
-    maps: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111'
+    maps: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111',
+    gjs: 'https://paroquia.sermonde.pt/grupodejovens'
   }
 }
 

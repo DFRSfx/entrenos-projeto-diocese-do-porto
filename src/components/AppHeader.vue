@@ -13,9 +13,11 @@ import {
   Church,
   PhoneCall,
   LayoutDashboard,
-  FileText
+  FileText,
+  ExternalLink
 } from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
+import { SITE_INFO } from '@/data/siteContent'
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
@@ -100,15 +102,15 @@ onUnmounted(() => {
     <div class="main-bar">
       <div class="container main-bar-inner">
         <!-- Logótipos Harmonizados EntreNós + Grupo de Jovens -->
-        <RouterLink
-          to="/"
-          class="logos-lockup"
-          @click="closeMobileMenu"
-          aria-label="EntreNós — Voltar à página inicial"
-          title="Página Inicial — EntreNós e Grupo de Jovens de Sermonde"
-        >
+        <div class="logos-lockup">
           <!-- Logo 1: EntreNós -->
-          <div class="brand-item brand-entrenos">
+          <RouterLink
+            to="/"
+            class="brand-item brand-entrenos"
+            @click="closeMobileMenu"
+            aria-label="EntreNós — Voltar à página inicial"
+            title="Página Inicial — EntreNós"
+          >
             <div class="logo-box-entrenos" aria-hidden="true">
               <HeartHandshake :size="18" />
             </div>
@@ -116,15 +118,22 @@ onUnmounted(() => {
               <span class="brand-name">EntreNós</span>
               <span class="brand-subtitle">Proximidade Intergeracional</span>
             </div>
-          </div>
+          </RouterLink>
 
           <!-- Separador Visual (+) -->
           <div class="logos-divider" aria-hidden="true">
             <span class="divider-plus">+</span>
           </div>
 
-          <!-- Logo 2: Grupo de Jovens de Sermonde -->
-          <div class="brand-item brand-gjs">
+          <!-- Logo 2: Grupo de Jovens de Sermonde (Abre página externa do Grupo de Jovens) -->
+          <a
+            :href="SITE_INFO.gjsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="brand-item brand-gjs"
+            aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
+            title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+          >
             <div class="logo-box-gjs">
               <img
                 :src="logoGjs"
@@ -138,8 +147,8 @@ onUnmounted(() => {
               <span class="gjs-name">Grupo de Jovens</span>
               <span class="gjs-sub">Sermonde</span>
             </div>
-          </div>
-        </RouterLink>
+          </a>
+        </div>
 
         <!-- Navegação Desktop: 6 Links Oficiais -->
         <nav class="desktop-nav" aria-label="Navegação principal">
@@ -207,7 +216,12 @@ onUnmounted(() => {
     >
       <!-- Topo do Aside -->
       <div class="aside-top-card">
-        <div class="aside-brand-lockup">
+        <RouterLink
+          to="/"
+          class="aside-brand-lockup"
+          @click="closeMobileMenu"
+          title="Página Inicial — EntreNós"
+        >
           <div class="aside-logo-box" aria-hidden="true">
             <HeartHandshake :size="18" />
           </div>
@@ -215,7 +229,7 @@ onUnmounted(() => {
             <span class="aside-brand-name">EntreNós</span>
             <span class="aside-brand-sub">Sermonde · Intergeracional</span>
           </div>
-        </div>
+        </RouterLink>
 
         <button
           type="button"
@@ -273,9 +287,16 @@ onUnmounted(() => {
         </div>
       </nav>
 
-      <!-- Rodapé do Aside -->
+      <!-- Rodapé do Aside com Link Direto para o Grupo de Jovens de Sermonde -->
       <div class="aside-footer-card">
-        <div class="aside-footer-profile">
+        <a
+          :href="SITE_INFO.gjsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="aside-footer-profile"
+          title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+          aria-label="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+        >
           <div class="aside-avatar-circle">
             <img
               :src="logoGjs"
@@ -286,10 +307,13 @@ onUnmounted(() => {
             />
           </div>
           <div class="aside-profile-info">
-            <div class="aside-profile-name">Grupo de Jovens de Sermonde</div>
+            <div class="aside-profile-name">
+              <span>Grupo de Jovens de Sermonde</span>
+              <ExternalLink :size="11" class="aside-ext-icon" aria-hidden="true" />
+            </div>
             <div class="aside-profile-sub">Paróquia de Sermonde · Diocese do Porto</div>
           </div>
-        </div>
+        </a>
 
         <RouterLink
           to="/participar#inscricao"
@@ -438,14 +462,12 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Dois Logótipos Co-Branded
+   Dois Logótipos Co-Branded Independentes e Clicáveis
    ========================================================================== */
 .logos-lockup {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  text-decoration: none;
-  color: inherit;
   flex-shrink: 1;
   min-width: 0;
   padding: 0.15rem 0;
@@ -462,12 +484,21 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity 0.15s ease;
 }
 
 @media (min-width: 640px) {
   .brand-item {
     gap: 0.55rem;
   }
+}
+
+.brand-item:hover {
+  opacity: 0.9;
 }
 
 .logo-box-entrenos {
@@ -481,11 +512,15 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.logos-lockup:hover .logo-box-entrenos {
-  transform: scale(1.04);
+.brand-item.brand-entrenos:hover .logo-box-entrenos {
+  transform: scale(1.05);
+}
+
+.brand-item.brand-entrenos:hover .brand-name {
+  color: #3b0764;
 }
 
 .brand-titles {
@@ -501,6 +536,7 @@ onUnmounted(() => {
   letter-spacing: -0.02em;
   line-height: 1.15;
   white-space: nowrap;
+  transition: color 0.15s ease;
 }
 
 @media (min-width: 640px) {
@@ -543,11 +579,16 @@ onUnmounted(() => {
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease;
 }
 
-.logos-lockup:hover .logo-box-gjs {
-  transform: scale(1.04);
+.brand-item.brand-gjs:hover .logo-box-gjs {
+  transform: scale(1.05);
+  border-color: #c4b5fd;
+}
+
+.brand-item.brand-gjs:hover .gjs-name {
+  color: #4c1d95;
 }
 
 .gjs-logo-img {
@@ -568,6 +609,7 @@ onUnmounted(() => {
   color: #0f172a;
   line-height: 1.15;
   white-space: nowrap;
+  transition: color 0.15s ease;
 }
 
 .gjs-sub {
@@ -793,6 +835,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  text-decoration: none;
+  color: inherit;
 }
 
 .aside-logo-box {
@@ -960,6 +1004,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.15s ease;
+  touch-action: manipulation;
+}
+
+.aside-footer-profile:hover {
+  opacity: 0.85;
 }
 
 .aside-avatar-circle {
@@ -992,6 +1044,14 @@ onUnmounted(() => {
   font-weight: 700;
   color: #0f172a;
   line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.aside-ext-icon {
+  color: #64748b;
+  flex-shrink: 0;
 }
 
 .aside-profile-sub {
