@@ -29,9 +29,9 @@ const formats: { id: LogoFormat; label: string; tag: string }[] = [
 ]
 
 const heightOptions = [
-  { val: 46, label: '46px' },
-  { val: 54, label: '54px (Padrão)' },
-  { val: 62, label: '62px (Grande)' }
+  { val: 36, label: '36px' },
+  { val: 42, label: '42px (Equilibrado)' },
+  { val: 50, label: '50px (Grande)' }
 ]
 
 const navigateToLogo = (num: number | null) => {
@@ -120,7 +120,7 @@ const navigateToLogo = (num: number | null) => {
         </div>
       </div>
 
-      <!-- 3. Tamanho / Altura do Logótipo (Grandinho para máxima visibilidade) -->
+      <!-- 3. Tamanho / Altura do Logótipo -->
       <div class="dock-row">
         <div class="dock-label-flex">
           <label class="dock-label">Tamanho no Cabeçalho:</label>

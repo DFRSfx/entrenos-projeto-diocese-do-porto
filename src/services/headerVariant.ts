@@ -13,7 +13,7 @@ export interface HeaderVariantState {
 export const headerTestState = ref<HeaderVariantState>({
   activeLogo: null,
   format: 'horiz',
-  heightPx: 54
+  heightPx: 42
 })
 
 export const LOGO_METADATA = [

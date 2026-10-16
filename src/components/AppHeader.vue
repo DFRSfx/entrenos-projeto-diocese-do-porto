@@ -204,7 +204,7 @@ onUnmounted(() => {
           </a>
         </div>
 
-        <!-- Navegação Desktop: 6 Links Oficiais -->
+        <!-- Navegação Desktop: 6 Links Rigorosamente Centralizados na Barra -->
         <nav class="desktop-nav" aria-label="Navegação principal">
           <ul class="nav-menu">
             <li v-for="link in navLinks" :key="link.to">
@@ -281,7 +281,7 @@ onUnmounted(() => {
               :src="customLogoSrc"
               :alt="`Logótipo EntreNós ${effectiveLogo}`"
               class="aside-custom-logo-img"
-              :style="{ maxHeight: '42px' }"
+              :style="{ maxHeight: '40px' }"
             />
           </template>
           <template v-else>
@@ -498,27 +498,22 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Barra de Navegação Principal
+   Barra de Navegação Principal — Rigorosamente Centralizada e Equilibrada
    ========================================================================== */
 .main-bar {
-  padding: 0.55rem 0;
+  padding: 0.5rem 0;
   background-color: #ffffff;
   width: 100%;
 }
 
 .main-bar-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
   width: 100%;
   min-height: 56px;
-}
-
-@media (min-width: 640px) {
-  .main-bar-inner {
-    gap: 0.75rem;
-  }
 }
 
 /* ==========================================================================
@@ -527,22 +522,21 @@ onUnmounted(() => {
 .logos-lockup {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  flex-shrink: 1;
+  gap: 0.4rem;
+  flex-shrink: 0;
   min-width: 0;
   padding: 0.15rem 0;
 }
 
 @media (min-width: 480px) {
   .logos-lockup {
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 }
 
 @media (min-width: 640px) {
   .logos-lockup {
-    gap: 0.75rem;
-    flex-shrink: 0;
+    gap: 0.65rem;
   }
 }
 
@@ -550,9 +544,10 @@ onUnmounted(() => {
 .custom-brand-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   text-decoration: none;
   cursor: pointer;
-  padding: 0.1rem 0.2rem;
+  padding: 0.1rem 0;
   border-radius: 8px;
   transition: transform 0.15s ease, opacity 0.15s ease;
   min-width: 0;
@@ -566,7 +561,7 @@ onUnmounted(() => {
 
 .custom-header-logo-img {
   width: auto;
-  max-width: min(340px, 45vw);
+  max-width: min(280px, 36vw);
   object-fit: contain;
   display: block;
   image-rendering: auto;
@@ -578,16 +573,16 @@ onUnmounted(() => {
 
 @media (max-width: 640px) {
   .custom-header-logo-img {
-    max-height: 42px !important;
-    height: 42px !important;
-    max-width: min(160px, 42vw);
+    max-height: 38px !important;
+    height: 38px !important;
+    max-width: min(150px, 38vw);
   }
 }
 
 .aside-custom-logo-img {
   width: auto;
-  max-width: 210px;
-  max-height: 42px;
+  max-width: 200px;
+  max-height: 40px;
   object-fit: contain;
   display: block;
 }
@@ -703,7 +698,7 @@ onUnmounted(() => {
 }
 
 .divider-plus {
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #94a3b8;
   line-height: 1;
@@ -803,7 +798,7 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Desktop Navigation
+   Desktop Navigation — Rigorosamente Centralizada na Barra
    ========================================================================== */
 .desktop-nav {
   display: none;
@@ -811,7 +806,13 @@ onUnmounted(() => {
 
 @media (min-width: 1024px) {
   .desktop-nav {
-    display: block;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
   }
 }
 
@@ -822,6 +823,16 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 1.25rem;
+}
+
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .nav-menu {
+    gap: 0.85rem;
+  }
+  .nav-item {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.25rem;
+  }
 }
 
 .nav-item {
@@ -865,6 +876,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .header-pill-cta {
