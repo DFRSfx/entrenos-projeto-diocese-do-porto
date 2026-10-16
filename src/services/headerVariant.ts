@@ -1,22 +1,19 @@
 import { ref } from 'vue'
 
 export type LogoFormat = 'horiz' | 'horiz-transparent' | 'rect'
-export type ReplaceScope = 'lockup' | 'entrenos-only'
 
 export interface HeaderVariantState {
   activeLogo: number | null // 1, 2, 3, 4 ou null para o header original
   format: LogoFormat
-  scope: ReplaceScope
   heightPx: number
 }
 
 // Estado reativo global do testador de cabeçalho
-// Por padrão: formato Horizontal Navbar e tamanho grande (56px) para máxima visibilidade e legibilidade
+// O logótipo novo surge SEMPRE ao lado do logótipo do Grupo de Jovens de Sermonde
 export const headerTestState = ref<HeaderVariantState>({
   activeLogo: null,
   format: 'horiz',
-  scope: 'lockup',
-  heightPx: 56
+  heightPx: 54
 })
 
 export const LOGO_METADATA = [

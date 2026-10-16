@@ -3,8 +3,7 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   headerTestState,
-  type LogoFormat,
-  type ReplaceScope
+  type LogoFormat
 } from '@/services/headerVariant'
 import {
   ChevronDown,
@@ -19,25 +18,20 @@ const isExpanded = ref(true)
 
 const activeLogo = computed(() => headerTestState.value.activeLogo)
 
-// Formatos simplificados solicitados pelo utilizador:
-// 1. Horizontal Navbar (destaque e recomendação do utilizador)
+// Formatos simplificados solicitados:
+// 1. Horizontal Navbar (recomendado para máxima nitidez e harmonia com Grupo de Jovens)
 // 2. Transparente
-// 3. Normal (vertical original)
+// 3. Normal (vertical)
 const formats: { id: LogoFormat; label: string; tag: string }[] = [
   { id: 'horiz', label: 'Horizontal Navbar', tag: 'Recomendado' },
   { id: 'horiz-transparent', label: 'Transparente', tag: 'Sem Fundo' },
   { id: 'rect', label: 'Normal', tag: 'Vertical' }
 ]
 
-const scopes: { id: ReplaceScope; label: string }[] = [
-  { id: 'lockup', label: 'Logo Único' },
-  { id: 'entrenos-only', label: '+ Grupo de Jovens' }
-]
-
 const heightOptions = [
-  { val: 48, label: '48px' },
-  { val: 56, label: '56px (Grande)' },
-  { val: 64, label: '64px (Máximo)' }
+  { val: 46, label: '46px' },
+  { val: 54, label: '54px (Padrão)' },
+  { val: 62, label: '62px (Grande)' }
 ]
 
 const navigateToLogo = (num: number | null) => {
@@ -62,7 +56,7 @@ const navigateToLogo = (num: number | null) => {
         <div class="dock-titles">
           <strong class="dock-main-title">Testador de Logótipos</strong>
           <span class="dock-badge">
-            {{ activeLogo ? `Opção ${activeLogo}` : 'Original' }}
+            {{ activeLogo ? `Opção ${activeLogo} + GJS` : 'Original' }}
           </span>
         </div>
       </div>
@@ -82,7 +76,7 @@ const navigateToLogo = (num: number | null) => {
     <div v-show="isExpanded" class="dock-body">
       <!-- 1. Selecionar Logótipo -->
       <div class="dock-row">
-        <label class="dock-label">Logótipo Ativo:</label>
+        <label class="dock-label">Logótipo Ativo (+ Grupo de Jovens):</label>
         <div class="tabs-grid">
           <button
             v-for="i in 4"
@@ -143,23 +137,6 @@ const navigateToLogo = (num: number | null) => {
           >
             <Maximize2 :size="11" />
             <span>{{ opt.label }}</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 4. Escopo: Logo Único vs + Grupo de Jovens -->
-      <div class="dock-row">
-        <label class="dock-label">Parceria:</label>
-        <div class="scope-buttons">
-          <button
-            v-for="sc in scopes"
-            :key="sc.id"
-            type="button"
-            class="scope-btn"
-            :class="{ active: headerTestState.scope === sc.id }"
-            @click="headerTestState.scope = sc.id"
-          >
-            {{ sc.label }}
           </button>
         </div>
       </div>
@@ -410,35 +387,6 @@ const navigateToLogo = (num: number | null) => {
 }
 
 .height-btn.active {
-  background: #4c1d95;
-  color: #ffffff;
-  border-color: #4c1d95;
-}
-
-/* Scopes */
-.scope-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.35rem;
-}
-
-.scope-btn {
-  padding: 0.35rem 0.4rem;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: #334155;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.scope-btn:hover {
-  background: #f1f5f9;
-}
-
-.scope-btn.active {
   background: #4c1d95;
   color: #ffffff;
   border-color: #4c1d95;

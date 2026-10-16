@@ -132,17 +132,16 @@ onUnmounted(() => {
     <!-- Barra de Navegação Principal (Branco Sólido com Alta Legibilidade) -->
     <div class="main-bar">
       <div class="container main-bar-inner">
-        <!-- Logótipos Harmonizados EntreNós + Grupo de Jovens OU Logótipo de Teste -->
-        
-        <!-- CASO 1: Logótipo de Teste ativo em modo Bloco Completo (.logos-lockup) -->
-        <template v-if="effectiveLogo && headerTestState.scope === 'lockup'">
-          <div class="logos-lockup custom-lockup">
+        <!-- Logótipos Co-Branded SEMPRE: [EntreNós] + [Grupo de Jovens de Sermonde] -->
+        <div class="logos-lockup">
+          <!-- CASO A: Novo Logótipo de Teste Selecionado -->
+          <template v-if="effectiveLogo">
             <RouterLink
               to="/"
               class="custom-brand-link"
               @click="closeMobileMenu"
-              :aria-label="`EntreNós — Logótipo de Teste ${effectiveLogo} — Voltar à página inicial`"
-              :title="`Logótipo EntreNós Opção ${effectiveLogo} — Teste Ativo`"
+              :aria-label="`EntreNós — Logótipo ${effectiveLogo} — Voltar à página inicial`"
+              :title="`Logótipo EntreNós Opção ${effectiveLogo}`"
             >
               <img
                 :src="customLogoSrc"
@@ -154,65 +153,10 @@ onUnmounted(() => {
                 }"
               />
             </RouterLink>
-          </div>
-        </template>
+          </template>
 
-        <!-- CASO 2: Logótipo de Teste ativo em modo Apenas EntreNós (+ Grupo de Jovens) -->
-        <template v-else-if="effectiveLogo && headerTestState.scope === 'entrenos-only'">
-          <div class="logos-lockup">
-            <RouterLink
-              to="/"
-              class="custom-brand-link"
-              @click="closeMobileMenu"
-              :aria-label="`EntreNós — Logótipo de Teste ${effectiveLogo} — Voltar à página inicial`"
-              :title="`Logótipo EntreNós Opção ${effectiveLogo} — Teste Ativo`"
-            >
-              <img
-                :src="customLogoSrc"
-                :alt="`Logótipo EntreNós — Opção ${effectiveLogo}`"
-                class="custom-header-logo-img"
-                :style="{
-                  maxHeight: `${headerTestState.heightPx}px`,
-                  height: `${headerTestState.heightPx}px`
-                }"
-              />
-            </RouterLink>
-
-            <!-- Separador Visual (+) -->
-            <div class="logos-divider" aria-hidden="true">
-              <span class="divider-plus">+</span>
-            </div>
-
-            <!-- Logo 2: Grupo de Jovens de Sermonde (Abre página externa do Grupo de Jovens) -->
-            <a
-              :href="SITE_INFO.gjsUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="brand-item brand-gjs"
-              aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
-              title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
-            >
-              <div class="logo-box-gjs">
-                <img
-                  :src="logoGjs"
-                  alt="Logótipo do Grupo de Jovens de Sermonde"
-                  class="gjs-logo-img"
-                  width="28"
-                  height="28"
-                />
-              </div>
-              <div class="brand-titles gjs-titles">
-                <span class="gjs-name">Grupo de Jovens</span>
-                <span class="gjs-sub">de Sermonde</span>
-              </div>
-            </a>
-          </div>
-        </template>
-
-        <!-- CASO 3: Logótipos Originais (Padrão do Site) -->
-        <template v-else>
-          <div class="logos-lockup">
-            <!-- Logo 1: EntreNós -->
+          <!-- CASO B: Logótipo Original do Site -->
+          <template v-else>
             <RouterLink
               to="/"
               class="brand-item brand-entrenos"
@@ -228,37 +172,37 @@ onUnmounted(() => {
                 <span class="brand-subtitle">Proximidade Intergeracional</span>
               </div>
             </RouterLink>
+          </template>
 
-            <!-- Separador Visual (+) -->
-            <div class="logos-divider" aria-hidden="true">
-              <span class="divider-plus">+</span>
-            </div>
-
-            <!-- Logo 2: Grupo de Jovens de Sermonde (Abre página externa do Grupo de Jovens) -->
-            <a
-              :href="SITE_INFO.gjsUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="brand-item brand-gjs"
-              aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
-              title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
-            >
-              <div class="logo-box-gjs">
-                <img
-                  :src="logoGjs"
-                  alt="Logótipo do Grupo de Jovens de Sermonde"
-                  class="gjs-logo-img"
-                  width="28"
-                  height="28"
-                />
-              </div>
-              <div class="brand-titles gjs-titles">
-                <span class="gjs-name">Grupo de Jovens</span>
-                <span class="gjs-sub">de Sermonde</span>
-              </div>
-            </a>
+          <!-- Separador Visual (+) SEMPRE PRESENTE -->
+          <div class="logos-divider" aria-hidden="true">
+            <span class="divider-plus">+</span>
           </div>
-        </template>
+
+          <!-- Logótipo 2: Grupo de Jovens de Sermonde SEMPRE PRESENTE -->
+          <a
+            :href="SITE_INFO.gjsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="brand-item brand-gjs"
+            aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
+            title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+          >
+            <div class="logo-box-gjs">
+              <img
+                :src="logoGjs"
+                alt="Logótipo do Grupo de Jovens de Sermonde"
+                class="gjs-logo-img"
+                width="28"
+                height="28"
+              />
+            </div>
+            <div class="brand-titles gjs-titles">
+              <span class="gjs-name">Grupo de Jovens</span>
+              <span class="gjs-sub">de Sermonde</span>
+            </div>
+          </a>
+        </div>
 
         <!-- Navegação Desktop: 6 Links Oficiais -->
         <nav class="desktop-nav" aria-label="Navegação principal">
@@ -578,7 +522,7 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Dois Logótipos Co-Branded Independentes e Clicáveis
+   Dois Logótipos Co-Branded Independentes e Clicáveis SEMPRE
    ========================================================================== */
 .logos-lockup {
   display: flex;
@@ -612,6 +556,7 @@ onUnmounted(() => {
   border-radius: 8px;
   transition: transform 0.15s ease, opacity 0.15s ease;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .custom-brand-link:hover {
@@ -621,7 +566,7 @@ onUnmounted(() => {
 
 .custom-header-logo-img {
   width: auto;
-  max-width: min(360px, 55vw);
+  max-width: min(340px, 45vw);
   object-fit: contain;
   display: block;
   image-rendering: auto;
@@ -633,15 +578,10 @@ onUnmounted(() => {
 
 @media (max-width: 640px) {
   .custom-header-logo-img {
-    max-height: 46px !important;
-    height: 46px !important;
-    max-width: min(230px, 60vw);
+    max-height: 42px !important;
+    height: 42px !important;
+    max-width: min(160px, 42vw);
   }
-}
-
-.custom-lockup {
-  display: flex;
-  align-items: center;
 }
 
 .aside-custom-logo-img {
@@ -662,6 +602,7 @@ onUnmounted(() => {
   touch-action: manipulation;
   transition: opacity 0.15s ease;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 @media (min-width: 480px) {
@@ -843,6 +784,12 @@ onUnmounted(() => {
   color: #4c1d95;
   line-height: 1.15;
   white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .gjs-sub {
+    display: none;
+  }
 }
 
 @media (min-width: 640px) {
