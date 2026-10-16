@@ -199,12 +199,12 @@ onUnmounted(() => {
             </div>
             <div class="brand-titles gjs-titles">
               <span class="gjs-name">Grupo de Jovens</span>
-              <span class="gjs-sub">de Sermonde</span>
+              <span class="gjs-sub">DE SERMONDE</span>
             </div>
           </a>
         </div>
 
-        <!-- Navegação Desktop: 6 Links Rigorosamente Centralizados na Barra -->
+        <!-- Navegação Desktop: 6 Links Oficiais Perfeitamente Centrados -->
         <nav class="desktop-nav" aria-label="Navegação principal">
           <ul class="nav-menu">
             <li v-for="link in navLinks" :key="link.to">
@@ -427,6 +427,8 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .top-bar-text {
@@ -498,21 +500,22 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Barra de Navegação Principal — Rigorosamente Centralizada e Equilibrada
+   Barra de Navegação Principal
    ========================================================================== */
 .main-bar {
-  padding: 0.5rem 0;
+  padding: 0.55rem 0;
   background-color: #ffffff;
   width: 100%;
 }
 
 .main-bar-inner {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   width: 100%;
+  margin-left: auto;
+  margin-right: auto;
   min-height: 56px;
 }
 
@@ -798,7 +801,7 @@ onUnmounted(() => {
 }
 
 /* ==========================================================================
-   Desktop Navigation — Rigorosamente Centralizada na Barra
+   Desktop Navigation — No fluxo flex original, centrado perfeitamente
    ========================================================================== */
 .desktop-nav {
   display: none;
@@ -806,13 +809,9 @@ onUnmounted(() => {
 
 @media (min-width: 1024px) {
   .desktop-nav {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
-    pointer-events: auto;
   }
 }
 
@@ -876,7 +875,6 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
-  margin-left: auto;
 }
 
 .header-pill-cta {

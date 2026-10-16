@@ -81,6 +81,22 @@ p {
   }
 }
 
+/* Container Padrão Centralizado */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
 /* Controlo de Foco Acessível (WCAG 2.1 AA) */
 :focus-visible {
   outline: 2px solid var(--color-brand);
