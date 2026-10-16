@@ -1,28 +1,11 @@
 @import "tailwindcss";
 
-/* Fontes Locais com Font-Display Swap */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/fonts/inter-variable.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Lora';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/lora-variable.woff2') format('woff2');
-}
-
 @source "../**/*.vue";
 @source "../**/*.ts";
 @source "../../index.html";
 
 :root {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-serif: 'Lora', Georgia, serif;
 
   /* Cores Globais da Marca EntreNós (Paróquia de Sermonde) */
@@ -48,113 +31,65 @@
   --color-success: #15803d;
   --color-success-subtle: #f0fdf4;
 
-  /* Cores Escuras do Rodapé e Componentes Deep Contrast */
-  --color-ink: #0f172a;
-  --color-ink-muted: #94a3b8;
-  --color-ink-light: #cbd5e1;
-  --color-ink-border: #1e293b;
+  --transition-smooth: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
-@layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-
-  html {
-    font-family: var(--font-sans);
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  body {
-    min-height: 100vh;
-    width: 100%;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Focus visível acessível */
-  :focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    color: inherit;
-    letter-spacing: -0.025em;
-  }
-
-  p {
-    line-height: 1.68;
-  }
-}
-
-/* Utilitários de Content Centering Confiáveis */
-.container,
-.content-wrap {
-  width: 100%;
-  max-width: 1240px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+* {
   box-sizing: border-box;
 }
 
-@media (min-width: 640px) {
-  .container,
-  .content-wrap {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (min-width: 1024px) {
-  .container,
+/* Tipografia Base */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* Content Wrap Acessível e Responsivo */
+.content-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
   .content-wrap {
     padding-left: 2rem;
     padding-right: 2rem;
   }
 }
 
-.skip-to-content {
-  position: absolute;
-  top: -100px;
-  left: 1rem;
-  background-color: var(--color-brand);
-  color: white;
-  padding: 0.75rem 1.25rem;
-  font-weight: 600;
-  border-radius: 0 0 8px 8px;
-  z-index: 99999;
-  transition: top 0.2s ease;
+/* Controlo de Foco Acessível (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 
-.skip-to-content:focus {
-  top: 0;
-}
-
-/* Utilitário Acessível para Leitores de Ecrã */
-.sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
+/* Scroll Suave Respeitando Preferência de Redução de Movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

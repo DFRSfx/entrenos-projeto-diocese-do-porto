@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import {
   HeartHandshake,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
 import { SITE_INFO } from '@/data/siteContent'
+import { headerTestState, getLogoUrl } from '@/services/headerVariant'
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
@@ -30,6 +31,43 @@ const navLinks = [
   { label: 'Sobre Nós', to: '/sobre', icon: Church },
   { label: 'Pedir Apoio', to: '/pedir-apoio', icon: PhoneCall }
 ]
+
+// Logótipo ativo calculado (rota /header1...4, meta, query ou estado global)
+const effectiveLogo = computed<number | null>(() => {
+  const pathMatch = route.path.match(/^\/header([1-4])$/)
+  if (pathMatch) {
+    return parseInt(pathMatch[1], 10)
+  }
+  if (route.meta.headerLogo) {
+    return Number(route.meta.headerLogo)
+  }
+  if (route.query.logo) {
+    const qNum = Number(route.query.logo)
+    if (qNum >= 1 && qNum <= 4) return qNum
+  }
+  if (headerTestState.value.activeLogo !== null) {
+    return headerTestState.value.activeLogo
+  }
+  return null
+})
+
+const customLogoSrc = computed(() => {
+  if (!effectiveLogo.value) return ''
+  return getLogoUrl(effectiveLogo.value, headerTestState.value.format)
+})
+
+// Sincronizar activeLogo quando a rota mudar para /header1...4
+watch(
+  () => route.path,
+  (newPath) => {
+    const m = newPath.match(/^\/header([1-4])$/)
+    if (m) {
+      headerTestState.value.activeLogo = parseInt(m[1], 10)
+    }
+    closeMobileMenu()
+  },
+  { immediate: true }
+)
 
 const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
@@ -50,13 +88,6 @@ watch(isMobileMenuOpen, (isOpen) => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
   }
 })
-
-watch(
-  () => route.path,
-  () => {
-    closeMobileMenu()
-  }
-)
 
 onMounted(() => {
   window.addEventListener('keydown', onKeyDown)
@@ -101,54 +132,133 @@ onUnmounted(() => {
     <!-- Barra de Navegação Principal (Branco Sólido com Alta Legibilidade) -->
     <div class="main-bar">
       <div class="container main-bar-inner">
-        <!-- Logótipos Harmonizados EntreNós + Grupo de Jovens -->
-        <div class="logos-lockup">
-          <!-- Logo 1: EntreNós -->
-          <RouterLink
-            to="/"
-            class="brand-item brand-entrenos"
-            @click="closeMobileMenu"
-            aria-label="EntreNós — Voltar à página inicial"
-            title="Página Inicial — EntreNós"
-          >
-            <div class="logo-box-entrenos" aria-hidden="true">
-              <HeartHandshake :size="18" />
-            </div>
-            <div class="brand-titles">
-              <span class="brand-name">EntreNós</span>
-              <span class="brand-subtitle">Proximidade Intergeracional</span>
-            </div>
-          </RouterLink>
-
-          <!-- Separador Visual (+) -->
-          <div class="logos-divider" aria-hidden="true">
-            <span class="divider-plus">+</span>
-          </div>
-
-          <!-- Logo 2: Grupo de Jovens de Sermonde (Abre página externa do Grupo de Jovens) -->
-          <a
-            :href="SITE_INFO.gjsUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="brand-item brand-gjs"
-            aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
-            title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
-          >
-            <div class="logo-box-gjs">
+        <!-- Logótipos Harmonizados EntreNós + Grupo de Jovens OU Logótipo de Teste -->
+        
+        <!-- CASO 1: Logótipo de Teste ativo em modo Bloco Completo (.logos-lockup) -->
+        <template v-if="effectiveLogo && headerTestState.scope === 'lockup'">
+          <div class="logos-lockup custom-lockup">
+            <RouterLink
+              to="/"
+              class="custom-brand-link"
+              @click="closeMobileMenu"
+              :aria-label="`EntreNós — Logótipo de Teste ${effectiveLogo} — Voltar à página inicial`"
+              :title="`Logótipo EntreNós Opção ${effectiveLogo} — Teste Ativo`"
+            >
               <img
-                :src="logoGjs"
-                alt="Logótipo do Grupo de Jovens de Sermonde"
-                class="gjs-logo-img"
-                width="28"
-                height="28"
+                :src="customLogoSrc"
+                :alt="`Logótipo EntreNós — Opção ${effectiveLogo}`"
+                class="custom-header-logo-img"
+                :style="{
+                  maxHeight: `${headerTestState.heightPx}px`,
+                  height: `${headerTestState.heightPx}px`
+                }"
               />
+            </RouterLink>
+          </div>
+        </template>
+
+        <!-- CASO 2: Logótipo de Teste ativo em modo Apenas EntreNós (+ Grupo de Jovens) -->
+        <template v-else-if="effectiveLogo && headerTestState.scope === 'entrenos-only'">
+          <div class="logos-lockup">
+            <RouterLink
+              to="/"
+              class="custom-brand-link"
+              @click="closeMobileMenu"
+              :aria-label="`EntreNós — Logótipo de Teste ${effectiveLogo} — Voltar à página inicial`"
+              :title="`Logótipo EntreNós Opção ${effectiveLogo} — Teste Ativo`"
+            >
+              <img
+                :src="customLogoSrc"
+                :alt="`Logótipo EntreNós — Opção ${effectiveLogo}`"
+                class="custom-header-logo-img"
+                :style="{
+                  maxHeight: `${headerTestState.heightPx}px`,
+                  height: `${headerTestState.heightPx}px`
+                }"
+              />
+            </RouterLink>
+
+            <!-- Separador Visual (+) -->
+            <div class="logos-divider" aria-hidden="true">
+              <span class="divider-plus">+</span>
             </div>
-            <div class="brand-titles gjs-titles">
-              <span class="gjs-name">Grupo de Jovens</span>
-              <span class="gjs-sub">de Sermonde</span>
+
+            <!-- Logo 2: Grupo de Jovens de Sermonde (Abre página externa do Grupo de Jovens) -->
+            <a
+              :href="SITE_INFO.gjsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brand-item brand-gjs"
+              aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
+              title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+            >
+              <div class="logo-box-gjs">
+                <img
+                  :src="logoGjs"
+                  alt="Logótipo do Grupo de Jovens de Sermonde"
+                  class="gjs-logo-img"
+                  width="28"
+                  height="28"
+                />
+              </div>
+              <div class="brand-titles gjs-titles">
+                <span class="gjs-name">Grupo de Jovens</span>
+                <span class="gjs-sub">de Sermonde</span>
+              </div>
+            </a>
+          </div>
+        </template>
+
+        <!-- CASO 3: Logótipos Originais (Padrão do Site) -->
+        <template v-else>
+          <div class="logos-lockup">
+            <!-- Logo 1: EntreNós -->
+            <RouterLink
+              to="/"
+              class="brand-item brand-entrenos"
+              @click="closeMobileMenu"
+              aria-label="EntreNós — Voltar à página inicial"
+              title="Página Inicial — EntreNós"
+            >
+              <div class="logo-box-entrenos" aria-hidden="true">
+                <HeartHandshake :size="18" />
+              </div>
+              <div class="brand-titles">
+                <span class="brand-name">EntreNós</span>
+                <span class="brand-subtitle">Proximidade Intergeracional</span>
+              </div>
+            </RouterLink>
+
+            <!-- Separador Visual (+) -->
+            <div class="logos-divider" aria-hidden="true">
+              <span class="divider-plus">+</span>
             </div>
-          </a>
-        </div>
+
+            <!-- Logo 2: Grupo de Jovens de Sermonde (Abre página externa do Grupo de Jovens) -->
+            <a
+              :href="SITE_INFO.gjsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brand-item brand-gjs"
+              aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
+              title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+            >
+              <div class="logo-box-gjs">
+                <img
+                  :src="logoGjs"
+                  alt="Logótipo do Grupo de Jovens de Sermonde"
+                  class="gjs-logo-img"
+                  width="28"
+                  height="28"
+                />
+              </div>
+              <div class="brand-titles gjs-titles">
+                <span class="gjs-name">Grupo de Jovens</span>
+                <span class="gjs-sub">de Sermonde</span>
+              </div>
+            </a>
+          </div>
+        </template>
 
         <!-- Navegação Desktop: 6 Links Oficiais -->
         <nav class="desktop-nav" aria-label="Navegação principal">
@@ -222,13 +332,23 @@ onUnmounted(() => {
           @click="closeMobileMenu"
           title="Página Inicial — EntreNós"
         >
-          <div class="aside-logo-box" aria-hidden="true">
-            <HeartHandshake :size="18" />
-          </div>
-          <div class="aside-brand-text">
-            <span class="aside-brand-name">EntreNós</span>
-            <span class="aside-brand-sub">Sermonde · Intergeracional</span>
-          </div>
+          <template v-if="effectiveLogo">
+            <img
+              :src="customLogoSrc"
+              :alt="`Logótipo EntreNós ${effectiveLogo}`"
+              class="aside-custom-logo-img"
+              :style="{ maxHeight: '36px' }"
+            />
+          </template>
+          <template v-else>
+            <div class="aside-logo-box" aria-hidden="true">
+              <HeartHandshake :size="18" />
+            </div>
+            <div class="aside-brand-text">
+              <span class="aside-brand-name">EntreNós</span>
+              <span class="aside-brand-sub">Sermonde · Intergeracional</span>
+            </div>
+          </template>
         </RouterLink>
 
         <button
@@ -398,18 +518,16 @@ onUnmounted(() => {
   font-weight: 600;
   color: #ffffff;
   background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 0.2rem 0.6rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 9999px;
   text-decoration: none;
   white-space: nowrap;
+  transition: all 0.15s ease;
   flex-shrink: 0;
-  transition: all 0.2s ease;
 }
 
 .top-bar-demo-link:hover {
   background-color: rgba(255, 255, 255, 0.25);
-  border-color: #ffffff;
 }
 
 .demo-full-text {
@@ -421,8 +539,11 @@ onUnmounted(() => {
 }
 
 @media (min-width: 640px) {
-  .top-bar-text {
-    font-size: 0.8125rem;
+  .desktop-text {
+    display: inline;
+  }
+  .mobile-text {
+    display: none;
   }
   .demo-full-text {
     display: inline;
@@ -430,22 +551,10 @@ onUnmounted(() => {
   .demo-short-text {
     display: none;
   }
-  .top-bar-demo-link {
-    padding: 0.2rem 0.75rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .desktop-text {
-    display: inline;
-  }
-  .mobile-text {
-    display: none;
-  }
 }
 
 /* ==========================================================================
-   Barra Principal (Branco Sólido)
+   Barra de Navegação Principal
    ========================================================================== */
 .main-bar {
   padding: 0.6rem 0;
@@ -490,6 +599,47 @@ onUnmounted(() => {
     gap: 0.75rem;
     flex-shrink: 0;
   }
+}
+
+/* Logótipos de Teste Customizados */
+.custom-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.1rem 0.2rem;
+  border-radius: 6px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  min-width: 0;
+}
+
+.custom-brand-link:hover {
+  opacity: 0.92;
+  transform: scale(1.02);
+}
+
+.custom-header-logo-img {
+  width: auto;
+  max-width: min(320px, 50vw);
+  object-fit: contain;
+  display: block;
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.custom-lockup {
+  display: flex;
+  align-items: center;
+}
+
+.aside-custom-logo-img {
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-item {
@@ -558,83 +708,88 @@ onUnmounted(() => {
 
 .brand-name {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  color: #4c1d95;
+  color: #0f172a;
   letter-spacing: -0.02em;
   line-height: 1.15;
   white-space: nowrap;
   transition: color 0.15s ease;
 }
 
-@media (min-width: 640px) {
-  .brand-name {
-    font-size: 1.25rem;
-  }
-}
-
 .brand-subtitle {
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: #64748b;
   line-height: 1.15;
+  white-space: nowrap;
+  display: none;
 }
 
-/* Subtítulo longo do EntreNós só visível em desktop largo */
-@media (max-width: 1023px) {
+@media (min-width: 480px) {
   .brand-subtitle {
-    display: none;
+    display: block;
   }
 }
 
+@media (min-width: 640px) {
+  .brand-name {
+    font-size: 1.05rem;
+  }
+  .brand-subtitle {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Separador Visual (+) */
 .logos-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 0.05rem;
+  user-select: none;
+  flex-shrink: 0;
+  padding: 0 0.1rem;
 }
 
 .divider-plus {
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #cbd5e1;
-  user-select: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #94a3b8;
+  line-height: 1;
 }
 
 @media (min-width: 640px) {
   .divider-plus {
-    font-size: 0.85rem;
+    font-size: 1rem;
   }
 }
 
+/* Logo 2: Grupo de Jovens */
 .logo-box-gjs {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: #f8fafc;
   border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 640px) {
   .logo-box-gjs {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
   }
 }
 
 .brand-item.brand-gjs:hover .logo-box-gjs {
   transform: scale(1.05);
-  border-color: #c4b5fd;
+  border-color: #cbd5e1;
 }
 
 .brand-item.brand-gjs:hover .gjs-name {

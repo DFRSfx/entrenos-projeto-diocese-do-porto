@@ -1,0 +1,23 @@
+{
+  "name": "EntreNós — Voluntariado Intergeracional em Sermonde",
+  "short_name": "EntreNós",
+  "description": "Estar presente também é cuidar. Projeto comunitário de voluntariado intergeracional e literacia digital na Paróquia de Sermonde, Diocese do Porto.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4c1d95",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg"
+    }
+  ]
+}

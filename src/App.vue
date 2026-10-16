@@ -1,9 +1,23 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import { computed } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import PageTransitionLoader from '@/components/PageTransitionLoader.vue'
+import HeaderTesterToolbar from '@/components/HeaderTesterToolbar.vue'
 import { liveAnnouncement } from '@/services/navigationState'
+import { headerTestState } from '@/services/headerVariant'
+
+const route = useRoute()
+
+// O painel de teste fica ativo em /header1...4, /header-comparar, ?logo= ou se o logótipo foi ativado
+const isTestingHeader = computed(() => {
+  return (
+    route.path.startsWith('/header') ||
+    route.query.logo !== undefined ||
+    headerTestState.value.activeLogo !== null
+  )
+})
 </script>
 
 <template>
@@ -39,6 +53,9 @@ import { liveAnnouncement } from '@/services/navigationState'
     </main>
     
     <AppFooter />
+
+    <!-- Painel de Testes Flutuante com Alternância Rápida de Logótipos -->
+    <HeaderTesterToolbar v-if="isTestingHeader" />
   </div>
 </template>
 
@@ -59,18 +76,16 @@ import { liveAnnouncement } from '@/services/navigationState'
   position: absolute;
   top: -100px;
   left: 1rem;
-  background-color: var(--color-brand);
+  background: #3b0764;
   color: #ffffff;
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  z-index: 999999;
+  border-radius: 0 0 8px 8px;
   font-weight: 700;
-  z-index: 99999;
-  text-decoration: none;
   transition: top 0.2s ease;
 }
 
 .skip-to-content:focus {
-  top: 1rem;
-  outline: 3px solid #ffffff;
+  top: 0;
 }
 </style>

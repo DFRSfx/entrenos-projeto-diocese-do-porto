@@ -13,8 +13,6 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
-  Filter,
-  Users,
   Wifi,
   Battery,
   ShieldCheck,
@@ -47,7 +45,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 <template>
   <div class="demo-page">
     <ContainerScroll>
-      <!-- Título que desliza e responde ao scroll 3D -->
+      <!-- Título que desliza e responde ao scroll 3D em Desktop / Apresentação fluida em Mobile -->
       <template #title>
         <div class="demo-scroll-title-box">
           <div class="hero-badge">
@@ -59,7 +57,8 @@ const filteredActivities = computed<DemoActivity[]>(() => {
             Gestão e Acompanhamento do Piloto
           </h1>
           <p class="scroll-subheading">
-            Rola a página para orientar o tablet e explorar o painel operacional da Paróquia de Sermonde para o acompanhamento seguro de idosos e voluntários.
+            <span class="desktop-subheading-text">Rola a página para orientar o tablet e explorar o painel operacional da Paróquia de Sermonde para o acompanhamento seguro de idosos e voluntários.</span>
+            <span class="mobile-subheading-text">Explora em tempo real o painel operacional da Paróquia de Sermonde com as sinalizações, métricas e acompanhamentos do projeto-piloto.</span>
           </p>
         </div>
       </template>
@@ -274,7 +273,13 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1rem 1rem 2.5rem 1rem;
+  padding: 0.5rem 0.5rem 1.75rem 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .demo-scroll-title-box {
+    padding: 1rem 1rem 2.5rem 1rem;
+  }
 }
 
 .hero-badge {
@@ -283,12 +288,21 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   gap: 0.5rem;
   background-color: var(--color-brand-subtle);
   color: var(--color-brand);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.35rem 0.85rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 9999px;
   border: 1px solid var(--color-brand-border);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .hero-badge {
+    font-size: 0.8125rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1.25rem;
+  }
 }
 
 .badge-dot {
@@ -296,26 +310,51 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   height: 7px;
   border-radius: 50%;
   background-color: var(--color-brand);
+  flex-shrink: 0;
 }
 
 .scroll-heading {
   font-family: var(--font-sans);
-  font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+  font-size: clamp(1.85rem, 4.2vw, 3.75rem);
   font-weight: 800;
   color: var(--color-text);
   line-height: 1.15;
   letter-spacing: -0.03em;
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.85rem 0;
   text-align: center;
 }
 
 .scroll-subheading {
-  font-size: 1.15rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
   max-width: 720px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.55;
   text-align: center;
+}
+
+@media (min-width: 768px) {
+  .scroll-subheading {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+}
+
+.desktop-subheading-text {
+  display: none;
+}
+
+.mobile-subheading-text {
+  display: inline;
+}
+
+@media (min-width: 768px) {
+  .desktop-subheading-text {
+    display: inline;
+  }
+  .mobile-subheading-text {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -329,21 +368,29 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   color: #0f172a;
 }
 
-/* Barra de Status do Tablet */
+/* Barra de Status do Tablet: Relativa no mobile, pegajosa no scroll do tablet desktop */
 .tablet-status-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.6rem 1.25rem;
+  padding: 0.55rem 1rem;
   background-color: #ffffff;
   border-bottom: 1px solid #e2e8f0;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: #64748b;
   user-select: none;
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .tablet-status-bar {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
 }
 
 .status-time {
@@ -357,32 +404,43 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   align-items: center;
   gap: 0.35rem;
   color: var(--color-brand);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .status-center-label {
+    font-size: 0.75rem;
+  }
 }
 
 .status-shield {
   color: #10b981;
+  flex-shrink: 0;
 }
 
 .status-icons {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   color: #64748b;
 }
 
 /* Conteúdo do Tablet */
 .tablet-body {
-  padding: 1.5rem;
+  padding: 1rem 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 768px) {
   .tablet-body {
     padding: 2rem 2.25rem;
+    gap: 1.5rem;
   }
 }
 
@@ -402,17 +460,29 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 }
 
 .dash-title {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
   margin: 0;
 }
 
+@media (min-width: 768px) {
+  .dash-title {
+    font-size: 1.5rem;
+  }
+}
+
 .dash-subtitle {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: #64748b;
   margin: 0.2rem 0 0 0;
+}
+
+@media (min-width: 768px) {
+  .dash-subtitle {
+    font-size: 0.875rem;
+  }
 }
 
 .dash-tag {
@@ -422,11 +492,18 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   background-color: #ecfdf5;
   border: 1px solid #a7f3d0;
   color: #059669;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.3rem 0.75rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 9999px;
   align-self: flex-start;
+}
+
+@media (min-width: 768px) {
+  .dash-tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+  }
 }
 
 .pulse-indicator {
@@ -441,7 +518,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 @media (min-width: 640px) {
@@ -460,11 +537,17 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 1rem;
-  padding: 1.25rem;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+@media (min-width: 768px) {
+  .stat-card {
+    padding: 1.25rem;
+  }
 }
 
 .stat-header {
@@ -474,11 +557,17 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 }
 
 .stat-current {
-  font-size: 1.85rem;
+  font-size: 1.7rem;
   font-weight: 800;
   color: var(--color-brand);
   line-height: 1.1;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (min-width: 768px) {
+  .stat-current {
+    font-size: 1.85rem;
+  }
 }
 
 .stat-target {
@@ -517,7 +606,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 }
 
 .pipeline-title {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #475569;
   text-transform: uppercase;
@@ -525,10 +614,16 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   margin: 0;
 }
 
+@media (min-width: 768px) {
+  .pipeline-title {
+    font-size: 0.875rem;
+  }
+}
+
 .pipeline-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 @media (min-width: 640px) {
@@ -587,12 +682,20 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .filters-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 1.25rem;
-  padding: 1.25rem;
+  border-radius: 1.15rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.85rem;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+@media (min-width: 768px) {
+  .filters-card {
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
 }
 
 .search-box {
@@ -688,9 +791,15 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 1.15rem;
-  padding: 1.35rem;
+  padding: 1.2rem;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
   transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+@media (min-width: 768px) {
+  .activity-card {
+    padding: 1.35rem;
+  }
 }
 
 .activity-card:hover {

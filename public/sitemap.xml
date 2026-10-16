@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <!-- Página Inicial -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Como Funciona o Apoio -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/como-funciona</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Inscrição e Candidatura de Voluntários -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/participar</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Sinalização e Pedido de Apoio a Idosos -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/pedir-apoio</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Consola e Simulação Demonstrativa do Piloto -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/demo</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Salvaguarda e Segurança Comunitária -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/seguranca</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Metas, Indicadores e ODS de Impacto -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/impacto</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Sobre o Projeto, Sermonde e Concurso Diocesano -->
+  <url>
+    <loc>https://www.projetoentrenos.pt/sobre</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

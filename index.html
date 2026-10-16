@@ -3,27 +3,119 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <link rel="apple-touch-icon" href="/assets/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Metadados Primários de SEO -->
     <title>EntreNós — Paróquia de Sermonde | Diocese do Porto</title>
     <meta
       name="description"
-      content="EntreNós — Voluntariado intergeracional e apoio de proximidade a pessoas idosas. Projeto do Grupo de Jovens da Paróquia de São Pedro de Sermonde para o concurso 'Atreve-te a Sonhar!' da Diocese do Porto."
+      content="EntreNós — Voluntariado intergeracional e apoio de proximidade a pessoas idosas. Proposta do Grupo de Jovens da Paróquia de São Pedro de Sermonde para o concurso 'Atreve-te a Sonhar!' da Pastoral Social da Diocese do Porto."
     />
-    <link rel="canonical" href="https://projetoentrenos.pt/" />
-    
-    <!-- Open Graph / Redes Sociais -->
+    <meta
+      name="keywords"
+      content="EntreNós, Paróquia de Sermonde, Diocese do Porto, voluntariado intergeracional, combate à solidão, apoio a idosos, inclusão digital seniores, Pastoral Social Porto, Atreve-te a Sonhar, Vila Nova de Gaia, voluntariado jovem"
+    />
+    <meta name="author" content="Grupo de Jovens de Sermonde · Paróquia de Sermonde · Diocese do Porto" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#4c1d95" />
+    <meta name="application-name" content="EntreNós" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://www.projetoentrenos.pt/" />
+
+    <!-- SEO Local e Geolocalização (Sermonde, Vila Nova de Gaia) -->
+    <meta name="geo.region" content="PT-13" />
+    <meta name="geo.placename" content="Sermonde, Vila Nova de Gaia" />
+    <meta name="geo.position" content="41.0594;-8.5833" />
+    <meta name="ICBM" content="41.0594, -8.5833" />
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://projetoentrenos.pt/" />
-    <meta property="og:title" content="EntreNós — Voluntariado Intergeracional em Sermonde" />
-    <meta property="og:description" content="Estar presente também é cuidar. Projeto de combate à solidão sénior e literacia digital na Paróquia de Sermonde, Diocese do Porto." />
     <meta property="og:site_name" content="EntreNós" />
-    
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:url" content="https://www.projetoentrenos.pt/" />
+    <meta property="og:title" content="EntreNós — Voluntariado Intergeracional em Sermonde" />
+    <meta
+      property="og:description"
+      content="Estar presente também é cuidar. Proposta comunitária de combate à solidão e inclusão digital sénior na Paróquia de Sermonde, Diocese do Porto."
+    />
+    <meta property="og:image" content="https://www.projetoentrenos.pt/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://www.projetoentrenos.pt/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EntreNós — Voluntariado Intergeracional em Sermonde · Diocese do Porto" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EntreNós — Voluntariado Intergeracional em Sermonde" />
+    <meta
+      name="twitter:description"
+      content="Estar presente também é cuidar. Proposta comunitária de combate à solidão e inclusão digital sénior na Paróquia de Sermonde, Diocese do Porto."
+    />
+    <meta name="twitter:image" content="https://www.projetoentrenos.pt/og-image.jpg" />
+    <meta name="twitter:image:alt" content="EntreNós — Voluntariado Intergeracional em Sermonde" />
+
+    <!-- Google Fonts Preconnect com Font-Display Swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Dados Estruturados Schema.org (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.projetoentrenos.pt/#website",
+          "name": "EntreNós",
+          "alternateName": "Projeto EntreNós",
+          "url": "https://www.projetoentrenos.pt/",
+          "description": "Estar presente também é cuidar. Projeto comunitário de voluntariado intergeracional e literacia digital na Paróquia de Sermonde, Diocese do Porto.",
+          "inLanguage": "pt-PT",
+          "publisher": {
+            "@id": "https://www.projetoentrenos.pt/#organization"
+          }
+        },
+        {
+          "@type": "NGO",
+          "@id": "https://www.projetoentrenos.pt/#organization",
+          "name": "EntreNós — Paróquia de Sermonde",
+          "alternateName": "EntreNós",
+          "url": "https://www.projetoentrenos.pt/",
+          "logo": "https://www.projetoentrenos.pt/assets/icon.svg",
+          "image": "https://www.projetoentrenos.pt/og-image.jpg",
+          "description": "Voluntariado intergeracional e apoio de proximidade a pessoas idosas. Proposta do Grupo de Jovens de Sermonde para o concurso 'Atreve-te a Sonhar!' da Diocese do Porto.",
+          "email": "paroquia@sermonde.pt",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Rua da Igreja",
+            "postalCode": "4415-106",
+            "addressLocality": "Sermonde",
+            "addressRegion": "Vila Nova de Gaia",
+            "addressCountry": "PT"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Sermonde, Vila Nova de Gaia, Diocese do Porto"
+          },
+          "parentOrganization": {
+            "@type": "ReligiousOrganization",
+            "name": "Paróquia de São Pedro de Sermonde — Diocese do Porto"
+          },
+          "sameAs": [
+            "https://paroquia.sermonde.pt/grupodejovens",
+            "https://www.diocese-porto.pt"
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="app"></div>

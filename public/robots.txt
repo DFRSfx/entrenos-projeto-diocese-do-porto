@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap Oficial do Projeto EntreNós
+Sitemap: https://www.projetoentrenos.pt/sitemap.xml
