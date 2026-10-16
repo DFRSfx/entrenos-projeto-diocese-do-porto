@@ -173,7 +173,7 @@ onUnmounted(() => {
             <span class="divider-plus">+</span>
           </div>
 
-          <!-- Logótipo 2: Grupo de Jovens de Sermonde SEMPRE PRESENTE -->
+          <!-- Logótipo 2: Grupo de Jovens de Sermonde (Sem caixa de fundo, maior e nítido) -->
           <a
             :href="SITE_INFO.gjsUrl"
             target="_blank"
@@ -187,8 +187,6 @@ onUnmounted(() => {
                 :src="logoGjs"
                 alt="Logótipo do Grupo de Jovens de Sermonde"
                 class="gjs-logo-img"
-                width="28"
-                height="28"
               />
             </div>
             <div class="brand-titles gjs-titles">
@@ -360,8 +358,6 @@ onUnmounted(() => {
               :src="logoGjs"
               alt="Logótipo do Grupo de Jovens de Sermonde"
               class="aside-avatar-img"
-              width="26"
-              height="26"
             />
           </div>
           <div class="aside-profile-info">
@@ -533,7 +529,7 @@ onUnmounted(() => {
 
 @media (min-width: 640px) {
   .logos-lockup {
-    gap: 0.65rem;
+    gap: 0.75rem;
   }
 }
 
@@ -693,48 +689,37 @@ onUnmounted(() => {
   justify-content: center;
   user-select: none;
   flex-shrink: 0;
-  padding: 0 0.1rem;
+  padding: 0 0.15rem;
 }
 
 .divider-plus {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #94a3b8;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cbd5e1;
   line-height: 1;
 }
 
 @media (min-width: 640px) {
   .divider-plus {
-    font-size: 1rem;
+    font-size: 1.15rem;
   }
 }
 
-/* Logo 2: Grupo de Jovens */
+/* Logo 2: Grupo de Jovens — Sem caixa de fundo e com imagem maior */
 .logo-box-gjs {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  overflow: hidden;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (min-width: 640px) {
-  .logo-box-gjs {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-  }
+  background: transparent;
+  border: none;
+  padding: 0;
+  overflow: visible;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .brand-item.brand-gjs:hover .logo-box-gjs {
-  transform: scale(1.05);
-  border-color: #cbd5e1;
+  transform: scale(1.06);
 }
 
 .brand-item.brand-gjs:hover .gjs-name {
@@ -742,15 +727,16 @@ onUnmounted(() => {
 }
 
 .gjs-logo-img {
-  width: 22px;
-  height: 22px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
+  display: block;
 }
 
 @media (min-width: 640px) {
   .gjs-logo-img {
-    width: 26px;
-    height: 26px;
+    width: 42px;
+    height: 42px;
   }
 }
 
@@ -762,7 +748,7 @@ onUnmounted(() => {
 
 .gjs-name {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #0f172a;
   line-height: 1.15;
@@ -771,10 +757,10 @@ onUnmounted(() => {
 }
 
 .gjs-sub {
-  font-size: 0.625rem;
-  font-weight: 600;
+  font-size: 0.65rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   color: #4c1d95;
   line-height: 1.15;
   white-space: nowrap;
@@ -788,11 +774,11 @@ onUnmounted(() => {
 
 @media (min-width: 640px) {
   .gjs-name {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
   .gjs-sub {
-    font-size: 0.6875rem;
-    letter-spacing: 0.04em;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
   }
 }
 
@@ -1187,21 +1173,19 @@ onUnmounted(() => {
 }
 
 .aside-avatar-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   flex-shrink: 0;
+  background: transparent;
+  border: none;
 }
 
 .aside-avatar-img {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
