@@ -337,7 +337,7 @@ onUnmounted(() => {
               :src="customLogoSrc"
               :alt="`Logótipo EntreNós ${effectiveLogo}`"
               class="aside-custom-logo-img"
-              :style="{ maxHeight: '36px' }"
+              :style="{ maxHeight: '42px' }"
             />
           </template>
           <template v-else>
@@ -557,7 +557,7 @@ onUnmounted(() => {
    Barra de Navegação Principal
    ========================================================================== */
 .main-bar {
-  padding: 0.6rem 0;
+  padding: 0.55rem 0;
   background-color: #ffffff;
   width: 100%;
 }
@@ -568,6 +568,7 @@ onUnmounted(() => {
   justify-content: space-between;
   gap: 0.5rem;
   width: 100%;
+  min-height: 56px;
 }
 
 @media (min-width: 640px) {
@@ -608,19 +609,19 @@ onUnmounted(() => {
   text-decoration: none;
   cursor: pointer;
   padding: 0.1rem 0.2rem;
-  border-radius: 6px;
+  border-radius: 8px;
   transition: transform 0.15s ease, opacity 0.15s ease;
   min-width: 0;
 }
 
 .custom-brand-link:hover {
-  opacity: 0.92;
+  opacity: 0.95;
   transform: scale(1.02);
 }
 
 .custom-header-logo-img {
   width: auto;
-  max-width: min(320px, 50vw);
+  max-width: min(360px, 55vw);
   object-fit: contain;
   display: block;
   image-rendering: auto;
@@ -630,6 +631,14 @@ onUnmounted(() => {
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@media (max-width: 640px) {
+  .custom-header-logo-img {
+    max-height: 46px !important;
+    height: 46px !important;
+    max-width: min(230px, 60vw);
+  }
+}
+
 .custom-lockup {
   display: flex;
   align-items: center;
@@ -637,7 +646,8 @@ onUnmounted(() => {
 
 .aside-custom-logo-img {
   width: auto;
-  max-width: 180px;
+  max-width: 210px;
+  max-height: 42px;
   object-fit: contain;
   display: block;
 }

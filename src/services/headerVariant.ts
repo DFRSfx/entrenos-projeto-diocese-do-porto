@@ -1,6 +1,6 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
-export type LogoFormat = 'rect' | 'rect-transparent' | 'horiz' | 'horiz-transparent' | 'original'
+export type LogoFormat = 'horiz' | 'horiz-transparent' | 'rect'
 export type ReplaceScope = 'lockup' | 'entrenos-only'
 
 export interface HeaderVariantState {
@@ -11,11 +11,12 @@ export interface HeaderVariantState {
 }
 
 // Estado reativo global do testador de cabeçalho
+// Por padrão: formato Horizontal Navbar e tamanho grande (56px) para máxima visibilidade e legibilidade
 export const headerTestState = ref<HeaderVariantState>({
   activeLogo: null,
-  format: 'rect',
+  format: 'horiz',
   scope: 'lockup',
-  heightPx: 44
+  heightPx: 56
 })
 
 export const LOGO_METADATA = [
@@ -25,10 +26,7 @@ export const LOGO_METADATA = [
     description: 'Design harmonioso em roxo diocesano sobre fundo branco limpo.',
     bg: '#ffffff',
     dominantColor: '#4c1d95',
-    aspectRect: '1.37:1',
-    aspectHoriz: '3.29:1',
-    rectSize: '823 × 602 px',
-    horizSize: '855 × 260 px'
+    aspectHoriz: '3.24:1'
   },
   {
     id: 2,
@@ -36,10 +34,7 @@ export const LOGO_METADATA = [
     description: 'Traço refinado com contraste de roxo escuro (#6F1489) e lilás suave (#B18BBC).',
     bg: '#ffffff',
     dominantColor: '#6f1489',
-    aspectRect: '1.14:1',
-    aspectHoriz: '3.42:1',
-    rectSize: '666 × 583 px',
-    horizSize: '889 × 260 px'
+    aspectHoriz: '3.36:1'
   },
   {
     id: 3,
@@ -47,10 +42,7 @@ export const LOGO_METADATA = [
     description: 'Fundo em tom lavanda/lilás (#EACEF4) com lettering de alto impacto e contraste.',
     bg: '#eacef4',
     dominantColor: '#49025e',
-    aspectRect: '1.15:1',
-    aspectHoriz: '3.51:1',
-    rectSize: '671 × 583 px',
-    horizSize: '912 × 260 px'
+    aspectHoriz: '3.47:1'
   },
   {
     id: 4,
@@ -58,27 +50,20 @@ export const LOGO_METADATA = [
     description: 'Composição equilibrada com separação nítida entre ícone e tipografia.',
     bg: '#ffffff',
     dominantColor: '#6f1489',
-    aspectRect: '1.09:1',
-    aspectHoriz: '3.42:1',
-    rectSize: '666 × 611 px',
-    horizSize: '889 × 260 px'
+    aspectHoriz: '3.36:1'
   }
 ]
 
 export const getLogoUrl = (logoNum: number, format: LogoFormat): string => {
   switch (format) {
-    case 'rect':
-      return `/logo${logoNum}-rect.png`
-    case 'rect-transparent':
-      return `/logo${logoNum}-rect-transparent.png`
     case 'horiz':
       return `/logo${logoNum}-horiz.png`
     case 'horiz-transparent':
       return `/logo${logoNum}-horiz-transparent.png`
-    case 'original':
-      return `/logo${logoNum}.jpeg`
-    default:
+    case 'rect':
       return `/logo${logoNum}-rect.png`
+    default:
+      return `/logo${logoNum}-horiz.png`
   }
 }
 

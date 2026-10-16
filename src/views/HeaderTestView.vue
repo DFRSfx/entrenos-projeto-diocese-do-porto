@@ -1,15 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { headerTestState, LOGO_METADATA } from '@/services/headerVariant'
+import { useRoute } from 'vue-router'
+import { LOGO_METADATA } from '@/services/headerVariant'
 import LensZoomCarousel from '@/components/LensZoomCarousel.vue'
 import ProjectOverviewAndPdf from '@/components/ProjectOverviewAndPdf.vue'
 import SupportCards from '@/components/SupportCards.vue'
 import PilotMetrics from '@/components/PilotMetrics.vue'
-import { Sparkles, Eye, Columns, ArrowRight } from 'lucide-vue-next'
 
 const route = useRoute()
-const router = useRouter()
 
 const currentLogoNum = computed(() => {
   const m = route.path.match(/^\/header([1-4])$/)
@@ -27,17 +25,24 @@ const logoMeta = computed(() => {
     <div class="test-notice-banner" role="status">
       <div class="container banner-inner">
         <div class="banner-left">
-          <span class="banner-pill">Modo de Teste #{{ currentLogoNum }}</span>
+          <span class="banner-pill">Teste #{{ currentLogoNum }}</span>
           <p class="banner-desc">
             <strong>{{ logoMeta.title }}</strong>: {{ logoMeta.description }}
           </p>
         </div>
         <div class="banner-right">
-          <RouterLink to="/header-comparar" class="banner-compare-link">
-            <Columns :size="14" />
-            <span>Comparar os 4 Logótipos Lado a Lado</span>
-            <ArrowRight :size="12" />
-          </RouterLink>
+          <div class="banner-quick-nav">
+            <span class="quick-nav-label">Mudar:</span>
+            <RouterLink
+              v-for="i in 4"
+              :key="i"
+              :to="`/header${i}`"
+              class="quick-nav-link"
+              :class="{ active: currentLogoNum === i }"
+            >
+              #{{ i }}
+            </RouterLink>
+          </div>
         </div>
       </div>
     </div>
@@ -108,23 +113,40 @@ const logoMeta = computed(() => {
   align-items: center;
 }
 
-.banner-compare-link {
-  display: inline-flex;
+.banner-quick-nav {
+  display: flex;
   align-items: center;
   gap: 0.35rem;
+}
+
+.quick-nav-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  text-transform: uppercase;
+}
+
+.quick-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.75rem;
   font-weight: 700;
   color: #ffffff;
   background: rgba(255, 255, 255, 0.15);
-  padding: 0.3rem 0.7rem;
-  border-radius: 9999px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
   text-decoration: none;
   transition: all 0.15s ease;
 }
 
-.banner-compare-link:hover {
+.quick-nav-link:hover {
   background: rgba(255, 255, 255, 0.28);
-  transform: translateY(-1px);
+}
+
+.quick-nav-link.active {
+  background: #ffffff;
+  color: #4c1d95;
 }
 
 @media (max-width: 640px) {

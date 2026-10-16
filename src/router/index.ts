@@ -188,13 +188,7 @@ const router = createRouter({
     },
     {
       path: '/header-comparar',
-      name: 'header-compare',
-      component: () => import('../views/HeaderComparisonView.vue'),
-      meta: {
-        title: 'Comparação dos 4 Logótipos | EntreNós',
-        description: 'Comparação lado a lado das 4 opções de logótipos e simulação em tempo real.',
-        isHeaderTest: true
-      }
+      redirect: '/header1'
     },
     {
       path: '/:pathMatch(.*)*',
