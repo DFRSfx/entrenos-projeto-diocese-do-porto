@@ -1,20 +1,4 @@
-import { ref } from 'vue'
-
-export type LogoFormat = 'horiz' | 'horiz-transparent' | 'rect'
-
-export interface HeaderVariantState {
-  activeLogo: number | null // 1, 2, 3, 4 ou null para o header original
-  format: LogoFormat
-  heightPx: number
-}
-
-// Estado reativo global do testador de cabeçalho
-// O logótipo novo surge SEMPRE ao lado do logótipo do Grupo de Jovens de Sermonde com altura fixa de 60px
-export const headerTestState = ref<HeaderVariantState>({
-  activeLogo: null,
-  format: 'horiz',
-  heightPx: 60
-})
+export type LogoPosicao = 'horizontal' | 'vertical'
 
 export const LOGO_METADATA = [
   {
@@ -22,48 +6,39 @@ export const LOGO_METADATA = [
     title: 'Opção 1 — EntreNós Clássico Puro',
     description: 'Design harmonioso em roxo diocesano sobre fundo branco limpo.',
     bg: '#ffffff',
-    dominantColor: '#4c1d95',
-    aspectHoriz: '3.24:1'
+    dominantColor: '#4c1d95'
   },
   {
     id: 2,
     title: 'Opção 2 — EntreNós Linhas Profundas',
     description: 'Traço refinado com contraste de roxo escuro (#6F1489) e lilás suave (#B18BBC).',
     bg: '#ffffff',
-    dominantColor: '#6f1489',
-    aspectHoriz: '3.36:1'
+    dominantColor: '#6f1489'
   },
   {
     id: 3,
     title: 'Opção 3 — EntreNós Edição Lilás',
     description: 'Fundo em tom lavanda/lilás (#EACEF4) com lettering de alto impacto e contraste.',
     bg: '#eacef4',
-    dominantColor: '#49025e',
-    aspectHoriz: '3.47:1'
+    dominantColor: '#49025e'
   },
   {
     id: 4,
     title: 'Opção 4 — EntreNós Equilíbrio Moderno',
     description: 'Composição equilibrada com separação nítida entre ícone e tipografia.',
     bg: '#ffffff',
-    dominantColor: '#6f1489',
-    aspectHoriz: '3.36:1'
+    dominantColor: '#6f1489'
   }
 ]
 
-export const getLogoUrl = (logoNum: number, format: LogoFormat): string => {
-  switch (format) {
-    case 'horiz':
-      return `/logo${logoNum}-horiz.png`
-    case 'horiz-transparent':
-      return `/logo${logoNum}-horiz-transparent.png`
-    case 'rect':
-      return `/logo${logoNum}-rect.png`
-    default:
-      return `/logo${logoNum}-horiz.png`
+/**
+ * Obtém o URL do logótipo consoante o número e o parâmetro de URL (ex: ?posicao=horizontal ou ?posicao=vertical)
+ * Predefinição: horizontal (/logo{num}-horiz.png)
+ */
+export const getLogoUrl = (logoNum: number, posicao?: string): string => {
+  const norm = (posicao || '').toLowerCase().trim()
+  if (norm === 'vertical' || norm === 'rect' || norm === 'normal') {
+    return `/logo${logoNum}-rect.png`
   }
-}
-
-export const setHeaderVariant = (logoNum: number | null) => {
-  headerTestState.value.activeLogo = logoNum
+  return `/logo${logoNum}-horiz.png`
 }

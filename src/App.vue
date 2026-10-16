@@ -1,23 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { RouterView, useRoute } from 'vue-router'
+import { RouterView } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import PageTransitionLoader from '@/components/PageTransitionLoader.vue'
-import HeaderTesterToolbar from '@/components/HeaderTesterToolbar.vue'
 import { liveAnnouncement } from '@/services/navigationState'
-import { headerTestState } from '@/services/headerVariant'
-
-const route = useRoute()
-
-// O painel de teste fica ativo em /header1...4, /header-comparar, ?logo= ou se o logótipo foi ativado
-const isTestingHeader = computed(() => {
-  return (
-    route.path.startsWith('/header') ||
-    route.query.logo !== undefined ||
-    headerTestState.value.activeLogo !== null
-  )
-})
 </script>
 
 <template>
@@ -43,7 +29,7 @@ const isTestingHeader = computed(() => {
     <AppHeader />
     
     <main
-      id="main-content"
+      id="#main-content"
       role="main"
       class="main-content"
       tabindex="-1"
@@ -53,9 +39,6 @@ const isTestingHeader = computed(() => {
     </main>
     
     <AppFooter />
-
-    <!-- Painel de Testes Flutuante com Alternância Rápida de Logótipos -->
-    <HeaderTesterToolbar v-if="isTestingHeader" />
   </div>
 </template>
 
@@ -64,11 +47,13 @@ const isTestingHeader = computed(() => {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #fafafa;
+  background-color: var(--color-bg);
 }
 
 .main-content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
   outline: none;
 }
 
@@ -76,16 +61,19 @@ const isTestingHeader = computed(() => {
   position: absolute;
   top: -100px;
   left: 1rem;
-  background: #3b0764;
+  background: var(--color-brand);
   color: #ffffff;
-  padding: 0.5rem 1rem;
-  z-index: 999999;
-  border-radius: 0 0 8px 8px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
   font-weight: 700;
-  transition: top 0.2s ease;
+  text-decoration: none;
+  z-index: 99999;
+  box-shadow: var(--shadow-card);
+  transition: top 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skip-to-content:focus {
-  top: 0;
+  top: 1rem;
+  outline: 3px solid var(--color-accent);
 }
 </style>

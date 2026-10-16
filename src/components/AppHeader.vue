@@ -18,7 +18,7 @@ import {
 } from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
 import { SITE_INFO } from '@/data/siteContent'
-import { headerTestState, getLogoUrl } from '@/services/headerVariant'
+import { getLogoUrl } from '@/services/headerVariant'
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
@@ -47,7 +47,7 @@ const onKeyDown = (e: KeyboardEvent) => {
   }
 }
 
-// Logótipo ativo calculado (rota /header1...4, meta, query ou estado global)
+// Logótipo ativo calculado (rota /header1...4, meta ou query ?logo=1..4)
 const effectiveLogo = computed<number | null>(() => {
   const pathMatch = route.path.match(/^\/header([1-4])$/)
   if (pathMatch) {
@@ -60,28 +60,21 @@ const effectiveLogo = computed<number | null>(() => {
     const qNum = Number(route.query.logo)
     if (qNum >= 1 && qNum <= 4) return qNum
   }
-  if (headerTestState.value.activeLogo !== null) {
-    return headerTestState.value.activeLogo
-  }
   return null
 })
 
+// Parâmetro no URL: ?posicao=horizontal (predefinição) ou ?posicao=vertical (formato normal)
 const customLogoSrc = computed(() => {
   if (!effectiveLogo.value) return ''
-  return getLogoUrl(effectiveLogo.value, headerTestState.value.format)
+  const pos = (route.query.posicao || route.query.formato || 'horizontal') as string
+  return getLogoUrl(effectiveLogo.value, pos)
 })
 
-// Sincronizar activeLogo quando a rota mudar para /header1...4
 watch(
-  () => route.path,
-  (newPath) => {
-    const m = newPath.match(/^\/header([1-4])$/)
-    if (m) {
-      headerTestState.value.activeLogo = parseInt(m[1], 10)
-    }
+  () => route.fullPath,
+  () => {
     closeMobileMenu()
-  },
-  { immediate: true }
+  }
 )
 
 watch(isMobileMenuOpen, (isOpen) => {
