@@ -3,7 +3,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
-export interface SlideData {
+export interface CarouselSlide {
   title: string
   caption: string
   image: string
@@ -12,20 +12,18 @@ export interface SlideData {
 }
 
 interface Props {
-  slides?: SlideData[]
+  slides?: CarouselSlide[]
   height?: string
+  autoplay?: number
   duration?: number
   depth?: number
-  autoplay?: number
-  ink?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  height: '100svh',
-  duration: 1050,
-  depth: 1.35,
+  height: 'min(92vh, 840px)',
   autoplay: 6500,
-  ink: '#ffffff',
+  duration: 900,
+  depth: 1.08,
   slides: () => [
     {
       title: 'Rede de proximidade para combater a solidão e a exclusão digital.',
@@ -179,8 +177,8 @@ onUnmounted(() => {
         <div class="lens-copy-box">
           <!-- Kicker de Contexto Paroquial -->
           <div class="lens-kicker">
-            <span class="lens-kicker-dot"></span>
-            <span>Paróquia de Sermonde (São Pedro) · Diocese do Porto</span>
+            <span class="lens-kicker-dot" aria-hidden="true"></span>
+            <span class="lens-kicker-text">Paróquia de Sermonde (São Pedro) · Diocese do Porto</span>
           </div>
 
           <!-- Título com Transição de Desvanecimento -->
@@ -197,7 +195,7 @@ onUnmounted(() => {
           <div class="lens-actions">
             <RouterLink
               v-if="activeSlide.primaryAction"
-              :to="activeSlide.primaryAction.to"
+              :to="/sobre/.test(activeSlide.primaryAction.to) ? '/sobre' : activeSlide.primaryAction.to"
               class="lens-btn-primary"
             >
               <span>{{ activeSlide.primaryAction.label }}</span>
@@ -274,7 +272,7 @@ onUnmounted(() => {
 
 @media (max-width: 767px) {
   .lens-carousel-root {
-    min-height: min(100svh, 580px);
+    min-height: min(100svh, 620px);
   }
 }
 
@@ -381,9 +379,9 @@ onUnmounted(() => {
 }
 
 .lens-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
   font-family: var(--font-mono, monospace);
   font-size: clamp(0.6875rem, 2.5vw, 0.75rem);
   font-weight: 700;
@@ -391,12 +389,12 @@ onUnmounted(() => {
   text-transform: uppercase;
   color: #d8b4fe;
   margin-bottom: 0.85rem;
-  flex-wrap: wrap;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 @media (min-width: 768px) {
   .lens-kicker {
+    align-items: center;
     margin-bottom: 1.25rem;
   }
 }
@@ -407,6 +405,18 @@ onUnmounted(() => {
   border-radius: 50%;
   background-color: #c084fc;
   flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .lens-kicker-dot {
+    margin-top: 0;
+  }
+}
+
+.lens-kicker-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .lens-title {
@@ -570,23 +580,24 @@ onUnmounted(() => {
 }
 
 .lens-nav-arrow {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   cursor: pointer;
-  touch-action: manipulation;
   transition: all 0.2s ease;
+  touch-action: manipulation;
 }
 
 .lens-nav-arrow:hover {
-  background-color: #ffffff;
-  color: #0f172a;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+  transform: scale(1.05);
 }
 
 @keyframes fadeUp {
