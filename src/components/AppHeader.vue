@@ -32,6 +32,21 @@ const navLinks = [
   { label: 'Pedir Apoio', to: '/pedir-apoio', icon: PhoneCall }
 ]
 
+// Métodos do menu móvel declarados antes de qualquer watcher para evitar TDZ
+const toggleMobileMenu = () => {
+  isMobileMenuOpen.value = !isMobileMenuOpen.value
+}
+
+const closeMobileMenu = () => {
+  isMobileMenuOpen.value = false
+}
+
+const onKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    closeMobileMenu()
+  }
+}
+
 // Logótipo ativo calculado (rota /header1...4, meta, query ou estado global)
 const effectiveLogo = computed<number | null>(() => {
   const pathMatch = route.path.match(/^\/header([1-4])$/)
@@ -68,20 +83,6 @@ watch(
   },
   { immediate: true }
 )
-
-const toggleMobileMenu = () => {
-  isMobileMenuOpen.value = !isMobileMenuOpen.value
-}
-
-const closeMobileMenu = () => {
-  isMobileMenuOpen.value = false
-}
-
-const onKeyDown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && isMobileMenuOpen.value) {
-    closeMobileMenu()
-  }
-}
 
 watch(isMobileMenuOpen, (isOpen) => {
   if (typeof document !== 'undefined') {
@@ -134,7 +135,7 @@ onUnmounted(() => {
       <div class="container main-bar-inner">
         <!-- Logótipos Co-Branded SEMPRE: [EntreNós] + [Grupo de Jovens de Sermonde] -->
         <div class="logos-lockup">
-          <!-- CASO A: Novo Logótipo de Teste Selecionado -->
+          <!-- CASO A: Novo Logótipo de Teste Selecionado (Tamanho Fixo de 60px) -->
           <template v-if="effectiveLogo">
             <RouterLink
               to="/"
@@ -148,8 +149,8 @@ onUnmounted(() => {
                 :alt="`Logótipo EntreNós — Opção ${effectiveLogo}`"
                 class="custom-header-logo-img"
                 :style="{
-                  maxHeight: `${headerTestState.heightPx}px`,
-                  height: `${headerTestState.heightPx}px`
+                  maxHeight: '60px',
+                  height: '60px'
                 }"
               />
             </RouterLink>
@@ -281,7 +282,7 @@ onUnmounted(() => {
               :src="customLogoSrc"
               :alt="`Logótipo EntreNós ${effectiveLogo}`"
               class="aside-custom-logo-img"
-              :style="{ maxHeight: '40px' }"
+              :style="{ maxHeight: '44px' }"
             />
           </template>
           <template v-else>
@@ -516,7 +517,7 @@ onUnmounted(() => {
   width: 100%;
   margin-left: auto;
   margin-right: auto;
-  min-height: 56px;
+  min-height: 64px;
 }
 
 /* ==========================================================================
@@ -564,7 +565,9 @@ onUnmounted(() => {
 
 .custom-header-logo-img {
   width: auto;
-  max-width: min(280px, 36vw);
+  max-width: min(320px, 45vw);
+  height: 60px;
+  max-height: 60px;
   object-fit: contain;
   display: block;
   image-rendering: auto;
@@ -576,16 +579,16 @@ onUnmounted(() => {
 
 @media (max-width: 640px) {
   .custom-header-logo-img {
-    max-height: 38px !important;
-    height: 38px !important;
-    max-width: min(150px, 38vw);
+    max-height: 44px !important;
+    height: 44px !important;
+    max-width: min(160px, 40vw);
   }
 }
 
 .aside-custom-logo-img {
   width: auto;
-  max-width: 200px;
-  max-height: 40px;
+  max-width: 220px;
+  max-height: 44px;
   object-fit: contain;
   display: block;
 }

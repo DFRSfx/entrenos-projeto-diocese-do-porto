@@ -9,8 +9,7 @@ import {
   ChevronDown,
   ChevronUp,
   RotateCcw,
-  Sparkles,
-  Maximize2
+  Sparkles
 } from 'lucide-vue-next'
 
 const router = useRouter()
@@ -26,12 +25,6 @@ const formats: { id: LogoFormat; label: string; tag: string }[] = [
   { id: 'horiz', label: 'Horizontal Navbar', tag: 'Recomendado' },
   { id: 'horiz-transparent', label: 'Transparente', tag: 'Sem Fundo' },
   { id: 'rect', label: 'Normal', tag: 'Vertical' }
-]
-
-const heightOptions = [
-  { val: 36, label: '36px' },
-  { val: 42, label: '42px (Equilibrado)' },
-  { val: 50, label: '50px (Grande)' }
 ]
 
 const navigateToLogo = (num: number | null) => {
@@ -116,27 +109,6 @@ const navigateToLogo = (num: number | null) => {
           >
             <span class="fmt-name">{{ fmt.label }}</span>
             <span class="fmt-tag">{{ fmt.tag }}</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 3. Tamanho / Altura do Logótipo -->
-      <div class="dock-row">
-        <div class="dock-label-flex">
-          <label class="dock-label">Tamanho no Cabeçalho:</label>
-          <span class="height-display">{{ headerTestState.heightPx }}px</span>
-        </div>
-        <div class="height-buttons">
-          <button
-            v-for="opt in heightOptions"
-            :key="opt.val"
-            type="button"
-            class="height-btn"
-            :class="{ active: headerTestState.heightPx === opt.val }"
-            @click="headerTestState.heightPx = opt.val"
-          >
-            <Maximize2 :size="11" />
-            <span>{{ opt.label }}</span>
           </button>
         </div>
       </div>
@@ -246,24 +218,12 @@ const navigateToLogo = (num: number | null) => {
   gap: 0.3rem;
 }
 
-.dock-label-flex {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .dock-label {
   font-size: 0.6875rem;
   font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-}
-
-.height-display {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #4c1d95;
 }
 
 /* Tabs Grid */
@@ -357,38 +317,5 @@ const navigateToLogo = (num: number | null) => {
 
 .format-btn.active .fmt-tag {
   color: #7c3aed;
-}
-
-/* Heights */
-.height-buttons {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.35rem;
-}
-
-.height-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 0.35rem 0.2rem;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: #334155;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.height-btn:hover {
-  background: #f1f5f9;
-}
-
-.height-btn.active {
-  background: #4c1d95;
-  color: #ffffff;
-  border-color: #4c1d95;
 }
 </style>

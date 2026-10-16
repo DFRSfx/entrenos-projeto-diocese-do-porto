@@ -9,11 +9,11 @@ export interface HeaderVariantState {
 }
 
 // Estado reativo global do testador de cabeçalho
-// O logótipo novo surge SEMPRE ao lado do logótipo do Grupo de Jovens de Sermonde
+// O logótipo novo surge SEMPRE ao lado do logótipo do Grupo de Jovens de Sermonde com altura fixa de 60px
 export const headerTestState = ref<HeaderVariantState>({
   activeLogo: null,
   format: 'horiz',
-  heightPx: 42
+  heightPx: 60
 })
 
 export const LOGO_METADATA = [
