@@ -21,6 +21,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import OdsGrid from '@/components/OdsGrid.vue'
+import CommunityPartners from '@/components/CommunityPartners.vue'
 import logoGjs from '@/assets/grupodejovens.png'
 import { SITE_INFO } from '@/data/siteContent'
 
@@ -284,6 +285,9 @@ const churchMapsUrl = SITE_INFO.mapsUrl
         </Card>
       </div>
     </section>
+
+    <!-- Entidades Parceiras & Rede Comunitária de Sermonde -->
+    <CommunityPartners />
 
     <!-- Alinhamento com ODS e Laudato Si (Secção 10 do PDF) -->
     <section class="content-wrap space-y-6" aria-labelledby="ods-title">

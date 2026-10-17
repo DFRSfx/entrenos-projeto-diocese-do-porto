@@ -2,6 +2,7 @@
 import LensZoomCarousel from '@/components/LensZoomCarousel.vue'
 import ProjectOverviewAndPdf from '@/components/ProjectOverviewAndPdf.vue'
 import SupportCards from '@/components/SupportCards.vue'
+import CommunityPartners from '@/components/CommunityPartners.vue'
 import PilotMetrics from '@/components/PilotMetrics.vue'
 </script>
 
@@ -15,6 +16,9 @@ import PilotMetrics from '@/components/PilotMetrics.vue'
 
     <!-- 2 Eixos de Apoio de Proximidade em Sermonde -->
     <SupportCards />
+
+    <!-- Entidades Parceiras & Rede Comunitária de Sermonde -->
+    <CommunityPartners />
 
     <!-- Metas Claras e Mensuráveis do Piloto (3 Meses) -->
     <PilotMetrics />

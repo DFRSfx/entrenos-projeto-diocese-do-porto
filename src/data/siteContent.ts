@@ -2,7 +2,7 @@
 // Fonte: Documento Oficial de Candidatura (PDF) — Concurso «Atreve-te a Sonhar!» (4.ª edição)
 // Entidades: Secretariado da Pastoral Social da Diocese do Porto · Paróquia de Sermonde (São Pedro) · Grupo de Jovens de Sermonde
 
-import type { NavigationItem, PilotMetric, HowItWorksStep, SafetyRule, OdsItem, KeyIndicator, OdsGoal } from '@/types'
+import type { NavigationItem, PilotMetric, HowItWorksStep, SafetyRule, OdsItem, CommunityPartner } from '@/types'
 
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Início', to: '/' },
@@ -345,5 +345,79 @@ export const PRIZE_BUDGET_ITEMS = [
     phase: 'Reserva e Imprevistos',
     amount: '200 €',
     description: 'Fundo de maneio para eventuais custos não previstos durante a fase piloto.'
+  }
+]
+
+// 13. Entidades Parceiras Locais de Sermonde
+export const COMMUNITY_PARTNERS: CommunityPartner[] = [
+  {
+    id: 'jf-sermonde',
+    name: 'Junta de Freguesia de Sermonde',
+    category: 'Autarquia Local · Apoio Institucional',
+    roleSummary: 'Cedência do Centro Social & Divulgação Comunitária',
+    description:
+      'Apoio institucional fundamental através da cedência das instalações do Centro Social de Sermonde para a realização dos workshops do projeto, assegurando também a divulgação ativa da iniciativa junto da comunidade através das suas redes sociais e canais oficiais.',
+    highlights: [
+      'Cedência do espaço oficial no Centro Social de Sermonde para os workshops',
+      'Divulgação ativa nas redes sociais e canais oficiais da autarquia',
+      'Articulação e proximidade com a população e famílias de Sermonde'
+    ],
+    logo: '/partners/junta-freguesia-sermonde.webp',
+    website: 'https://jf-sermonde.pt',
+    email: 'geral@jf-sermonde.pt',
+    facebook: 'https://www.facebook.com/JFSermonde/',
+    instagram: 'https://www.instagram.com/jfsermonde'
+  },
+  {
+    id: 'sermonde-cultural',
+    name: 'Associação Sermonde Cultural',
+    category: 'Cultura, Tradição & Artes Comunitárias',
+    roleSummary: 'Workshops de Instrumentos & Rancho Tradicional',
+    description:
+      'Parceria para a dinamização cultural e intergeracional da comunidade, promovendo workshops de aprendizagem de instrumentos musicais tradicionais e dinâmicas de dança de rancho folclórico, valorizando as raízes e a memória viva da freguesia.',
+    highlights: [
+      'Workshops práticos de aprendizagem de instrumentos musicais tradicionais',
+      'Sessões de dança e convívio ao ritmo do rancho folclórico local',
+      'Promoção do encontro entre gerações através das raízes culturais'
+    ],
+    logo: '/partners/associacao-sermonde-cultural.png',
+    website: 'https://cultural.sermonde.pt',
+    email: 'a.s.cultural@hotmail.com',
+    facebook: 'https://www.facebook.com/profile.php?id=100064472870715',
+    instagram: 'https://www.instagram.com/associacao_sermonde_cultural/'
+  },
+  {
+    id: 'tenda-do-encontro',
+    name: 'Tenda do Encontro (Maranatha — IPSS)',
+    category: 'Ação Social, Solidariedade & Apoio Sénior',
+    roleSummary: 'Abertura Institucional & Vivências Partilhadas',
+    description:
+      'Instituição Particular de Solidariedade Social (Centro de Solidariedade Cristã Maranatha) com trabalho de referência no apoio social e sénior. A instituição abraçou o projeto com entusiasmo, abrindo portas a novas vivências e integração ativa dos seus utentes.',
+    quote:
+      'Faz muito sentido e vai ao encontro de um dos objetivos futuros, abrir a instituição a novos projetos e novas vivências.',
+    highlights: [
+      'Abertura da instituição a projetos inovadores e novas vivências',
+      'Integração e acolhimento dos seniores nas atividades comunitárias',
+      'Articulação social com o Grupo de Jovens de Sermonde'
+    ],
+    logo: '/partners/tenda-do-encontro-maranatha.png',
+    website: 'https://maranatha.com/'
+  },
+  {
+    id: 'tuna-juvenil',
+    name: 'Tuna Juvenil de Sermonde',
+    category: 'Juventude, Música & Expressão Artística',
+    roleSummary: 'Workshops de Música, Cânticos & Ritmos',
+    description:
+      'Grupo musical juvenil histórico da freguesia que se associou ao projeto para dinamizar workshops dedicados à música, dinamizando sessões de canto, partilha instrumental e ritmos tradicionais que promovem a alegria e a estimulação sensorial dos idosos.',
+    highlights: [
+      'Dinamização de workshops participativos de música e ritmo',
+      'Momentos de partilha de cânticos tradicionais e convívio musical',
+      'Estimulação cognitiva e afetiva através da música partilhada'
+    ],
+    logo: '/partners/tuna-juvenil-sermonde.jpg',
+    email: 'tuna.j.sermonde@gmail.com',
+    facebook: 'https://www.facebook.com/tunajuvenildesermonde',
+    instagram: 'https://www.instagram.com/tunajuvenilsermonde1904/'
   }
 ]
