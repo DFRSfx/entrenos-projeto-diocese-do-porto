@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import {
-  HeartHandshake,
   MapPin,
   Mail,
   Shield,
@@ -20,13 +19,13 @@ import { SITE_INFO } from '@/data/siteContent'
           <!-- Coluna 1: Identidade e Enquadramento Oficial -->
           <div class="footer-col brand-col">
             <div class="footer-brand">
-              <div class="brand-icon-box" aria-hidden="true">
-                <HeartHandshake :size="20" />
-              </div>
-              <div class="brand-texts">
-                <span class="brand-title">EntreNós</span>
-                <span class="brand-tagline">Estar presente também é cuidar</span>
-              </div>
+              <RouterLink to="/" class="footer-logo-link" aria-label="EntreNós — Voltar à página inicial">
+                <img
+                  src="/logo1-rect.png"
+                  alt="Logótipo EntreNós"
+                  class="footer-logo-img"
+                />
+              </RouterLink>
             </div>
             <p class="brand-desc">
               Iniciativa intergeracional comunitária promovida pelo
@@ -169,9 +168,6 @@ import { SITE_INFO } from '@/data/siteContent'
 </template>
 
 <style scoped>
-/* ==========================================================================
-   Footer Dark (#0f172a) com Máxima Legibilidade e Contraste Sólido
-   ========================================================================== */
 .app-footer {
   background-color: #0f172a;
   color: #94a3b8;
@@ -228,40 +224,33 @@ import { SITE_INFO } from '@/data/siteContent'
   margin: 0 0 1.25rem 0;
 }
 
-/* Coluna Brand */
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
-.brand-icon-box {
-  width: 40px;
-  height: 40px;
+.footer-logo-link {
+  display: inline-flex;
+  background: #ffffff;
   border-radius: 10px;
-  background: rgba(124, 58, 237, 0.2);
-  border: 1px solid rgba(124, 58, 237, 0.4);
-  color: #c4b5fd;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  padding: 0.35rem 0.6rem;
+  line-height: 0;
 }
 
-.brand-title {
+.footer-logo-img {
+  height: 52px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
   display: block;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #f8fafc;
-  letter-spacing: -0.02em;
 }
 
-.brand-tagline {
-  display: block;
-  font-size: 0.75rem;
-  color: #a78bfa;
-  font-weight: 500;
+@media (min-width: 768px) {
+  .footer-logo-img {
+    height: 58px;
+    max-width: 180px;
+  }
 }
 
 .brand-desc {
@@ -332,7 +321,6 @@ import { SITE_INFO } from '@/data/siteContent'
   opacity: 0.8;
 }
 
-/* Coluna Links */
 .footer-links-list {
   list-style: none;
   padding: 0;
@@ -381,7 +369,6 @@ import { SITE_INFO } from '@/data/siteContent'
   flex-shrink: 0;
 }
 
-/* Coluna Contactos */
 .contact-details {
   display: flex;
   flex-direction: column;
@@ -477,7 +464,6 @@ import { SITE_INFO } from '@/data/siteContent'
   color: #cbd5e1;
 }
 
-/* Rodapé Inferior */
 .footer-bottom {
   padding-top: 2rem;
   display: flex;
@@ -523,9 +509,6 @@ import { SITE_INFO } from '@/data/siteContent'
   flex-shrink: 0;
 }
 
-/* ==========================================================================
-   Centralização Mobile (< 768px)
-   ========================================================================== */
 @media (max-width: 767px) {
   .footer-col {
     display: flex;
@@ -540,7 +523,6 @@ import { SITE_INFO } from '@/data/siteContent'
 
   .footer-brand {
     justify-content: center;
-    text-align: left;
   }
 
   .brand-desc {
