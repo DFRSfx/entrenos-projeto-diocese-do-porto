@@ -14,6 +14,7 @@ export interface RouteSeoMeta {
 
 const BASE_URL = 'https://www.projetoentrenos.pt'
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.jpg`
+const DEFAULT_IMAGE_ALT = 'EntreNós — Voluntariado Intergeracional em Sermonde · Diocese do Porto'
 
 function getOrCreateMeta(attrName: 'name' | 'property', attrValue: string): HTMLMetaElement {
   let element = document.querySelector<HTMLMetaElement>(`meta[${attrName}="${attrValue}"]`)
@@ -95,6 +96,9 @@ export function updatePageSeo(meta: RouteSeoMeta, path: string) {
   }
 
   // 5. Open Graph
+  getOrCreateMeta('property', 'og:type').setAttribute('content', 'website')
+  getOrCreateMeta('property', 'og:site_name').setAttribute('content', 'EntreNós')
+  getOrCreateMeta('property', 'og:locale').setAttribute('content', 'pt_PT')
   getOrCreateMeta('property', 'og:title').setAttribute('content', meta.ogTitle || meta.title)
   if (meta.description) {
     getOrCreateMeta('property', 'og:description').setAttribute(
@@ -105,8 +109,13 @@ export function updatePageSeo(meta: RouteSeoMeta, path: string) {
   getOrCreateMeta('property', 'og:url').setAttribute('content', canonicalUrl)
   getOrCreateMeta('property', 'og:image').setAttribute('content', DEFAULT_IMAGE)
   getOrCreateMeta('property', 'og:image:secure_url').setAttribute('content', DEFAULT_IMAGE)
+  getOrCreateMeta('property', 'og:image:type').setAttribute('content', 'image/jpeg')
+  getOrCreateMeta('property', 'og:image:width').setAttribute('content', '1200')
+  getOrCreateMeta('property', 'og:image:height').setAttribute('content', '630')
+  getOrCreateMeta('property', 'og:image:alt').setAttribute('content', DEFAULT_IMAGE_ALT)
 
   // 6. Twitter Card
+  getOrCreateMeta('name', 'twitter:card').setAttribute('content', 'summary_large_image')
   getOrCreateMeta('name', 'twitter:title').setAttribute('content', meta.ogTitle || meta.title)
   if (meta.description) {
     getOrCreateMeta('name', 'twitter:description').setAttribute(
@@ -115,6 +124,7 @@ export function updatePageSeo(meta: RouteSeoMeta, path: string) {
     )
   }
   getOrCreateMeta('name', 'twitter:image').setAttribute('content', DEFAULT_IMAGE)
+  getOrCreateMeta('name', 'twitter:image:alt').setAttribute('content', DEFAULT_IMAGE_ALT)
 
   // 7. Schema.org Breadcrumbs
   updateBreadcrumbSchema(meta.title, canonicalUrl)
