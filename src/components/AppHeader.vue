@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { HeartHandshake, Menu, X, ArrowRight, Home, BookOpen, Users, ShieldCheck, Church, PhoneCall, LayoutDashboard, FileText, ExternalLink } from 'lucide-vue-next'
+import { HeartHandshake, Menu, X, Home, BookOpen, Users, ShieldCheck, Church, PhoneCall } from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
 import { SITE_INFO } from '@/data/siteContent'
 
