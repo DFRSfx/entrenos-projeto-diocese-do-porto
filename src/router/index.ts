@@ -139,57 +139,6 @@ const router = createRouter({
           'Nascido da juventude de Sermonde para a nossa terra: conhece o enquadramento comunitário do projeto.'
       }
     },
-    // ========================================================================
-    // Rotas de Teste dos 4 Novos Logótipos do Cabeçalho
-    // ========================================================================
-    {
-      path: '/header1',
-      name: 'header1',
-      component: () => import('../views/HeaderTestView.vue'),
-      meta: {
-        headerLogo: 1,
-        title: 'Teste de Logótipo #1 no Cabeçalho | EntreNós',
-        description: 'Pré-visualização do cabeçalho com a Opção 1 de logótipo EntreNós.',
-        isHeaderTest: true
-      }
-    },
-    {
-      path: '/header2',
-      name: 'header2',
-      component: () => import('../views/HeaderTestView.vue'),
-      meta: {
-        headerLogo: 2,
-        title: 'Teste de Logótipo #2 no Cabeçalho | EntreNós',
-        description: 'Pré-visualização do cabeçalho com a Opção 2 de logótipo EntreNós.',
-        isHeaderTest: true
-      }
-    },
-    {
-      path: '/header3',
-      name: 'header3',
-      component: () => import('../views/HeaderTestView.vue'),
-      meta: {
-        headerLogo: 3,
-        title: 'Teste de Logótipo #3 no Cabeçalho | EntreNós',
-        description: 'Pré-visualização do cabeçalho com a Opção 3 de logótipo EntreNós.',
-        isHeaderTest: true
-      }
-    },
-    {
-      path: '/header4',
-      name: 'header4',
-      component: () => import('../views/HeaderTestView.vue'),
-      meta: {
-        headerLogo: 4,
-        title: 'Teste de Logótipo #4 no Cabeçalho | EntreNós',
-        description: 'Pré-visualização do cabeçalho com a Opção 4 de logótipo EntreNós.',
-        isHeaderTest: true
-      }
-    },
-    {
-      path: '/header-comparar',
-      redirect: '/header1'
-    },
     {
       path: '/:pathMatch(.*)*',
       redirect: '/'
@@ -199,11 +148,6 @@ const router = createRouter({
 
 // Transição default de 1 segundo (1000ms) entre páginas para acessibilidade
 router.beforeEach(async (to, from) => {
-  // Se estiver a alternar entre rotas de teste do header, transição instantânea sem delay
-  if (to.path.startsWith('/header') && from.path.startsWith('/header')) {
-    return
-  }
-
   // Ativar loader apenas quando estamos a mudar de página (paths diferentes) e não no primeiro arranque
   if (from.name && to.path !== from.path) {
     const rawTitle = (to.meta.title as string) || 'Página'
