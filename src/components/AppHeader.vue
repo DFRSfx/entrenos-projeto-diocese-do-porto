@@ -619,30 +619,27 @@ onUnmounted(() => {
   font-weight: 600;
   color: #334155;
   text-decoration: none;
-  border-radius: 8px;
   white-space: nowrap;
   position: relative;
-  transition: color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.15s ease;
+  background: transparent;
+  transition: color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-item::after {
   content: '';
   position: absolute;
-  bottom: 2px;
+  bottom: -2px;
   left: 50%;
   width: 0;
-  height: 2px;
+  height: 2.5px;
   background-color: #4c1d95;
   border-radius: 2px;
-  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-              left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              left 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-item:hover {
   color: #4c1d95;
-  background-color: #faf5ff;
 }
 
 .nav-item:hover::after {
@@ -653,16 +650,11 @@ onUnmounted(() => {
 .nav-item.active {
   color: #4c1d95;
   font-weight: 700;
-  background-color: #f5f3ff;
 }
 
 .nav-item.active::after {
   width: calc(100% - 1.3rem);
   left: 0.65rem;
-}
-
-.nav-item:active {
-  transform: scale(0.97);
 }
 
 /* ==========================================================================
