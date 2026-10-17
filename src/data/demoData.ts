@@ -26,10 +26,10 @@ export const DEMO_METRICS: DemoMetricItem[] = [
     unit: 'sessões'
   },
   {
-    label: 'Entidades parceiras locais',
-    current: 1,
-    target: 1,
-    unit: 'entidade'
+    label: 'Entidades parceiras ativas',
+    current: 4,
+    target: 4,
+    unit: 'entidades'
   }
 ]
 
@@ -39,32 +39,40 @@ export const DEMO_ACTIVITIES: DemoActivity[] = [
     weekday: 'Segunda-feira',
     title: 'Sessão "Primeiros passos no telemóvel"',
     format: 'Grupo',
-    status: 'Agendada',
-    notes: 'Espaço paroquial com materiais de apoio ilustrados'
+    status: 'Concluída',
+    notes: 'Centro Social de Sermonde · Espaço cedido pela Junta de Freguesia'
   },
   {
     id: 'act-2',
     weekday: 'Quarta-feira',
-    title: 'Caminhada de proximidade',
+    title: 'Workshop de Dança Tradicional e Rancho',
     format: 'Grupo',
     status: 'Agendada',
-    notes: 'Percurso acessível no centro cívico de Sermonde'
+    notes: 'Dinamizado com a Associação Sermonde Cultural com seniores e voluntários'
   },
   {
     id: 'act-3',
-    weekday: 'Sexta-feira',
-    title: 'Chamada de acompanhamento',
+    weekday: 'Quinta-feira',
+    title: 'Visita de Proximidade & Vivências',
     format: 'Acompanhada',
-    status: 'Concluída',
-    notes: 'Chamada de rotina em dupla com validação prévia'
+    status: 'Agendada',
+    notes: 'Articulação de acolhimento com utentes da Tenda do Encontro (Maranatha - IPSS)'
   },
   {
     id: 'act-4',
-    weekday: 'Sábado',
-    title: 'Conversa e partilha de memórias',
+    weekday: 'Sexta-feira',
+    title: 'Workshop de Música & Ritmos Tradicionais',
     format: 'Grupo',
     status: 'Agendada',
-    notes: 'Encontro intergeracional e partilha comunitária'
+    notes: 'Dinamizado com a Tuna Juvenil de Sermonde — cânticos e partilha musical'
+  },
+  {
+    id: 'act-5',
+    weekday: 'Sábado',
+    title: 'Chamada de Acompanhamento e Apoio',
+    format: 'Acompanhada',
+    status: 'Concluída',
+    notes: 'Contacto telefónico de rotina em dupla de jovens com supervisão paroquial'
   }
 ]
 
@@ -72,17 +80,17 @@ export const DEMO_STATUS_CATEGORIES: DemoCaseCategory[] = [
   {
     status: 'Novo pedido',
     count: 2,
-    description: 'Sinalização inicial acolhida pela paróquia ou proximidade familiar.'
+    description: 'Sinalização inicial acolhida pela paróquia, proximidade familiar ou parceiros locais.'
   },
   {
     status: 'Em validação pela entidade de referência',
     count: 1,
-    description: 'Análise técnica da adequação e preparação das condições de segurança.'
+    description: 'Análise de adequação e preparação das condições de segurança.'
   },
   {
     status: 'Atividade proposta',
-    count: 2,
-    description: 'Definição da modalidade de apoio (grupo, telemóvel ou chamada).'
+    count: 3,
+    description: 'Definição da modalidade de apoio (visita, oficina com parceiros ou inclusão digital).'
   },
   {
     status: 'Acompanhamento em curso',

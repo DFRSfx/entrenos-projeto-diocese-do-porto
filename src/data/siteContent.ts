@@ -223,10 +223,10 @@ export const PILOT_METRICS: PilotMetric[] = [
   },
   {
     id: 'parcerias',
-    value: '1+',
-    target: 'Entidade',
-    label: 'Parceria Local',
-    description: 'Colaboração com pelo menos uma instituição ou entidade local de referência.'
+    value: '4',
+    target: 'Entidades',
+    label: 'Entidades Parceiras',
+    description: '4 entidades e instituições locais parceiras (Junta de Freguesia, Sermonde Cultural, Tenda do Encontro e Tuna Juvenil).'
   }
 ]
 

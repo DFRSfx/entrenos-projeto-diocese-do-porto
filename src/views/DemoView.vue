@@ -8,6 +8,7 @@ import {
   DEMO_ACTIVITIES,
   DEMO_STATUS_CATEGORIES
 } from '@/data/demoData'
+import { COMMUNITY_PARTNERS } from '@/data/siteContent'
 import type { DemoActivity } from '@/types'
 import {
   Calendar,
@@ -18,7 +19,8 @@ import {
   ShieldCheck,
   Search,
   Sparkles as _unused,
-  FileText
+  FileText,
+  Handshake
 } from 'lucide-vue-next'
 
 const selectedStatus = ref<'Todos' | 'Agendada' | 'Concluída'>('Todos')
@@ -127,6 +129,29 @@ const filteredActivities = computed<DemoActivity[]>(() => {
                   <span class="pipeline-status">{{ cat.status }}</span>
                 </div>
                 <p class="pipeline-desc">{{ cat.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rede de Parceiros Locais Articulados no Terreno -->
+          <div class="demo-partners-section">
+            <div class="demo-partners-header">
+              <div class="demo-partners-title-wrap">
+                <Handshake :size="16" class="demo-partners-icon" aria-hidden="true" />
+                <h3 class="demo-partners-title">4 Entidades Parceiras Locais Articuladas</h3>
+              </div>
+              <span class="demo-partners-badge">100% Confirmadas</span>
+            </div>
+            <div class="demo-partners-grid">
+              <div
+                v-for="partner in COMMUNITY_PARTNERS"
+                :key="partner.id"
+                class="demo-partner-chip"
+              >
+                <div class="demo-partner-logo-box">
+                  <img :src="partner.logo" :alt="partner.name" class="demo-partner-logo" loading="lazy" />
+                </div>
+                <span class="demo-partner-name">{{ partner.name }}</span>
               </div>
             </div>
           </div>
@@ -894,4 +919,112 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   color: #1e293b;
   font-weight: 600;
 }
+
+/* Entidades Parceiras Locais Articuladas no Tablet OS */
+.demo-partners-section {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.15rem;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.demo-partners-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.demo-partners-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.demo-partners-icon {
+  color: var(--color-brand);
+}
+
+.demo-partners-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.demo-partners-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #059669;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.demo-partners-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .demo-partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .demo-partners-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.demo-partner-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.demo-partner-chip:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.demo-partner-logo-box {
+  width: 36px;
+  height: 36px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  flex-shrink: 0;
+}
+
+.demo-partner-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.demo-partner-name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
 </style>
