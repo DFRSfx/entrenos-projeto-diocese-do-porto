@@ -64,14 +64,14 @@ export interface DemoCaseCategory {
 export interface CommunityPartner {
   id: string
   name: string
-  category: string
-  roleSummary: string
-  description: string
-  quote?: string
-  highlights: string[]
   logo: string
   website?: string
   email?: string
   facebook?: string
   instagram?: string
+  category?: string
+  roleSummary?: string
+  description?: string
+  quote?: string
+  highlights?: string[]
 }
