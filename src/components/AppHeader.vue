@@ -1,1 +1,1 @@
-$(cat /tmp/AppHeader_new.vue)
+PLACEHOLDER_FOR_FULL_CONTENT
