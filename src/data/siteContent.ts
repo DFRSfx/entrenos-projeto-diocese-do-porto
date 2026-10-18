@@ -411,6 +411,7 @@ export const COMMUNITY_PARTNERS: CommunityPartner[] = [
     name: 'Tuna Juvenil de Sermonde',
     logo: '/partners/tuna-juvenil-sermonde.jpg',
     facebook: 'https://www.facebook.com/tunajuvenildesermonde',
+    instagram: 'https://www.instagram.com/tunajuvenilsermonde1904/',
     roleSummary: 'Dinamização de workshops mensais dedicados à expressão musical, ritmo e canções.'
   }
 ]
