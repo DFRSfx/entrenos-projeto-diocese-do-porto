@@ -7,9 +7,9 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  title: 'Ambiente de Demonstração (Protótipo do Piloto)',
+  title: 'Ambiente de Demonstração (Simulador do Piloto)',
   message:
-    'Esta área serve apenas para demonstrar como a equipa da paróquia poderá organizar as atividades durante o projeto-piloto. Todos os nomes e registos aqui apresentados são fictícios e não existem dados reais de munícipes.'
+    'Esta área serve apenas para demonstrar como a equipa de coordenação poderá planear e acompanhar os 12 workshops intergeracionais no Centro Social de Sermonde. Todos os registos e métricas aqui apresentados são fictícios e ilustrativos.'
 })
 </script>
 
@@ -27,7 +27,7 @@ withDefaults(defineProps<Props>(), {
         <h2 class="disclaimer-title">{{ title }}</h2>
         <span class="safe-badge">
           <ShieldCheck :size="13" aria-hidden="true" />
-          <span>Dados Fictícios / RGPD</span>
+          <span>Dados Simulados / RGPD</span>
         </span>
       </div>
       <p class="disclaimer-text">{{ message }}</p>
@@ -50,46 +50,49 @@ withDefaults(defineProps<Props>(), {
 .disclaimer-icon {
   color: var(--color-brand);
   flex-shrink: 0;
-  margin-top: 0.2rem;
+  margin-top: 0.15rem;
 }
 
 .disclaimer-body {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .disclaimer-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.35rem;
 }
 
 .disclaimer-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-text);
   margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
 }
 
 .safe-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-brand);
-  background-color: rgba(255, 255, 255, 0.7);
-  padding: 0.2rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.5rem;
   border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--color-brand-dark);
   border: 1px solid var(--color-brand-border);
 }
 
 .disclaimer-text {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  line-height: 1.5;
   margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
 }
 </style>

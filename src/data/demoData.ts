@@ -1,32 +1,33 @@
 import type { DemoMetricItem, DemoActivity, DemoCaseCategory } from '../types'
 
+// Indicadores Fictícios Demonstrativos — Modelo Oficial de 12 Workshops Intergeracionais
 export const DEMO_METRICS: DemoMetricItem[] = [
   {
-    label: 'Pessoas acompanhadas',
-    current: 8,
-    target: 10,
+    label: 'Workshops planeados',
+    current: 4,
+    target: 12,
+    unit: 'workshops'
+  },
+  {
+    label: 'Presenças estimadas acumuladas',
+    current: 42,
+    target: 120,
+    unit: 'presenças'
+  },
+  {
+    label: 'Participantes únicos envolvidos',
+    current: 14,
+    target: 20,
     unit: 'pessoas'
   },
   {
-    label: 'Jovens voluntários ativos',
-    current: 12,
-    target: 15,
-    unit: 'voluntários'
+    label: 'Oficinas de telemóvel realizadas',
+    current: 1,
+    target: 3,
+    unit: 'oficinas'
   },
   {
-    label: 'Momentos de contacto',
-    current: 46,
-    target: 100,
-    unit: 'momentos'
-  },
-  {
-    label: 'Sessões digitais realizadas',
-    current: 2,
-    target: 4,
-    unit: 'sessões'
-  },
-  {
-    label: 'Entidades parceiras ativas',
+    label: 'Entidades parceiras articuladas',
     current: 4,
     target: 4,
     unit: 'entidades'
@@ -36,70 +37,70 @@ export const DEMO_METRICS: DemoMetricItem[] = [
 export const DEMO_ACTIVITIES: DemoActivity[] = [
   {
     id: 'act-1',
-    weekday: 'Segunda-feira',
-    title: 'Sessão "Primeiros passos no telemóvel"',
-    format: 'Grupo',
+    weekday: 'Mês 1 · Sessão 1',
+    title: 'Workshop de Dança Tradicional e Ritmos Locais',
+    format: 'Workshop',
     status: 'Concluída',
-    notes: 'Centro Social de Sermonde · Espaço cedido pela Junta de Freguesia'
+    notes: 'Dinamizado com a Associação Sermonde Cultural · Centro Social de Sermonde'
   },
   {
     id: 'act-2',
-    weekday: 'Quarta-feira',
-    title: 'Workshop de Dança Tradicional e Rancho',
-    format: 'Grupo',
-    status: 'Agendada',
-    notes: 'Dinamizado com a Associação Sermonde Cultural com seniores e voluntários'
+    weekday: 'Mês 1 · Sessão 2',
+    title: 'Oficina de Telemóvel: Primeiros Passos e Contactos',
+    format: 'Oficina Digital',
+    status: 'Concluída',
+    notes: 'Dinamizado pelo Grupo de Jovens · Apoio paciente com o próprio equipamento'
   },
   {
     id: 'act-3',
-    weekday: 'Quinta-feira',
-    title: 'Visita de Proximidade & Vivências',
-    format: 'Acompanhada',
+    weekday: 'Mês 1 · Sessão 3',
+    title: 'Sessão de Partilha de Vivências e Memórias',
+    format: 'Workshop',
     status: 'Agendada',
-    notes: 'Articulação de acolhimento com utentes da Tenda do Encontro (Maranatha - IPSS)'
+    notes: 'Articulação com a Tenda do Encontro (Maranatha) · Centro Social de Sermonde'
   },
   {
     id: 'act-4',
-    weekday: 'Sexta-feira',
-    title: 'Workshop de Música & Ritmos Tradicionais',
-    format: 'Grupo',
+    weekday: 'Mês 1 · Sessão 4',
+    title: 'Workshop de Expressão Musical e Instrumentos',
+    format: 'Workshop',
     status: 'Agendada',
-    notes: 'Dinamizado com a Tuna Juvenil de Sermonde — cânticos e partilha musical'
+    notes: 'Dinamizado com a Tuna Juvenil de Sermonde · Centro Social de Sermonde'
   },
   {
     id: 'act-5',
-    weekday: 'Sábado',
-    title: 'Chamada de Acompanhamento e Apoio',
-    format: 'Acompanhada',
-    status: 'Concluída',
-    notes: 'Contacto telefónico de rotina em dupla de jovens com supervisão paroquial'
+    weekday: 'Mês 2 · Sessão 1',
+    title: 'Oficina de Telemóvel: Videochamadas e Fotografias',
+    format: 'Oficina Digital',
+    status: 'Agendada',
+    notes: 'Apoio sem reter passwords ou dados sensíveis · Grupo de Jovens'
   }
 ]
 
 export const DEMO_STATUS_CATEGORIES: DemoCaseCategory[] = [
   {
-    status: 'Novo pedido',
+    status: 'Tema em preparação',
     count: 2,
-    description: 'Sinalização inicial acolhida pela paróquia, proximidade familiar ou parceiros locais.'
+    description: 'Articulação do tema e dinâmicas intergeracionais com a entidade parceira.'
   },
   {
-    status: 'Em validação pela entidade de referência',
-    count: 1,
-    description: 'Análise de adequação e preparação das condições de segurança.'
-  },
-  {
-    status: 'Atividade proposta',
+    status: 'Materiais articulados',
     count: 3,
-    description: 'Definição da modalidade de apoio (visita, oficina com parceiros ou inclusão digital).'
+    description: 'Preparação dos consumíveis, fichas informativas e sala no Centro Social.'
   },
   {
-    status: 'Acompanhamento em curso',
-    count: 8,
-    description: 'Participação regular e ativa nas atividades planeadas do piloto.'
+    status: 'Inscrições e acolhimento',
+    count: 2,
+    description: 'Registo prévio preferencial pelos 4 canais locais e gestão de lotação.'
   },
   {
-    status: 'Concluído',
-    count: 3,
-    description: 'Objetivo de inclusão inicial ou ciclo de apoio concluído com sucesso.'
+    status: 'Sessão realizada',
+    count: 2,
+    description: 'Workshop concluído no Centro Social com registo de presenças participadas.'
+  },
+  {
+    status: 'Balanço efetuado',
+    count: 2,
+    description: 'Recolha facultativa de opiniões e consolidação de aprendizagens para o Kit.'
   }
 ]

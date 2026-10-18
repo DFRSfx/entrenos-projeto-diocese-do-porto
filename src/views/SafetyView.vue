@@ -5,63 +5,22 @@ import {
   Lock,
   Users,
   FileCheck,
-  HeartHandshake,
   CheckCircle2,
   AlertTriangle,
   FileText,
   PhoneCall,
   ArrowRight,
-  UserCheck,
-  Sparkle
+  Smartphone,
+  Building,
+  HeartHandshake
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
+import { OFFICIAL_SAFETY_RULES, SITE_INFO } from '@/data/siteContent'
 
-// Baseado estritamente na Secção 6 do PDF Oficial ("Segurança e acompanhamento")
-const officialSafetyRules = [
-  {
-    num: '01',
-    title: 'Visitas Acompanhadas para Menores',
-    desc: 'Os menores de 18 anos não realizarão visitas individuais, participando em atividades em grupo, em dupla ou com a presença de um adulto responsável.'
-  },
-  {
-    num: '02',
-    title: 'Autorização dos Encarregados de Educação',
-    desc: 'Será solicitada autorização formal dos encarregados de educação para a participação de voluntários menores de idade.'
-  },
-  {
-    num: '03',
-    title: 'Integração Institucional dos Idosos',
-    desc: 'Cada pessoa idosa será integrada através da instituição parceira ou do adulto de referência responsável pelo projeto.'
-  },
-  {
-    num: '04',
-    title: 'Validação e Acompanhamento de Contactos',
-    desc: 'Os primeiros contactos serão validados e, sempre que possível, acompanhados pela instituição parceira local.'
-  },
-  {
-    num: '05',
-    title: 'Orientação e Formação Prévia',
-    desc: 'Os voluntários receberão orientação sobre confidencialidade, limites da intervenção, comunicação e identificação de situações de risco.'
-  },
-  {
-    num: '06',
-    title: 'Limites Rígidos de Intervenção',
-    desc: 'Não será permitido aos voluntários emprestar dinheiro, gerir contas bancárias ou administrar medicação.'
-  },
-  {
-    num: '07',
-    title: 'Proteção e Limitação de Dados',
-    desc: 'Os dados pessoais serão recolhidos apenas quando estritamente necessários, com acesso limitado aos responsáveis e tratamento legal.'
-  },
-  {
-    num: '08',
-    title: 'Idoneidade dos Adultos Envolvidos',
-    desc: 'Quando aplicável às funções desempenhadas, serão cumpridos os requisitos legais relativos à idoneidade dos adultos envolvidos.'
-  }
-]
+const safetyRules = OFFICIAL_SAFETY_RULES
 </script>
 
 <template>
@@ -73,30 +32,34 @@ const officialSafetyRules = [
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           <!-- Coluna Esquerda: Declaração Institucional -->
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-7 space-y-5">
             <div class="space-y-3">
               <div class="flex items-center gap-2 flex-wrap">
-                <Badge variant="brand">Secção 6 do PDF Oficial</Badge>
-                <Badge variant="outline">Segurança e Acompanhamento</Badge>
+                <Badge variant="brand">Salvaguardas & Segurança</Badge>
+                <Badge variant="outline">Secções 4, 6, 9, 12, 13 e 14</Badge>
               </div>
               
               <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Confiança total para quem acolhe e para quem visita.
+                Segurança, salvaguarda de menores e proteção de dados
               </h1>
               
               <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                O <strong class="text-slate-900 font-semibold">EntreNós</strong> assenta num compromisso rigoroso de segurança, supervisão contínua e limites claros de intervenção, salvaguardando integralmente as pessoas idosas, as suas famílias e os jovens voluntários.
+                O <strong class="text-slate-900 font-semibold">EntreNós</strong> assenta num compromisso transparente de respeito pela privacidade, proteção dos participantes, limites rígidos de intervenção e preparação rigorosa do espaço comunitário.
               </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="#regras" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
-                <span class="text-white">Consultar as 8 Regras Oficiais</span>
-                <ArrowRight :size="16" class="text-white" />
-              </Button>
-              <Button as="a" href="/pedir-apoio" variant="outline" size="lg" class="text-slate-700 font-semibold">
-                <span>Falar com a Paróquia</span>
-              </Button>
+              <a href="#regras">
+                <Button size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                  <span>Ver Princípios Oficiais de Segurança</span>
+                  <ArrowRight :size="16" />
+                </Button>
+              </a>
+              <RouterLink to="/como-funciona">
+                <Button variant="outline" size="lg" class="text-slate-700 font-semibold">
+                  <span>Metodologia dos Workshops</span>
+                </Button>
+              </RouterLink>
             </div>
           </div>
 
@@ -106,31 +69,31 @@ const officialSafetyRules = [
               <CardHeader class="p-6 pb-4">
                 <div class="flex items-center justify-between">
                   <CardTitle class="text-lg font-bold text-slate-900">
-                    Salvaguardas do Projeto
+                    Pilares de Salvaguarda
                   </CardTitle>
-                  <Badge variant="success" class="text-2xs font-semibold">Conforme PDF Oficial</Badge>
+                  <Badge variant="secondary">Documento Oficial</Badge>
                 </div>
                 <CardDescription class="text-xs text-slate-500 mt-1">
-                  Princípios essenciais de atuação definidos na candidatura.
+                  Princípios fundamentais acordados para a candidatura
                 </CardDescription>
               </CardHeader>
               <Separator />
-              <CardContent class="p-6 py-4 space-y-3">
-                <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs text-slate-700"><strong>Menores protegidos:</strong> Nunca realizam visitas individuais.</p>
+              <CardContent class="p-6 py-4 space-y-3.5 text-xs text-slate-700">
+                <div class="flex items-start gap-2.5">
+                  <Building :size="16" class="text-violet-900 shrink-0 mt-0.5" />
+                  <span><strong>Espaço Acessível:</strong> Centro Social de Sermonde com cerca de 80 lugares e plataforma elevatória.</span>
                 </div>
-                <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs text-slate-700"><strong>Autorização parental:</strong> Obrigatória para todos os voluntários menores.</p>
+                <div class="flex items-start gap-2.5">
+                  <Users :size="16" class="text-violet-900 shrink-0 mt-0.5" />
+                  <span><strong>Proteção de Menores:</strong> Autorização parental por escrito e acompanhamento de adultos responsáveis.</span>
                 </div>
-                <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs text-slate-700"><strong>Validação de contactos:</strong> Primeiras visitas acompanhadas pela entidade parceira.</p>
+                <div class="flex items-start gap-2.5">
+                  <Smartphone :size="16" class="text-violet-900 shrink-0 mt-0.5" />
+                  <span><strong>Segurança Digital:</strong> Participante usa o seu telemóvel; proibição estrita de pedir PINs ou gerir homebanking.</span>
                 </div>
-                <div class="flex items-start gap-3">
-                  <CheckCircle2 :size="16" class="text-emerald-600 shrink-0 mt-0.5" />
-                  <p class="text-xs text-slate-700"><strong>Sem dinheiro nem medicação:</strong> Interdita a gestão financeira e cuidados médicos.</p>
+                <div class="flex items-start gap-2.5">
+                  <Lock :size="16" class="text-violet-900 shrink-0 mt-0.5" />
+                  <span><strong>Proteção de Dados (RGPD):</strong> Responsável formal por identificar antes da abertura de inscrições.</span>
                 </div>
               </CardContent>
             </Card>
@@ -140,53 +103,65 @@ const officialSafetyRules = [
       </div>
     </header>
 
-    <!-- Secção das 8 Regras Oficiais do PDF (Shadcn Cards) -->
-    <section id="regras" class="py-16 md:py-24 bg-white">
-      <div class="content-wrap space-y-10">
-        <div class="max-w-3xl">
-          <Badge variant="outline" class="mb-2">Secção 6 do Documento de Candidatura</Badge>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            As 8 Regras Oficiais de Segurança e Acompanhamento
+    <!-- Secção das Regras Estruturadas -->
+    <main id="regras" class="py-14 md:py-20">
+      <div class="content-wrap space-y-12">
+
+        <div>
+          <Badge variant="brand">Diretrizes Oficiais</Badge>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
+            Princípios Oficiais de Segurança e Conduta
           </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-2">
-            Transcrição direta das normas de salvaguarda constantes na proposta oficial de projeto do Grupo de Jovens de Sermonde.
+          <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">
+            Orientações retiradas diretamente da proposta submetida ao concurso «Atreve-te a Sonhar!», garantindo clareza e transparência com a comunidade.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <Card
-            v-for="rule in officialSafetyRules"
-            :key="rule.num"
-            class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-xs"
+            v-for="rule in safetyRules"
+            :key="rule.id"
+            class="border-slate-200 hover:border-violet-300 transition-all flex flex-col justify-between"
           >
-            <CardHeader class="p-5 pb-2">
+            <CardHeader class="p-6 pb-3 space-y-2">
               <div class="flex items-center justify-between">
-                <Badge variant="brand" class="font-mono text-2xs">{{ rule.num }}</Badge>
-                <ShieldCheck :size="16" class="text-violet-900" />
+                <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-900 font-mono font-bold text-xs flex items-center justify-center">
+                  0{{ rule.id }}
+                </span>
+                <Badge variant="outline" class="text-2xs font-mono">{{ rule.category || 'Salvaguarda' }}</Badge>
               </div>
-              <CardTitle class="text-base font-bold text-slate-900 mt-2">
+              <CardTitle class="text-base font-bold text-slate-900 leading-snug pt-1">
                 {{ rule.title }}
               </CardTitle>
             </CardHeader>
-            <CardContent class="p-5 pt-1">
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {{ rule.desc }}
-              </p>
+            <CardContent class="p-6 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {{ rule.description }}
             </CardContent>
           </Card>
         </div>
 
-        <!-- Banner com a citação da proposta -->
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center max-w-2xl mx-auto space-y-2">
-          <p class="text-sm font-semibold text-slate-800 italic">
-            «O centro do projeto será o contacto humano: conversar, acompanhar, ensinar, ouvir e criar relações de confiança.»
-          </p>
-          <p class="text-xs text-slate-500">
-            — Secção 1 (Enquadramento) do PDF Oficial EntreNós
-          </p>
+        <Separator />
+
+        <!-- Enquadramento dos Seguros e Responsabilidade Jurídica (Secção 6 e 13) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-start gap-3.5">
+            <AlertTriangle :size="22" class="text-violet-900 shrink-0 mt-0.5" />
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-slate-900">
+                Enquadramento Jurídico, Seguros e Responsabilidade
+              </h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                O Grupo de Jovens de Sermonde é um grupo comunitário informal sem personalidade jurídica autónoma. O enquadramento formal da organização, a contratação de apólice de seguro de acidentes para voluntários e participantes, e a definição do responsável pelo tratamento de dados pessoais (RGPD) são elementos a concluir antes do início prático das atividades.
+              </p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Não se presume cobertura automática por seguros do edifício, da Junta de Freguesia ou da paróquia, nem se atribuem responsabilidades jurídicas automáticas a párocos, dirigentes ou membros individuais sem acordo prévio formal.
+              </p>
+            </div>
+          </div>
         </div>
+
       </div>
-    </section>
+    </main>
 
   </div>
 </template>

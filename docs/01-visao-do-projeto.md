@@ -1,87 +1,36 @@
-# Visão do projeto
+# Visão do Projeto EntreNós
 
-## Nome
+## Identificação
 
-**EntreNós**
+- **Nome do Projeto:** EntreNós
+- **Subtítulo:** Encontros e workshops intergeracionais em Sermonde
+- **Entidade Proponente:** Grupo de Jovens de Sermonde (grupo paroquial informal coordenador)
+- **Paróquia:** Paróquia de Sermonde (São Pedro) · Diocese do Porto
+- **Iniciativa / Enquadramento:** Candidatura à 4.ª edição do concurso de ideias «Atreve-te a Sonhar!», promovido pelo Secretariado da Pastoral Social da Diocese do Porto
 
-### Subtítulo
+## Espaço e Parcerias Locais Confirmadas
 
-**Rede de proximidade para combater a solidão e a exclusão digital**
+1. **Junta de Freguesia de Sermonde:** Apoio institucional, disponibilização do Centro Social de Sermonde e colaboração na divulgação pública.
+2. **Centro Social de Sermonde:** Espaço físico das atividades, com capacidade para cerca de 80 pessoas e equipado com plataforma elevatória (não é um quinto parceiro, mas sim o local disponibilizado pela Junta).
+3. **Associação Sermonde Cultural:** Entidade parceira confirmada para a dinamização de workshops de instrumentos tradicionais, rancho e património cultural.
+4. **Tenda do Encontro (Centro de Solidariedade Cristã Maranatha — IPSS):** Entidade parceira confirmada para dinamização de workshops de novas vivências e partilha intergeracional.
+5. **Tuna Juvenil de Sermonde:** Entidade parceira confirmada para dinamização de workshops musicais, ritmos e canções comunitárias.
 
-## Entidade proponente
+## O Modelo: 12 Workshops Intergeracionais
 
-- **Grupo:** Grupo de Jovens de Sermonde
-- **Paróquia:** Paróquia de Sermonde (São Pedro)
-- **Comunidade de implementação inicial:** Sermonde
-- **Membros:** a preencher
-- **Adulto de referência:** a preencher
-- **Entidade parceira local:** em fase de articulação
+O núcleo do projeto são **workshops intergeracionais gratuitos**, abertos a toda a comunidade com foco especial nas pessoas idosas.
+O plano prevê quatro workshops por mês durante três meses: **12 sessões no total**.
 
-## Problema
+### Distribuição Mensal de Referência
+- **Associação Sermonde Cultural:** 1 sessão/mês (3 no total)
+- **Tenda do Encontro (Maranatha — IPSS):** 1 sessão/mês (3 no total)
+- **Tuna Juvenil de Sermonde:** 1 sessão/mês (3 no total)
+- **Grupo de Jovens de Sermonde:** 1 sessão/mês de apoio paciente ao smartphone (3 no total, incluídas nas 12)
 
-Existem pessoas idosas que vivem sozinhas, têm pouco contacto regular com outras pessoas ou enfrentam dificuldades na utilização do telemóvel e de serviços digitais. Estas dificuldades podem limitar o acesso a informação, serviços, saúde, comunicação e participação na vida da comunidade.
+*Nota: A colaboração das três entidades na dinamização está confirmada. A distribuição de uma sessão mensal por entidade é a proposta de referência sujeita a articulação contínua.*
 
-Ao mesmo tempo, existem jovens com disponibilidade e vontade de ajudar, mas nem sempre encontram uma forma segura, organizada e acompanhada de participar.
+## Princípios de Acesso e Inscrições
 
-A pobreza não se manifesta apenas pela falta de recursos económicos. Pode também traduzir-se em isolamento, ausência de redes de apoio, dificuldade em aceder a serviços e perda de autonomia. O EntreNós pretende responder a esta pobreza relacional e de acesso, sem substituir as respostas profissionais das instituições sociais.
-
-## Solução
-
-O EntreNós é uma rede local de jovens voluntários, pessoas idosas, paróquia e entidades locais. A iniciativa organiza momentos de proximidade, apoio digital e atividades intergeracionais através de uma solução digital simples, sempre acompanhada por uma entidade ou adulto de referência.
-
-### Exemplos de atividades
-
-- Conversas, chamadas telefónicas e momentos de companhia
-- Caminhadas e atividades comunitárias
-- Apoio básico na utilização do telemóvel
-- Ajuda na comunicação com familiares
-- Sessões de literacia digital
-- Partilha de histórias, memórias e competências entre gerações
-
-## O que distingue o EntreNós
-
-O projeto não apresenta a tecnologia como uma solução isolada. Combina:
-
-1. Uma entidade local de referência
-2. Jovens voluntários com orientação
-3. Apoio humano e inclusão digital
-4. Regras de segurança e acompanhamento
-5. Avaliação de impacto
-6. Um Kit EntreNós reutilizável por outras comunidades
-
-A relação é bidirecional: os jovens apoiam as pessoas idosas, mas também aprendem com as suas histórias, conhecimentos e experiências.
-
-## Objetivo geral
-
-Combater a solidão e a exclusão digital das pessoas idosas através de uma rede local de acompanhamento, voluntariado jovem e inclusão comunitária.
-
-## Objetivos específicos
-
-- Envolver jovens em ações de voluntariado com impacto direto na comunidade
-- Criar oportunidades regulares de contacto e companhia para pessoas idosas
-- Promover a autonomia na utilização de telemóveis e serviços digitais
-- Aproximar instituições, famílias, paróquias, freguesias e grupos de jovens
-- Testar um modelo simples que possa ser replicado noutras comunidades
-
-## Projeto-piloto
-
-| Indicador | Meta inicial |
-|---|---:|
-| Local | Sermonde |
-| Duração | 3 meses |
-| Jovens voluntários | 15 |
-| Pessoas idosas acompanhadas | 10 |
-| Momentos de contacto | Entre 100 e 120 |
-| Sessões de inclusão digital | 4 |
-| Entidades parceiras | Pelo menos 1 |
-
-## ODS e Objetivos Laudato Si
-
-| Referência | Contributo |
-|---|---|
-| ODS 10 — Redução das desigualdades | Reduz a exclusão social e digital no acesso a serviços e informação |
-| ODS 3 — Saúde de qualidade e bem-estar | Combate a solidão e promove relações sociais e bem-estar |
-| ODS 4 — Educação de qualidade | Promove literacia digital e aprendizagem ao longo da vida |
-| ODS 11 — Cidades e comunidades sustentáveis | Fortalece redes de apoio e comunidades inclusivas |
-| ODS 17 — Parcerias | Liga jovens, famílias, paróquias, instituições e entidades locais |
-| Objetivos Laudato Si | Cuidado dos mais vulneráveis, clamor dos pobres, comunidade participativa e reutilização responsável de equipamentos |
+- **Gratuidade:** Todas as sessões são gratuitas.
+- **Inscrição:** Inscrição prévia preferencial para gestão da lotação da sala. Comparência no dia permitida caso haja vagas disponíveis.
+- **Canais Previstos:** Atendimento presencial na Junta, telefone da Junta, dinamizadores locais e sacristia com o Padre Albino Reis (horários e contactos sob articulação prévia).

@@ -5,55 +5,36 @@ import {
   ExternalLink,
   HeartHandshake,
   Smartphone,
-  Users,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight
+  Users
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
+import { DOSSIER_SECTIONS_FINAL, SITE_INFO } from '@/data/siteContent'
 
-const pdfPath = '/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf'
+const pdfPath = SITE_INFO.pdfPath
 
-// Pilares baseados estritamente nas secções 1, 2, 3 e 4 do PDF oficial
+// Pilares baseados estritamente na proposta oficial de 8 páginas (Secções 1 a 5 do PDF)
 const corePillars = [
   {
     icon: HeartHandshake,
-    title: 'Combate à Solidão e Exclusão Social',
-    desc: 'Visitas, companhia, caminhadas e atividades intergeracionais que quebram o isolamento através de relações de afeto e confiança.'
+    title: 'Workshops Intergeracionais Gratuitos',
+    desc: 'Quatro workshops por mês durante três meses no Centro Social de Sermonde, dinamizados em articulação com entidades locais parceiras.'
   },
   {
     icon: Smartphone,
-    title: 'Apoio e Inclusão Digital Prática',
-    desc: 'Ajuda descomplicada com telemóveis, chamadas, serviços online e segurança digital para promover a autonomia das pessoas idosas.'
+    title: 'Oficinas Mensais de Apoio ao Telemóvel',
+    desc: 'Apoio descomplicado com smartphones próprios (chamadas, mensagens, segurança), sem retenção de passwords nem configurações financeiras.'
   },
   {
     icon: Users,
-    title: 'Relação Intergeracional Bidirecional',
-    desc: 'Os jovens apoiam as pessoas idosas, mas também aprendem com as suas histórias, conhecimentos e experiências de vida.'
+    title: 'Reciprocidade e Valorização Comunitária',
+    desc: 'Jovens e idosos colaboram e partilham aprendizagens de vida, tradições culturais, música e memórias, fortalecendo os laços em Sermonde.'
   }
 ]
 
-// As 15 secções oficiais do documento de candidatura de 6 páginas
-const dossierSections = [
-  { num: '01', title: 'Enquadramento & Missão' },
-  { num: '02', title: 'Problema Identificado na Comunidade' },
-  { num: '03', title: 'Solução Proposta (Apoio Humano e Digital)' },
-  { num: '04', title: 'O que distingue o EntreNós & Kit EntreNós' },
-  { num: '05', title: 'Objetivo Geral e Objetivos Específicos' },
-  { num: '06', title: 'Segurança, Menores e Acompanhamento' },
-  { num: '07', title: 'Público-alvo (Idosos e Jovens 13–30 anos)' },
-  { num: '08', title: 'Metas do Piloto (15 Jovens, 10 Idosos, 3 Meses)' },
-  { num: '09', title: 'As 4 Fases de Implementação' },
-  { num: '10', title: 'Contributo para os ODS e Laudato Si' },
-  { num: '11', title: 'Critérios de Avaliação do Concurso' },
-  { num: '12', title: 'Utilização do Prémio (1.500 € orçamentados)' },
-  { num: '13', title: 'Avaliação de Impacto e Indicadores' },
-  { num: '14', title: 'Sustentabilidade e Continuidade' },
-  { num: '15', title: 'Conclusão' }
-]
+const dossierSections = DOSSIER_SECTIONS_FINAL
 </script>
 
 <template>
@@ -111,7 +92,7 @@ const dossierSections = [
                 <Badge variant="brand">Dossiê de Candidatura Oficial</Badge>
                 <div class="flex items-center gap-1.5">
                   <Badge variant="secondary" class="font-mono text-2xs">PDF Oficial</Badge>
-                  <Badge variant="outline" class="font-mono text-2xs">6 Páginas</Badge>
+                  <Badge variant="outline" class="font-mono text-2xs">8 Páginas</Badge>
                 </div>
               </div>
 
@@ -120,18 +101,18 @@ const dossierSections = [
                   Proposta de Projeto EntreNós
                 </CardTitle>
                 <CardDescription class="text-sm text-slate-600 mt-1">
-                  Rede de proximidade para combater a solidão e a exclusão digital · Paróquia de Sermonde (São Pedro).
+                  Encontros e workshops intergeracionais em Sermonde · Grupo de Jovens de Sermonde.
                 </CardDescription>
               </div>
             </CardHeader>
 
             <Separator />
 
-            <!-- Índice Oficial do Dossiê (15 Secções) -->
+            <!-- Índice Oficial do Dossiê (21 Secções) -->
             <CardContent class="p-6 py-4 space-y-3">
               <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
-                <span>Secções do Documento Oficial</span>
-                <span>15 Secções</span>
+                <span>Secções da Proposta Oficial</span>
+                <span>21 Secções</span>
               </div>
 
               <div class="max-h-[260px] overflow-y-auto space-y-1.5 pr-1 divide-y divide-slate-100">

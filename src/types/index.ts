@@ -13,16 +13,19 @@ export interface PilotMetric {
 }
 
 export interface HowItWorksStep {
-  step: number
+  number: string
   title: string
   description: string
-  iconName?: string
+  details?: string[]
+  badge?: string
+  timing?: string
 }
 
 export interface SafetyRule {
-  id: string
-  text: string
-  category?: 'menores' | 'procedimento' | 'limites'
+  id: number | string
+  title: string
+  description: string
+  category?: 'espaco' | 'menores' | 'dispositivos' | 'seguros' | 'limites'
 }
 
 export interface OdsItem {
@@ -33,11 +36,11 @@ export interface OdsItem {
 }
 
 export type DemoStatus =
-  | 'Novo pedido'
-  | 'Em validação pela entidade de referência'
-  | 'Atividade proposta'
-  | 'Acompanhamento em curso'
-  | 'Concluído'
+  | 'Tema em preparação'
+  | 'Materiais articulados'
+  | 'Inscrições e acolhimento'
+  | 'Sessão realizada'
+  | 'Balanço efetuado'
 
 export interface DemoMetricItem {
   label: string
@@ -50,7 +53,7 @@ export interface DemoActivity {
   id: string
   weekday: string
   title: string
-  format: 'Grupo' | 'Acompanhada'
+  format: 'Workshop' | 'Oficina Digital'
   status: 'Agendada' | 'Concluída'
   notes?: string
 }

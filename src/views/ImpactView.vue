@@ -12,34 +12,36 @@ import {
   ArrowRight,
   Euro,
   FileCheck,
-  Users
+  Users,
+  ShieldCheck,
+  CalendarCheck
 } from 'lucide-vue-next'
 
-// Indicadores de Avaliação Oficiais (Páginas 5 e 6, Secção 13 do PDF Oficial)
+// Indicadores Oficiais de Avaliação (Secção 17 do PDF Oficial)
 const evaluationIndicators = [
   {
-    title: 'Voluntários Inscritos e Ativos',
-    desc: 'Meta de 15 jovens participantes, preferencialmente entre os 13 e os 30 anos, com acompanhamento adequado.'
+    title: '12 Workshops Realizados no Total',
+    desc: 'Registo do cumprimento do plano de 4 sessões mensais durante 3 meses no Centro Social de Sermonde.'
   },
   {
-    title: 'Pessoas Idosas Acompanhadas',
-    desc: 'Meta de 10 pessoas idosas em situação de solidão, isolamento ou infoexclusão na comunidade de Sermonde.'
+    title: 'Presenças Acumuladas (Meta: ≥ 120)',
+    desc: 'Registo de assiduidade em folha de presenças em cada sessão (estimativa de 10 a 15 presenças por workshop).'
   },
   {
-    title: '100 a 120 Momentos de Contacto',
-    desc: 'Registo rigoroso de visitas, chamadas telefónicas, caminhadas e encontros intergeracionais ao longo de 3 meses.'
+    title: 'Participantes Únicos (Meta: ≥ 20)',
+    desc: 'Número de pessoas distintas envolvidas no ciclo, assegurando um mínimo de 10 pessoas idosas únicas.'
   },
   {
-    title: '4 Sessões de Inclusão Digital',
-    desc: 'Oficinas práticas de ajuda com telemóveis, chamadas com familiares, serviços online e segurança digital.'
+    title: 'Continuidade Relacional (Meta: ≥ 5 Idosos)',
+    desc: 'Pessoas idosas que participam com continuidade em 3 ou mais workshops, consolidando laços de amizade.'
   },
   {
-    title: 'Avaliação de Solidão e Autonomia',
-    desc: 'Questionário breve de bem-estar e ligação à comunidade, adaptado à idade e condições dos participantes.'
+    title: '3 Oficinas Práticas de Telemóvel',
+    desc: 'Oficinas mensais orientadas pelo Grupo de Jovens, focadas na autonomia com chamadas, mensagens e segurança.'
   },
   {
-    title: 'Parcerias e Potencial de Replicação',
-    desc: 'Articulação com pelo menos uma entidade local parceira e preparação da replicação via Kit EntreNós.'
+    title: 'Balanço Conjunto com os Parceiros',
+    desc: 'Reunião de reflexão com as entidades dinamizadoras e a Junta de Freguesia para balanço e sustentabilidade.'
   }
 ]
 </script>
@@ -49,21 +51,21 @@ const evaluationIndicators = [
     <!-- Cabeçalho -->
     <section class="page-hero">
       <div class="container">
-        <span class="badge-clean">Secções 8, 12 e 13 do PDF Oficial · Sermonde</span>
-        <h1 class="page-title">Metas claras e avaliação do impacto social.</h1>
+        <span class="badge-clean">Secções 10, 11, 17 e 18 da Candidatura Oficial · Sermonde</span>
+        <h1 class="page-title">Metas propostas e avaliação do impacto comunitário.</h1>
         <p class="page-intro">
-          O EntreNós estabelece metas mensuráveis para o projeto-piloto de 3 meses em Sermonde, conjugando indicadores quantitativos, avaliação do bem-estar e prestação de contas.
+          O EntreNós estabelece metas de planeamento transparentes para o piloto de 3 meses em Sermonde, conjugando indicadores de participação nos workshops, avaliação de satisfação e uso responsável de recursos.
         </p>
       </div>
     </section>
 
-    <!-- Metas Quantitativas do Piloto (Secção 8 do PDF) -->
+    <!-- Metas Quantitativas do Piloto (Secção 10 do PDF) -->
     <section class="goals-section">
       <div class="container">
         <SectionTitle
-          kicker="Secção 8 do PDF"
-          title="Metas Oficiais do Projeto-Piloto (3 Meses)"
-          subtitle="Resultados esperados definidos na candidatura submetida ao Secretariado da Pastoral Social da Diocese do Porto."
+          kicker="Secção 10 do PDF"
+          title="Metas Oficiais Propostas para Aprovação (3 Meses)"
+          subtitle="Indicadores de referência submetidos ao concurso «Atreve-te a Sonhar!», articulados com as entidades locais."
         />
 
         <div class="goals-grid">
@@ -83,13 +85,13 @@ const evaluationIndicators = [
       </div>
     </section>
 
-    <!-- Indicadores Oficiais de Avaliação (Secção 13 do PDF) -->
+    <!-- Indicadores Oficiais de Avaliação (Secção 17 do PDF) -->
     <section class="qualitative-section">
       <div class="container">
         <SectionTitle
-          kicker="Secção 13 do PDF"
+          kicker="Secção 17 do PDF"
           title="Indicadores de Avaliação de Impacto"
-          subtitle="Recolha antes, durante e depois do projeto-piloto através de medidas quantitativas e questionários de bem-estar."
+          subtitle="Acompanhamento focado na assiduidade, na criação de relações de confiança e na autonomia no uso do telemóvel."
         />
 
         <div class="qualitative-grid">
@@ -105,20 +107,20 @@ const evaluationIndicators = [
       </div>
     </section>
 
-    <!-- Orçamento Oficial do Prémio (Secção 12 do PDF) -->
+    <!-- Orçamento Oficial do Prémio (Secção 11 do PDF) -->
     <section class="budget-section">
       <div class="container">
         <SectionTitle
-          kicker="Secção 12 do PDF"
-          title="Utilização do Prémio de 1.500 €"
-          subtitle="Aplicação detalhada das verbas na implementação do projeto-piloto articulada com o Secretariado da Pastoral Social."
+          kicker="Secção 11 do PDF"
+          title="Orçamento Proposto para o Prémio (1.500 €)"
+          subtitle="Proposta de aplicação do prémio do concurso «Atreve-te a Sonhar!», focada em materiais consumíveis e recursos reutilizáveis."
         />
 
         <div class="budget-card card-clean">
           <div class="budget-header">
             <div class="budget-badge-wrap">
               <Euro :size="22" class="budget-icon" />
-              <span class="budget-badge">Orçamento Previsto</span>
+              <span class="budget-badge">Planeamento Orçamental</span>
             </div>
             <span class="budget-total">Total: 1.500 €</span>
           </div>
@@ -138,25 +140,25 @@ const evaluationIndicators = [
           </div>
 
           <p class="budget-note">
-            Os 450 € de inclusão digital destinam-se à aquisição de aproximadamente 3 equipamentos recondicionados (portáteis ou tablets) segundo as necessidades da entidade parceira.
+            <strong>Nota de Rigor Financeiro:</strong> A atribuição do prémio não está garantida nesta fase de candidatura. O orçamento não contempla aquisição supérflua de computadores ou tablets (os participantes usam os seus próprios telemóveis), nem despesas com rendas de espaço ou salários, garantindo um investimento comunitário direto e sustentável.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Kit EntreNós Oficial (Secções 4 e 13 do PDF) -->
+    <!-- Kit EntreNós Oficial (Secções 4, 18 e 19 do PDF) -->
     <section class="kit-section">
       <div class="container">
         <div class="card-clean kit-box">
           <div class="kit-header">
             <Package :size="24" class="kit-icon" aria-hidden="true" />
             <div>
-              <h2 class="kit-title">O «Kit EntreNós» para Replicação Comunitária</h2>
-              <span class="kit-sub">Previsto na proposta oficial para partilha com outras paróquias e freguesias</span>
+              <h2 class="kit-title">A Pasta «Kit EntreNós» para Sustentabilidade</h2>
+              <span class="kit-sub">Documentação interna do grupo concebida para replicação e partilha diocesana</span>
             </div>
           </div>
           <p class="kit-intro">
-            No final do projeto-piloto será preparado o Kit EntreNós com os 5 componentes oficiais definidos no PDF, permitindo a adaptação por outras comunidades:
+            O Kit EntreNós é uma pasta documental estruturada pelo Grupo de Jovens (sem custos comerciais associados) que reúne os modelos e métodos testados ao longo do piloto:
           </p>
 
           <div class="kit-elements-grid">
@@ -222,31 +224,33 @@ const evaluationIndicators = [
 .goal-number-line {
   display: flex;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
 
 .goal-number {
-  font-family: var(--font-display);
   font-size: 2.75rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--color-primary);
+  color: var(--color-brand);
 }
 
 .goal-unit {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-light);
 }
 
 .goal-label {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .goal-desc {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--color-ink-light);
   margin: 0;
@@ -254,86 +258,92 @@ const evaluationIndicators = [
 
 .qualitative-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
   margin-top: 3rem;
 }
 
 .qualitative-card {
-  padding: 2rem;
+  padding: 1.75rem;
 }
 
 .qualitative-title {
-  font-size: 1.15rem;
-  margin-bottom: 0.6rem;
-  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--color-brand-dark);
 }
 
 .qualitative-desc {
-  font-size: 0.925rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--color-ink-light);
   margin: 0;
 }
 
-/* Orçamento */
 .budget-card {
-  margin-top: 3rem;
-  padding: 2.5rem;
-  background-color: var(--color-surface);
+  max-width: 48rem;
+  margin: 3rem auto 0 auto;
+  padding: 2rem;
 }
 
 .budget-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-border);
 }
 
 .budget-badge-wrap {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-primary);
+}
+
+.budget-icon {
+  color: var(--color-brand);
 }
 
 .budget-badge {
+  font-size: 0.85rem;
   font-weight: 700;
-  font-size: 1rem;
-  color: var(--color-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-brand-dark);
 }
 
 .budget-total {
-  font-family: monospace;
+  font-size: 1.25rem;
   font-weight: 800;
-  font-size: 1.1rem;
-  background-color: rgba(142, 60, 204, 0.1);
-  color: var(--color-primary);
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  color: var(--color-ink);
 }
 
 .budget-table {
   display: flex;
   flex-direction: column;
-  divide-y: 1px solid var(--color-border);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .budget-row {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 1rem;
-  padding: 1.25rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.budget-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .budget-info {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
 }
 
 .budget-phase {
@@ -345,27 +355,29 @@ const evaluationIndicators = [
 .budget-desc {
   font-size: 0.85rem;
   color: var(--color-ink-light);
+  line-height: 1.4;
 }
 
 .budget-amount {
-  font-family: monospace;
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--color-ink);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--color-brand);
   white-space: nowrap;
 }
 
 .budget-note {
-  font-size: 0.825rem;
-  color: var(--color-ink-muted);
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-ink-light);
+  margin: 1.5rem 0 0 0;
+  padding-top: 1rem;
   border-top: 1px solid var(--color-border);
 }
 
 .kit-box {
-  background-color: var(--color-surface);
-  padding: 3rem;
+  padding: 2.5rem;
+  background-color: var(--color-bg-subtle);
+  border-left: 4px solid var(--color-brand);
 }
 
 .kit-header {
@@ -376,51 +388,44 @@ const evaluationIndicators = [
 }
 
 .kit-icon {
-  color: var(--color-primary);
-  flex-shrink: 0;
+  color: var(--color-brand);
 }
 
 .kit-title {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
 }
 
 .kit-sub {
-  display: block;
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-light);
 }
 
 .kit-intro {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   line-height: 1.6;
-  color: var(--color-ink-light);
-  max-width: 65ch;
-  margin-bottom: 2rem;
+  color: var(--color-ink);
+  margin-bottom: 1.5rem;
 }
 
 .kit-elements-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1rem;
 }
 
 .kit-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.4;
   color: var(--color-ink);
 }
 
 .kit-check {
-  color: var(--color-primary);
+  color: var(--color-brand);
   flex-shrink: 0;
+  margin-top: 0.15rem;
 }
 </style>

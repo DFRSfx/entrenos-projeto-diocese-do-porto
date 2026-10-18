@@ -1,6 +1,6 @@
 // Configuração e Conteúdo Oficial do Projeto EntreNós
-// Fonte: Documento Oficial de Candidatura (PDF) — Concurso «Atreve-te a Sonhar!» (4.ª edição)
-// Entidades: Secretariado da Pastoral Social da Diocese do Porto · Paróquia de Sermonde (São Pedro) · Grupo de Jovens de Sermonde
+// Fonte: Documento Oficial de Candidatura (PDF 8 Páginas, 21 Secções) — Concurso «Atreve-te a Sonhar!» (4.ª edição)
+// Proponente: Grupo de Jovens de Sermonde · Comunidade: Sermonde (Vila Nova de Gaia) · Diocese do Porto
 
 import type { NavigationItem, PilotMetric, HowItWorksStep, SafetyRule, OdsItem, CommunityPartner } from '@/types'
 
@@ -10,345 +10,373 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Impacto', to: '/impacto' },
   { label: 'Segurança', to: '/seguranca' },
   { label: 'Participar', to: '/participar' },
+  { label: 'Inscrições', to: '/pedir-apoio' },
   { label: 'Sobre o projeto', to: '/sobre' }
 ]
 
 export const SITE_INFO = {
   name: 'EntreNós',
-  tagline: 'Rede de proximidade para combater a solidão e a exclusão digital',
+  tagline: 'Encontros e workshops intergeracionais em Sermonde',
   group: 'Grupo de Jovens de Sermonde',
   gjsUrl: 'https://paroquia.sermonde.pt/grupodejovens',
-  parish: 'Paróquia de Sermonde',
+  parish: 'Paróquia de Sermonde (São Pedro)',
+  parishName: 'Paróquia de Sermonde (São Pedro)',
   church: 'Igreja Paroquial de Sermonde',
-  address: 'R. Igreja, 4415-106 Sermonde',
+  address: 'Rua da Igreja, 4415-106 Sermonde',
+  activitySpace: 'Centro Social de Sermonde (~80 lugares, com plataforma elevatória)',
   mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111',
   diocese: 'Diocese do Porto',
   promoter: 'Secretariado da Pastoral Social da Diocese do Porto',
-  program: 'Atreve-te a Sonhar! — 4.ª edição',
+  program: 'Concurso de Ideias «Atreve-te a Sonhar!» — 4.ª edição',
   location: 'Sermonde, Vila Nova de Gaia',
   email: 'paroquia@sermonde.pt',
+  contactEmail: 'paroquia@sermonde.pt',
+  pdfPath: '/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf',
   description:
-    'Proposta de intervenção comunitária destinada a combater a solidão e a exclusão digital de pessoas idosas, concebida pelo Grupo de Jovens de Sermonde no âmbito da 4.ª edição do concurso de ideias «Atreve-te a Sonhar!» do Secretariado da Pastoral Social da Diocese do Porto.',
+    'Proposta de encontros e workshops intergeracionais em Sermonde concebida pelo Grupo de Jovens de Sermonde para a 4.ª edição do concurso de ideias «Atreve-te a Sonhar!», promovido pelo Secretariado da Pastoral Social da Diocese do Porto.',
   links: {
     diocese: 'https://www.diocese-porto.pt',
+    pastoralSocial: 'https://pastoralsocial.pt',
     parish: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111',
     maps: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111',
     gjs: 'https://paroquia.sermonde.pt/grupodejovens'
   }
 }
 
-// 1. Enquadramento e Missão (Página 2, Secção 1 do PDF)
+// 1. Enquadramento e Missão (Secções 1, 2 e 3 do PDF)
 export const CORE_MISSION = {
   title: 'Enquadramento & Missão',
   summary:
-    'O EntreNós é uma proposta de intervenção comunitária destinada a combater a solidão e a exclusão digital de pessoas idosas na comunidade de Sermonde.',
+    'O EntreNós é uma proposta de intervenção comunitária em Sermonde assente em workshops intergeracionais gratuitos, com as pessoas idosas como público-alvo principal e abertos a todas as idades.',
   highlight:
-    'A iniciativa aproxima jovens voluntários, instituições sociais, paróquia e entidades locais, criando uma rede simples de acompanhamento e apoio de proximidade.',
+    'O plano prevê 12 workshops no total ao longo de três meses (quatro por mês) no Centro Social de Sermonde, articulando entidades locais e a juventude.',
   humanFirst:
-    'O centro do projeto será o contacto humano: conversar, acompanhar, ensinar, ouvir e criar relações de confiança. A tecnologia será apenas um instrumento para aproximar gerações e facilitar o acesso a serviços úteis.'
+    'O centro da proposta é o encontro e a aprendizagem mútua: conversar, partilhar tradições e vivências, e apoiar na utilização descomplicada do telemóvel com paciência e proximidade.'
 }
 
-// 2. Problema Identificado (Página 2, Secção 2 do PDF)
+// 2. Problema Identificado na Comunidade (Secção 2 do PDF)
 export const PROBLEM_STATEMENT = {
   title: 'Problema Identificado na Comunidade',
   description:
-    'Na comunidade de Sermonde existem pessoas idosas que vivem sozinhas, têm pouco contacto regular ou sentem dificuldades na utilização do telemóvel e dos serviços digitais. Ao mesmo tempo, há jovens com disponibilidade e competências que podem ser colocadas ao serviço do outro.',
+    'Na comunidade de Sermonde existem pessoas idosas que vivem sós, dispõem de poucas rotinas regulares de convívio ou sentem barreiras na utilização do telemóvel e de serviços digitais. O projeto procura responder ao isolamento e à vulnerabilidade relacional sem pressupor que todas as pessoas idosas estejam isoladas ou em situação de pobreza.',
   aspects: [
-    'Pessoas idosas que vivem sozinhas ou em situação de isolamento social',
-    'Pouco contacto relacional e afetivo no dia a dia (pobreza relacional)',
-    'Dificuldades na utilização do telemóvel e no acesso a serviços digitais básicos',
-    'Jovens locais com disponibilidade e talento que procuram causas sociais concretas'
+    'Pessoas idosas que vivem sós ou com fraca rede de apoio relacional no dia a dia',
+    'Barreiras e receios práticos na utilização do telemóvel e na comunicação à distância',
+    'Poucas oportunidades locais gratuitas e acessíveis de convívio entre gerações',
+    'Jovens com vontade e disponibilidade para colaborar ativamente em ações com impacto na freguesia'
   ]
 }
 
-// 3. Solução Proposta: Apoio Humano + Apoio Digital (Página 2 e 3, Secção 3 do PDF)
+// 3. Modelo e Distribuição das Sessões (Secções 3, 4 e 5 do PDF)
 export const PROPOSED_SOLUTION = {
-  title: 'Solução Proposta',
-  humanSupport: {
-    title: 'Apoio Humano',
-    items: [
-      'Visitas e companhia presencial',
-      'Conversas e escuta de memórias de vida',
-      'Caminhadas e passeios de proximidade',
-      'Atividades de convívio intergeracional'
-    ]
-  },
-  digitalSupport: {
-    title: 'Apoio Digital Prático',
-    items: [
-      'Ajuda prática a aprender a utilizar o telemóvel',
-      'Realização de chamadas e videochamadas com a família',
-      'Acesso seguro a serviços online úteis',
-      'Sensibilização descomplicada para a segurança digital'
-    ]
-  },
-  requestChannels:
-    'Os pedidos de apoio podem ser realizados online, por telefone ou presencialmente através das entidades envolvidas.'
+  title: 'Modelo Operacional do Projeto-Piloto',
+  summary:
+    'O núcleo do projeto são 12 workshops intergeracionais gratuitos, distribuídos em quatro sessões por mês durante três meses no Centro Social de Sermonde.',
+  distribution: [
+    {
+      entity: 'Associação Sermonde Cultural',
+      frequency: 'Uma sessão por mês (3 no total)',
+      focus: 'Cultura tradicional, instrumentos, danças regionais e partilha de saberes locais.'
+    },
+    {
+      entity: 'Tenda do Encontro (Maranatha — IPSS)',
+      frequency: 'Uma sessão por mês (3 no total)',
+      focus: 'Encontros de partilha, vivências comunitárias e abertura a novas dinâmicas sociais.'
+    },
+    {
+      entity: 'Tuna Juvenil de Sermonde',
+      frequency: 'Uma sessão por mês (3 no total)',
+      focus: 'Workshops de expressão musical, ritmo, canções tradicionais e convívio sonoro.'
+    },
+    {
+      entity: 'Grupo de Jovens de Sermonde',
+      frequency: 'Uma sessão de telemóvel por mês (3 no total, incluídas nas 12)',
+      focus: 'Apoio prático e descomplicado na utilização do smartphone (chamadas, mensagens, segurança).'
+    }
+  ],
+  supportNote:
+    'A Junta de Freguesia de Sermonde colabora na disponibilização do espaço (Centro Social de Sermonde) e na divulgação pública. O acompanhamento individual é complementar, dependendo de condições e procedimentos próprios, não sendo apresentado como serviço já operacional.'
 }
 
-// 4. O que distingue o EntreNós & Kit EntreNós (Páginas 3 e 4 do PDF)
+// 4. O que distingue o EntreNós (Secções 4, 18 e 19 do PDF)
 export const WHAT_SETS_APART = [
   {
-    title: 'Relação Intergeracional Bidirecional',
+    title: 'Reciprocidade Intergeracional',
     description:
-      'Os jovens apoiam as pessoas idosas, mas também aprendem com as suas histórias, conhecimentos e experiências de vida.'
+      'Não se trata de assistência unilateral. Jovens e idosos ensinam e aprendem mutuamente, valorizando a memória e o entusiasmo juvenil.'
   },
   {
-    title: 'Contacto Humano no Centro',
+    title: 'Preparação Participada',
     description:
-      'A tecnologia é encarada como uma ponte de ligação e autonomia, e não como uma barreira que afasta.'
+      'Os temas e ritmos dos workshops são adaptados aos interesses manifestados pelos participantes locais e parceiros.'
   },
   {
-    title: 'Integração em Rede Comunitária',
+    title: 'Espaço Comunitário Acessível',
     description:
-      'Trabalho articulado entre jovens, instituições de apoio social, paróquia e entidades locais.'
+      'Realização no Centro Social de Sermonde, com capacidade para cerca de 80 pessoas e equipado com plataforma elevatória.'
   },
   {
-    title: 'Modelo Reprodutível («Kit EntreNós»)',
+    title: 'Kit EntreNós Documental',
     description:
-      'Criação de um conjunto de materiais e metodologias simples para partilha com outras comunidades e paróquias da diocese.'
+      'Pasta interna de documentação do grupo (modelos de sessão, divulgação, fichas e avaliação), sem verba comercial, para partilha diocesana.'
   }
 ]
 
 export const KIT_ENTRENOS_ELEMENTS = [
-  'Guia de implementação do projeto',
-  'Formulários simples de sinalização e inscrição',
-  'Regras de segurança e salvaguarda',
-  'Materiais de formação e orientação de voluntários',
-  'Modelo de avaliação de impacto'
+  'Modelos de planeamento e guião para workshops intergeracionais',
+  'Fichas simples de inscrição, registo de presenças e acolhimento',
+  'Normas de salvaguarda, segurança e procedimentos com menores',
+  'Boas práticas para apoio digital sem exposição de passwords ou PINs',
+  'Grelha de avaliação de impacto com indicadores quantitativos e qualitativos'
 ]
 
-// 5. Objetivos Oficiais (Página 3, Secção 5 do PDF)
+// 5. Objetivos da Proposta (Secção 2 do PDF)
 export const PROJECT_OBJECTIVES = {
   general:
-    'Promover a proximidade comunitária, combater o isolamento das pessoas idosas e fomentar a cidadania ativa dos jovens através do voluntariado intergeracional e da inclusão digital básica.',
+    'Promover o encontro e a reciprocidade intergeracional em Sermonde através de workshops comunitários gratuitos e apoio descomplicado no uso do telemóvel.',
   specific: [
-    'Acompanhar pessoas idosas em situação de solidão ou isolamento',
-    'Aumentar as competências digitais básicas dos seniores',
-    'Promover a valorização das memórias e saberes dos mais velhos',
-    'Envolver jovens em ações práticas de voluntariado comunitário',
-    'Criar um modelo simples e replicável noutras realidades locais'
+    'Criar 12 momentos de convívio e aprendizagem ao longo de 3 meses no Centro Social',
+    'Apoiar idosos na autonomia e confiança com os seus próprios smartphones',
+    'Valorizar as memórias, músicas e tradições culturais de Sermonde',
+    'Mobilizar jovens em responsabilidades cívicas concretas e de coordenação participada',
+    'Sistematizar os procedimentos numa pasta documental reutilizável (Kit EntreNós)'
   ]
 }
 
-// 6. Segurança e Acompanhamento: 8 Regras Oficiais (Página 3, Secção 6 do PDF)
+// 6. Salvaguardas e Regras Oficiais (Secções 4, 6, 9, 12, 13 e 14 do PDF)
 export const OFFICIAL_SAFETY_RULES: SafetyRule[] = [
   {
     id: 1,
-    title: 'Visitas Acompanhadas para Menores',
+    title: 'Espaço Acessível e Seguro',
     description:
-      'Os menores de 18 anos não realizarão visitas individuais, participando em atividades em grupo, em dupla ou com a presença de um adulto responsável.'
+      'As atividades realizam-se no Centro Social de Sermonde, com cerca de 80 lugares e plataforma elevatória, adaptando a lotação ao formato de cada sessão.',
+    category: 'espaco'
   },
   {
     id: 2,
-    title: 'Autorização dos Encarregados de Educação',
+    title: 'Salvaguarda e Autorização de Menores',
     description:
-      'Será solicitada autorização dos encarregados de educação para a participação de menores.'
+      'Os menores de idade participam sob coordenação de adultos de referência e mediante autorização formal dos seus encarregados de educação.',
+    category: 'menores'
   },
   {
     id: 3,
-    title: 'Integração por Adulto ou Instituição de Referência',
+    title: 'Segurança nos Dispositivos Pessoais',
     description:
-      'Cada pessoa idosa será integrada através da instituição ou do adulto de referência responsável pelo projeto.'
+      'No apoio ao telemóvel, os voluntários não retêm nem solicitam palavras-passe, códigos PIN ou dados bancários, nem configuram operações financeiras.',
+    category: 'dispositivos'
   },
   {
     id: 4,
-    title: 'Validação e Supervisão dos Contactos',
+    title: 'Proteção de Dados e Privacidade (RGPD)',
     description:
-      'Os primeiros contactos serão validados e, sempre que possível, acompanhados pela instituição parceira.'
+      'O responsável pelo tratamento de dados será identificado antes da abertura de inscrições. Serão recolhidos apenas os dados estritamente necessários ao registo e seguros.',
+    category: 'limites'
   },
   {
     id: 5,
-    title: 'Orientação e Formação Prévia',
+    title: 'Enquadramento Formal e Seguros',
     description:
-      'Os voluntários receberão orientação sobre confidencialidade, limites da intervenção, comunicação e identificação de situações de risco.'
+      'O enquadramento formal da organização e os seguros de participantes e voluntários serão validados antes do início, não se presumindo cobertura automática.',
+    category: 'seguros'
   },
   {
     id: 6,
     title: 'Limites Rígidos de Intervenção',
     description:
-      'Não será permitido aos voluntários emprestar dinheiro, gerir contas bancárias ou administrar medicação.'
-  },
-  {
-    id: 7,
-    title: 'Proteção e Limitação de Dados Pessoais',
-    description:
-      'Os dados pessoais serão recolhidos apenas quando necessários, com acesso limitado aos responsáveis pelo projeto e tratamento de acordo com a legislação aplicável.'
-  },
-  {
-    id: 8,
-    title: 'Idoneidade dos Adultos Envolvidos',
-    description:
-      'Quando aplicável às funções desempenhadas, serão cumpridos os requisitos legais relativos à idoneidade dos adultos envolvidos, de acordo com a orientação da entidade parceira.'
+      'Os voluntários não gerem dinheiro, não prestam cuidados de saúde nem administram medicação, não substituindo os serviços profissionais existentes.',
+    category: 'limites'
   }
 ]
 
-// 7. Público-Alvo Oficial (Página 3, Secção 7 do PDF)
+// 7. Público-Alvo Oficial (Secção 4 do PDF)
 export const TARGET_AUDIENCE = {
   seniors:
-    'Pessoas idosas da comunidade de Sermonde que vivem sozinhas, com fraca rede de apoio familiar ou com necessidades de apoio e inclusão digital básica.',
+    'Pessoas idosas da comunidade de Sermonde que procurem momentos de convívio, aprendizagem, partilha cultural ou apoio na utilização do telemóvel.',
   youth:
-    'Jovens voluntários, preferencialmente entre os 13 e os 30 anos, com acompanhamento adequado à sua idade e às atividades realizadas.'
+    'Jovens da comunidade e do Grupo de Jovens com disponibilidade para acolher participantes, dinamizar sessões e prestar apoio digital paciente.',
+  community:
+    'Comunidade alargada: as atividades são gratuitas e abertas a todas as idades, reforçando a coesão entre famílias e vizinhos.'
 }
 
-// 8. Metas do Piloto de 3 Meses em Sermonde (Página 4, Secção 8 do PDF)
+// 8. Metas Propostas do Piloto de 3 Meses (Secção 10 do PDF)
 export const PILOT_METRICS: PilotMetric[] = [
   {
-    id: 'voluntarios',
-    value: '15',
-    target: 'Jovens',
-    label: 'Jovens Voluntários',
-    description: 'Jovens voluntários participantes, preferencialmente entre os 13 e os 30 anos.'
+    id: 'sessoes-total',
+    value: '12',
+    target: 'Workshops',
+    label: 'Workshops no Total',
+    description: 'Quatro workshops por mês durante três meses no Centro Social de Sermonde.'
   },
   {
-    id: 'idosos',
-    value: '10',
+    id: 'presencas',
+    value: '120',
+    target: 'Presenças',
+    label: 'Presenças Acumuladas',
+    description: 'Referência mínima de planeamento ao longo do piloto (10 a 15 presenças por sessão).'
+  },
+  {
+    id: 'participantes',
+    value: '20+',
+    target: 'Pessoas',
+    label: 'Participantes Únicos',
+    description: 'Pelo menos 20 pessoas únicas envolvidas, incluindo no mínimo 10 seniores únicos.'
+  },
+  {
+    id: 'continuidade',
+    value: '5+',
     target: 'Idosos',
-    label: 'Pessoas Acompanhadas',
-    description: 'Pessoas idosas acompanhadas em Sermonde durante a fase piloto de 3 meses.'
-  },
-  {
-    id: 'contactos',
-    value: '100–120',
-    target: 'Momentos',
-    label: 'Momentos de Contacto',
-    description: 'Entre 100 e 120 contactos entre visitas, chamadas, caminhadas e sessões digitais.'
+    label: 'Continuidade Relacional',
+    description: 'Pelo menos 5 participantes idosos com presença consistente em 3 ou mais sessões.'
   },
   {
     id: 'sessoes-digitais',
-    value: '4',
+    value: '3',
     target: 'Sessões',
-    label: 'Inclusão Digital',
-    description: 'Sessões de inclusão digital prática (telemóvel, serviços úteis e segurança).'
+    label: 'Apoio ao Telemóvel',
+    description: 'Uma sessão mensal dinamizada pelo Grupo de Jovens (incluída nas 12 no total).'
   },
   {
     id: 'parcerias',
     value: '4',
     target: 'Entidades',
-    label: 'Entidades Parceiras',
-    description: '4 entidades e instituições locais parceiras (Junta de Freguesia, Sermonde Cultural, Tenda do Encontro e Tuna Juvenil).'
+    label: 'Parcerias Articuladas',
+    description: 'Junta de Freguesia (espaço/divulgação) e 3 entidades parceiras na dinamização de temas.'
   }
 ]
 
-// 9. Fases Oficiais de Implementação (Página 4, Secção 9 do PDF)
+// 9. Fases do Projeto-Piloto (Secções 3, 7 e 8 do PDF)
 export const OFFICIAL_PHASES: HowItWorksStep[] = [
   {
     number: '01',
-    title: 'Fase 1 — Preparação',
+    title: 'Fase 1 — Articulação & Enquadramento',
     description:
-      'Identificação da entidade parceira, definição do adulto de referência, criação das regras de segurança e recrutamento dos voluntários.',
+      'Validação do calendário com as entidades dinamizadoras, confirmação do espaço no Centro Social, definição do enquadramento formal e verificação dos seguros.',
     details: [
-      'Identificação de instituição de apoio social parceira',
-      'Definição e nomeação do adulto de referência',
-      'Formalização das regras de segurança e proteção',
-      'Recrutamento de jovens voluntários (13–30 anos)'
-    ]
+      'Articulação de 1 workshop mensal com cada uma das 3 entidades dinamizadoras',
+      'Confirmação da cedência de espaço com a Junta de Freguesia de Sermonde',
+      'Definição do enquadramento formal e identificação do responsável pelo tratamento de dados',
+      'Verificação e contratação de seguros antes do arranque oficial'
+    ],
+    badge: 'Preparação',
+    timing: 'Mês 0'
   },
   {
     number: '02',
-    title: 'Fase 2 — Organização',
+    title: 'Fase 2 — Divulgação & Canais de Inscrição',
     description:
-      'Utilização de formulários simples, uma folha de acompanhamento com acesso restrito, contacto telefónico e uma agenda partilhada entre os responsáveis.',
+      'Operacionalização dos 4 canais de proximidade na comunidade, auscultação prévia de temas e preparação das fichas de acolhimento.',
     details: [
-      'Recolha de pedidos de apoio (online, telefone ou presencial)',
-      'Inscrição de voluntários e disponibilidades',
-      'Folha de registo e acompanhamento com acesso restrito',
-      'Agenda partilhada para coordenação dos momentos de contacto'
-    ]
+      'Divulgação com cartazes, folhetos impressos e canais da Junta de Freguesia',
+      'Ativação dos canais na Junta (secretariado e telefone), dinamizadores e sacristia',
+      'Registo prévio preferencial com acolhimento no próprio dia mediante lotação',
+      'Auscultação dos interesses dos seniores para adaptação dos workshops'
+    ],
+    badge: 'Divulgação',
+    timing: 'Arranque'
   },
   {
     number: '03',
-    title: 'Fase 3 — Execução',
+    title: 'Fase 3 — Ciclo dos 12 Workshops',
     description:
-      'Realização de visitas, chamadas, sessões digitais e atividades intergeracionais ao longo de três meses.',
+      'Realização de 4 workshops por mês durante 3 meses no Centro Social de Sermonde, com acolhimento intergeracional e apoio prático ao telemóvel.',
     details: [
-      'Visitas e companhia presencial (menores sempre em grupo/dupla/com adulto)',
-      'Chamadas regulares de acompanhamento telefónico',
-      '4 sessões práticas de inclusão digital com equipamentos',
-      'Caminhadas e convívio intergeracional na comunidade'
-    ]
+      'Workshops mensais de música, cultura tradicional, dança e vivências sociais',
+      'Oficina mensal de telemóvel orientada pelos jovens, sem retenção de palavras-passe',
+      'Registo rigoroso de presenças para garantia de lotação e segurança',
+      'Ambiente acessível com plataforma elevatória e apoio à mobilidade'
+    ],
+    badge: 'Execução',
+    timing: '3 Meses'
   },
   {
     number: '04',
-    title: 'Fase 4 — Avaliação',
+    title: 'Fase 4 — Balanço & Sustentabilidade',
     description:
-      'Aplicação de questionários simples, recolha de indicadores e preparação de um relatório com os resultados, melhorias futuras e Kit EntreNós.',
+      'Reunião de balanço com os parceiros, aplicação de questionários simples de satisfação e compilação do Kit EntreNós para continuidade e partilha.',
     details: [
-      'Aplicação de questionários simples aos idosos e jovens',
-      'Registo de indicadores (15 voluntários, 10 idosos, 100-120 contactos)',
-      'Elaboração de relatório final com resultados e propostas de melhoria',
-      'Compilação do Kit EntreNós para replicação diocesana'
-    ]
+      'Balanço conjunto com as entidades dinamizadoras e a Junta de Freguesia',
+      'Questionários facultativos e confidenciais sobre acolhimento e novas relações',
+      'Consolidação da pasta documental do Kit EntreNós com os modelos testados',
+      'Discussão participada sobre a continuidade e periodicidade futura'
+    ],
+    badge: 'Avaliação & Kit',
+    timing: 'Conclusão'
   }
 ]
 
-// 10. Contributo para os ODS (Página 4, Secção 10 do PDF)
+// 10. Contributo para os ODS (Secção 15 do PDF)
 export const ODS_ITEMS: OdsItem[] = [
   {
     code: 'ODS 10',
     title: 'Redução das desigualdades',
     description:
-      'Reduz a exclusão social e digital, garantindo apoio a quem tem dificuldades no acesso a serviços e informação.'
+      'Combate a infoexclusão e as barreiras de participação através de workshops abertos e apoio ao telemóvel acessível.'
   },
   {
     code: 'ODS 3',
     title: 'Saúde de qualidade e bem-estar',
     description:
-      'Combate a solidão e promove relações sociais, acompanhamento e bem-estar.'
+      'Promove a saúde relacional, a pertença comunitária e o combate ao isolamento involuntário.'
   },
   {
     code: 'ODS 4',
     title: 'Educação de qualidade',
     description:
-      'Promove literacia digital e aprendizagem ao longo da vida.'
+      'Incentiva a aprendizagem ao longo da vida e a literacia digital prática sem custos para os participantes.'
   },
   {
     code: 'ODS 11',
     title: 'Cidades e comunidades sustentáveis',
     description:
-      'Fortalece redes de apoio e cria comunidades mais inclusivas.'
+      'Fortalece redes locais e valoriza os equipamentos públicos de Sermonde (Centro Social).'
   },
   {
     code: 'ODS 17',
-    title: 'Parcerias',
+    title: 'Parcerias para a implementação',
     description:
-      'Junta jovens, instituições, paróquias, famílias e entidades locais.'
+      'Articulação ativa entre o Grupo de Jovens, a Junta de Freguesia e três associações e instituições locais.'
   }
 ]
 
 export const LAUDATO_SI_TEXT =
-  'O projeto está também relacionado com os Objetivos Laudato Si, especialmente com o cuidado dos mais vulneráveis, o clamor dos pobres, a construção de comunidades participativas e a promoção de estilos de vida mais solidários. A reutilização de equipamentos contribui para uma utilização mais responsável dos recursos e para a redução do desperdício tecnológico.'
+  'A proposta alinha-se com a encíclica Laudato Si através do cuidado dos mais frágeis, da promoção de relações fraternas e da ecologia humana na vida comunitária de Sermonde. O uso responsável e a reutilização de materiais complementam esta orientação.'
 
-// 12. Utilização do Prémio: 1.500 € Orçamentados (Página 5, Secção 12 do PDF)
+// 11. Orçamento Proposto: 1.500 € (Secção 11 do PDF)
 export const PRIZE_BUDGET_ITEMS = [
   {
-    phase: 'Fase 1 — Preparação',
-    amount: '200 €',
-    description: 'Materiais de formação, identificação de voluntários e divulgação inicial do projeto.'
+    phase: 'Consumíveis & Atividades',
+    amount: '700 €',
+    description:
+      'Materiais e consumíveis específicos para a dinamização dos workshops (música, cultura, dinâmicas).'
   },
   {
-    phase: 'Fase 2 e 3 — Implementação',
-    amount: '500 €',
-    description: 'Apoio logístico, seguros ou despesas associadas ao voluntariado e pequenos materiais de apoio.'
+    phase: 'Recursos Reutilizáveis',
+    amount: '300 €',
+    description:
+      'Recursos de utilização comum e materiais duradouros para apoio às sessões no Centro Social.'
   },
   {
-    phase: 'Fase 3 — Inclusão Digital',
-    amount: '450 €',
-    description: 'Aquisição de cerca de 3 computadores portáteis ou tablets recondicionados, de acordo com as necessidades identificadas pela entidade parceira.'
-  },
-  {
-    phase: 'Fase 4 — Avaliação',
+    phase: 'Divulgação & Apoio',
     amount: '150 €',
-    description: 'Preparação do Kit EntreNós, questionários e relatório final.'
+    description:
+      'Cartazes, folhetos informativos em papel e fichas de atividade para entrega aos participantes.'
   },
   {
-    phase: 'Reserva e Imprevistos',
+    phase: 'Organização & Segurança',
     amount: '200 €',
-    description: 'Fundo de maneio para eventuais custos não previstos durante a fase piloto.'
+    description:
+      'Despesas a apurar relativas a procedimentos operacionais, seguros e logística de segurança.'
+  },
+  {
+    phase: 'Imprevistos Justificados',
+    amount: '150 €',
+    description:
+      'Reserva de contingência para pequenos ajustes necessários durante o trimestre do piloto.'
   }
 ]
 
-// 13. Entidades Parceiras Locais de Sermonde
+// 12. Entidades Parceiras Locais de Sermonde (Secção 5 do PDF)
 export const COMMUNITY_PARTNERS: CommunityPartner[] = [
   {
     id: 'jf-sermonde',
@@ -357,7 +385,8 @@ export const COMMUNITY_PARTNERS: CommunityPartner[] = [
     website: 'https://jf-sermonde.pt',
     email: 'geral@jf-sermonde.pt',
     facebook: 'https://www.facebook.com/JFSermonde/',
-    instagram: 'https://www.instagram.com/jfsermonde'
+    instagram: 'https://www.instagram.com/jfsermonde',
+    roleSummary: 'Cedência do espaço (Centro Social de Sermonde) e apoio na divulgação pública das atividades.'
   },
   {
     id: 'sermonde-cultural',
@@ -366,20 +395,74 @@ export const COMMUNITY_PARTNERS: CommunityPartner[] = [
     website: 'https://cultural.sermonde.pt',
     email: 'a.s.cultural@hotmail.com',
     facebook: 'https://www.facebook.com/profile.php?id=100064472870715',
-    instagram: 'https://www.instagram.com/associacao_sermonde_cultural/'
+    instagram: 'https://www.instagram.com/associacao_sermonde_cultural/',
+    roleSummary: 'Dinamização de workshops mensais sobre instrumentos tradicionais, ranchos e cultura local.'
   },
   {
     id: 'tenda-do-encontro',
-    name: 'Tenda do Encontro (IPSS)',
+    name: 'Tenda do Encontro (Maranatha — IPSS)',
     logo: '/partners/tenda-do-encontro-maranatha.png',
-    website: 'https://maranatha.com/'
+    website: 'https://maranatha.com/',
+    roleSummary: 'Dinamização de workshops mensais de partilha de vivências e acolhimento comunitário.'
   },
   {
     id: 'tuna-juvenil',
     name: 'Tuna Juvenil de Sermonde',
     logo: '/partners/tuna-juvenil-sermonde.jpg',
-    email: 'tuna.j.sermonde@gmail.com',
     facebook: 'https://www.facebook.com/tunajuvenildesermonde',
-    instagram: 'https://www.instagram.com/tunajuvenilsermonde1904/'
+    roleSummary: 'Dinamização de workshops mensais dedicados à expressão musical, ritmo e canções.'
   }
+]
+
+// 13. Canais Oficiais de Inscrição Previstos (Secção 7 do PDF)
+export const REGISTRATION_CHANNELS = [
+  {
+    id: 'junta-secretariado',
+    title: 'Secretariado da Junta de Freguesia',
+    description: 'Atendimento presencial nos horários normais de funcionamento do secretariado da Junta.',
+    status: 'Horários e interlocutor em articulação prévia'
+  },
+  {
+    id: 'junta-telefone',
+    title: 'Contacto Telefónico da Junta',
+    description: 'Inscrição por telefone através do contacto oficial da Junta de Freguesia de Sermonde.',
+    status: 'Linha e horários em confirmação'
+  },
+  {
+    id: 'entidades-dinamizadoras',
+    title: 'Junto das Entidades Dinamizadoras',
+    description: 'Registo e manifestação de interesse junto dos responsáveis das associações parceiras.',
+    status: 'Articulação direta nas atividades das entidades'
+  },
+  {
+    id: 'sacristia-padre-albino',
+    title: 'Na Sacristia com o Padre Albino Reis',
+    description: 'Inscrição presencial na paróquia no acolhimento habitual aos fiéis e famílias.',
+    status: 'Procedimento pastoral a articular'
+  }
+]
+
+// 14. As 21 Secções Oficiais da Proposta Final (Documento de 8 Páginas)
+export const DOSSIER_SECTIONS_FINAL = [
+  { num: '01', title: 'Identificação do Grupo e Contactos' },
+  { num: '02', title: 'Enquadramento e Objetivos da Proposta' },
+  { num: '03', title: 'Modelo e Distribuição Mensal do Piloto' },
+  { num: '04', title: 'Espaço Comunitário e Participação' },
+  { num: '05', title: 'Parcerias e Funções Confirmadas' },
+  { num: '06', title: 'Coordenação e Enquadramento Formal' },
+  { num: '07', title: 'Divulgação e Canais de Inscrição' },
+  { num: '08', title: 'Preparação Participada e Sessões' },
+  { num: '09', title: 'Sessões Mensais de Apoio ao Telemóvel' },
+  { num: '10', title: 'Metas Propostas para Aprovação' },
+  { num: '11', title: 'Materiais e Orçamento do Prémio (1.500 €)' },
+  { num: '12', title: 'Dados Pessoais e Informação de Privacidade' },
+  { num: '13', title: 'Imagem, Salvaguarda de Menores e Seguros' },
+  { num: '14', title: 'Acompanhamento Individual Complementar' },
+  { num: '15', title: 'Contributo para os ODS' },
+  { num: '16', title: 'Alinhamento com a Encíclica Laudato Si' },
+  { num: '17', title: 'Avaliação de Impacto e Indicadores' },
+  { num: '18', title: 'Replicação e Sustentabilidade (Kit EntreNós)' },
+  { num: '19', title: 'Critérios de Avaliação do Concurso' },
+  { num: '20', title: 'Elementos Ainda por Concluir' },
+  { num: '21', title: 'Base de Elaboração e Transparência' }
 ]

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import {
   FileText,
   ShieldCheck,
@@ -14,7 +15,8 @@ import {
   Target,
   Banknote,
   Leaf,
-  MapPin
+  MapPin,
+  Building
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -23,50 +25,11 @@ import { Separator } from '@/components/ui/separator'
 import OdsGrid from '@/components/OdsGrid.vue'
 import CommunityPartners from '@/components/CommunityPartners.vue'
 import logoGjs from '@/assets/grupodejovens.png'
-import { SITE_INFO } from '@/data/siteContent'
+import { SITE_INFO, OFFICIAL_PHASES, PRIZE_BUDGET_ITEMS, KIT_ENTRENOS_ELEMENTS } from '@/data/siteContent'
 
-// Metodologia em 4 fases sequenciais da Secção 9 do PDF oficial
-const projectPhases = [
-  {
-    phase: 'Fase 1',
-    name: 'Preparação',
-    desc: 'Constituição da equipa de jovens voluntários, contacto inicial com instituições e parceiros locais, formação inicial em salvaguardas e escuta ativa, e aquisição dos materiais e equipamentos básicos necessários.'
-  },
-  {
-    phase: 'Fase 2',
-    name: 'Organização',
-    desc: 'Sinalização e validação das pessoas idosas beneficiárias em estreita articulação com a paróquia e entidades parceiras, emparelhamento em duplas e agendamento dos primeiros contactos presenciais.'
-  },
-  {
-    phase: 'Fase 3',
-    name: 'Execução',
-    desc: 'Visitas domiciliárias regulares de apoio humano e sessões práticas e pacientes de inclusão digital ao longo do trimestre de implementação.'
-  },
-  {
-    phase: 'Fase 4',
-    name: 'Avaliação',
-    desc: 'Aplicação de inquéritos de satisfação simples aos voluntários e aos idosos, elaboração do relatório final de impacto e consolidação do Kit EntreNós para continuidade paroquial e partilha diocesana.'
-  }
-]
-
-// Tabela orçamental exata da Secção 12 do PDF (Prémio Concurso 1.500 €)
-const budgetItems = [
-  { cat: 'Preparação', amount: '200 €', desc: 'Materiais de divulgação, formação e arranque' },
-  { cat: 'Implementação', amount: '500 €', desc: 'Atividades, visitas e deslocações locais' },
-  { cat: 'Inclusão digital', amount: '450 €', desc: 'Computadores portáteis e/ou tablets recondicionados (cerca de 3 equipamentos para aprendizagem e contacto)' },
-  { cat: 'Avaliação', amount: '150 €', desc: 'Sessão final comunitária e relatório de impacto' },
-  { cat: 'Reserva', amount: '200 €', desc: 'Imprevistos e fundo de maneio de segurança' }
-]
-
-// 5 Componentes do Kit EntreNós (Secções 4 e 13 do PDF)
-const kitElements = [
-  { title: 'Guia de implementação', desc: 'Passo a passo organizado para replicar a iniciativa noutras paróquias da Diocese do Porto.' },
-  { title: 'Formulários simples', desc: 'Fichas práticas de inscrição de voluntários e sinalização de idosos.' },
-  { title: 'Regras de segurança', desc: 'Diretrizes de salvaguarda, RGPD e limites claros de atuação para voluntários.' },
-  { title: 'Materiais de formação', desc: 'Conteúdos sobre escuta ativa, combate ao isolamento e paciência pedagógica digital.' },
-  { title: 'Modelo de avaliação', desc: 'Questionários e indicadores para medir o impacto comunitário.' }
-]
-
+const projectPhases = OFFICIAL_PHASES
+const budgetItems = PRIZE_BUDGET_ITEMS
+const kitElements = KIT_ENTRENOS_ELEMENTS
 const churchMapsUrl = SITE_INFO.mapsUrl
 </script>
 
@@ -90,18 +53,20 @@ const churchMapsUrl = SITE_INFO.mapsUrl
             </h1>
             
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              O <strong class="text-slate-900 font-semibold">EntreNós</strong> é uma proposta de intervenção comunitária do <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer" class="text-violet-900 hover:text-violet-700 underline font-semibold" title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)">Grupo de Jovens de Sermonde</a> para combater a solidão e a exclusão digital de pessoas idosas, colocando o contacto humano no centro e utilizando a tecnologia como instrumento simples e seguro.
+              O <strong class="text-slate-900 font-semibold">EntreNós</strong> é uma proposta de intervenção comunitária do <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer" class="text-violet-900 hover:text-violet-700 underline font-semibold" title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)">Grupo de Jovens de Sermonde</a> para aproximar gerações através de 12 workshops intergeracionais gratuitos no Centro Social de Sermonde, com dinâmicas culturais, partilha de vivências e inclusão digital no telemóvel.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <Button as="a" href="/participar#inscricao" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
-              <span class="text-white">Juntar-se à Equipa</span>
-              <ArrowRight :size="16" class="text-white" aria-hidden="true" />
-            </Button>
+            <RouterLink to="/como-funciona">
+              <Button size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+                <span>Conhecer a Metodologia</span>
+                <ArrowRight :size="16" class="text-white" aria-hidden="true" />
+              </Button>
+            </RouterLink>
             <Button
               as="a"
-              href="/Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
+              :href="SITE_INFO.pdfPath"
               target="_blank"
               variant="outline"
               size="lg"
@@ -109,76 +74,39 @@ const churchMapsUrl = SITE_INFO.mapsUrl
               aria-label="Consultar Dossiê Oficial em formato PDF (abre num novo separador)"
             >
               <FileText :size="16" aria-hidden="true" />
-              <span>Consultar Dossiê Oficial (PDF)</span>
-              <span class="sr-only">(abre num novo separador)</span>
+              <span>Consultar Proposta Oficial (PDF · 8 Pág.)</span>
+              <ExternalLink :size="13" class="opacity-70 ml-1" />
             </Button>
           </div>
         </div>
 
-        <!-- Coluna Direita: Identificação Oficial do Candidato (Página 2 do PDF) -->
+        <!-- Coluna Direita: Cartão do Grupo de Jovens -->
         <div class="lg:col-span-5">
-          <Card class="border-slate-300 shadow-sm bg-white">
-            <CardHeader class="p-6 pb-4">
-              <div class="flex items-center gap-3.5">
-                <a
-                  :href="SITE_INFO.gjsUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center p-2 border border-violet-100 shrink-0 hover:scale-105 hover:border-violet-300 transition-all"
-                  title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
-                >
-                  <img :src="logoGjs" alt="Logótipo Grupo de Jovens de Sermonde" class="w-full h-full object-contain" />
-                </a>
+          <Card class="border-slate-300 shadow-sm bg-white overflow-hidden">
+            <div class="h-2 bg-gradient-to-r from-violet-600 to-indigo-600"></div>
+            <CardHeader class="p-6 pb-4 space-y-4">
+              <div class="flex items-center justify-between">
+                <Badge variant="brand">Entidade Proponente</Badge>
+                <span class="text-2xs font-mono text-slate-500 font-bold uppercase">Fundação Comunitária</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-full border border-slate-200 bg-slate-50 p-1 flex items-center justify-center shrink-0 shadow-xs">
+                  <img :src="logoGjs" alt="Grupo de Jovens de Sermonde" class="w-full h-full object-contain rounded-full" />
+                </div>
                 <div>
-                  <Badge variant="outline" class="font-mono text-2xs mb-1">Candidato Oficial (PDF)</Badge>
-                  <a
-                    :href="SITE_INFO.gjsUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group flex items-center gap-1.5 hover:text-violet-700 transition-colors"
-                    title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
-                  >
-                    <CardTitle class="text-lg font-bold text-slate-900 group-hover:text-violet-700 transition-colors">Grupo de Jovens de Sermonde</CardTitle>
-                    <ExternalLink :size="13" class="text-slate-400 group-hover:text-violet-700 opacity-70 group-hover:opacity-100 shrink-0" aria-hidden="true" />
-                  </a>
+                  <CardTitle class="text-xl font-bold text-slate-900">Grupo de Jovens de Sermonde</CardTitle>
+                  <CardDescription class="text-xs text-slate-500 mt-0.5">Paróquia de Sermonde (São Pedro) · Diocese do Porto</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <Separator />
-            <CardContent class="p-6 space-y-4 text-xs sm:text-sm text-slate-700">
-              <div class="space-y-1">
-                <span class="font-bold text-slate-900 block">Enquadramento Paroquial</span>
-                <p class="text-slate-600">Paróquia de Sermonde, concelho de Vila Nova de Gaia, Diocese do Porto.</p>
-                <div class="pt-0.5">
-                  <a
-                    :href="churchMapsUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-violet-700 hover:text-violet-900 inline-flex items-center gap-1 font-medium group"
-                    title="Ver localização da Igreja Paroquial de Sermonde no Google Maps"
-                  >
-                    <MapPin :size="13" class="text-violet-600 shrink-0" aria-hidden="true" />
-                    <span class="underline underline-offset-2">Igreja Paroquial de Sermonde · R. Igreja, 4415-106 Sermonde</span>
-                    <ExternalLink :size="11" class="opacity-70 group-hover:opacity-100 shrink-0" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <span class="font-bold text-slate-900 block">Concurso Diocesano</span>
-                <p class="text-slate-600">
-                  4.ª edição do concurso de ideias <em>«Atreve-te a Sonhar!»</em>, promovido pelo <strong>Secretariado da Pastoral Social da Diocese do Porto</strong>.
-                </p>
-              </div>
-
-              <div class="space-y-1">
-                <span class="font-bold text-slate-900 block">Contacto Oficial de Coordenação</span>
-                <p class="text-slate-600"><strong>paroquia@sermonde.pt</strong> (Paróquia de Sermonde)</p>
-              </div>
-
-              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span>Dossiê formal</span>
-                <span class="font-mono font-semibold text-violet-900">6 páginas A4</span>
+            <CardContent class="p-6 space-y-3 text-xs text-slate-700 leading-relaxed">
+              <p>
+                Grupo informal de jovens paroquiais que concebeu e coordena esta candidatura à 4.ª edição do concurso <em>«Atreve-te a Sonhar!»</em>.
+              </p>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-slate-500 font-mono text-2xs">
+                <span>LOCALIZAÇÃO:</span>
+                <span class="font-bold text-slate-700">SERMONDE, VN GAIA</span>
               </div>
             </CardContent>
           </Card>
@@ -186,123 +114,113 @@ const churchMapsUrl = SITE_INFO.mapsUrl
       </div>
     </header>
 
-    <!-- As 4 Fases Metodológicas do Projeto (Secção 9 do PDF) -->
-    <section class="content-wrap space-y-8" aria-labelledby="phases-title">
-      <div class="max-w-2xl">
-        <Badge variant="outline" class="mb-2">Secção 9 do PDF</Badge>
-        <h2 id="phases-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Metodologia e Fases de Execução
+    <Separator />
+
+    <!-- O Espaço e as 4 Entidades Parceiras Confirmadas -->
+    <section class="content-wrap space-y-8">
+      <div class="max-w-3xl space-y-2">
+        <Badge variant="brand">Cooperação Local</Badge>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Parcerias confirmadas e espaço comunitário
         </h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-2">
-          Estrutura em 4 etapas bem delimitadas com supervisão comunitária e paroquial.
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          O projeto junta a Junta de Freguesia (disponibilização do espaço e divulgação pública) e três entidades de referência para a dinamização prática dos workshops.
+        </p>
+      </div>
+
+      <!-- Centro Social em Destaque -->
+      <Card class="border-violet-200 bg-violet-50/40">
+        <CardContent class="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-violet-100 text-violet-900 flex items-center justify-center shrink-0 mt-0.5">
+              <Building :size="22" />
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-base font-bold text-slate-900">Centro Social de Sermonde (Espaço das Sessões)</h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Espaço comunitário com capacidade para cerca de 80 pessoas, dotado de plataforma elevatória para total acessibilidade de todos os participantes.
+              </p>
+            </div>
+          </div>
+          <Badge variant="secondary" class="shrink-0">Espaço Cedido</Badge>
+        </CardContent>
+      </Card>
+
+      <!-- Componente Oficial de Parceiros Locais -->
+      <CommunityPartners />
+    </section>
+
+    <Separator />
+
+    <!-- Fases de Implementação Oficiais (Secção 3 e 8 do PDF) -->
+    <section class="content-wrap space-y-8">
+      <div class="max-w-3xl space-y-2">
+        <Badge variant="outline">Secções 3, 7 e 8 da Proposta</Badge>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          As 4 fases do projeto-piloto
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Estrutura planeada para assegurar rigor operacional, enquadramento de salvaguarda e avaliação transparente.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card
           v-for="phase in projectPhases"
-          :key="phase.phase"
-          class="border-slate-200 bg-white hover:border-violet-300 transition-all hover:shadow-xs"
+          :key="phase.number"
+          class="border-slate-200 hover:border-violet-300 transition-all flex flex-col justify-between"
         >
-          <CardHeader class="p-6 pb-2">
-            <Badge variant="brand" class="w-max mb-2 font-mono text-xs">{{ phase.phase }}</Badge>
-            <CardTitle class="text-lg font-bold text-slate-900">{{ phase.name }}</CardTitle>
-          </CardHeader>
-          <CardContent class="p-6 pt-2">
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ phase.desc }}</p>
-          </CardContent>
-        </Card>
-      </div>
-    </section>
-
-    <!-- O Orçamento Oficial de 1.500 € (Secção 12 do PDF) -->
-    <section class="content-wrap space-y-8" aria-labelledby="budget-title">
-      <div class="max-w-2xl">
-        <Badge variant="brand" class="mb-2">Secção 12 do PDF</Badge>
-        <h2 id="budget-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Utilização do Prémio Concurso (1.500 € Orçamentados)
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-2">
-          Caso o projeto seja premiado no concurso <em>«Atreve-te a Sonhar!»</em>, o montante total de 1.500 € será rigorosamente canalizado para o arranque e consolidação do piloto:
-        </p>
-      </div>
-
-      <Card class="border-slate-300 shadow-sm bg-white overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm" role="table">
-            <caption class="sr-only">Discriminação orçamental do prémio oficial de 1.500 euros</caption>
-            <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700 uppercase tracking-wider">
-              <tr>
-                <th scope="col" class="py-3 px-6">Categoria</th>
-                <th scope="col" class="py-3 px-6 text-right">Valor Previsto</th>
-                <th scope="col" class="py-3 px-6">Descrição e Finalidade Formal (PDF)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700 text-xs sm:text-sm">
-              <tr v-for="item in budgetItems" :key="item.cat" class="hover:bg-slate-50/80 transition-colors">
-                <td class="py-3.5 px-6 font-semibold text-slate-900">{{ item.cat }}</td>
-                <td class="py-3.5 px-6 font-mono font-bold text-violet-900 text-right whitespace-nowrap">{{ item.amount }}</td>
-                <td class="py-3.5 px-6 text-slate-600">{{ item.desc }}</td>
-              </tr>
-              <tr class="bg-violet-50/60 font-bold border-t-2 border-violet-200">
-                <td class="py-4 px-6 text-slate-900">Total Orçamentado</td>
-                <td class="py-4 px-6 font-mono text-violet-950 text-right text-base whitespace-nowrap">1.500 €</td>
-                <td class="py-4 px-6 text-violet-900 text-xs font-semibold">Valor total do prémio da 4.ª edição do concurso</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </Card>
-    </section>
-
-    <!-- O Kit EntreNós de Replicabilidade (Secções 4 e 13 do PDF) -->
-    <section class="content-wrap space-y-8" aria-labelledby="kit-title">
-      <div class="max-w-2xl">
-        <Badge variant="outline" class="mb-2">Secções 4 e 13 do PDF</Badge>
-        <h2 id="kit-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          O «Kit EntreNós» e a Partilha Diocesana
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-2">
-          O projeto foi concebido para não morrer na teoria nem ficar fechado. O modelo será documentado e disponibilizado para que outras paróquias da Diocese do Porto possam implementá-lo facilmente.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        <Card
-          v-for="elem in kitElements"
-          :key="elem.title"
-          class="border-slate-200 bg-white hover:border-slate-300 transition-all hover:shadow-xs"
-        >
-          <CardHeader class="p-5 pb-2">
-            <div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-900 flex items-center justify-center mb-2 border border-violet-100">
-              <CheckCircle2 :size="16" aria-hidden="true" />
+          <CardHeader class="p-5 pb-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xl text-violet-900">{{ phase.number }}</span>
+              <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ phase.badge }}</Badge>
             </div>
-            <CardTitle class="text-sm font-bold text-slate-900">{{ elem.title }}</CardTitle>
+            <CardTitle class="text-base font-bold text-slate-900 leading-snug">{{ phase.title }}</CardTitle>
           </CardHeader>
-          <CardContent class="p-5 pt-0">
-            <p class="text-xs text-slate-600 leading-relaxed">{{ elem.desc }}</p>
+          <CardContent class="p-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {{ phase.description }}
           </CardContent>
         </Card>
       </div>
     </section>
 
-    <!-- Entidades Parceiras & Rede Comunitária de Sermonde -->
-    <CommunityPartners />
+    <Separator />
 
-    <!-- Alinhamento com ODS e Laudato Si (Secção 10 do PDF) -->
-    <section class="content-wrap space-y-6" aria-labelledby="ods-title">
-      <div class="max-w-2xl">
-        <Badge variant="secondary" class="mb-2">Secção 10 do PDF</Badge>
-        <h2 id="ods-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Contributo para os ODS e Laudato Si'
+    <!-- Orçamento Proposto: 1.500 € (Secção 11 do PDF) -->
+    <section class="content-wrap space-y-8">
+      <div class="max-w-3xl space-y-2">
+        <Badge variant="brand">Transparência Financeira</Badge>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Orçamento proposto para o prémio (1.500 €)
         </h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-2">
-          O EntreNós responde aos Objetivos de Desenvolvimento Sustentável da ONU e acolhe a visão da ecologia integral da Igreja Católica:
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Aplicação responsável em 5 rubricas diretas para o ciclo piloto de 3 meses, sem compra supérflua de computadores nem encargos com rendas.
         </p>
       </div>
 
-      <OdsGrid />
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <Card
+          v-for="item in budgetItems"
+          :key="item.phase"
+          class="border-slate-200 bg-slate-50/50 flex flex-col justify-between"
+        >
+          <CardHeader class="p-5 pb-3 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ item.phase }}</Badge>
+              <span class="font-mono font-bold text-base text-violet-900">{{ item.amount }}</span>
+            </div>
+          </CardHeader>
+          <CardContent class="p-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {{ item.description }}
+          </CardContent>
+        </Card>
+      </div>
     </section>
+
+    <Separator />
+
+    <!-- ODS Alinhados -->
+    <OdsGrid />
 
   </div>
 </template>

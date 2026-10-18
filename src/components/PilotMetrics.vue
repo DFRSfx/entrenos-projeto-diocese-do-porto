@@ -11,10 +11,9 @@ import { ShieldCheck } from 'lucide-vue-next'
         id="metrics-heading"
         kicker="Metas do Projeto-Piloto"
         title="O impacto que queremos criar nos primeiros 3 meses"
-        subtitle="Metas realistas e focadas na proximidade humana: garantir atenção contínua e dedicada a cada idoso, sem sobrecarregar os jovens voluntários."
-      />
+        subtitle="Metas de planeamento submetidas à Diocese do Porto: quatro workshops por mês no Centro Social de Sermonde, promovendo participação ativa e aprendizagem recíproca."\n      />
 
-      <!-- Grelha Editorial com Réguas Tipográficas — Zero Caixas Monótonas -->
+      <!-- Grelha Editorial com Réguas Tipográficas — 6 Indicadores Oficiais -->
       <div class="metrics-ledger">
         <div
           v-for="metric in PILOT_METRICS"
@@ -33,13 +32,13 @@ import { ShieldCheck } from 'lucide-vue-next'
         </div>
       </div>
 
-      <!-- Nota de Prestação de Contas Paroquial -->
+      <!-- Nota de Transparência e Planeamento -->
       <div class="metrics-audit-note">
         <div class="audit-icon" aria-hidden="true">
           <ShieldCheck :size="18" />
         </div>
         <p class="audit-text">
-          <strong>Acompanhamento e Transparência:</strong> Cada momento de contacto é acompanhado com discrição pela equipa paroquial, assegurando a segurança dos participantes e a prestação de contas à Diocese do Porto no relatório final.
+          <strong>Transparência e Planeamento:</strong> Os valores indicados são propostas de referência para o período piloto de 3 meses. As atividades serão articuladas de perto com as entidades dinamizadoras e ajustadas de forma participada com a comunidade.
         </p>
       </div>
     </div>
@@ -61,7 +60,7 @@ import { ShieldCheck } from 'lucide-vue-next'
   }
 }
 
-/* ==========================================================================\
+/* ==========================================================================
    Grelha Ledger / Editorial — Dividida por Réguas Limpas
    ========================================================================== */
 .metrics-ledger {
@@ -79,7 +78,7 @@ import { ShieldCheck } from 'lucide-vue-next'
 
 @media (min-width: 1024px) {
   .metrics-ledger {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -99,11 +98,15 @@ import { ShieldCheck } from 'lucide-vue-next'
 }
 
 @media (min-width: 1024px) {
-  .ledger-item {
+  .ledger-item:nth-child(odd) {
     border-right: 1px solid var(--color-border-dark);
   }
-  .ledger-item:last-child {
+  .ledger-item:nth-child(3n) {
     border-right: none;
+  }
+  .ledger-item:nth-child(3n + 1),
+  .ledger-item:nth-child(3n + 2) {
+    border-right: 1px solid var(--color-border-dark);
   }
 }
 
@@ -118,18 +121,20 @@ import { ShieldCheck } from 'lucide-vue-next'
 }
 
 .ledger-num {
-  font-family: var(--font-sans);
-  font-size: clamp(2.75rem, 4.5vw, 3.75rem);
+  font-size: 2.75rem;
   font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1;
-  color: var(--color-brand);
-  letter-spacing: -0.04em;
+  color: var(--color-brand-dark);
 }
 
 .ledger-unit {
-  font-size: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-muted);
 }
 
 .ledger-info {
@@ -139,30 +144,27 @@ import { ShieldCheck } from 'lucide-vue-next'
 }
 
 .ledger-label {
-  font-family: var(--font-sans);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-ink);
   line-height: 1.3;
-  margin: 0;
 }
 
 .ledger-desc {
   font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--color-text-muted);
-  margin: 0;
+  color: var(--color-ink-muted);
 }
 
-/* ==========================================================================\
+/* ==========================================================================
    Nota de Auditoria
    ========================================================================== */
 .metrics-audit-note {
-  margin-top: 3rem;
-  padding: 1.25rem 1.75rem;
-  border-radius: 12px;
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
   background-color: var(--color-bg-subtle);
-  border: 1px solid var(--color-border-dark);
+  border: 1px solid var(--color-border);
   display: flex;
   align-items: flex-start;
   gap: 1rem;
@@ -170,18 +172,17 @@ import { ShieldCheck } from 'lucide-vue-next'
 
 .audit-icon {
   color: var(--color-brand);
-  margin-top: 0.15rem;
   flex-shrink: 0;
+  margin-top: 0.15rem;
 }
 
 .audit-text {
   font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--color-text-muted);
-  margin: 0;
+  color: var(--color-ink-muted);
 }
 
 .audit-text strong {
-  color: var(--color-text);
+  color: var(--color-ink);
 }
 </style>

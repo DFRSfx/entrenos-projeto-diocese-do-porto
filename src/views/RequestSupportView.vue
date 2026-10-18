@@ -1,165 +1,82 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import {
   PhoneCall,
   Church,
   Heart,
   CheckCircle2,
   Users,
-  Send,
   ArrowRight,
   ShieldCheck,
-  Mail,
-  MapPin
+  MapPin,
+  Calendar,
+  AlertCircle,
+  Clock,
+  Sparkles
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import TurnstileWidget from '@/components/TurnstileWidget.vue'
-import { sendEmailNotification } from '@/services/emailService'
-
-const form = ref({
-  name: '',
-  phone: '',
-  parish: 'Sermonde (Vila Nova de Gaia)',
-  type: 'familiar',
-  helpTypes: ['conversa', 'digital'],
-  notes: ''
-})
-
-const isSubmitted = ref(false)
-const isSubmitting = ref(false)
-const errorMessage = ref('')
-const turnstileToken = ref('')
-const turnstileRef = ref<InstanceType<typeof TurnstileWidget> | null>(null)
-
-const toggleHelpType = (val: string) => {
-  const idx = form.value.helpTypes.indexOf(val)
-  if (idx > -1) {
-    form.value.helpTypes.splice(idx, 1)
-  } else {
-    form.value.helpTypes.push(val)
-  }
-}
-
-const handleSubmit = async () => {
-  errorMessage.value = ''
-  if (!form.value.name || !form.value.phone) {
-    errorMessage.value = 'Por favor, preencha o seu nome e um número de contacto.'
-    return
-  }
-
-  if (!turnstileToken.value) {
-    errorMessage.value = 'Por favor, aguarde a conclusão da verificação de segurança anti-bot.'
-    return
-  }
-
-  isSubmitting.value = true
-  try {
-    const result = await sendEmailNotification({
-      type: 'request_support',
-      turnstileToken: turnstileToken.value,
-      data: {
-        name: form.value.name,
-        phone: form.value.phone,
-        parish: form.value.parish,
-        type: form.value.type,
-        helpTypes: [...form.value.helpTypes],
-        notes: form.value.notes
-      }
-    })
-
-    if (!result.success) {
-      errorMessage.value = result.message
-      return
-    }
-
-    isSubmitted.value = true
-  } catch (err: any) {
-    errorMessage.value = err?.message || 'Ocorreu um erro ao submeter o pedido.'
-  } finally {
-    isSubmitting.value = false
-  }
-}
-
-const resetForm = () => {
-  form.value = {
-    name: '',
-    phone: '',
-    parish: 'Sermonde (Vila Nova de Gaia)',
-    type: 'familiar',
-    helpTypes: ['conversa', 'digital'],
-    notes: ''
-  }
-  turnstileToken.value = ''
-  turnstileRef.value?.reset()
-  isSubmitted.value = false
-}
+import { SITE_INFO, REGISTRATION_CHANNELS } from '@/data/siteContent'
 </script>
 
 <template>
   <div class="bg-white min-h-screen">
     
-    <!-- Hero com Formato de Balcão Comunitário de Acolhimento -->
+    <!-- Hero Informativo: Balcão Comunitário e Participação -->
     <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
       <div class="content-wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          <!-- Coluna Esquerda: Mensagem de Acolhimento e Ação -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="space-y-3">
-              <div class="flex items-center gap-2 flex-wrap">
-                <Badge variant="brand">Apoio Comunitário Gratuito</Badge>
-                <Badge variant="outline">Paróquia de Sermonde (São Pedro)</Badge>
-              </div>
-              
-              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Estamos aqui para acompanhar quem mais precisa.
-              </h1>
-              
-              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                Se é familiar, vizinho ou o próprio interessado em receber visitas regulares de amizade ou apoio prático com telemóveis e tecnologia, preencha os dados abaixo.
-              </p>
+          <div class="lg:col-span-8 space-y-5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <Badge variant="brand">Participação Gratuita</Badge>
+              <Badge variant="outline">Centro Social de Sermonde</Badge>
+              <Badge variant="secondary">Diocese do Porto</Badge>
             </div>
+            
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Como participar nos workshops intergeracionais
+            </h1>
+            
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+              Todas as atividades do <strong class="text-slate-900 font-semibold">EntreNós</strong> são gratuitas e abertas a todas as idades, tendo as pessoas idosas de Sermonde como público-alvo principal. Consulta as modalidades de acesso e os canais de inscrição planeados para o projeto-piloto.
+            </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <Button as="a" href="#formulario" size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center gap-2">
-                <span>Preencher Pedido Online</span>
-                <ArrowRight :size="16" aria-hidden="true" />
-              </Button>
-              <Button as="a" href="#canais" variant="outline" size="lg" class="text-slate-700 font-semibold">
-                <span>Ver Outros Canais de Contacto</span>
-              </Button>
+            <div class="flex items-center gap-3 pt-2 flex-wrap">
+              <RouterLink to="/como-funciona">
+                <Button size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-bold gap-2">
+                  <span>Conhecer os 12 Workshops</span>
+                  <ArrowRight :size="16" />
+                </Button>
+              </RouterLink>
+              <RouterLink to="/seguranca">
+                <Button variant="outline" size="lg" class="font-semibold text-slate-700">
+                  <span>Salvaguarda & Segurança</span>
+                </Button>
+              </RouterLink>
             </div>
           </div>
 
-          <!-- Coluna Direita: Regras Oficiais de Triagem e Salvaguarda -->
-          <div class="lg:col-span-5">
-            <Card class="border-slate-300 shadow-sm bg-white">
-              <CardHeader class="p-6 pb-3">
-                <div class="flex items-center gap-2 text-violet-900 mb-1">
-                  <ShieldCheck :size="20" aria-hidden="true" />
-                  <Badge variant="outline" class="font-mono text-2xs">Salvaguardas Oficiais (Secção 6)</Badge>
+          <div class="lg:col-span-4">
+            <Card class="border-violet-200 bg-violet-50/50 shadow-xs">
+              <CardHeader class="p-5 pb-3">
+                <div class="flex items-center gap-2 text-violet-900 font-bold text-sm">
+                  <MapPin :size="18" />
+                  <span>Espaço das Atividades</span>
                 </div>
-                <CardTitle class="text-lg font-bold text-slate-900">Como é validado cada pedido</CardTitle>
+                <CardTitle class="text-lg font-bold text-slate-900 pt-1">
+                  Centro Social de Sermonde
+                </CardTitle>
                 <CardDescription class="text-xs text-slate-600">
-                  Garantias formais constantes na candidatura do projeto:
+                  Rua da Igreja, Sermonde · Vila Nova de Gaia
                 </CardDescription>
               </CardHeader>
-              <CardContent class="p-6 pt-0 space-y-3">
-                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                  <CheckCircle2 :size="16" class="text-violet-900 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span><strong>Integração institucional:</strong> Idosos integrados preferencialmente através de instituição parceira, pároco ou adulto de referência.</span>
-                </div>
-                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                  <CheckCircle2 :size="16" class="text-violet-900 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span><strong>Primeiros contactos validados:</strong> Cada nova visita é avaliada e acompanhada com o conhecimento da rede local.</span>
-                </div>
-                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                  <CheckCircle2 :size="16" class="text-violet-900 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span><strong>Limites claros:</strong> Os voluntários não realizam apoio domiciliário intensivo, administração de medicamentos ou gestão financeira.</span>
-                </div>
+              <CardContent class="p-5 pt-0 space-y-2 text-xs text-slate-600">
+                <p>• Espaço cedido pela Junta de Freguesia de Sermonde</p>
+                <p>• Capacidade aproximada para 80 pessoas</p>
+                <p>• Equipado com plataforma elevatória para acessibilidade total</p>
               </CardContent>
             </Card>
           </div>
@@ -168,253 +85,127 @@ const resetForm = () => {
       </div>
     </header>
 
-    <!-- Secção Canais de Proximidade (Shadcn Cards) -->
-    <section id="canais" class="py-16 bg-white border-b border-slate-200" aria-labelledby="canais-heading">
-      <div class="content-wrap space-y-10">
-        <div class="max-w-2xl">
-          <Badge variant="outline" class="mb-2">Formas de Solicitação (Secção 3 do PDF)</Badge>
-          <h2 id="canais-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Pedidos online, por telefone ou presencialmente
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-2">
-            As pessoas que não utilizem internet poderão continuar a pedir apoio por telefone ou presencialmente, através das entidades envolvidas.
-          </p>
-        </div>
+    <!-- Secção Principal: Princípios de Participação & 4 Canais Previstos -->
+    <main class="py-14 md:py-20">
+      <div class="content-wrap space-y-12">
 
+        <!-- Bloco de Princípios de Acesso -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card class="border-slate-200 bg-white hover:border-slate-300 transition-all">
-            <CardHeader class="p-6 pb-2">
-              <div class="p-2.5 rounded-lg bg-violet-50 text-violet-900 border border-violet-100 w-max mb-3" aria-hidden="true">
-                <Church :size="20" />
+          <Card class="border-slate-200">
+            <CardContent class="p-6 space-y-2">
+              <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
+                <CheckCircle2 :size="22" />
               </div>
-              <CardTitle class="text-base font-bold text-slate-900">Presencialmente</CardTitle>
-            </CardHeader>
-            <CardContent class="p-6 pt-2">
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Diretamente junto da Paróquia de Sermonde (São Pedro) ou através da instituição e entidade parceira local.
+              <h3 class="text-base font-bold text-slate-900">Entrada Totalmente Gratuita</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Nenhum participante paga para participar nos workshops ou receber apoio nas sessões digitais de telemóvel.
               </p>
             </CardContent>
           </Card>
 
-          <Card class="border-slate-200 bg-white hover:border-slate-300 transition-all">
-            <CardHeader class="p-6 pb-2">
-              <div class="p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-100 w-max mb-3" aria-hidden="true">
-                <PhoneCall :size="20" />
+          <Card class="border-slate-200">
+            <CardContent class="p-6 space-y-2">
+              <div class="w-10 h-10 rounded-lg bg-violet-50 text-violet-900 flex items-center justify-center font-bold">
+                <Calendar :size="22" />
               </div>
-              <CardTitle class="text-base font-bold text-slate-900">Por Contacto Telefónico</CardTitle>
-            </CardHeader>
-            <CardContent class="p-6 pt-2">
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Contacto através dos canais da paróquia ou dos responsáveis locais do projeto para acompanhamento personalizado.
+              <h3 class="text-base font-bold text-slate-900">Inscrição Prévia Preferencial</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                A inscrição antes de cada sessão é preferencial para organizar os materiais e assegurar a lotação confortável da sala.
               </p>
             </CardContent>
           </Card>
 
-          <Card class="border-slate-200 bg-white hover:border-slate-300 transition-all">
-            <CardHeader class="p-6 pb-2">
-              <div class="p-2.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-100 w-max mb-3" aria-hidden="true">
-                <Send :size="20" />
+          <Card class="border-slate-200">
+            <CardContent class="p-6 space-y-2">
+              <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-800 flex items-center justify-center font-bold">
+                <Users :size="22" />
               </div>
-              <CardTitle class="text-base font-bold text-slate-900">Online pelo Formulário</CardTitle>
-            </CardHeader>
-            <CardContent class="p-6 pt-2">
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Preenchimento simples e seguro da ficha abaixo. O pedido é enviado diretamente para paroquia@sermonde.pt.
+              <h3 class="text-base font-bold text-slate-900">Acesso Livre no Próprio Dia</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                A comparência no próprio dia da sessão é permitida mediante existência de lugares livres e registo à entrada.
               </p>
             </CardContent>
           </Card>
         </div>
-      </div>
-    </section>
 
-    <!-- Formulário de Sinalização e Apoio -->
-    <section id="formulario" class="py-16 md:py-24 bg-slate-50" aria-labelledby="form-apoio-heading">
-      <div class="content-wrap">
-        <div class="max-w-2xl mx-auto">
-          <Card class="border-slate-300 shadow-md bg-white">
-            <CardHeader class="p-6 sm:p-8 pb-4">
-              <div class="flex items-center justify-between">
-                <CardTitle id="form-apoio-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
-                  Formulário de Pedido de Apoio
-                </CardTitle>
-                <Badge variant="brand">Sermonde</Badge>
-              </div>
-              <CardDescription class="text-sm text-slate-600 mt-1">
-                Indique os dados de contacto. A equipa entrará em contacto para validar o pedido e orientar os passos seguintes.
-              </CardDescription>
-            </CardHeader>
+        <Separator />
 
-            <Separator />
+        <!-- Os 4 Canais de Inscrição Oficiais Previstos (Secção 7 do PDF) -->
+        <div class="space-y-6">
+          <div>
+            <Badge variant="brand">Secção 7 da Proposta</Badge>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
+              Canais Oficiais de Inscrição e Sinalização Previstos
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">
+              De acordo com o plano oficial do projeto, serão disponibilizados quatro pontos de contacto de proximidade na freguesia para facilitar a inscrição dos seniores e famílias.
+            </p>
+          </div>
 
-            <CardContent class="p-6 sm:p-8 pt-6">
-              <!-- Mensagem de Sucesso -->
-              <div
-                v-if="isSubmitted"
-                class="p-6 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-4"
-                role="status"
-                aria-live="polite"
-              >
-                <div class="flex items-center gap-3">
-                  <CheckCircle2 :size="28" class="text-emerald-600 shrink-0" aria-hidden="true" />
-                  <div>
-                    <h3 class="text-lg font-bold text-emerald-950">Pedido registado com sucesso!</h3>
-                    <p class="text-sm text-emerald-800 mt-1">
-                      O seu pedido foi recebido pela <strong>Paróquia de Sermonde</strong> (paroquia@sermonde.pt). Entraremos em contacto brevemente através do número <strong>{{ form.phone }}</strong>.
-                    </p>
-                  </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <Card
+              v-for="channel in REGISTRATION_CHANNELS"
+              :key="channel.id"
+              class="border-slate-200 hover:border-violet-300 transition-all"
+            >
+              <CardHeader class="p-5 pb-3">
+                <div class="flex items-center justify-between gap-2">
+                  <CardTitle class="text-base font-bold text-slate-900">
+                    {{ channel.title }}
+                  </CardTitle>
                 </div>
-                <Button type="button" variant="outline" class="border-emerald-300 text-emerald-900 hover:bg-emerald-100" @click="resetForm">
-                  <span>Submeter outro pedido</span>
-                  <ArrowRight :size="14" aria-hidden="true" />
-                </Button>
-              </div>
-
-              <!-- Formulário Ativo -->
-              <form
-                v-else
-                class="space-y-5"
-                :aria-busy="isSubmitting"
-                @submit.prevent="handleSubmit"
-              >
-                <div
-                  v-if="errorMessage"
-                  class="p-3.5 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs font-semibold"
-                  role="alert"
-                  aria-live="assertive"
-                >
-                  {{ errorMessage }}
+                <CardDescription class="text-xs text-slate-600 pt-1">
+                  {{ channel.description }}
+                </CardDescription>
+              </CardHeader>
+              <CardFooter class="p-5 pt-0">
+                <div class="flex items-center gap-1.5 text-xs font-mono font-medium text-violet-900 bg-violet-50 px-2.5 py-1 rounded-md">
+                  <Clock :size="13" />
+                  <span>{{ channel.status }}</span>
                 </div>
+              </CardFooter>
+            </Card>
+          </div>
 
-                <div class="space-y-1.5">
-                  <label for="name" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                    Nome de Contacto <span class="text-red-500" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="name"
-                    v-model="form.name"
-                    type="text"
-                    required
-                    aria-required="true"
-                    autocomplete="name"
-                    class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
-                    placeholder="Ex.: António Moreira"
-                  />
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div class="space-y-1.5">
-                    <label for="phone" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                      Telefone / Telemóvel <span class="text-red-500" aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="phone"
-                      v-model="form.phone"
-                      type="tel"
-                      required
-                      aria-required="true"
-                      autocomplete="tel"
-                      class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
-                      placeholder="912 345 678"
-                    />
-                  </div>
-
-                  <div class="space-y-1.5">
-                    <label for="type" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                      Quem está a pedir o apoio?
-                    </label>
-                    <select
-                      id="type"
-                      v-model="form.type"
-                      class="w-full h-10 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all"
-                    >
-                      <option value="proprio">O próprio idoso</option>
-                      <option value="familiar">Familiar ou vizinho de Sermonde</option>
-                      <option value="instituicao">Instituição ou entidade parceira</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Tipo de Apoio Pretendido com Fieldset e Checkboxes Acessíveis -->
-                <fieldset class="space-y-2 pt-2 border-0 p-0 m-0">
-                  <legend class="text-xs font-bold text-slate-900 uppercase tracking-wide block mb-1">
-                    Tipo de Apoio Pretendido (Secção 3 do PDF)
-                  </legend>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      role="checkbox"
-                      :aria-checked="form.helpTypes.includes('conversa')"
-                      class="flex items-center gap-2 p-2.5 rounded-md border text-left text-xs transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-600"
-                      :class="form.helpTypes.includes('conversa') ? 'border-violet-600 bg-violet-50 text-violet-950 font-semibold' : 'border-slate-200 text-slate-700 hover:bg-slate-50'"
-                      @click="toggleHelpType('conversa')"
-                      @keydown.space.prevent="toggleHelpType('conversa')"
-                      @keydown.enter.prevent="toggleHelpType('conversa')"
-                    >
-                      <CheckCircle2 v-if="form.helpTypes.includes('conversa')" :size="14" class="text-violet-700 shrink-0" aria-hidden="true" />
-                      <span v-else class="w-3.5 shrink-0" aria-hidden="true"></span>
-                      <span>Apoio Humano (Visitas, conversa, companhia)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      role="checkbox"
-                      :aria-checked="form.helpTypes.includes('digital')"
-                      class="flex items-center gap-2 p-2.5 rounded-md border text-left text-xs transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-600"
-                      :class="form.helpTypes.includes('digital') ? 'border-violet-600 bg-violet-50 text-violet-950 font-semibold' : 'border-slate-200 text-slate-700 hover:bg-slate-50'"
-                      @click="toggleHelpType('digital')"
-                      @keydown.space.prevent="toggleHelpType('digital')"
-                      @keydown.enter.prevent="toggleHelpType('digital')"
-                    >
-                      <CheckCircle2 v-if="form.helpTypes.includes('digital')" :size="14" class="text-violet-700 shrink-0" aria-hidden="true" />
-                      <span v-else class="w-3.5 shrink-0" aria-hidden="true"></span>
-                      <span>Apoio Digital (Telemóvel, chamadas, serviços)</span>
-                    </button>
-                  </div>
-                </fieldset>
-
-                <!-- Observações -->
-                <div class="space-y-1.5">
-                  <label for="notes" class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                    Notas ou Localização em Sermonde (Opcional)
-                  </label>
-                  <textarea
-                    id="notes"
-                    v-model="form.notes"
-                    rows="3"
-                    class="w-full p-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-transparent transition-all resize-none"
-                    placeholder="Indique a rua, horários preferenciais ou alguma necessidade específica..."
-                  ></textarea>
-                </div>
-
-                <!-- Widget Cloudflare Turnstile -->
-                <div class="pt-2">
-                  <TurnstileWidget
-                    ref="turnstileRef"
-                    v-model="turnstileToken"
-                  />
-                </div>
-
-                <!-- Botão de Envio -->
-                <Button
-                  type="submit"
-                  size="lg"
-                  :disabled="isSubmitting"
-                  class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2 mt-2 cursor-pointer"
-                >
-                  <span v-if="isSubmitting">A enviar para a Paróquia de Sermonde...</span>
-                  <span v-else>Submeter Pedido de Apoio</span>
-                  <Send :size="16" aria-hidden="true" />
-                </Button>
-                
-                <p class="text-2xs text-slate-500 text-center">
-                  Os dados recolhidos serão tratados com rigorosa discrição e destinam-se unicamente ao acompanhamento pelo projeto EntreNós em Sermonde.
-                </p>
-              </form>
-            </CardContent>
-          </Card>
+          <!-- Alerta Institucional de Transparência -->
+          <div class="p-5 sm:p-6 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-4">
+            <AlertCircle :size="22" class="text-amber-700 shrink-0 mt-0.5" />
+            <div class="space-y-1 text-sm text-amber-950">
+              <strong class="font-bold block text-amber-900">
+                Estado Atual dos Canais e Proteção de Dados
+              </strong>
+              <p class="leading-relaxed">
+                Os contactos telefónicos, horários de atendimento específicos e o procedimento formal de registo estão em articulação entre o Grupo de Jovens, a Junta de Freguesia e a Paróquia. Não recolhemos dados pessoais através de formulários digitais nesta fase, garantindo total transparência e rigor com as normas do RGPD.
+              </p>
+            </div>
+          </div>
         </div>
+
+        <Separator />
+
+        <!-- Enquadramento do Acompanhamento Individual Complementar (Secção 14 do PDF) -->
+        <Card class="border-slate-200 bg-slate-50/60">
+          <CardHeader class="p-6 pb-3">
+            <div class="flex items-center gap-2">
+              <Badge variant="secondary">Secção 14 do Documento</Badge>
+              <span class="text-xs font-mono text-slate-500 font-semibold">Âmbito Complementar</span>
+            </div>
+            <CardTitle class="text-xl font-bold text-slate-900 pt-1">
+              Acompanhamento Individual Complementar
+            </CardTitle>
+          </CardHeader>
+          <CardContent class="p-6 pt-0 space-y-3 text-sm text-slate-700 leading-relaxed">
+            <p>
+              O núcleo do piloto do EntreNós assenta nos <strong>12 workshops intergeracionais no Centro Social de Sermonde</strong>. Qualquer acompanhamento individual posterior a pessoas em situação de maior vulnerabilidade tem caráter meramente complementar.
+            </p>
+            <p>
+              Esse acompanhamento dependerá sempre de condições próprias, avaliação de segurança, autorização formal e procedimentos específicos definidos antes do arranque, não se apresentando nesta fase como um serviço de assistência domiciliar ou clínico operacional.
+            </p>
+          </CardContent>
+        </Card>
+
       </div>
-    </section>
+    </main>
 
   </div>
 </template>
