@@ -403,6 +403,7 @@ export const COMMUNITY_PARTNERS: CommunityPartner[] = [
     name: 'Tenda do Encontro (Maranatha — IPSS)',
     logo: '/partners/tenda-do-encontro-maranatha.png',
     website: 'https://maranatha.com/',
+    instagram: 'https://www.instagram.com/tendadoencontro.ipss/',
     roleSummary: 'Dinamização de workshops mensais de partilha de vivências e acolhimento comunitário.'
   },
   {

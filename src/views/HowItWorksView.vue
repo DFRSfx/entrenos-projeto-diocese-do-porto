@@ -126,7 +126,7 @@ const whatWeDoNot = [
               class="border-slate-200 hover:border-violet-300 transition-all flex flex-col justify-between"
             >
               <CardHeader class="p-5 pb-3 space-y-2">
-                <Badge variant="secondary" class="text-2xs font-mono font-bold w-max">{{ item.frequency }}</Badge>
+                <Badge variant="secondary" class="text-2xs font-mono font-bold max-w-full text-left whitespace-normal leading-tight py-1 px-2.5 inline-block">{{ item.frequency }}</Badge>
                 <CardTitle class="text-base font-bold text-slate-900 leading-snug">{{ item.entity }}</CardTitle>
               </CardHeader>
               <CardContent class="p-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">

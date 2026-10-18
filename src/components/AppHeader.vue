@@ -144,7 +144,6 @@ onUnmounted(() => {
             class="header-pill-cta"
             aria-label="Conhecer o modelo e como participar nos workshops"
           >
-            <Sparkles :size="16" class="cta-icon" aria-hidden="true" />
             <span class="cta-text">Como Participar</span>
           </RouterLink>
 
@@ -239,7 +238,6 @@ onUnmounted(() => {
           class="aside-cta-btn"
           @click="closeMobileMenu"
         >
-          <Sparkles :size="16" aria-hidden="true" />
           <span>Como Participar</span>
         </RouterLink>
       </div>
