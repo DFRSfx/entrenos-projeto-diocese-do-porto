@@ -22,7 +22,7 @@ const scrollToTop = () => {
 
 <template>
   <footer role="contentinfo" class="site-footer">
-    <!-- Linha de brilho superior subtil para separar do fundo claro da página -->
+    <!-- Linha de brilho superior subtil em tom lilás/rosa -->
     <div class="footer-top-glow" aria-hidden="true"></div>
 
     <div class="container footer-inner">
@@ -31,14 +31,12 @@ const scrollToTop = () => {
         <!-- Coluna 1: Identidade e Enquadramento da Candidatura -->
         <div class="footer-col brand-col">
           <RouterLink to="/" class="footer-brand" aria-label="EntreNós — Voltar ao Início">
-            <div class="footer-logo-badge">
-              <img
-                src="/logo1-rect.png"
-                alt="Logótipo EntreNós"
-                class="footer-logo-img"
-                loading="lazy"
-              />
-            </div>
+            <img
+              src="/logo1-horiz-transparent.png"
+              alt="Logótipo EntreNós"
+              class="footer-logo-img"
+              loading="lazy"
+            />
           </RouterLink>
 
           <p class="brand-desc">
@@ -227,26 +225,35 @@ const scrollToTop = () => {
 <style scoped>
 .site-footer {
   position: relative;
-  background-color: #0b0718;
-  color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 4.5rem 0 2.25rem;
+  background-color: #f7eaf7;
+  background: linear-gradient(180deg, #fcf4fb 0%, #f6e6f6 50%, #f2daf2 100%);
+  color: #334155;
+  border-top: 1px solid rgba(168, 85, 247, 0.3);
+  padding: 3.5rem 0 2rem;
   font-size: 0.875rem;
   overflow: hidden;
 }
 
-/* Linha luminosa de destaque no topo do rodapé */
+@media (min-width: 640px) {
+  .site-footer {
+    padding: 4.5rem 0 2.5rem;
+  }
+}
+
+/* Linha luminosa de destaque no topo do rodapé em tom lilás/rosa */
 .footer-top-glow {
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(80%, 48rem);
-  height: 1px;
+  width: min(85%, 52rem);
+  height: 2px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(168, 85, 247, 0.55) 50%,
+    rgba(192, 132, 252, 0.6) 30%,
+    rgba(216, 70, 239, 0.7) 50%,
+    rgba(192, 132, 252, 0.6) 70%,
     transparent 100%
   );
 }
@@ -254,25 +261,31 @@ const scrollToTop = () => {
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  .footer-inner {
+    gap: 3.5rem;
+  }
 }
 
 .footer-main-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2.25rem;
 }
 
 @media (min-width: 640px) {
   .footer-main-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
+    gap: 2.75rem;
   }
 }
 
 @media (min-width: 1024px) {
   .footer-main-grid {
-    grid-template-columns: 1.55fr 0.95fr 1.15fr 1.15fr;
+    grid-template-columns: 1.5fr 0.95fr 1.15fr 1.15fr;
     gap: 2.5rem;
   }
 }
@@ -280,52 +293,65 @@ const scrollToTop = () => {
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+/* Em mobile, a coluna da marca fica centralizada para um impacto visual mais nobre e acolhedor */
+.brand-col {
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .brand-col {
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  width: max-content;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.footer-logo-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.96);
-  padding: 0.35rem 0.75rem;
-  border-radius: 0.6rem;
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.footer-brand:hover .footer-logo-badge {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.2);
+.footer-brand:hover {
+  transform: translateY(-2px);
 }
 
 .footer-logo-img {
-  height: 2.1rem;
+  height: 2.75rem;
   width: auto;
   object-fit: contain;
   display: block;
 }
 
+@media (min-width: 640px) {
+  .footer-logo-img {
+    height: 3.15rem;
+  }
+}
+
 .brand-desc {
   font-size: 0.875rem;
   line-height: 1.6;
-  color: #cbd5e1;
-  max-width: 22rem;
+  color: #475569;
+  max-width: 23rem;
   margin: 0;
 }
 
 .brand-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .brand-tags {
+    justify-content: flex-start;
+  }
 }
 
 .tag-item {
@@ -333,42 +359,63 @@ const scrollToTop = () => {
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.2rem 0.55rem;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.6rem;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  color: #581c87;
+  box-shadow: 0 1px 3px rgba(109, 40, 217, 0.05);
 }
 
 .footer-pdf-card {
   margin-top: 0.25rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .footer-pdf-card {
+    justify-content: flex-start;
+  }
 }
 
 .pdf-link {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: 0.65rem;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.85rem;
+  background: #ffffff;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06);
+  color: #1e1b4b;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  max-width: 20rem;
+}
+
+@media (min-width: 640px) {
+  .pdf-link {
+    width: auto;
+    max-width: none;
+  }
 }
 
 .pdf-link:hover {
-  background-color: rgba(168, 85, 247, 0.12);
-  border-color: rgba(168, 85, 247, 0.35);
-  transform: translateY(-1px);
+  background-color: #faf5ff;
+  border-color: rgba(168, 85, 247, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.12);
 }
 
 .pdf-icon-box {
   width: 2.1rem;
   height: 2.1rem;
-  border-radius: 0.45rem;
-  background-color: rgba(168, 85, 247, 0.15);
+  border-radius: 0.5rem;
+  background-color: #f3e8ff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -376,45 +423,47 @@ const scrollToTop = () => {
 }
 
 .link-icon {
-  color: #c084fc;
+  color: #7c3aed;
 }
 
 .pdf-info {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
+  text-align: left;
 }
 
 .pdf-title {
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  color: #1e1b4b;
 }
 
 .pdf-meta {
   font-size: 0.6875rem;
   font-family: var(--font-mono);
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .link-ext {
-  margin-left: 0.35rem;
-  opacity: 0.6;
+  margin-left: auto;
+  opacity: 0.7;
+  color: #7c3aed;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .pdf-link:hover .link-ext {
   opacity: 1;
-  transform: translate(1px, -1px);
+  transform: translate(2px, -2px);
 }
 
 .footer-col-title {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 800;
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #ffffff;
+  color: #4c1d95;
   margin: 0;
 }
 
@@ -424,32 +473,32 @@ const scrollToTop = () => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .footer-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #cbd5e1;
+  color: #334155;
   text-decoration: none;
   font-size: 0.875rem;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-link:hover {
-  color: #ffffff;
+  color: #6d28d9;
   transform: translateX(3px);
 }
 
 .footer-link.router-link-exact-active {
-  color: #e9d5ff;
-  font-weight: 600;
+  color: #581c87;
+  font-weight: 700;
 }
 
 .link-arrow,
 .entity-icon {
-  color: #a855f7;
+  color: #7c3aed;
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
@@ -459,9 +508,10 @@ const scrollToTop = () => {
 }
 
 .link-ext-subtle {
-  opacity: 0.55;
-  margin-left: 0.15rem;
+  opacity: 0.6;
+  margin-left: 0.2rem;
   flex-shrink: 0;
+  color: #7c3aed;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -484,7 +534,7 @@ const scrollToTop = () => {
 }
 
 .contact-icon {
-  color: #a855f7;
+  color: #7c3aed;
   flex-shrink: 0;
   margin-top: 0.2rem;
 }
@@ -493,15 +543,15 @@ const scrollToTop = () => {
 .entry-title-link {
   display: block;
   font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  color: #1e1b4b;
   text-decoration: none;
   margin-bottom: 0.1rem;
   transition: color 0.2s ease;
 }
 
 .entry-title-link:hover {
-  color: #d8b4fe;
+  color: #6d28d9;
 }
 
 .map-link {
@@ -511,27 +561,28 @@ const scrollToTop = () => {
 }
 
 .map-link:hover .entry-sub {
-  color: #e2e8f0;
+  color: #581c87;
   text-decoration: underline;
 }
 
 .entry-sub {
   display: block;
   font-size: 0.8125rem;
-  color: #94a3b8;
+  color: #475569;
   line-height: 1.45;
   transition: color 0.2s ease;
 }
 
 .mail-link {
-  color: #cbd5e1;
+  color: #334155;
   text-decoration: none;
   font-size: 0.8125rem;
+  font-weight: 500;
   transition: color 0.2s ease;
 }
 
 .mail-link:hover {
-  color: #d8b4fe;
+  color: #6d28d9;
   text-decoration: underline;
 }
 
@@ -540,19 +591,19 @@ const scrollToTop = () => {
   align-items: center;
   gap: 0.5rem;
   padding-top: 0.65rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
   font-size: 0.8125rem;
-  font-weight: 500;
-  color: #cbd5e1;
+  font-weight: 600;
+  color: #581c87;
 }
 
 .seal-icon {
-  color: #a855f7;
+  color: #7c3aed;
 }
 
 .footer-bottom {
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -572,16 +623,22 @@ const scrollToTop = () => {
   gap: 0.35rem;
 }
 
+@media (max-width: 767px) {
+  .bottom-legal {
+    text-align: center;
+  }
+}
+
 .copyright-line {
   margin: 0;
-  color: #cbd5e1;
-  font-weight: 500;
+  color: #334155;
+  font-weight: 600;
 }
 
 .ethics-line {
   margin: 0;
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .bottom-right-actions {
@@ -589,6 +646,12 @@ const scrollToTop = () => {
   align-items: center;
   gap: 0.75rem;
   flex-wrap: wrap;
+}
+
+@media (max-width: 767px) {
+  .bottom-right-actions {
+    justify-content: center;
+  }
 }
 
 .bottom-badges {
@@ -601,26 +664,29 @@ const scrollToTop = () => {
 .bottom-badge {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
+  font-weight: 600;
   padding: 0.25rem 0.6rem;
-  border-radius: 0.25rem;
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  border-radius: 0.35rem;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  color: #475569;
 }
 
 .diocesan-seal {
-  background-color: rgba(168, 85, 247, 0.15);
-  color: #d8b4fe;
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  background-color: #f3e8ff;
+  color: #581c87;
+  border: 1px solid rgba(168, 85, 247, 0.35);
 }
 
 .scroll-top-btn {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.375rem;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
-  display: inline-flex;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.45rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  box-shadow: 0 1px 3px rgba(109, 40, 217, 0.08);
+  color: #7c3aed;
+  display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -628,9 +694,9 @@ const scrollToTop = () => {
 }
 
 .scroll-top-btn:hover {
-  background-color: rgba(168, 85, 247, 0.2);
-  border-color: rgba(168, 85, 247, 0.4);
-  color: #ffffff;
+  background-color: #f3e8ff;
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #581c87;
   transform: translateY(-2px);
 }
 </style>
