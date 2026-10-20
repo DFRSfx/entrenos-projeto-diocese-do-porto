@@ -146,12 +146,12 @@ const router = createRouter({
   ]
 })
 
-// Transição instantânea sem atrasos artificiais
-router.beforeEach((to, from) => {
+// Transição com Loader Suave de Página
+router.beforeEach(async (to, from) => {
   if (from.name && to.path !== from.path) {
     const rawTitle = (to.meta.title as string) || 'Página'
     const shortTitle = rawTitle.split('|')[0].replace(/—.*$/, '').trim()
-    startPageTransition(shortTitle)
+    await startPageTransition(shortTitle, 700)
   }
 })
 
