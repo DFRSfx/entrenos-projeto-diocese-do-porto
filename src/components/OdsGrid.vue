@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import { ODS_ITEMS } from '@/data/siteContent'
-import { Leaf } from 'lucide-vue-next'
+import { Leaf, HeartHandshake, Users, Recycle, Sparkles, Quote } from 'lucide-vue-next'
 
 // Imagens Oficiais das ODS fornecidas em assets/ods
 import ods03 from '@/assets/ods/03.png'
@@ -25,26 +25,41 @@ const odsColorMap: Record<string, string> = {
   'ODS 11': '#fd9d24',
   'ODS 17': '#19486a'
 }
+
+// 3 Pilares Concretos da Proposta Oficial
+const laudatoPillars = [
+  {
+    icon: HeartHandshake,
+    title: 'Clamor dos Frágeis & Vulneráveis',
+    desc: 'Combate direto ao isolamento e solidão dos seniores em Sermonde, promovendo a escuta atenta e o carinho mútuo entre gerações.'
+  },
+  {
+    icon: Users,
+    title: 'Comunidade Participativa & Fraterna',
+    desc: 'Construção de laços sociais no Centro Social com música, tradições e convívio, fomentando estilos de vida mais solidários.'
+  },
+  {
+    icon: Recycle,
+    title: 'Uso Responsável & Redução do Desperdício',
+    desc: 'Capacitação prática nos telemóveis que os participantes já possuem, reutilizando recursos sem consumismo tecnológico supérfluo.'
+  }
+]
 </script>
 
 <template>
-  <section class="ods-section" aria-labelledby="ods-heading">
+  <section class="ods-section" aria-labelledby="ods-title">
     <div class="container">
       <SectionTitle
-        id="ods-heading"
-        kicker="Secção 10 do PDF Oficial"
-        title="Contributo para os ODS e Laudato Si"
-        subtitle="Alinhamento oficial da proposta com os Objetivos de Desenvolvimento Sustentável e a encíclica Laudato Si."
+        title="Alinhamento com os ODS das Nações Unidas"
+        subtitle="A candidatura do EntreNós contribui diretamente para 5 Objetivos de Desenvolvimento Sustentável da Agenda 2030, reforçando o impacto social e humano na paróquia de Sermonde."
       />
 
-      <!-- Grelha com os Ícones e Imagens Oficiais das ODS -->
       <div class="ods-grid">
         <article
           v-for="item in ODS_ITEMS"
           :key="item.code"
           class="ods-card"
         >
-          <!-- Barra Superior na Cor Oficial da ODS -->
           <div
             class="ods-color-bar"
             :style="{ backgroundColor: odsColorMap[item.code] || '#4c1d95' }"
@@ -52,19 +67,18 @@ const odsColorMap: Record<string, string> = {
           ></div>
 
           <div class="ods-card-body">
-            <!-- Imagem Oficial do Selo ODS -->
-            <div class="ods-image-wrapper">
+            <!-- Logótipo Oficial da ODS -->
+            <div class="ods-logo-container">
               <img
                 :src="odsImageMap[item.code]"
-                :alt="`Logótipo oficial ${item.code} — ${item.title}`"
-                class="ods-img"
-                width="84"
-                height="84"
+                :alt="`Logótipo Oficial ${item.code}: ${item.title}`"
+                class="ods-logo-img"
                 loading="lazy"
               />
             </div>
 
-            <div class="ods-text-content">
+            <!-- Conteúdo Editorial -->
+            <div class="ods-content">
               <span
                 class="ods-badge"
                 :style="{
@@ -82,22 +96,48 @@ const odsColorMap: Record<string, string> = {
         </article>
       </div>
 
-      <!-- Caixa Inspiracional: Laudato Si' com Texto Exato do PDF Oficial -->
-      <div class="laudato-box">
-        <div class="laudato-inner">
-          <div class="laudato-icon-wrapper" aria-hidden="true">
-            <Leaf :size="24" class="laudato-icon" />
+      <!-- Feature Editorial: Compromisso Laudato Si' (Secção 10 do PDF Oficial) -->
+      <article class="laudato-feature">
+        <!-- Top Editorial Banner -->
+        <div class="laudato-header">
+          <div class="laudato-badge-row">
+            <span class="laudato-kicker">
+              <Leaf :size="14" class="laudato-kicker-icon" aria-hidden="true" />
+              <span>Encíclica Social Laudato Si' · Secção 10 da Proposta</span>
+            </span>
+            <span class="laudato-origin">Diocese do Porto · Concurso «Atreve-te a Sonhar!»</span>
           </div>
 
-          <div class="laudato-content">
-            <span class="laudato-tag">Secção 10 do Documento de Candidatura</span>
-            <h3 class="laudato-title">Relação com os Objetivos Laudato Si</h3>
-            <p class="laudato-text">
-              O projeto está também relacionado com os Objetivos Laudato Si, especialmente com o cuidado dos mais vulneráveis, o clamor dos pobres, a construção de comunidades participativas e a promoção de estilos de vida mais solidários. A reutilização de equipamentos contribui para uma utilização mais responsável dos recursos e para a redução do desperdício tecnológico.
+          <h3 class="laudato-headline">
+            Ecologia Humana, Fraternidade e Cuidado dos Vulneráveis
+          </h3>
+          
+          <blockquote class="laudato-quote">
+            <Quote :size="20" class="laudato-quote-mark" aria-hidden="true" />
+            <p>
+              «O projeto está também relacionado com os Objetivos Laudato Si, especialmente com o cuidado dos mais vulneráveis, o clamor dos pobres, a construção de comunidades participativas e a promoção de estilos de vida mais solidários. A reutilização de equipamentos contribui para uma utilização mais responsável dos recursos e para a redução do desperdício tecnológico.»
             </p>
+            <cite class="laudato-cite">— Proposta Oficial de Candidatura (Secção 10)</cite>
+          </blockquote>
+        </div>
+
+        <!-- 3 Pilares Concretos de Implementação -->
+        <div class="laudato-pillars-grid">
+          <div
+            v-for="(pillar, idx) in laudatoPillars"
+            :key="idx"
+            class="laudato-pillar-card"
+          >
+            <div class="laudato-pillar-icon-box" aria-hidden="true">
+              <component :is="pillar.icon" :size="20" class="laudato-pillar-icon" />
+            </div>
+            <div class="laudato-pillar-content">
+              <h4 class="laudato-pillar-title">{{ pillar.title }}</h4>
+              <p class="laudato-pillar-desc">{{ pillar.desc }}</p>
+            </div>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 </template>
@@ -151,122 +191,221 @@ const odsColorMap: Record<string, string> = {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  gap: 1.25rem;
 }
 
-.ods-image-wrapper {
-  width: 76px;
-  height: 76px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  flex-shrink: 0;
+.ods-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  height: 120px;
 }
 
-.ods-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.ods-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
-.ods-text-content {
+.ods-content {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
 .ods-badge {
+  display: inline-block;
+  align-self: flex-start;
   font-family: var(--font-mono, monospace);
   font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.2rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 4px;
-  width: fit-content;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.02em;
 }
 
 .ods-title {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--color-ink);
-  margin-bottom: 0.5rem;
-  line-height: 1.3;
+  margin-bottom: 0.75rem;
 }
 
 .ods-desc {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--color-ink-light);
   margin: 0;
 }
 
-.laudato-box {
-  margin-top: 3.5rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2.25rem;
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.04);
+/* Feature Editorial Laudato Si' — Anti-Slop Craftsman Layout */
+.laudato-feature {
+  margin-top: 4rem;
+  background: linear-gradient(145deg, #fbfdf9 0%, #f4f8f2 100%);
+  border: 1px solid #d1fae5;
+  border-radius: var(--radius-lg, 1.25rem);
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px -8px rgba(6, 95, 70, 0.06);
+  position: relative;
+  overflow: hidden;
 }
 
-.laudato-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .laudato-inner {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 2rem;
+@media (max-width: 640px) {
+  .laudato-feature {
+    padding: 1.5rem;
   }
 }
 
-.laudato-icon-wrapper {
+.laudato-header {
+  margin-bottom: 2rem;
+}
+
+.laudato-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.laudato-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.laudato-kicker-icon {
+  color: #059669;
+}
+
+.laudato-origin {
+  font-size: 0.75rem;
+  color: #047857;
+  font-weight: 600;
+}
+
+.laudato-headline {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #064e3b;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .laudato-headline {
+    font-size: 1.75rem;
+  }
+}
+
+.laudato-quote {
+  position: relative;
+  margin: 0;
+  padding: 1.25rem 1.5rem 1.25rem 2.25rem;
+  background: rgba(255, 255, 255, 0.75);
+  border-left: 3px solid #059669;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.laudato-quote-mark {
+  position: absolute;
+  top: 1rem;
+  left: 0.75rem;
+  color: #10b981;
+  opacity: 0.4;
+}
+
+.laudato-quote p {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #1f2937;
+  font-style: italic;
+}
+
+.laudato-cite {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #047857;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.laudato-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+@media (min-width: 768px) {
+  .laudato-pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.laudato-pillar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.laudato-pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -4px rgba(6, 95, 70, 0.08);
+  border-color: #a7f3d0;
+}
+
+.laudato-pillar-icon-box {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-md);
-  background-color: #ecfdf5;
-  border: 1px solid #a7f3d0;
   flex-shrink: 0;
 }
 
-.laudato-icon {
+.laudato-pillar-icon {
   color: #059669;
 }
 
-.laudato-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.laudato-tag {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #059669;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.35rem;
-}
-
-.laudato-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  margin-bottom: 0.65rem;
-}
-
-.laudato-text {
+.laudato-pillar-title {
   font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--color-ink-light);
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  margin: 0 0 0.35rem 0;
+}
+
+.laudato-pillar-desc {
+  font-size: 0.8125rem;
+  color: #475569;
+  line-height: 1.5;
   margin: 0;
-  max-width: 72ch;
 }
 </style>
