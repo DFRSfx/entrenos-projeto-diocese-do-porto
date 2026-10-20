@@ -301,7 +301,7 @@ onUnmounted(() => {
 }
 
 .main-bar {
-  padding: 0.65rem 0;
+  padding: 0.5rem 0;
 }
 
 @media (min-width: 768px) {
@@ -332,8 +332,14 @@ onUnmounted(() => {
 .logos-lockup {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   justify-self: start;
+}
+
+@media (min-width: 640px) {
+  .logos-lockup {
+    gap: 1rem;
+  }
 }
 
 .custom-brand-link {
@@ -349,7 +355,7 @@ onUnmounted(() => {
 
 /* Aumentado e com multiply para fundir qualquer caixa branca do PNG com o header */
 .custom-header-logo-img {
-  height: 4.5rem;
+  height: 3.4rem;
   width: auto;
   object-fit: contain;
   display: block;
@@ -365,20 +371,33 @@ onUnmounted(() => {
 /* Divisória Vertical Fina e Elegante */
 .logos-divider {
   width: 1px;
-  height: 2.75rem;
+  height: 2.1rem;
   background-color: #e2e8f0;
   flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .logos-divider {
+    height: 2.75rem;
+  }
 }
 
 .brand-gjs {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   text-decoration: none;
   color: inherit;
-  padding: 0.25rem 0.45rem 0.25rem 0.25rem;
+  padding: 0.2rem 0.35rem 0.2rem 0.2rem;
   border-radius: 0.65rem;
   transition: background-color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .brand-gjs {
+    gap: 0.6rem;
+    padding: 0.25rem 0.45rem 0.25rem 0.25rem;
+  }
 }
 
 .brand-gjs:hover {
@@ -386,8 +405,8 @@ onUnmounted(() => {
 }
 
 .gjs-logo-wrapper {
-  width: 3.2rem;
-  height: 3.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 9999px;
   overflow: hidden;
   display: flex;
@@ -397,6 +416,13 @@ onUnmounted(() => {
   border: 1px solid #e2e8f0;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .gjs-logo-wrapper {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
 }
 
 .gjs-logo-img {
@@ -546,12 +572,12 @@ onUnmounted(() => {
 .header-pill-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 1.25rem;
+  gap: 0.4rem;
+  padding: 0.5rem 1.05rem;
   border-radius: 9999px;
   background: var(--color-brand);
   color: #ffffff;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(76, 29, 149, 0.22);
@@ -559,6 +585,14 @@ onUnmounted(() => {
     background-color 0.2s ease,
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .header-pill-cta {
+    gap: 0.45rem;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.875rem;
+  }
 }
 
 .header-pill-cta:hover {

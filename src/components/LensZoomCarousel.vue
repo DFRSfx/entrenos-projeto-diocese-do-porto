@@ -138,7 +138,7 @@ onUnmounted(() => {
   <section
     ref="rootRef"
     class="lens-carousel"
-    :style="{ height }"
+    :style="{ minHeight: height }"
     role="region"
     aria-roledescription="carousel"
     aria-label="Apresentação do Projeto EntreNós"
@@ -206,7 +206,7 @@ onUnmounted(() => {
                 class="lens-btn-primary"
               >
                 <span>{{ activeSlide.primaryAction.label }}</span>
-                <ArrowRight :size="16" aria-hidden="true" />
+                <ArrowRight :size="15" aria-hidden="true" />
               </RouterLink>
 
               <RouterLink
@@ -282,7 +282,7 @@ onUnmounted(() => {
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   user-select: none;
   touch-action: pan-y;
 }
@@ -331,9 +331,9 @@ onUnmounted(() => {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(15, 23, 42, 0.4) 0%,
-    rgba(15, 23, 42, 0.65) 50%,
-    rgba(10, 5, 25, 0.92) 100%
+    rgba(15, 23, 42, 0.45) 0%,
+    rgba(15, 23, 42, 0.7) 45%,
+    rgba(10, 5, 25, 0.94) 100%
   );
 }
 
@@ -351,15 +351,37 @@ onUnmounted(() => {
   position: relative;
   z-index: 10;
   width: 100%;
-  padding-bottom: 5.5rem;
-  padding-top: 4rem;
+  /* margin-top: auto empurra para o fundo com espaço livre, sem cortar o topo quando apertado */
+  margin-top: auto;
+  padding-top: 1.25rem;
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .lens-content-wrap {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lens-content-wrap {
+    padding-top: 4rem;
+    padding-bottom: 4.5rem;
+  }
 }
 
 .lens-container {
   width: 100%;
   max-width: 82rem;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 480px) {
+  .lens-container {
+    padding: 0 1.5rem;
+  }
 }
 
 @media (min-width: 640px) {
@@ -378,69 +400,113 @@ onUnmounted(() => {
   max-width: 48rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .lens-caption-block {
+    gap: 1.15rem;
+  }
 }
 
 .lens-kicker-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 9999px;
-  background-color: rgba(15, 23, 42, 0.65);
+  background-color: rgba(15, 23, 42, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  width: max-content;
+  max-width: 100%;
 }
 
 .lens-kicker-dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.4rem;
+  height: 0.4rem;
   border-radius: 9999px;
   background-color: #a855f7;
   box-shadow: 0 0 8px #a855f7;
+  flex-shrink: 0;
 }
 
 .lens-kicker-text {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  .lens-kicker-row {
+    padding: 0.35rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .lens-kicker-text {
+    font-size: 0.72rem;
+  }
 }
 
 .lens-title {
-  font-size: 2.25rem;
+  font-size: 1.45rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  margin: 0;
+}
+
+@media (min-width: 380px) {
+  .lens-title {
+    font-size: 1.65rem;
+  }
+}
+
+@media (min-width: 480px) {
+  .lens-title {
+    font-size: 1.95rem;
+  }
 }
 
 @media (min-width: 640px) {
   .lens-title {
-    font-size: 3.25rem;
+    font-size: 2.85rem;
+    line-height: 1.1;
   }
 }
 
 @media (min-width: 1024px) {
   .lens-title {
-    font-size: 3.85rem;
+    font-size: 3.75rem;
   }
 }
 
 .lens-caption {
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: #cbd5e1;
   max-width: 42rem;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  margin: 0;
+}
+
+@media (min-width: 380px) {
+  .lens-caption {
+    font-size: 0.9rem;
+    line-height: 1.52;
+  }
 }
 
 @media (min-width: 640px) {
   .lens-caption {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
   }
 }
 
@@ -448,19 +514,19 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  padding-top: 0.5rem;
+  gap: 0.55rem;
+  padding-top: 0.25rem;
 }
 
 .lens-btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
   border-radius: 9999px;
   background-color: #ffffff;
   color: var(--color-brand-dark);
-  font-size: 0.9375rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -475,11 +541,11 @@ onUnmounted(() => {
 .lens-btn-secondary {
   display: inline-flex;
   align-items: center;
-  padding: 0.75rem 1.35rem;
+  padding: 0.6rem 1.1rem;
   border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.15);
   color: #ffffff;
-  font-size: 0.9375rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -491,35 +557,72 @@ onUnmounted(() => {
   border-color: rgba(255, 255, 255, 0.5);
 }
 
+@media (min-width: 640px) {
+  .lens-actions-row {
+    gap: 0.85rem;
+    padding-top: 0.5rem;
+  }
+
+  .lens-btn-primary {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    gap: 0.5rem;
+  }
+
+  .lens-btn-secondary {
+    padding: 0.75rem 1.35rem;
+    font-size: 0.9375rem;
+  }
+}
+
 /* Controles Inferiores */
 .lens-controls-bar {
   position: relative;
   z-index: 10;
   width: 100%;
-  padding: 1.25rem 0 1.5rem;
-  background: linear-gradient(to top, rgba(10, 5, 25, 0.9), transparent);
+  padding: 0.65rem 0 0.85rem;
+  background: linear-gradient(to top, rgba(10, 5, 25, 0.95), transparent);
+}
+
+@media (min-width: 640px) {
+  .lens-controls-bar {
+    padding: 1.25rem 0 1.5rem;
+  }
 }
 
 .lens-controls-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .lens-counter {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   color: #e2e8f0;
+}
+
+@media (min-width: 640px) {
+  .lens-counter {
+    font-size: 0.85rem;
+    gap: 0.4rem;
+  }
 }
 
 .counter-current {
   color: #ffffff;
-  font-size: 1rem;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .counter-current {
+    font-size: 1rem;
+  }
 }
 
 .counter-divider {
@@ -533,9 +636,16 @@ onUnmounted(() => {
 .lens-bars {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   flex: 1;
-  max-width: 14rem;
+  max-width: 12rem;
+}
+
+@media (min-width: 640px) {
+  .lens-bars {
+    gap: 0.5rem;
+    max-width: 14rem;
+  }
 }
 
 .lens-bar-btn {
@@ -561,12 +671,12 @@ onUnmounted(() => {
 .lens-nav-buttons {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .lens-nav-btn {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.1rem;
+  height: 2.1rem;
   border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -576,6 +686,13 @@ onUnmounted(() => {
   justify-content: center;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .lens-nav-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
 }
 
 .lens-nav-btn:hover {
