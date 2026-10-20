@@ -24,12 +24,9 @@ const isMobileMenuOpen = ref(false)
 
 const navLinks = [
   { label: 'Início', to: '/', icon: Home },
-  { label: 'Como Funciona', to: '/como-funciona', icon: BookOpen },
-  { label: 'Impacto', to: '/impacto', icon: TrendingUp },
-  { label: 'Segurança', to: '/seguranca', icon: ShieldCheck },
+  { label: 'O Projeto', to: '/como-funciona', icon: BookOpen },
   { label: 'Participar', to: '/participar', icon: Users },
-  { label: 'Inscrições', to: '/pedir-apoio', icon: PhoneCall },
-  { label: 'Sobre', to: '/sobre', icon: Church }
+  { label: 'Demo', to: '/demo', icon: LayoutDashboard }
 ]
 
 const toggleMobileMenu = () => {
@@ -114,24 +111,24 @@ onUnmounted(() => {
             <div class="gjs-logo-wrapper">
               <img
                 :src="logoGjs"
-                alt="Grupo de Jovens de Sermonde"
-                class="gjs-logo-img"
+                alt="Logótipo do Grupo de Jovens de Sermonde"
+                class="brand-gjs-img"
               />
             </div>
-            <div class="brand-titles gjs-titles">
-              <span class="gjs-name">Grupo de Jovens</span>
-              <span class="gjs-sub">DE SERMONDE</span>
+            <div class="gjs-titles">
+              <span class="gjs-title-top">GRUPO DE JOVENS</span>
+              <span class="gjs-title-sub">DE SERMONDE</span>
             </div>
           </a>
         </div>
 
         <!-- Links de Navegação Desktop -->
-        <nav class="desktop-nav" aria-label="Navegação Principal">
-          <ul class="nav-menu">
+        <nav class="desktop-nav" aria-label="Navegação Principal Desktop">
+          <ul class="nav-list">
             <li v-for="link in navLinks" :key="link.to">
               <RouterLink
                 :to="link.to"
-                class="nav-item"
+                class="nav-link"
                 :class="{ active: route.path === link.to }"
                 :aria-current="route.path === link.to ? 'page' : undefined"
               >
@@ -144,11 +141,11 @@ onUnmounted(() => {
         <!-- Ações do Cabeçalho -->
         <div class="header-actions">
           <RouterLink
-            to="/como-funciona"
+            to="/participar"
             class="header-pill-cta"
-            aria-label="Conhecer o modelo e como participar nos workshops"
+            aria-label="Participar nos workshops ou ser voluntário"
           >
-            <span class="cta-text">Como Participar</span>
+            <span class="cta-text">Participar</span>
           </RouterLink>
 
           <button
@@ -203,7 +200,7 @@ onUnmounted(() => {
       </div>
 
       <nav class="aside-nav" aria-label="Navegação Móvel">
-        <span class="aside-section-title">Páginas do Projeto</span>
+        <span class="aside-section-title">Navegação</span>
         <RouterLink
           v-for="link in navLinks"
           :key="link.to"
@@ -216,17 +213,7 @@ onUnmounted(() => {
           <span>{{ link.label }}</span>
         </RouterLink>
 
-        <span class="aside-section-title aside-section-demo">Área de Demonstração & Dossiê</span>
-        <RouterLink
-          to="/demo"
-          class="aside-item"
-          :class="{ active: route.path === '/demo' }"
-          @click="closeMobileMenu"
-        >
-          <LayoutDashboard :size="18" class="aside-item-icon" aria-hidden="true" />
-          <span>Área de Demonstração</span>
-        </RouterLink>
-
+        <span class="aside-section-title aside-section-demo">Dossiê Oficial</span>
         <a
           :href="SITE_INFO.pdfPath"
           target="_blank"
@@ -242,11 +229,11 @@ onUnmounted(() => {
 
       <div class="aside-footer">
         <RouterLink
-          to="/como-funciona"
+          to="/participar"
           class="aside-cta-btn"
           @click="closeMobileMenu"
         >
-          <span>Como Participar</span>
+          <span>Participar no Projeto</span>
         </RouterLink>
       </div>
     </aside>
@@ -258,30 +245,33 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 50;
-  width: 100%;
-  background: #ffffff;
-  border-bottom: 1px solid var(--color-border);
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
+/* Top Bar Roxo */
 .top-bar {
-  background-color: var(--color-brand-dark);
-  color: #ffffff;
+  background-color: #3b0764;
+  color: #f3e8ff;
   font-size: 0.75rem;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  line-height: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .top-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .top-bar-text {
   margin: 0;
-  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -289,10 +279,6 @@ onUnmounted(() => {
 .top-bar-text em {
   font-style: italic;
   color: #ffffff;
-}
-
-.desktop-text {
-  display: inline;
 }
 
 .mobile-text {
@@ -311,25 +297,20 @@ onUnmounted(() => {
 .top-bar-demo-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.15);
+  gap: 0.3rem;
   padding: 0.15rem 0.55rem;
   border-radius: 9999px;
-  font-size: 0.7rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   font-weight: 600;
+  font-size: 0.7rem;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
+  transition: background-color 0.15s ease;
 }
 
 .top-bar-demo-link:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: translateX(1px);
-}
-
-.demo-full {
-  display: inline;
+  background-color: rgba(255, 255, 255, 0.22);
 }
 
 .demo-short {
@@ -345,13 +326,9 @@ onUnmounted(() => {
   }
 }
 
-.demo-arrow {
-  opacity: 0.8;
-}
-
+/* Barra Principal */
 .main-bar {
-  padding: 0.75rem 0;
-  background: #ffffff;
+  padding: 0.55rem 0;
 }
 
 .main-bar-inner {
@@ -361,20 +338,29 @@ onUnmounted(() => {
   gap: 1rem;
 }
 
+/* Logótipos Co-Branded */
 .logos-lockup {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  min-width: 0;
 }
 
 .custom-brand-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   text-decoration: none;
+  border-radius: 0.375rem;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.custom-brand-link:hover {
+  opacity: 0.88;
 }
 
 .custom-header-logo-img {
-  height: 2.25rem;
+  height: 2.15rem;
   width: auto;
   object-fit: contain;
   display: block;
@@ -382,227 +368,211 @@ onUnmounted(() => {
 
 @media (min-width: 640px) {
   .custom-header-logo-img {
-    height: 2.5rem;
+    height: 2.45rem;
   }
 }
 
 .logos-divider {
+  display: flex;
+  align-items: center;
   color: #94a3b8;
   font-weight: 500;
   font-size: 0.95rem;
-  line-height: 1;
   user-select: none;
   padding: 0 0.1rem;
 }
 
 .brand-gjs {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   text-decoration: none;
   color: inherit;
-  transition: opacity 0.2s ease;
+  border-radius: 0.375rem;
+  transition: opacity 0.15s ease;
+  min-width: 0;
 }
 
 .brand-gjs:hover {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .gjs-logo-wrapper {
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: 9999px;
-  overflow: hidden;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.45rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
 }
 
-.gjs-logo-img {
+.brand-gjs-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  padding: 1px;
 }
 
 .gjs-titles {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
-.gjs-name {
+.gjs-title-top {
   font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--color-ink);
+  font-weight: 800;
+  color: #1e1b4b;
   white-space: nowrap;
 }
 
-.gjs-sub {
+.gjs-title-sub {
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--color-brand);
+  font-weight: 700;
+  color: #581c87;
+  letter-spacing: 0.04em;
   white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .gjs-logo-wrapper {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+  .gjs-title-top {
+    font-size: 0.78rem;
+  }
+  .gjs-title-sub {
+    font-size: 0.62rem;
+  }
 }
 
 @media (max-width: 380px) {
-  .custom-header-logo-img {
-    height: 1.85rem;
-  }
-  .gjs-logo-wrapper {
-    width: 1.85rem;
-    height: 1.85rem;
-  }
-  .gjs-name {
-    font-size: 0.65rem;
-  }
-  .gjs-sub {
-    font-size: 0.52rem;
+  .gjs-titles {
+    display: none;
   }
   .logos-lockup {
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 }
 
+/* Desktop Nav */
 .desktop-nav {
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .desktop-nav {
     display: block;
   }
 }
 
-.nav-menu {
+.nav-list {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.4rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.nav-item {
-  position: relative;
+.nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-ink-muted);
+  color: #475569;
   text-decoration: none;
-  border-radius: 0.375rem;
-  transition: color 0.2s ease;
+  transition: all 0.15s ease;
 }
 
-.nav-item::after {
-  content: '';
-  position: absolute;
-  bottom: 0.15rem;
-  left: 0.75rem;
-  right: 0.75rem;
-  height: 2px;
-  background-color: var(--color-brand);
-  border-radius: 9999px;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.nav-link:hover {
+  color: #3b0764;
+  background-color: #faf5ff;
 }
 
-.nav-item:hover {
-  color: var(--color-brand-dark);
+.nav-link.active {
+  color: #3b0764;
+  background-color: #f3e8ff;
+  font-weight: 700;
 }
 
-.nav-item:hover::after {
-  transform: scaleX(1);
-}
-
-.nav-item.active {
-  color: var(--color-brand-dark);
-}
-
-.nav-item.active::after {
-  transform: scaleX(1);
-}
-
+/* Ações e Hamburger */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .header-pill-cta {
-  display: none;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1.15rem;
+  justify-content: center;
+  padding: 0.5rem 1.15rem;
   border-radius: 9999px;
-  background: var(--color-brand-dark);
+  background-color: #3b0764;
   color: #ffffff;
-  font-size: 0.875rem;
   font-weight: 700;
+  font-size: 0.85rem;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 2px 6px rgba(46, 16, 101, 0.2);
-}
-
-@media (min-width: 640px) {
-  .header-pill-cta {
-    display: inline-flex;
-  }
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
 }
 
 .header-pill-cta:hover {
-  background: var(--color-brand);
-  transform: translateY(-1px);
+  background-color: #2e0854;
+}
+
+.header-pill-cta:active {
+  transform: scale(0.98);
 }
 
 .hamburger-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.35rem;
   height: 2.35rem;
-  border-radius: 0.5rem;
+  padding: 0;
   border: 1px solid #e2e8f0;
-  background: #ffffff;
-  color: var(--color-ink);
+  background-color: #f8fafc;
+  color: #1e293b;
+  border-radius: 0.5rem;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.15s ease;
 }
 
-@media (min-width: 1024px) {
+.hamburger-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.hamburger-btn.is-active {
+  background-color: #ede9fe;
+  color: #3b0764;
+  border-color: #c4b5fd;
+}
+
+@media (min-width: 900px) {
   .hamburger-btn {
     display: none;
   }
 }
 
-.hamburger-btn:hover {
-  background-color: var(--color-bg-subtle);
-  border-color: #cbd5e1;
-}
-
+/* Slide-Over Drawer Móvel */
 .aside-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.6);
-  z-index: 90;
-}
-
-.fade-backdrop-enter-active,
-.fade-backdrop-leave-active {
-  transition: opacity 0.25s ease;
-}
-
-.fade-backdrop-enter-from,
-.fade-backdrop-leave-to {
-  opacity: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 998;
 }
 
 .aside-drawer {
@@ -610,15 +580,16 @@ onUnmounted(() => {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 82%;
+  width: 82vw;
   max-width: 320px;
-  background: #ffffff;
-  z-index: 100;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+  background-color: #ffffff;
+  z-index: 999;
   display: flex;
   flex-direction: column;
+  padding: 1.25rem;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.12);
   transform: translateX(100%);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .aside-drawer.is-open {
@@ -626,56 +597,56 @@ onUnmounted(() => {
 }
 
 .aside-top {
-  padding: 1.25rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .aside-logo {
-  height: 2.25rem;
+  height: 2rem;
   width: auto;
   object-fit: contain;
-  display: block;
 }
 
 .aside-close {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.375rem;
-  border: 1px solid var(--color-border);
-  background: #ffffff;
-  color: var(--color-ink);
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 0.375rem;
+  color: #475569;
   cursor: pointer;
 }
 
+.aside-close:hover {
+  background: #f1f5f9;
+}
+
 .aside-nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.3rem;
+  padding-top: 1.25rem;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .aside-section-title {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: 0.68rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-ink-muted);
-  padding: 0.75rem 0.5rem 0.35rem;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  padding: 0.4rem 0.5rem 0.2rem 0.5rem;
 }
 
 .aside-section-demo {
-  margin-top: 1rem;
-  border-top: 1px solid var(--color-border);
-  padding-top: 1rem;
+  margin-top: 0.8rem;
 }
 
 .aside-item {
@@ -684,26 +655,37 @@ onUnmounted(() => {
   gap: 0.75rem;
   padding: 0.65rem 0.75rem;
   border-radius: 0.5rem;
-  color: var(--color-ink);
-  font-size: 0.9375rem;
+  font-size: 0.92rem;
   font-weight: 600;
+  color: #334155;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: all 0.15s ease;
 }
 
-.aside-item:hover,
+.aside-item:hover {
+  background-color: #faf5ff;
+  color: #3b0764;
+}
+
 .aside-item.active {
-  background-color: var(--color-brand-subtle);
-  color: var(--color-brand-dark);
+  background-color: #f3e8ff;
+  color: #3b0764;
+  font-weight: 700;
 }
 
 .aside-item-icon {
-  color: var(--color-brand);
+  color: #64748b;
   flex-shrink: 0;
 }
 
+.aside-item.active .aside-item-icon {
+  color: #3b0764;
+}
+
 .aside-item-pdf {
-  color: var(--color-brand-dark);
+  color: #3b0764;
+  background-color: #faf5ff;
+  border: 1px dashed #d8b4fe;
 }
 
 .aside-ext-icon {
@@ -712,22 +694,33 @@ onUnmounted(() => {
 }
 
 .aside-footer {
-  padding: 1.25rem;
-  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
 }
 
 .aside-cta-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 9999px;
-  background: var(--color-brand-dark);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: #3b0764;
   color: #ffffff;
-  font-size: 0.9375rem;
   font-weight: 700;
+  font-size: 0.9rem;
   text-decoration: none;
+  text-align: center;
+}
+
+/* Animações */
+.fade-backdrop-enter-active,
+.fade-backdrop-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-backdrop-enter-from,
+.fade-backdrop-leave-to {
+  opacity: 0;
 }
 </style>

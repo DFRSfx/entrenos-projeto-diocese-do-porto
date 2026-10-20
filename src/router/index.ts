@@ -19,6 +19,7 @@ const router = createRouter({
     return { top: 0, behavior: 'instant' }
   },
   routes: [
+    // 1. Início (A Ideia e Missão)
     {
       path: '/',
       name: 'home',
@@ -34,110 +35,70 @@ const router = createRouter({
           'Candidatura da Paróquia de São Pedro de Sermonde ao concurso diocesano Atreve-te a Sonhar!. Unindo jovens e seniores contra o isolamento social.'
       }
     },
+    // 2. O Projeto (Como Funciona, 12 Workshops, Fases em Escada e Salvaguarda)
     {
       path: '/como-funciona',
       name: 'how-it-works',
       component: () => import('../views/HowItWorksView.vue'),
       meta: {
-        title: 'Como Funciona o Projeto | EntreNós — Sermonde, Diocese do Porto',
+        title: 'O Projeto — Como Funciona | EntreNós — Sermonde, Diocese do Porto',
         description:
-          'Conhece o modelo operacional do EntreNós em 4 passos: sinalização comunitária, validação técnica, emparelhamento intergeracional e visitas semanais estruturadas.',
+          'Conhece o modelo operacional do EntreNós: 12 workshops no Centro Social com 4 entidades parceiras, 4 fases em escada e salvaguarda comunitária.',
         keywords:
-          'como funciona, passos voluntariado, sinalização idosos, emparelhamento intergeracional, visitas domiciliárias, Sermonde',
-        ogTitle: 'Como Funciona o EntreNós | Passo a Passo do Projeto',
+          'o projeto, como funciona, workshops sermonde, fases planeamento, inclusão digital seniores, salvaguarda',
+        ogTitle: 'O Projeto EntreNós | Metodologia e Workshops',
         ogDescription:
           'Descobre como funciona a rede de proximidade intergeracional que liga a juventude aos mais velhos em São Pedro de Sermonde.'
       }
     },
+    // 3. Participar (Jovens Voluntários e Inscrição/Apoio a Seniores)
     {
       path: '/participar',
       name: 'participate',
       component: () => import('../views/ParticipateView.vue'),
       meta: {
-        title: 'Quero Ser Voluntário — Inscrição | EntreNós — Sermonde',
+        title: 'Participar no EntreNós — Voluntariado & Inscrições | Sermonde',
         description:
-          'Junta-te à equipa de voluntários do EntreNós. Candidata-te e faz a diferença na vida dos seniores de Sermonde com formação, acompanhamento contínuo e seguro.',
+          'Junta-te ao EntreNós em Sermonde: voluntariado jovem acolhedor ou inscrição e sugestão de familiares seniores para os 12 workshops gratuitos.',
         keywords:
-          'inscrição voluntariado, voluntários Sermonde, ser voluntário, jovens Sermonde, voluntariado pastoral, apoio seniores',
-        ogTitle: 'Torna-te Voluntário EntreNós | Paróquia de Sermonde',
+          'participar voluntariado, voluntários sermonde, inscrever sénior, apoio idosos sermonde, workshops gratuitos',
+        ogTitle: 'Participar no EntreNós | Voluntariado e Inscrições',
         ogDescription:
-          'Faz parte da transformação de Sermonde: inscreve-te no voluntariado jovem de proximidade intergeracional.'
+          'Faz parte da transformação comunitária de Sermonde: junta-te como voluntário ou inscreve um sénior familiar.'
       }
     },
-    {
-      path: '/pedir-apoio',
-      name: 'request-support',
-      component: () => import('../views/RequestSupportView.vue'),
-      meta: {
-        title: 'Pedir Apoio ou Sinalizar Sénior | EntreNós — Paróquia de Sermonde',
-        description:
-          'Precisas de apoio ou conheces algum idoso isolado em Sermonde? Sinaliza com total confidencialidade e segurança à Paróquia de Sermonde.',
-        keywords:
-          'pedir apoio, sinalizar idoso, isolamento idosos Sermonde, contacto EntreNós, assistência paroquial Sermonde',
-        ogTitle: 'Pedir Apoio ou Sinalizar Situação | EntreNós Sermonde',
-        ogDescription:
-          'Canal seguro e confidencial para solicitar acompanhamento ou sinalizar um vizinho sénior em situação de solidão.'
-      }
-    },
-    {
-      path: '/seguranca',
-      name: 'safety',
-      component: () => import('../views/SafetyView.vue'),
-      meta: {
-        title: 'Protocolo de Segurança e Proteção | EntreNós — Sermonde',
-        description:
-          'Segurança rigorosa em primeiro lugar: verificação de voluntários, código de conduta, seguro de acidentes pessoais e acompanhamento com os Serviços Paroquiais.',
-        keywords:
-          'segurança voluntariado, proteção seniores, código conduta, seguro voluntariado, RGPD pastoral, Sermonde',
-        ogTitle: 'Compromisso com a Segurança e Proteção | EntreNós',
-        ogDescription:
-          'Conhece o protocolo ético, salvaguarda de dados e medidas de proteção integral para idosos e voluntários em Sermonde.'
-      }
-    },
-    {
-      path: '/impacto',
-      name: 'impact',
-      component: () => import('../views/ImpactView.vue'),
-      meta: {
-        title: 'Impacto Esperado e Indicadores | EntreNós — Sermonde',
-        description:
-          'Metas mensuráveis e impacto comunitário do projeto-piloto EntreNós: redução da solidão, reforço da coesão intergeracional e bem-estar em Sermonde.',
-        keywords:
-          'impacto comunitário, métricas voluntariado, combate solidão, indicadores Sermonde, Atreve-te a Sonhar',
-        ogTitle: 'Impacto Social e Humano do EntreNós | Sermonde',
-        ogDescription:
-          'Descobre os objetivos mensuráveis e a pegada solidária do EntreNós na comunidade de São Pedro de Sermonde.'
-      }
-    },
+    // 4. Demonstração Interativa (Consola Operacional com Tablet Scroll Effect)
     {
       path: '/demo',
       name: 'demo',
       component: () => import('../views/DemoView.vue'),
       meta: {
-        title: 'Demonstração e Consola Operacional | EntreNós — Sermonde',
+        title: 'Consola de Demonstração e Simulador | EntreNós — Sermonde',
         description:
-          'Explora o simulador operacional da Paróquia de Sermonde para acompanhamento de visitas, sinalizações validadas e métricas do projeto-piloto.',
+          'Explora o simulador interativo de planeamento dos 12 workshops do EntreNós com dados de demonstração no Centro Social de Sermonde.',
         keywords:
-          'demonstração operacional, simulador piloto, consola paroquial, gestão voluntariado, Sermonde',
-        ogTitle: 'Consola Operacional de Demonstração | EntreNós',
+          'demonstração operacional, simulador piloto, consola workshops, sermonde',
+        ogTitle: 'Consola de Demonstração | EntreNós',
         ogDescription:
-          'Visão em tempo real das atividades, sinalizações e acompanhamentos simulados do piloto em Sermonde.'
+          'Simulador de planeamento e acompanhamento das 12 sessões no Centro Social de Sermonde.'
       }
+    },
+    // Redirecionamentos de Consolidação (Garante que nenhuma ligação existente falha)
+    {
+      path: '/pedir-apoio',
+      redirect: { path: '/participar', query: { modo: 'apoio' } }
+    },
+    {
+      path: '/impacto',
+      redirect: '/como-funciona'
     },
     {
       path: '/sobre',
-      name: 'about',
-      component: () => import('../views/AboutView.vue'),
-      meta: {
-        title: 'Sobre o Projeto e Sermonde | EntreNós — Diocese do Porto',
-        description:
-          'Conhece a génese do EntreNós, a identidade da Paróquia de São Pedro de Sermonde, o Grupo de Jovens e a candidatura diocesana ao concurso Atreve-te a Sonhar!.',
-        keywords:
-          'sobre EntreNós, história Sermonde, Grupo de Jovens Sermonde, São Pedro de Sermonde, Pastoral Social Diocese do Porto',
-        ogTitle: 'Sobre o Projeto e Sermonde | EntreNós',
-        ogDescription:
-          'Nascido da juventude de Sermonde para a nossa terra: conhece o enquadramento comunitário do projeto.'
-      }
+      redirect: '/como-funciona'
+    },
+    {
+      path: '/seguranca',
+      redirect: '/como-funciona'
     },
     {
       path: '/:pathMatch(.*)*',
@@ -156,7 +117,6 @@ router.beforeEach(async (to, from) => {
 })
 
 router.afterEach((to, from) => {
-  // 1. Atualizar Metadados de SEO (Title, Canonical, Description, Keywords, OG, Twitter, Breadcrumbs)
   const seoMeta: RouteSeoMeta = {
     title: (to.meta.title as string) || 'EntreNós — Estar presente também é cuidar | Sermonde',
     description: to.meta.description as string | undefined,
@@ -171,7 +131,6 @@ router.afterEach((to, from) => {
   if (to.path !== from.path) {
     finishPageTransition(shortTitle)
 
-    // Gestão de foco e scroll acessível
     setTimeout(() => {
       if (to.hash) {
         const targetEl = document.querySelector(to.hash)
@@ -188,7 +147,6 @@ router.afterEach((to, from) => {
         }
       }
 
-      // Se não há hash, foca o conteúdo principal
       const mainEl = document.getElementById('main-content')
       if (mainEl) {
         mainEl.focus({ preventScroll: true })

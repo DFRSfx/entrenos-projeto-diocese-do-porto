@@ -59,33 +59,27 @@ import { SITE_INFO } from '@/data/siteContent'
           <h2 class="footer-col-title">O Projeto</h2>
           <ul class="footer-links-list">
             <li>
+              <RouterLink to="/" class="footer-link">
+                <ChevronRight :size="14" class="link-arrow" aria-hidden="true" />
+                <span>Início</span>
+              </RouterLink>
+            </li>
+            <li>
               <RouterLink to="/como-funciona" class="footer-link">
                 <ChevronRight :size="14" class="link-arrow" aria-hidden="true" />
-                <span>Como Funciona</span>
+                <span>Como Funciona (12 Workshops)</span>
               </RouterLink>
             </li>
             <li>
               <RouterLink to="/participar" class="footer-link">
                 <ChevronRight :size="14" class="link-arrow" aria-hidden="true" />
-                <span>Voluntariado Jovem</span>
+                <span>Participar & Inscrições</span>
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/pedir-apoio" class="footer-link">
+              <RouterLink to="/demo" class="footer-link">
                 <ChevronRight :size="14" class="link-arrow" aria-hidden="true" />
-                <span>Inscrições & Informações</span>
-              </RouterLink>
-            </li>
-            <li>
-              <RouterLink to="/impacto" class="footer-link">
-                <ChevronRight :size="14" class="link-arrow" aria-hidden="true" />
-                <span>Metas & Indicadores</span>
-              </RouterLink>
-            </li>
-            <li>
-              <RouterLink to="/sobre" class="footer-link">
-                <ChevronRight :size="14" class="link-arrow" aria-hidden="true" />
-                <span>Sobre o Projeto</span>
+                <span>Consola de Demonstração</span>
               </RouterLink>
             </li>
           </ul>
@@ -182,21 +176,14 @@ import { SITE_INFO } from '@/data/siteContent'
         </div>
       </div>
 
-      <!-- Barra Inferior de Direitos e Enquadramento Ético -->
-      <div class="footer-bottom">
-        <div class="bottom-legal">
-          <p class="copyright-line">
-            © 2026 Projeto EntreNós · Grupo de Jovens de Sermonde. Concurso «Atreve-te a Sonhar!».
-          </p>
-          <p class="ethics-line">
-            Iniciativa de cariz estritamente comunitário e voluntário. Não recolhemos dados comerciais nem intermediamos pagamentos.
-          </p>
-        </div>
-
-        <div class="bottom-badges">
-          <span class="bottom-badge">Sermonde, Vila Nova de Gaia</span>
-          <span class="bottom-badge diocesan-seal">Diocese do Porto</span>
-        </div>
+      <!-- Barra Inferior de Direitos e Transparência -->
+      <div class="footer-bottom-bar">
+        <p class="copyright-text">
+          &copy; {{ new Date().getFullYear() }} EntreNós · Paróquia de São Pedro de Sermonde &amp; Grupo de Jovens de Sermonde.
+        </p>
+        <p class="diocese-credit">
+          Candidatura ao Concurso <em>«Atreve-te a Sonhar!»</em> · Diocese do Porto
+        </p>
       </div>
     </div>
   </footer>
@@ -204,17 +191,17 @@ import { SITE_INFO } from '@/data/siteContent'
 
 <style scoped>
 .site-footer {
-  background-color: #0b0718;
+  background-color: #0f172a;
   color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 4.5rem 0 2rem;
+  border-top: 1px solid #1e293b;
+  padding: 3.5rem 0 2rem 0;
   font-size: 0.875rem;
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 3rem;
 }
 
 .footer-main-grid {
@@ -242,26 +229,30 @@ import { SITE_INFO } from '@/data/siteContent'
   gap: 1.25rem;
 }
 
+.footer-col-title {
+  color: #f8fafc;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
 .footer-brand {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
+  display: inline-block;
 }
 
 .footer-logo-img {
-  height: 2.25rem;
+  height: 2.5rem;
   width: auto;
   object-fit: contain;
-  background-color: #ffffff;
-  padding: 0.25rem 0.65rem;
-  border-radius: 0.5rem;
+  filter: brightness(0) invert(1);
 }
 
 .brand-desc {
-  font-size: 0.875rem;
-  line-height: 1.6;
   color: #cbd5e1;
-  max-width: 22rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: 0;
 }
 
 .brand-tags {
@@ -271,66 +262,82 @@ import { SITE_INFO } from '@/data/siteContent'
 }
 
 .tag-item {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #e2e8f0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.diocesan-tag {
+  background-color: rgba(147, 51, 234, 0.2);
+  color: #d8b4fe;
+  border: 1px solid rgba(147, 51, 234, 0.4);
+}
+
+.parish-tag {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+.youth-tag {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
 }
 
 .footer-pdf-card {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .pdf-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.5rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.6rem;
   background-color: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: #f8fafc;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .pdf-link:hover {
   background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: #a855f7;
+  color: #ffffff;
+}
+
+.link-icon {
+  color: #c084fc;
+  flex-shrink: 0;
 }
 
 .pdf-info {
   display: flex;
   flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
 }
 
 .pdf-title {
-  font-size: 0.8125rem;
-  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .pdf-meta {
-  font-size: 0.6875rem;
+  font-size: 0.68rem;
   color: #94a3b8;
 }
 
 .link-ext {
-  margin-left: auto;
-  opacity: 0.6;
-}
-
-.footer-col-title {
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #ffffff;
-  margin: 0;
+  color: #64748b;
+  flex-shrink: 0;
 }
 
 .footer-links-list {
@@ -345,11 +352,11 @@ import { SITE_INFO } from '@/data/siteContent'
 .footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #94a3b8;
+  gap: 0.5rem;
+  color: #cbd5e1;
   text-decoration: none;
-  font-size: 0.875rem;
-  transition: color 0.2s ease, transform 0.2s ease;
+  font-size: 0.82rem;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
 
 .footer-link:hover {
@@ -358,118 +365,104 @@ import { SITE_INFO } from '@/data/siteContent'
 }
 
 .link-arrow {
-  color: #a855f7;
+  color: #64748b;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover .link-arrow {
+  color: #c084fc;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .contact-entry {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
+  font-size: 0.82rem;
 }
 
 .contact-icon {
   color: #a855f7;
-  flex-shrink: 0;
   margin-top: 0.2rem;
+  flex-shrink: 0;
 }
 
 .entry-title {
   display: block;
-  font-size: 0.875rem;
-  color: #ffffff;
+  color: #f8fafc;
+  font-weight: 600;
 }
 
 .entry-sub {
   display: block;
-  font-size: 0.8125rem;
   color: #94a3b8;
+  font-size: 0.78rem;
 }
 
 .mail-link {
-  color: #cbd5e1;
+  color: #c084fc;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
 }
 
 .mail-link:hover {
-  color: #ffffff;
+  color: #e9d5ff;
   text-decoration: underline;
 }
 
 .parish-seal {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.8125rem;
-  color: #cbd5e1;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.4rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  width: fit-content;
+  margin-top: 0.25rem;
 }
 
 .seal-icon {
-  color: #a855f7;
+  color: #d8b4fe;
   font-weight: bold;
 }
 
-.footer-bottom {
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  justify-content: space-between;
+.seal-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
 }
 
-@media (min-width: 768px) {
-  .footer-bottom {
+.footer-bottom-bar {
+  padding-top: 1.75rem;
+  border-top: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .footer-bottom-bar {
     flex-direction: row;
-    align-items: center;
+    justify-content: space-between;
+    text-align: left;
   }
 }
 
-.bottom-legal {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.copyright-line {
+.footer-bottom-bar p {
   margin: 0;
-  color: #cbd5e1;
-  font-weight: 500;
 }
 
-.ethics-line {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #64748b;
-}
-
-.bottom-badges {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.bottom-badge {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 0.25rem;
-  background-color: rgba(255, 255, 255, 0.05);
+.diocese-credit em {
+  font-style: italic;
   color: #94a3b8;
-}
-
-.diocesan-seal {
-  background-color: rgba(168, 85, 247, 0.15);
-  color: #d8b4fe;
-  border: 1px solid rgba(168, 85, 247, 0.25);
 }
 </style>

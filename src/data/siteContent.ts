@@ -6,12 +6,9 @@ import type { NavigationItem, PilotMetric, HowItWorksStep, SafetyRule, OdsItem, 
 
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Início', to: '/' },
-  { label: 'Como funciona', to: '/como-funciona' },
-  { label: 'Impacto', to: '/impacto' },
-  { label: 'Segurança', to: '/seguranca' },
+  { label: 'O Projeto', to: '/como-funciona' },
   { label: 'Participar', to: '/participar' },
-  { label: 'Inscrições', to: '/pedir-apoio' },
-  { label: 'Sobre o projeto', to: '/sobre' }
+  { label: 'Demo', to: '/demo' }
 ]
 
 export const SITE_INFO = {
