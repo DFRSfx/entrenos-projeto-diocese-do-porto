@@ -108,7 +108,8 @@ const filteredActivities = computed<DemoActivity[]>(() => {
               <!-- Barra de Progresso do Piloto -->
               <div class="stat-progress-bar">
                 <div
-                  class="stat-progress-fill"\n                  :style="{ width: `${Math.min(100, Math.round((item.current / item.target) * 100))}%` }"
+                  class="stat-progress-fill"
+                  :style="{ width: `${Math.min(100, Math.round((item.current / item.target) * 100))}%` }"
                 ></div>
               </div>
             </div>
@@ -146,6 +147,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
                 v-for="partner in COMMUNITY_PARTNERS"
                 :key="partner.id"
                 class="demo-partner-chip"
+                :title="partner.name"
               >
                 <div class="demo-partner-logo-box">
                   <img :src="partner.logo" :alt="partner.name" class="demo-partner-logo" loading="lazy" />
@@ -420,15 +422,15 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .tablet-body {
   flex: 1;
   overflow-y: auto;
-  padding: 1.5rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 640px) {
   .tablet-body {
-    padding: 2rem;
+    padding: 1.75rem;
   }
 }
 
@@ -504,13 +506,13 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 
 @media (min-width: 640px) {
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .stats-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -522,6 +524,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0;
 }
 
 .stat-header {
@@ -594,6 +597,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
 }
 
 .pipeline-card-head {
@@ -633,6 +637,9 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .demo-partners-header {
@@ -668,17 +675,26 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   background-color: var(--color-brand-subtle);
   color: var(--color-brand-dark);
   border-radius: 9999px;
+  white-space: nowrap;
 }
 
 .demo-partners-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 480px) {
   .demo-partners-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .demo-partners-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -686,10 +702,19 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.6rem 0.85rem;
   background-color: var(--color-bg-subtle);
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.demo-partner-chip:hover {
+  background-color: #f1f5f9;
+  border-color: var(--color-brand-border);
 }
 
 .demo-partner-logo-box {
@@ -717,6 +742,8 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
 }
 
 /* ==========================================================================
