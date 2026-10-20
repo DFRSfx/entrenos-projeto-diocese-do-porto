@@ -26,52 +26,45 @@ import {
   OFFICIAL_SAFETY_RULES,
   SITE_INFO
 } from '@/data/siteContent'
+import logoGjs from '@/assets/grupodejovens.png'
 
-// 4 Entidades Parceiras Oficiais com os 12 Workshops
+// 4 Entidades Parceiras Oficiais com os 12 Workshops (sem sessões inventadas)
 const partnerWorkshops = [
   {
     name: 'Associação Sermonde Cultural',
-    role: 'Cultura, Memória & Tradição',
+    role: 'Cultura, Memória & Tradições Locais',
     badge: '3 Workshops',
-    sessions: [
-      'Sessão 1: Memórias e Histórias Antigas de Sermonde',
-      'Sessão 2: Tradições, Provérbios e Ofícios Tradicionais',
-      'Sessão 3: Gastronomia e Saberes da Nossa Terra'
-    ],
-    highlight: 'Cooperação com historiadores e dinamizadores culturais da terra.'
+    logo: '/partners/associacao-sermonde-cultural.png',
+    areaTag: 'Cultura & Identidade',
+    description: 'Workshops dedicados à partilha de saberes e memórias da nossa terra: tradições locais, instrumentos regionais, histórias de vida e convívio entre gerações.',
+    contribution: 'Parceria confirmada para dinamização e valorização cultural da comunidade de Sermonde.'
   },
   {
     name: 'Tenda do Encontro (Maranatha — IPSS)',
     role: 'Partilha Comunitária & Vivências',
     badge: '3 Workshops',
-    sessions: [
-      'Sessão 1: Roda de Conversa — O Valor de Cada História',
-      'Sessão 2: Dinâmicas de Escuta e Acolhimento Mútuo',
-      'Sessão 3: Expressão de Sentimentos e Bem-Estar Emocional'
-    ],
-    highlight: 'Experiência consolidada em acompanhamento humano e relacional.'
+    logo: '/partners/tenda-do-encontro-maranatha.png',
+    areaTag: 'Relações Humanas & Escuta',
+    description: 'Encontros de diálogo, acolhimento mútuo e escuta ativa, promovendo a aproximação humana e combatendo o isolamento social dos seniores da freguesia.',
+    contribution: 'Experiência social consolidada em acompanhamento humano e metodologias de inclusão relacional.'
   },
   {
     name: 'Tuna Juvenil de Sermonde',
-    role: 'Música, Cantares & Ritmo Tradicional',
+    role: 'Música Tradicional, Cantares & Ritmo',
     badge: '3 Workshops',
-    sessions: [
-      'Sessão 1: Cantares Tradicionais e Memórias Musicais',
-      'Sessão 2: Experimentação Rítmica e Percussão Leve',
-      'Sessão 3: Ensaio Aberto Intergeracional e Convívio'
-    ],
-    highlight: 'Juventude e tradição musical unidas no Centro Social.'
+    logo: '/partners/tuna-juvenil-sermonde.jpg',
+    areaTag: 'Música & Tradição Popular',
+    description: 'Sessões dinâmicas de cantares tradicionais, ritmos regionais e experimentação sonora, utilizando a música como ponte natural de afeto e proximidade entre gerações.',
+    contribution: 'Juventude e tradição musical viva no Centro Social para celebrar a alegria do encontro.'
   },
   {
     name: 'Grupo de Jovens de Sermonde',
-    role: 'Inclusão Digital no Telemóvel & Coordenação',
+    role: 'Inclusão Digital no Telemóvel & Dinamização',
     badge: '3 Oficinas Práticas',
-    sessions: [
-      'Oficina 1: Chamadas, Contactos e Ajuste de Ecrã no Telemóvel',
-      'Oficina 2: Fotografias, Galeria e Videochamadas com a Família',
-      'Oficina 3: Mensagens de Voz e Dicas de Segurança Digital'
-    ],
-    highlight: 'Apoio paciente individualizado com os voluntários jovens.'
+    logo: logoGjs,
+    areaTag: 'Apoio Digital Prático',
+    description: 'Apoio paciente e individualizado no próprio telemóvel do participante: chamadas, mensagens com familiares, fotografias e alertas práticos contra burlas.',
+    contribution: 'Mentoria jovem presencial, 100% gratuita, sem retenção de palavras-passe nem formalidades complexas.'
   }
 ]
 
@@ -136,7 +129,7 @@ const boundaries = {
     <div class="py-8 md:py-12">
       <div class="content-wrap space-y-16">
 
-        <!-- BLOCO 1: As 4 Entidades Parceiras e os 12 Workshops -->
+        <!-- BLOCO 1: As 4 Entidades Parceiras e os 12 Workshops com Logótipos Reais -->
         <section aria-labelledby="partners-grid-heading" class="space-y-8">
           <div class="max-w-3xl space-y-2">
             <Badge variant="brand">Cooperação Comunitária</Badge>
@@ -144,46 +137,71 @@ const boundaries = {
               Os 12 Workshops e as 4 Entidades Dinamizadoras
             </h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Cada entidade parceira dinamiza 3 sessões temáticas no Centro Social de Sermonde, assegurando diversidade de vivências e acolhimento humano.
+              Cada entidade parceira dinamiza 3 workshops temáticos no Centro Social de Sermonde, totalizando 12 sessões gratuitas abertas à comunidade ao longo de 3 meses.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card
+            <article
               v-for="(item, idx) in partnerWorkshops"
               :key="idx"
-              class="border-slate-200 hover:border-violet-300 transition-all flex flex-col justify-between"
+              class="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs hover:border-violet-300 hover:shadow-md transition-all flex flex-col justify-between gap-6"
             >
-              <CardHeader class="p-6 pb-3 space-y-2">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <Badge variant="secondary" class="font-mono text-xs font-bold text-violet-900">
-                    {{ item.badge }}
-                  </Badge>
-                  <span class="text-2xs uppercase tracking-wider text-slate-600 font-semibold">Sermonde</span>
-                </div>
-                <CardTitle class="text-lg font-bold text-slate-900">{{ item.name }}</CardTitle>
-                <CardDescription class="text-sm font-medium text-violet-800">
-                  {{ item.role }}
-                </CardDescription>
-              </CardHeader>
+              <div class="space-y-5">
+                <!-- Cabeçalho do Card: Logótipo Oficial + Títulos + Badge de Workshops -->
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <!-- Contentor do Logótipo com Moldura Limpa -->
+                    <div class="w-14 h-14 rounded-xl border border-slate-200/80 bg-white p-2 flex items-center justify-center shrink-0 shadow-2xs">
+                      <img
+                        :src="item.logo"
+                        :alt="item.name"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                        {{ item.name }}
+                      </h3>
+                      <span class="text-xs font-semibold text-violet-800 block mt-0.5">
+                        {{ item.role }}
+                      </span>
+                    </div>
+                  </div>
 
-              <CardContent class="p-6 pt-0 space-y-4">
-                <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
-                  <li
-                    v-for="(session, sIdx) in item.sessions"
-                    :key="sIdx"
-                    class="flex items-start gap-2"
-                  >
-                    <CheckCircle2 :size="15" class="text-violet-900 shrink-0 mt-0.5" />
-                    <span>{{ session }}</span>
-                  </li>
-                </ul>
-
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-600">
-                  <span class="font-semibold text-slate-800">Destaque:</span> {{ item.highlight }}
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-violet-100 text-violet-900 font-mono border border-violet-200/80">
+                      {{ item.badge }}
+                    </span>
+                    <span class="text-3xs font-mono text-slate-500 font-bold uppercase tracking-wider">
+                      Centro Social
+                    </span>
+                  </div>
                 </div>
-              </CardContent>
-            </Card>
+
+                <!-- Descrição do papel da entidade nos workshops -->
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {{ item.description }}
+                </p>
+
+                <!-- Pílula de Enquadramento / Contributo -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 flex items-start gap-2.5">
+                  <CheckCircle2 :size="15" class="text-violet-900 shrink-0 mt-0.5" />
+                  <span class="leading-relaxed"><strong>Contributo:</strong> {{ item.contribution }}</span>
+                </div>
+              </div>
+
+              <!-- Rodapé do Card -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-500">
+                <span class="font-medium flex items-center gap-1.5">
+                  <MapPin :size="12" class="text-violet-700" />
+                  <span>Sermonde, Vila Nova de Gaia</span>
+                </span>
+                <span class="font-mono font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded">
+                  1 Sessão / Mês
+                </span>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -344,30 +362,32 @@ const boundaries = {
           </div>
         </section>
 
-        <!-- CTA Final para Participação -->
-        <section class="p-8 sm:p-12 rounded-3xl bg-violet-950 text-white text-center space-y-6">
-          <div class="max-w-2xl mx-auto space-y-3">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        <!-- CTA Final para Participação: Design Renovado com Contraste Perfeito -->
+        <section class="cta-banner-wrapper" aria-labelledby="cta-heading">
+          <div class="cta-content-container">
+            <span class="cta-pill-tag">Inscrições & Colaboração Aberta</span>
+            <h2 id="cta-heading" class="cta-title">
               Quer fazer parte dos próximos workshops?
             </h2>
-            <p class="text-violet-200 text-sm sm:text-base leading-relaxed">
-              Seja como jovem voluntário com vontade de ensinar e aprender, ou como sénior interessado em conviver e aprender no telemóvel, as inscrições estão abertas.
+            <p class="cta-description">
+              Seja como jovem voluntário com vontade de ensinar e aprender, ou como sénior interessado em conviver e aprender no telemóvel, as portas do Centro Social de Sermonde estão abertas.
             </p>
-          </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-4">
-            <RouterLink
-              to="/participar"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-violet-50 text-violet-950 font-extrabold text-sm sm:text-base shadow-md transition-all active:scale-95 cursor-pointer"
-            >
-              <span>Inscrever como Participante</span>
-            </RouterLink>
-            <RouterLink
-              to="/participar?modo=apoio"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-violet-900/80 hover:bg-violet-900 text-white border-2 border-violet-300/80 font-bold text-sm sm:text-base shadow-sm transition-all active:scale-95 cursor-pointer"
-            >
-              <span>Sugerir um Familiar Sénior</span>
-            </RouterLink>
+            <div class="cta-actions-group">
+              <RouterLink
+                to="/participar"
+                class="cta-btn-primary"
+              >
+                <span>Inscrever como Participante</span>
+                <ArrowRight :size="16" aria-hidden="true" />
+              </RouterLink>
+              <RouterLink
+                to="/participar?modo=apoio"
+                class="cta-btn-secondary"
+              >
+                <span>Sugerir um Familiar Sénior</span>
+              </RouterLink>
+            </div>
           </div>
         </section>
 
@@ -375,3 +395,122 @@ const boundaries = {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Banner CTA de Alto Impacto e Contraste WCAG AAA */
+.cta-banner-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 60%, #0f172a 100%);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 20px 40px -15px rgba(46, 16, 101, 0.4);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .cta-banner-wrapper {
+    padding: 4rem 2.5rem;
+    border-radius: 2rem;
+  }
+}
+
+.cta-content-container {
+  max-width: 44rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 10;
+}
+
+.cta-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f1f5f9;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cta-title {
+  color: #ffffff !important;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cta-description {
+  color: #e2e8f0;
+  font-size: clamp(0.95rem, 1.8vw, 1.125rem);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 38rem;
+}
+
+.cta-actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  width: 100%;
+}
+
+.cta-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #2e1065;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.cta-btn-primary:hover {
+  background-color: #f5f3ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.cta-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.65rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(8px);
+}
+
+.cta-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+</style>
