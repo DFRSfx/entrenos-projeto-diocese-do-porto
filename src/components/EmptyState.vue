@@ -32,8 +32,7 @@ withDefaults(defineProps<Props>(), {
   justify-content: center;
   text-align: center;
   padding: 3rem 1.5rem;
-  background-color: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
+  background-color: #ffffff;
   border: 1px dashed var(--color-border);
   border-radius: 1.25rem;
   margin: 1.5rem 0;

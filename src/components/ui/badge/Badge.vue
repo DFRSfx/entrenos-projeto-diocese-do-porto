@@ -13,7 +13,7 @@ const badgeVariants = cva(
         secondary:
           'border-transparent bg-slate-100 text-slate-800 hover:bg-slate-200',
         outline:
-          'border-slate-200 text-slate-700 bg-white/80 backdrop-blur-xs',
+          'border-slate-200 text-slate-700 bg-white shadow-2xs',
         brand:
           'border-violet-200 bg-violet-50 text-violet-900 font-semibold',
         accent:

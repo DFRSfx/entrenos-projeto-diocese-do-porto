@@ -9,9 +9,13 @@ const checkMobile = () => {
   isMobile.value = typeof window !== 'undefined' && window.innerWidth < 768
 }
 
-const handleScroll = () => {
-  // Em ecrãs móveis, o scroll é natural da página (sem cálculo 3D para não bloquear gestos táteis)
-  if (isMobile.value || !containerRef.value) return
+let ticking = false
+
+const updateScroll = () => {
+  if (isMobile.value || !containerRef.value) {
+    ticking = false
+    return
+  }
 
   const rect = containerRef.value.getBoundingClientRect()
   const windowHeight = window.innerHeight
@@ -21,6 +25,17 @@ const handleScroll = () => {
   const rawProgress = currentScroll / totalDistance
   const clamped = Math.max(0, Math.min(1, rawProgress))
   scrollProgress.value = clamped
+  ticking = false
+}
+
+const handleScroll = () => {
+  // Em ecrãs móveis, o scroll é natural da página (sem cálculo 3D para não bloquear gestos tácteis nem sobrecarregar CPU/GPU)
+  if (isMobile.value || !containerRef.value) return
+
+  if (!ticking) {
+    window.requestAnimationFrame(updateScroll)
+    ticking = true
+  }
 }
 
 onMounted(() => {
@@ -94,9 +109,7 @@ const translateY = computed(() => {
 </template>
 
 <style scoped>
-/* ==========================================================================
-   Contentor Raiz do Scroll
-   ========================================================================== */
+/* Contentor Raiz do Scroll */
 .container-scroll-root {
   min-height: auto;
   display: flex;
@@ -136,13 +149,6 @@ const translateY = computed(() => {
   z-index: 10;
 }
 
-@media (min-width: 768px) {
-  .scroll-header {
-    transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-  }
-}
-
 /* Moldura do Tablet: Adaptativa para Mobile sem bloqueio de toque */
 .tablet-mockup-card {
   max-width: 1100px;
@@ -157,7 +163,7 @@ const translateY = computed(() => {
   display: flex;
   flex-direction: column;
   touch-action: pan-y;
-  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
 }
 
 @media (min-width: 768px) {
@@ -167,15 +173,7 @@ const translateY = computed(() => {
     border-radius: 40px;
     padding: 1.25rem;
     border-width: 6px;
-    transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-    box-shadow: 
-      0 0 #0000004d, 
-      0 9px 20px #0000004a, 
-      0 37px 37px #00000042, 
-      0 84px 50px #00000026, 
-      0 149px 60px #0000000a, 
-      0 233px 65px #00000003;
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.22);
   }
 }
 

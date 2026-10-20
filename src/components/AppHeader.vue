@@ -129,7 +129,8 @@ onUnmounted(() => {
               <RouterLink
                 :to="link.to"
                 class="nav-item"
-                :class="{ active: route.path === link.to }"\n                :aria-current="route.path === link.to ? 'page' : undefined"
+                :class="{ active: route.path === link.to }"
+                :aria-current="route.path === link.to ? 'page' : undefined"
               >
                 <span>{{ link.label }}</span>
               </RouterLink>
@@ -174,7 +175,8 @@ onUnmounted(() => {
 
     <!-- Slide-Over Drawer Móvel Acessível -->
     <aside
-      id="mobile-nav-drawer"\n      class="aside-drawer"
+      id="mobile-nav-drawer"
+      class="aside-drawer"
       :class="{ 'is-open': isMobileMenuOpen }"
       role="dialog"
       aria-modal="true"
@@ -417,7 +419,7 @@ onUnmounted(() => {
   object-fit: contain;
 }
 
-.gjs-titles {
+.brand-titles gjs-titles {
   display: flex;
   flex-direction: column;
 }
@@ -563,9 +565,7 @@ onUnmounted(() => {
 .aside-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(15, 23, 42, 0.6);
   z-index: 90;
 }
 

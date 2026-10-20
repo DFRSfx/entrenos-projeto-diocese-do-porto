@@ -67,9 +67,7 @@ const displayTitle = computed(() => {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background-color: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background-color: rgba(255, 255, 255, 0.96);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,8 +81,7 @@ const displayTitle = computed(() => {
   border: 1px solid rgba(142, 60, 204, 0.16);
   border-radius: 1.25rem;
   padding: 1.75rem 1.75rem;
-  box-shadow: 0 20px 45px -10px rgba(76, 29, 149, 0.12),
-              0 8px 16px -4px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 12px 32px -4px rgba(76, 29, 149, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -169,7 +166,7 @@ const displayTitle = computed(() => {
 /* Transições Rápidas */
 .fade-loader-enter-active,
 .fade-loader-leave-active {
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
 .fade-loader-enter-from,

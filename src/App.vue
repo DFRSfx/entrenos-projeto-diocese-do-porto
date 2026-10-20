@@ -23,13 +23,13 @@ import { liveAnnouncement } from '@/services/navigationState'
       {{ liveAnnouncement }}
     </div>
 
-    <!-- Loader Default de Transição de Página (1s) -->
+    <!-- Loader de Transição de Página Acessível -->
     <PageTransitionLoader />
     
     <AppHeader />
     
     <main
-      id="#main-content"
+      id="main-content"
       role="main"
       class="main-content"
       tabindex="-1"

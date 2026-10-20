@@ -297,9 +297,8 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transform: scale(1.02);
+  transition: opacity 0.8s ease, transform 1s ease;
 }
 
 .lens-layer.is-active {
@@ -316,7 +315,7 @@ onUnmounted(() => {
 
 .lens-layer.is-outgoing {
   opacity: 0;
-  transform: scale(1.08);
+  transform: scale(1.04);
   z-index: 1;
 }
 
@@ -388,9 +387,7 @@ onUnmounted(() => {
   gap: 0.5rem;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(15, 23, 42, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.2);
   width: max-content;
 }
@@ -400,7 +397,7 @@ onUnmounted(() => {
   height: 0.45rem;
   border-radius: 9999px;
   background-color: #a855f7;
-  box-shadow: 0 0 10px #a855f7;
+  box-shadow: 0 0 8px #a855f7;
 }
 
 .lens-kicker-text {
@@ -480,20 +477,18 @@ onUnmounted(() => {
   align-items: center;
   padding: 0.75rem 1.35rem;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.15);
   color: #ffffff;
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .lens-btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 /* Controles Inferiores */
