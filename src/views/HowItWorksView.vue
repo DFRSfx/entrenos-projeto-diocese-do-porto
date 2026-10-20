@@ -152,13 +152,13 @@ const boundaries = {
             <article
               v-for="(item, idx) in partnerWorkshops"
               :key="idx"
-              class="rounded-2xl border border-slate-200/90 bg-white p-4.5 sm:p-7 shadow-xs hover:border-violet-300 hover:shadow-md transition-all flex flex-col justify-between gap-5 sm:gap-6"
+              class="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs hover:border-violet-300 hover:shadow-md transition-all flex flex-col justify-between gap-5 sm:gap-6"
             >
-              <div class="space-y-4 sm:space-y-5">
-                <!-- Cabeçalho do Card: Logótipo Oficial + Títulos + Badges integrados sem aperto -->
-                <div class="flex items-start gap-3 sm:gap-4">
+              <div class="space-y-4">
+                <!-- Top Row: Logótipo Oficial à esquerda + Badge de Workshops à direita (Zero Aperto) -->
+                <div class="flex items-center justify-between gap-3">
                   <!-- Contentor do Logótipo com Moldura Limpa -->
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-slate-200/80 bg-white p-2 flex items-center justify-center shrink-0 shadow-2xs">
+                  <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-xl border border-slate-200/80 bg-white p-2 flex items-center justify-center shrink-0 shadow-2xs">
                     <img
                       :src="item.logo"
                       :alt="item.name"
@@ -166,26 +166,22 @@ const boundaries = {
                     />
                   </div>
 
-                  <div class="min-w-0 flex-1">
-                    <!-- Badges superiores para mobile e desktop -->
-                    <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-                      <div class="flex items-center gap-1.5">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-2xs font-black bg-violet-100 text-violet-900 font-mono border border-violet-200/80">
-                          {{ item.badge }}
-                        </span>
-                        <span class="text-3xs font-mono text-slate-500 font-bold uppercase tracking-wider">
-                          Centro Social
-                        </span>
-                      </div>
-                    </div>
-
-                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-                      {{ item.name }}
-                    </h3>
-                    <span class="text-xs font-semibold text-violet-800 block mt-0.5">
-                      {{ item.role }}
+                  <!-- Badge de Workshops protegido com whitespace-nowrap -->
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-violet-100 text-violet-900 font-mono border border-violet-200/80 whitespace-nowrap shadow-2xs">
+                      {{ item.badge }}
                     </span>
                   </div>
+                </div>
+
+                <!-- Título da Entidade & Papel Temático: Largura total sem esmagamento -->
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                    {{ item.name }}
+                  </h3>
+                  <span class="text-xs font-semibold text-violet-800 block mt-1">
+                    {{ item.role }}
+                  </span>
                 </div>
 
                 <!-- Descrição do papel da entidade nos workshops -->
@@ -200,13 +196,14 @@ const boundaries = {
                 </div>
               </div>
 
-              <!-- Rodapé do Card com quebra prevenida -->
+              <!-- Rodapé do Card com localização e frequência limpos -->
               <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-2xs text-slate-500">
-                <span class="font-medium flex items-center gap-1.5 min-w-0 truncate">
+                <span class="font-medium flex items-center gap-1.5 min-w-0">
                   <MapPin :size="12" class="text-violet-700 shrink-0" />
-                  <span class="truncate">Sermonde, Vila Nova de Gaia</span>
+                  <span class="whitespace-nowrap">Sermonde</span>
+                  <span class="hidden sm:inline text-slate-400">&middot; Centro Social</span>
                 </span>
-                <span class="font-mono font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded whitespace-nowrap shrink-0 border border-violet-100/60">
+                <span class="text-2xs font-mono font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded whitespace-nowrap shrink-0 border border-violet-100/60">
                   1 Sessão / Mês
                 </span>
               </div>
