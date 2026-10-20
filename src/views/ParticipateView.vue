@@ -8,22 +8,15 @@ import {
   CheckCircle2,
   ShieldCheck,
   ArrowRight,
-  Clock,
-  CalendarCheck,
-  AlertCircle,
   HeartHandshake,
   Target,
-  BookOpen,
   MapPin,
-  Calendar,
-  PhoneCall,
   Church
 } from 'lucide-vue-next'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import { PILOT_METRICS, REGISTRATION_CHANNELS, SITE_INFO } from '@/data/siteContent'
+import { SITE_INFO } from '@/data/siteContent'
 
 const route = useRoute()
 const activeTab = ref<'jovem' | 'senior'>('jovem')
@@ -112,39 +105,43 @@ const seniorRegistrationSteps = [
         </p>
 
         <!-- Seletor de Perfil de Participação (Tabs Limpas) -->
-        <div class="pt-2 flex flex-wrap items-center gap-3">
+        <div class="pt-2 flex flex-wrap items-center gap-3" role="tablist" aria-label="Perfis de Participação">
           <button
             type="button"
-            class="px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 cursor-pointer shadow-xs"
+            role="tab"
+            :aria-selected="activeTab === 'jovem'"
+            class="px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 cursor-pointer shadow-xs active:scale-95"
             :class="activeTab === 'jovem'
-              ? 'bg-violet-900 text-white shadow-md'
+              ? 'bg-violet-950 text-white shadow-md'
               : 'bg-white border border-slate-200 text-slate-700 hover:border-violet-300'"
             @click="activeTab = 'jovem'"
           >
             <Users :size="18" />
-            <span>Sou Jovem · Quero ser Voluntário</span>
+            <span>Sou Jovem &middot; Quero ser Voluntário</span>
           </button>
 
           <button
             type="button"
-            class="px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 cursor-pointer shadow-xs"
+            role="tab"
+            :aria-selected="activeTab === 'senior'"
+            class="px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2.5 cursor-pointer shadow-xs active:scale-95"
             :class="activeTab === 'senior'
-              ? 'bg-violet-900 text-white shadow-md'
+              ? 'bg-violet-950 text-white shadow-md'
               : 'bg-white border border-slate-200 text-slate-700 hover:border-violet-300'"
             @click="activeTab = 'senior'"
           >
             <Heart :size="18" />
-            <span>Sénior / Familiar · Inscrição nos Workshops</span>
+            <span>Sénior / Familiar &middot; Inscrição nos Workshops</span>
           </button>
         </div>
       </div>
     </header>
 
-    <main class="py-14 md:py-20">
+    <div class="py-8 md:py-12">
       <div class="content-wrap space-y-16">
 
         <!-- ABA 1: JOVENS VOLUNTÁRIOS -->
-        <div v-if="activeTab === 'jovem'" class="space-y-16">
+        <div v-if="activeTab === 'jovem'" class="space-y-16" role="tabpanel">
           <!-- Papel dos Jovens Voluntários (Secções 1, 8 e 9 do PDF) -->
           <section aria-labelledby="youth-roles-heading" class="space-y-8">
             <div class="max-w-3xl space-y-2">
@@ -252,7 +249,7 @@ const seniorRegistrationSteps = [
                       </div>
                     </div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-mono font-bold text-violet-900 text-2xs shadow-2xs">
-                      ≥ 20 pessoas <span class="text-slate-600 font-normal ml-1">(≥ 10 idosos)</span>
+                      &ge; 20 pessoas <span class="text-slate-600 font-normal ml-1">(&ge; 10 idosos)</span>
                     </span>
                   </div>
 
@@ -289,16 +286,20 @@ const seniorRegistrationSteps = [
                   Para te juntares à equipa de voluntários de Sermonde, fala diretamente com o Grupo de Jovens nas atividades habituais da paróquia ou através das nossas redes sociais oficiais.
                 </p>
                 <div class="pt-2 flex items-center gap-3 flex-wrap">
-                  <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer">
-                    <Button size="sm" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold">
-                      <span>Página do Grupo de Jovens</span>
-                      <ArrowRight :size="14" class="ml-1" />
-                    </Button>
+                  <a
+                    :href="SITE_INFO.gjsUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-violet-950 hover:bg-violet-900 text-white font-semibold text-sm transition-all active:scale-95 cursor-pointer shadow-xs"
+                  >
+                    <span>Página do Grupo de Jovens</span>
+                    <ArrowRight :size="14" />
                   </a>
-                  <RouterLink to="/como-funciona">
-                    <Button variant="outline" size="sm" class="font-semibold text-slate-700">
-                      <span>Ver o Projeto</span>
-                    </Button>
+                  <RouterLink
+                    to="/como-funciona"
+                    class="inline-flex items-center px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all active:scale-95 cursor-pointer bg-white"
+                  >
+                    <span>Ver o Projeto</span>
                   </RouterLink>
                 </div>
               </div>
@@ -307,7 +308,7 @@ const seniorRegistrationSteps = [
         </div>
 
         <!-- ABA 2: SENIORES E FAMÍLIAS -->
-        <div v-else class="space-y-16">
+        <div v-else class="space-y-16" role="tabpanel">
           <section aria-labelledby="seniors-heading" class="space-y-8">
             <div class="max-w-3xl space-y-2">
               <Badge variant="brand">Sem Barreiras Tecnológicas</Badge>
@@ -366,6 +367,6 @@ const seniorRegistrationSteps = [
         </div>
 
       </div>
-    </main>
+    </div>
   </div>
 </template>

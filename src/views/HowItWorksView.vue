@@ -133,7 +133,7 @@ const boundaries = {
       </div>
     </header>
 
-    <main class="py-14 md:py-20">
+    <div class="py-8 md:py-12">
       <div class="content-wrap space-y-16">
 
         <!-- BLOCO 1: As 4 Entidades Parceiras e os 12 Workshops -->
@@ -220,28 +220,25 @@ const boundaries = {
 
           <!-- Planeamento em Escada (Stepped Planning Staircase) -->
           <div class="relative space-y-6 pt-2">
-            <!-- Linha Guia Vertical Conectora no Desktop -->
-            <div class="hidden md:block absolute left-8 top-12 bottom-12 w-0.5 bg-gradient-to-b from-violet-300 via-violet-400 to-violet-200" aria-hidden="true"></div>
-
             <div
               v-for="(phase, idx) in OFFICIAL_PHASES"
               :key="idx"
               class="relative transition-all duration-300"
               :class="[
                 idx === 0 ? 'md:ml-0' : '',
-                idx === 1 ? 'md:ml-10 lg:md:ml-12' : '',
-                idx === 2 ? 'md:ml-20 lg:md:ml-24' : '',
-                idx === 3 ? 'md:ml-28 lg:md:ml-36' : ''
+                idx === 1 ? 'md:ml-8 lg:ml-12' : '',
+                idx === 2 ? 'md:ml-16 lg:ml-24' : '',
+                idx === 3 ? 'md:ml-24 lg:ml-36' : ''
               ]"
             >
               <!-- Indicador de Descida em Degrau (Desktop) -->
               <div
                 v-if="idx > 0"
-                class="hidden md:flex items-center gap-2 -mt-4 mb-2 text-violet-800 text-xs font-mono font-bold select-none"
+                class="hidden md:flex items-center gap-2 -mt-3 mb-2 text-violet-800 text-xs font-mono font-bold select-none"
                 aria-hidden="true"
               >
                 <ArrowDownRight :size="16" class="text-violet-700 animate-pulse" />
-                <span class="tracking-wide">Degrau 0{{ idx + 1 }} · Transição de Fase</span>
+                <span class="tracking-wide">Degrau 0{{ idx + 1 }} &middot; Transição de Fase</span>
               </div>
 
               <!-- Cartão de Degrau -->
@@ -359,20 +356,22 @@ const boundaries = {
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-4">
-            <RouterLink to="/participar">
-              <Button size="lg" class="bg-white hover:bg-violet-50 text-violet-950 font-bold">
-                Inscrever como Participante
-              </Button>
+            <RouterLink
+              to="/participar"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-violet-50 text-violet-950 font-extrabold text-sm sm:text-base shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <span>Inscrever como Participante</span>
             </RouterLink>
-            <RouterLink to="/participar?modo=apoio">
-              <Button size="lg" class="bg-violet-950/70 border-2 border-violet-300 text-white hover:bg-violet-800 font-semibold shadow-xs">
-                Sugerir um Familiar Sénior
-              </Button>
+            <RouterLink
+              to="/participar?modo=apoio"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-violet-900/80 hover:bg-violet-900 text-white border-2 border-violet-300/80 font-bold text-sm sm:text-base shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <span>Sugerir um Familiar Sénior</span>
             </RouterLink>
           </div>
         </section>
 
       </div>
-    </main>
+    </div>
   </div>
 </template>

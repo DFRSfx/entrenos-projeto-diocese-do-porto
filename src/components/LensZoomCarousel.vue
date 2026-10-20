@@ -2,17 +2,11 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
-  ChevronLeft,
-  ChevronRight,
   Sparkles,
   ArrowRight,
-  ExternalLink,
-  ShieldCheck,
   Pause,
   Play
 } from 'lucide-vue-next'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 
 interface SlideItem {
   title: string
@@ -147,48 +141,43 @@ onUnmounted(() => {
           <div class="flex items-center gap-2 flex-wrap">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-200 border border-violet-400/30 backdrop-blur-md">
               <Sparkles :size="13" class="text-violet-300" />
-              <span>Concurso «Atreve-te a Sonhar!» · Diocese do Porto</span>
+              <span>Concurso «Atreve-te a Sonhar!» &middot; Diocese do Porto</span>
             </span>
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 border border-white/10 backdrop-blur-md">
-              12 Workshops · Centro Social de Sermonde
+              12 Workshops &middot; Centro Social de Sermonde
             </span>
           </div>
 
-          <!-- Título Principal com Tipografia Editorial -->
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-sm">
+          <!-- Título Principal (apenas o slide ativo é h1 semântico) -->
+          <component
+            :is="index === currentIndex ? 'h1' : 'div'"
+            class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-md"
+          >
             {{ slide.title }}
-          </h1>
+          </component>
 
           <!-- Legenda Informativa com Alta Legibilidade -->
-          <p class="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl text-shadow">
+          <p class="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl drop-shadow-sm">
             {{ slide.caption }}
           </p>
 
-          <!-- Ações Primária e Secundária -->
+          <!-- Ações Primária e Secundária com Tags Nativas Elegantes -->
           <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
             <RouterLink
               v-if="slide.primaryAction"
               :to="slide.primaryAction.to"
-              class="inline-flex"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-violet-950/50 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
-              <Button size="lg" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm sm:text-base px-6 shadow-lg shadow-violet-950/50 flex items-center gap-2">
-                <span>{{ slide.primaryAction.label }}</span>
-                <ArrowRight :size="16" />
-              </Button>
+              <span>{{ slide.primaryAction.label }}</span>
+              <ArrowRight :size="16" />
             </RouterLink>
 
             <RouterLink
               v-if="slide.secondaryAction"
               :to="slide.secondaryAction.to"
-              class="inline-flex"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base backdrop-blur-md transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
-              <Button
-                variant="outline"
-                size="lg"
-                class="bg-white/10 hover:bg-white/20 text-white border-white/20 font-semibold text-sm sm:text-base backdrop-blur-md"
-              >
-                <span>{{ slide.secondaryAction.label }}</span>
-              </Button>
+              <span>{{ slide.secondaryAction.label }}</span>
             </RouterLink>
           </div>
         </div>
@@ -203,7 +192,7 @@ onUnmounted(() => {
           v-for="(_, idx) in slides"
           :key="idx"
           @click="goToSlide(idx)"
-          class="group relative h-2 transition-all duration-300 rounded-full overflow-hidden"
+          class="group relative h-2 transition-all duration-300 rounded-full overflow-hidden cursor-pointer"
           :class="idx === currentIndex ? 'w-10 bg-white' : 'w-3 bg-white/30 hover:bg-white/50'"
           :aria-label="`Ir para o diapositivo ${idx + 1}`"
           :aria-current="idx === currentIndex"
@@ -216,35 +205,13 @@ onUnmounted(() => {
       <div class="flex items-center gap-2 pointer-events-auto">
         <button
           @click="togglePlay"
-          class="w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white/80 hover:text-white flex items-center justify-center border border-white/10 backdrop-blur-md transition-colors"
+          class="w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white/80 hover:text-white flex items-center justify-center border border-white/10 backdrop-blur-md transition-colors cursor-pointer"
           :aria-label="isPlaying ? 'Pausar apresentação automática' : 'Retomar apresentação automática'"
         >
           <Pause v-if="isPlaying" :size="14" />
           <Play v-else :size="14" class="ml-0.5" />
         </button>
-
-        <button
-          @click="prevSlide"
-          class="w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white/80 hover:text-white flex items-center justify-center border border-white/10 backdrop-blur-md transition-colors"
-          aria-label="Diapositivo anterior"
-        >
-          <ChevronLeft :size="18" />
-        </button>
-
-        <button
-          @click="nextSlide"
-          class="w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white/80 hover:text-white flex items-center justify-center border border-white/10 backdrop-blur-md transition-colors"
-          aria-label="Próximo diapositivo"
-        >
-          <ChevronRight :size="18" />
-        </button>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.text-shadow {
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-</style>

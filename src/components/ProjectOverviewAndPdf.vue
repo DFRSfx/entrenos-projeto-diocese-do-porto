@@ -48,60 +48,60 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
             <div class="flex items-center gap-2 flex-wrap">
               <Badge variant="brand">Secretariado da Pastoral Social</Badge>
               <Badge variant="outline">Diocese do Porto</Badge>
-              <Badge variant="secondary">Paróquia de Sermonde (São Pedro)</Badge>
+              <Badge variant="secondary">Concurso «Atreve-te a Sonhar!»</Badge>
             </div>
-            
+
             <h2 id="overview-heading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Estar presente também é cuidar.
+              Uma resposta humana ao isolamento em Sermonde
             </h2>
-            
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-              O <strong class="text-slate-900 font-semibold">EntreNós</strong> é uma proposta de intervenção comunitária concebida pelo <strong class="text-violet-900 font-semibold">Grupo de Jovens de Sermonde</strong> para a 4.ª edição do concurso de ideias <em>«Atreve-te a Sonhar!»</em>, promovido pelo Secretariado da Pastoral Social da Diocese do Porto.
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+              O <strong>EntreNós</strong> nasce do Grupo de Jovens de Sermonde como uma candidatura à 4.ª edição do concurso de ideias da Diocese do Porto. Não criamos novas burocracias: aproveitamos as forças existentes na nossa terra para aproximar gerações com dignidade, amizade e paciência.
             </p>
           </div>
 
-          <!-- Pilares Estruturados em Cards Shadcn -->
-          <div class="grid grid-cols-1 gap-3.5 pt-2">
-            <Card
-              v-for="pillar in corePillars"
-              :key="pillar.title"
-              class="border-slate-200 hover:border-violet-300 transition-all hover:shadow-xs"
+          <!-- 3 Pilares Fundamentais do Dossier -->
+          <div class="grid grid-cols-1 gap-4 pt-2">
+            <div
+              v-for="(pillar, idx) in corePillars"
+              :key="idx"
+              class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-start gap-4 transition-all hover:border-violet-300"
             >
-              <CardContent class="p-4 sm:p-5 flex items-start gap-4">
-                <div class="p-2.5 rounded-lg bg-violet-50 text-violet-900 shrink-0 border border-violet-100">
-                  <component :is="pillar.icon" :size="20" />
-                </div>
-                <div class="space-y-1">
-                  <h3 class="text-base font-bold text-slate-900 leading-snug">
-                    {{ pillar.title }}
-                  </h3>
-                  <p class="text-sm text-slate-600 leading-relaxed">
-                    {{ pillar.desc }}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+              <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-900 flex items-center justify-center shrink-0 mt-0.5">
+                <component :is="pillar.icon" :size="20" />
+              </div>
+              <div class="space-y-1">
+                <h3 class="text-base font-bold text-slate-900 leading-snug">
+                  {{ pillar.title }}
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {{ pillar.desc }}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Coluna Direita: Cartão do Dossiê em Shadcn Card -->
+        <!-- Coluna Direita: Cartão do Documento PDF Oficial da Proposta -->
         <div class="lg:col-span-5">
-          <Card class="border-slate-300 shadow-md bg-white">
-            <CardHeader class="p-6 pb-4 space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <Badge variant="brand">Dossiê de Candidatura Oficial</Badge>
-                <div class="flex items-center gap-1.5">
-                  <Badge variant="secondary" class="font-mono text-2xs">PDF Oficial</Badge>
-                  <Badge variant="outline" class="font-mono text-2xs">8 Páginas</Badge>
-                </div>
+          <Card class="border-2 border-slate-200 shadow-md bg-white rounded-2xl overflow-hidden sticky top-28">
+            <CardHeader class="p-6 pb-4 bg-gradient-to-br from-violet-50 via-white to-slate-50 border-b border-slate-100">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-violet-950 text-white">
+                  <FileText :size="13" />
+                  <span>Dossiê da Candidatura</span>
+                </span>
+                <span class="text-2xs font-semibold text-slate-500 uppercase tracking-wider">
+                  8 Páginas &middot; PDF Oficial
+                </span>
               </div>
 
-              <div class="pt-1">
+              <div class="pt-3">
                 <CardTitle class="text-xl sm:text-2xl font-extrabold text-slate-900">
                   Proposta de Projeto EntreNós
                 </CardTitle>
                 <CardDescription class="text-sm text-slate-600 mt-1">
-                  Encontros e workshops intergeracionais em Sermonde · Grupo de Jovens de Sermonde.
+                  Encontros e workshops intergeracionais em Sermonde &middot; Grupo de Jovens de Sermonde.
                 </CardDescription>
               </div>
             </CardHeader>
@@ -110,18 +110,18 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
 
             <!-- Índice Oficial do Dossiê (21 Secções) -->
             <CardContent class="p-6 py-4 space-y-3">
-              <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <span>Secções da Proposta Oficial</span>
-                <span>21 Secções</span>
+                <span class="font-mono">21 Secções</span>
               </div>
 
-              <div class="max-h-[260px] overflow-y-auto space-y-1.5 pr-1 divide-y divide-slate-100">
+              <div class="max-h-[260px] overflow-y-auto space-y-1.5 pr-2 divide-y divide-slate-100 custom-scrollbar">
                 <div
                   v-for="item in dossierSections"
                   :key="item.num"
                   class="flex items-center gap-2.5 py-1.5 text-xs text-slate-700"
                 >
-                  <span class="font-mono font-bold text-violet-900 w-5 shrink-0">{{ item.num }}.</span>
+                  <span class="font-mono font-bold text-violet-950 w-5 shrink-0">{{ item.num }}.</span>
                   <span class="truncate">{{ item.title }}</span>
                 </div>
               </div>
@@ -130,29 +130,25 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
             <Separator />
 
             <CardFooter class="p-6 pt-4 flex flex-col gap-2.5">
-              <Button
-                as="a"
+              <a
                 :href="pdfPath"
                 target="_blank"
-                size="lg"
-                class="w-full bg-violet-900 hover:bg-violet-950 text-white font-bold inline-flex items-center justify-center gap-2"
+                rel="noopener noreferrer"
+                class="w-full py-3 px-4 rounded-xl bg-violet-950 hover:bg-violet-900 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95 cursor-pointer"
               >
                 <FileText :size="16" class="text-white" />
                 <span class="text-white">Abrir Documento PDF Oficial</span>
                 <ExternalLink :size="14" class="text-white opacity-80" />
-              </Button>
+              </a>
 
-              <Button
-                as="a"
+              <a
                 :href="pdfPath"
                 download="Projeto_EntreNos_Grupo_Jovens_Sermonde.pdf"
-                variant="outline"
-                size="sm"
-                class="w-full text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
               >
                 <Download :size="14" />
                 <span>Descarregar PDF para leitura offline</span>
-              </Button>
+              </a>
             </CardFooter>
           </Card>
         </div>
@@ -161,3 +157,20 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
     </div>
   </section>
 </template>
+
+<style scoped>
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+</style>

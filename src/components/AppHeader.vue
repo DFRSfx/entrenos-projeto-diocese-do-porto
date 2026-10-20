@@ -7,14 +7,9 @@ import {
   Home,
   BookOpen,
   Users,
-  ShieldCheck,
-  Church,
-  PhoneCall,
   LayoutDashboard,
-  FileText,
   ExternalLink,
-  ArrowRight,
-  TrendingUp
+  ArrowRight
 } from 'lucide-vue-next'
 import logoGjs from '@/assets/grupodejovens.png'
 import { SITE_INFO } from '@/data/siteContent'
@@ -22,7 +17,15 @@ import { SITE_INFO } from '@/data/siteContent'
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
 
-const navLinks = [
+// Links do menu no Desktop (exclui "Participar" porque já é o botão de ação em destaque ao lado)
+const desktopNavLinks = [
+  { label: 'Início', to: '/' },
+  { label: 'O Projeto', to: '/como-funciona' },
+  { label: 'Demo', to: '/demo' }
+]
+
+// Links do menu no Mobile (inclui todas as opções com ícones)
+const mobileNavLinks = [
   { label: 'Início', to: '/', icon: Home },
   { label: 'O Projeto', to: '/como-funciona', icon: BookOpen },
   { label: 'Participar', to: '/participar', icon: Users },
@@ -51,23 +54,36 @@ watch(isMobileMenuOpen, (isOpen) => {
   }
 })
 
-onMounted(() => window.addEventListener('keydown', onKeyDown))
+// Fechar menu ao navegar
+watch(
+  () => route.fullPath,
+  () => closeMobileMenu()
+)
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeyDown)
+})
+
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeyDown)
-  if (typeof document !== 'undefined') document.body.style.overflow = ''
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
 })
 </script>
 
 <template>
-  <header role="banner" class="site-header">
-    <!-- Top Bar Institucional (Roxo Diocesano) -->
+  <header class="site-header">
+    <!-- Top-Bar Institucional Roxo -->
     <div class="top-bar">
       <div class="container top-bar-inner">
         <p class="top-bar-text">
           <span class="desktop-text">
-            Diocese do Porto · Paróquia de São Pedro de Sermonde · Concurso <em>«Atreve-te a Sonhar!»</em>
+            Diocese do Porto &middot; Paróquia de São Pedro de Sermonde &middot; Concurso <em>«Atreve-te a Sonhar!»</em>
           </span>
-          <span class="mobile-text">Sermonde · Atreve-te a Sonhar!</span>
+          <span class="mobile-text">
+            Sermonde &middot; Concurso <em>«Atreve-te a Sonhar!»</em>
+          </span>
         </p>
         <RouterLink to="/demo" class="top-bar-demo-link" aria-label="Ir para área de demonstração do piloto">
           <span class="demo-full">Área de Demonstração</span>
@@ -77,17 +93,15 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Barra de Navegação Principal -->
+    <!-- Barra Principal de Navegação -->
     <div class="main-bar">
       <div class="container main-bar-inner">
-        <!-- Logótipos Co-Branded: EntreNós + Grupo de Jovens -->
+        <!-- Logótipos Co-Branded -->
         <div class="logos-lockup">
           <RouterLink
             to="/"
             class="custom-brand-link"
-            @click="closeMobileMenu"
             aria-label="EntreNós — Voltar à página inicial"
-            title="Página Inicial — EntreNós"
           >
             <img
               src="/logo1-rect.png"
@@ -96,17 +110,14 @@ onUnmounted(() => {
             />
           </RouterLink>
 
-          <div class="logos-divider" aria-hidden="true">
-            <span>+</span>
-          </div>
+          <span class="logos-divider" aria-hidden="true">+</span>
 
           <a
             :href="SITE_INFO.gjsUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="brand-item brand-gjs"
+            class="brand-gjs"
             aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
-            title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
           >
             <div class="gjs-logo-wrapper">
               <img
@@ -122,10 +133,10 @@ onUnmounted(() => {
           </a>
         </div>
 
-        <!-- Links de Navegação Desktop -->
+        <!-- Links de Navegação Desktop (3 links focados) -->
         <nav class="desktop-nav" aria-label="Navegação Principal Desktop">
           <ul class="nav-list">
-            <li v-for="link in navLinks" :key="link.to">
+            <li v-for="link in desktopNavLinks" :key="link.to">
               <RouterLink
                 :to="link.to"
                 class="nav-link"
@@ -138,7 +149,7 @@ onUnmounted(() => {
           </ul>
         </nav>
 
-        <!-- Ações do Cabeçalho -->
+        <!-- Ações do Cabeçalho: CTA de Participar + Hamburger -->
         <div class="header-actions">
           <RouterLink
             to="/participar"
@@ -202,7 +213,7 @@ onUnmounted(() => {
       <nav class="aside-nav" aria-label="Navegação Móvel">
         <span class="aside-section-title">Navegação</span>
         <RouterLink
-          v-for="link in navLinks"
+          v-for="link in mobileNavLinks"
           :key="link.to"
           :to="link.to"
           class="aside-item"
@@ -219,11 +230,10 @@ onUnmounted(() => {
           target="_blank"
           rel="noopener noreferrer"
           class="aside-item aside-item-pdf"
-          @click="closeMobileMenu"
         >
-          <FileText :size="18" class="aside-item-icon" aria-hidden="true" />
+          <ExternalLink :size="18" class="aside-item-icon" aria-hidden="true" />
           <span>Dossiê da Proposta (PDF)</span>
-          <ExternalLink :size="13" class="aside-ext-icon" aria-hidden="true" />
+          <ArrowRight :size="13" class="aside-ext-icon" aria-hidden="true" />
         </a>
       </nav>
 
@@ -277,8 +287,13 @@ onUnmounted(() => {
 }
 
 .top-bar-text em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 700;
   color: #ffffff;
+}
+
+.desktop-text {
+  display: inline;
 }
 
 .mobile-text {
@@ -311,6 +326,10 @@ onUnmounted(() => {
 
 .top-bar-demo-link:hover {
   background-color: rgba(255, 255, 255, 0.22);
+}
+
+.demo-full {
+  display: inline;
 }
 
 .demo-short {
@@ -398,14 +417,15 @@ onUnmounted(() => {
 }
 
 .gjs-logo-wrapper {
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 0.45rem;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9999px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cbd5e1;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   flex-shrink: 0;
 }
@@ -413,29 +433,28 @@ onUnmounted(() => {
 .brand-gjs-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 1px;
+  object-fit: cover;
 }
 
 .gjs-titles {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .gjs-title-top {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #1e1b4b;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f172a;
   white-space: nowrap;
 }
 
 .gjs-title-sub {
-  font-size: 0.58rem;
-  font-weight: 700;
-  color: #581c87;
-  letter-spacing: 0.04em;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #4c1d95;
   white-space: nowrap;
 }
 
@@ -448,7 +467,7 @@ onUnmounted(() => {
     font-size: 0.78rem;
   }
   .gjs-title-sub {
-    font-size: 0.62rem;
+    font-size: 0.65rem;
   }
 }
 
@@ -466,7 +485,7 @@ onUnmounted(() => {
   display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 860px) {
   .desktop-nav {
     display: block;
   }
@@ -475,7 +494,7 @@ onUnmounted(() => {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -484,7 +503,7 @@ onUnmounted(() => {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -560,7 +579,7 @@ onUnmounted(() => {
   border-color: #c4b5fd;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 860px) {
   .hamburger-btn {
     display: none;
   }
