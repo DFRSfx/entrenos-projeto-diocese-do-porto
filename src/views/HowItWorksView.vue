@@ -267,27 +267,26 @@ const boundaries = {
 
               <!-- Cartão de Degrau -->
               <div class="p-4.5 sm:p-7 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-violet-400 shadow-xs hover:shadow-md transition-all space-y-4">
-                <div class="flex items-start justify-between gap-3 flex-wrap">
-                  <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <!-- Cabeçalho da Fase: Número + Timing à esquerda, Badge de Estado à direita (Sem Redundâncias nem Quebras) -->
+                <div class="flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5 min-w-0">
                     <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-violet-950 text-white font-mono font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs shrink-0">
                       {{ phase.number }}
                     </span>
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs font-mono font-bold text-violet-900 bg-violet-100 px-2 py-0.5 rounded-md">
-                          {{ phase.timing }}
-                        </span>
-                        <span class="text-2xs font-bold uppercase tracking-wider text-slate-500">Fase {{ phase.number }}</span>
-                      </div>
-                      <h3 class="text-base sm:text-xl font-bold text-slate-900 mt-1 leading-snug">
-                        {{ phase.title }}
-                      </h3>
-                    </div>
+                    <span class="text-xs font-mono font-bold text-violet-900 bg-violet-100 px-2.5 py-0.5 rounded-md whitespace-nowrap">
+                      {{ phase.timing }}
+                    </span>
                   </div>
-                  <Badge variant="outline" class="border-violet-200 text-violet-900 font-semibold bg-violet-50/50 shrink-0 text-2xs sm:text-xs">
+
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-50 text-violet-900 border border-violet-200/80 whitespace-nowrap shrink-0 shadow-2xs">
                     {{ phase.badge }}
-                  </Badge>
+                  </span>
                 </div>
+
+                <!-- Título da Fase com largura total sem esmagamento -->
+                <h3 class="text-base sm:text-xl font-bold text-slate-900 leading-snug">
+                  {{ phase.title }}
+                </h3>
 
                 <p class="text-slate-600 text-xs sm:text-sm md:text-base leading-relaxed">
                   {{ phase.description }}
