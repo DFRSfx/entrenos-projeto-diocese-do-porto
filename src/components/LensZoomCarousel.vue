@@ -1,14 +1,9 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import {
-  Sparkles,
-  ArrowRight,
-  Pause,
-  Play
-} from 'lucide-vue-next'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
-interface SlideItem {
+export interface CarouselSlide {
   title: string
   caption: string
   image: string
@@ -17,18 +12,24 @@ interface SlideItem {
 }
 
 interface Props {
-  slides?: SlideItem[]
-  autoplayInterval?: number
+  slides?: CarouselSlide[]
   height?: string
+  autoplay?: number
+  duration?: number
+  depth?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  height: 'min(92vh, 840px)',
+  autoplay: 6500,
+  duration: 900,
+  depth: 1.08,
   slides: () => [
     {
-      title: 'Estar presente também é cuidar: encontros intergeracionais em Sermonde.',
+      title: 'Encontros e workshops intergeracionais em Sermonde.',
       caption: 'A proposta aproxima o Grupo de Jovens, entidades parceiras locais e a comunidade, planeando 12 workshops gratuitos ao longo de 3 meses no Centro Social de Sermonde.',
       image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1920&q=85',
-      primaryAction: { label: 'Conhecer o Projeto', to: '/como-funciona' },
+      primaryAction: { label: 'Conhecer o Modelo', to: '/como-funciona' },
       secondaryAction: { label: 'Como Participar', to: '/participar' }
     },
     {
@@ -36,7 +37,7 @@ const props = withDefaults(defineProps<Props>(), {
       caption: 'Apoio paciente e prático com os telemóveis dos próprios participantes (chamadas, mensagens e segurança), sem retenção de palavras-passe nem formalidades complexas.',
       image: 'https://images.unsplash.com/photo-1620856902651-ce18d6d31d42?auto=format&fit=crop&w=1920&q=85',
       primaryAction: { label: 'Como Participar', to: '/participar' },
-      secondaryAction: { label: 'Ver Consola Demo', to: '/demo' }
+      secondaryAction: { label: 'Área de Demonstração', to: '/demo' }
     },
     {
       title: 'Uma relação intergeracional de reciprocidade.',
@@ -49,169 +50,552 @@ const props = withDefaults(defineProps<Props>(), {
       title: 'Grupo de Jovens da Paróquia de Sermonde (São Pedro).',
       caption: 'Candidatura à 4.ª edição do concurso de ideias «Atreve-te a Sonhar!», promovido pelo Secretariado da Pastoral Social da Diocese do Porto.',
       image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1920&q=85',
-      primaryAction: { label: 'Apresentação do Projeto', to: '/como-funciona' },
-      secondaryAction: { label: 'Colaboração Jovem', to: '/participar' }
+      primaryAction: { label: 'Conhecer a Proposta', to: '/como-funciona' },
+      secondaryAction: { label: 'Participar no Projeto', to: '/participar' }
     }
-  ],
-  autoplayInterval: 6500,
-  height: '85svh'
+  ]
 })
 
+const rootRef = ref<HTMLDivElement | null>(null)
 const currentIndex = ref(0)
-const isPlaying = ref(true)
-let timer: ReturnType<typeof setInterval> | null = null
+const transition = ref<{ to: number; dir: number; id: number } | null>(null)
+const isPaused = ref(false)
 
-const startAutoplay = () => {
-  stopAutoplay()
-  if (isPlaying.value) {
-    timer = setInterval(() => {
-      nextSlide()
-    }, props.autoplayInterval)
+const wrap = (val: number, total: number) => (total ? (val % total + total) % total : 0)
+const pad2 = (n: number) => (n < 10 ? `0${n}` : String(n))
+
+const totalSlides = computed(() => props.slides.length)
+const activeSlideIndex = computed(() => (transition.value ? transition.value.to : currentIndex.value))
+const activeSlide = computed(() => props.slides[activeSlideIndex.value] || props.slides[0])
+
+const go = (direction: number) => {
+  if (transition.value || totalSlides.value <= 1) return
+  const nextIdx = wrap(currentIndex.value + direction, totalSlides.value)
+  const tid = Date.now()
+  transition.value = { to: nextIdx, dir: direction, id: tid }
+
+  window.setTimeout(() => {
+    if (transition.value && transition.value.id === tid) {
+      currentIndex.value = nextIdx
+      transition.value = null
+    }
+  }, props.duration)
+}
+
+// Suporte para Gestos e Teclado
+let touchStartX = 0
+const onPointerDown = (e: PointerEvent) => {
+  touchStartX = e.clientX
+}
+const onPointerUp = (e: PointerEvent) => {
+  const dx = e.clientX - touchStartX
+  if (Math.abs(dx) > 40) {
+    go(dx < 0 ? 1 : -1)
   }
 }
 
-const stopAutoplay = () => {
+const onKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'ArrowRight') {
+    go(1)
+    e.preventDefault()
+  } else if (e.key === 'ArrowLeft') {
+    go(-1)
+    e.preventDefault()
+  }
+}
+
+let timer: number | null = null
+const clearTimer = () => {
   if (timer) {
-    clearInterval(timer)
+    window.clearInterval(timer)
     timer = null
   }
 }
 
-const nextSlide = () => {
-  currentIndex.value = (currentIndex.value + 1) % props.slides.length
-}
-
-const prevSlide = () => {
-  currentIndex.value = (currentIndex.value - 1 + props.slides.length) % props.slides.length
-}
-
-const goToSlide = (idx: number) => {
-  currentIndex.value = idx
-  startAutoplay()
-}
-
-const togglePlay = () => {
-  isPlaying.value = !isPlaying.value
-  if (isPlaying.value) {
-    startAutoplay()
-  } else {
-    stopAutoplay()
+const startTimer = () => {
+  clearTimer()
+  if (props.autoplay > 0 && totalSlides.value > 1) {
+    timer = window.setInterval(() => {
+      if (!isPaused.value && !transition.value) {
+        go(1)
+      }
+    }, props.autoplay)
   }
 }
 
 onMounted(() => {
-  startAutoplay()
+  startTimer()
+  window.addEventListener('keydown', onKeyDown)
 })
 
 onUnmounted(() => {
-  stopAutoplay()
+  clearTimer()
+  window.removeEventListener('keydown', onKeyDown)
 })
 </script>
 
 <template>
   <section
-    class="relative w-full overflow-hidden bg-slate-950 text-white select-none"
+    ref="rootRef"
+    class="lens-carousel"
     :style="{ height }"
-    aria-label="Apresentação em destaque"
     role="region"
+    aria-roledescription="carousel"
+    aria-label="Apresentação do Projeto EntreNós"
+    @pointerdown="onPointerDown"
+    @pointerup="onPointerUp"
+    @mouseenter="isPaused = true"
+    @mouseleave="isPaused = false"
+    @focusin="isPaused = true"
+    @focusout="isPaused = false"
   >
-    <!-- Slides com Transição e Efeito Ken Burns Suave -->
-    <div
-      v-for="(slide, index) in slides"
-      :key="index"
-      class="absolute inset-0 transition-opacity duration-1000 ease-out"
-      :class="index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'"
-      :aria-hidden="index !== currentIndex"
-    >
-      <!-- Imagem de Fundo com Zoom Suave (Ken Burns Effect) -->
+    <!-- Slides de Fundo com Transição de Zoom e Fade -->
+    <div class="lens-viewport" aria-hidden="true">
       <div
-        class="absolute inset-0 bg-cover bg-center transition-transform duration-[7000ms] ease-out will-change-transform"
-        :class="index === currentIndex ? 'scale-105' : 'scale-100'"
-        :style="{ backgroundImage: `url(${slide.image})` }"
-      ></div>
+        v-for="(slide, idx) in slides"
+        :key="slide.title"
+        class="lens-layer"
+        :class="{
+          'is-active': idx === currentIndex && !transition,
+          'is-incoming': transition && transition.to === idx,
+          'is-outgoing': transition && currentIndex === idx
+        }"
+      >
+        <img
+          :src="slide.image"
+          :alt="slide.title"
+          class="lens-img"
+          decoding="async"
+          :loading="idx === 0 ? 'eager' : 'lazy'"
+        />
+        <div class="lens-scrim-dark"></div>
+        <div class="lens-scrim-editorial"></div>
+      </div>
+    </div>
 
-      <!-- Gradientes Sobrepostos para Contraste Editorial e Leitura Perfeita -->
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/40"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-transparent"></div>
-
-      <!-- Conteúdo do Slide -->
-      <div class="relative h-full flex flex-col justify-end pb-16 sm:pb-20 md:pb-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto z-20">
-        <div class="max-w-3xl space-y-4 md:space-y-6">
-          <!-- Kicker de Contexto -->
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-200 border border-violet-400/30 backdrop-blur-md">
-              <Sparkles :size="13" class="text-violet-300" />
-              <span>Concurso «Atreve-te a Sonhar!» &middot; Diocese do Porto</span>
-            </span>
-            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 border border-white/10 backdrop-blur-md">
-              12 Workshops &middot; Centro Social de Sermonde
-            </span>
+    <!-- Conteúdo Editorial Centrado e Alinhado à Esquerda -->
+    <div class="lens-content-wrap">
+      <div class="lens-container">
+        <div class="lens-caption-block">
+          <!-- Tag de Edição e Localização -->
+          <div class="lens-kicker-row">
+            <span class="lens-kicker-dot"></span>
+            <span class="lens-kicker-text">Concurso «Atreve-te a Sonhar!» · 4.ª Edição · Sermonde</span>
           </div>
 
-          <!-- Título Principal (apenas o slide ativo é h1 semântico) -->
-          <component
-            :is="index === currentIndex ? 'h1' : 'div'"
-            class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-md"
-          >
-            {{ slide.title }}
-          </component>
+          <!-- Título com Transição Suave -->
+          <Transition name="text-fade" mode="out-in">
+            <h1 :key="activeSlide.title" class="lens-title">
+              {{ activeSlide.title }}
+            </h1>
+          </Transition>
 
-          <!-- Legenda Informativa com Alta Legibilidade -->
-          <p class="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl drop-shadow-sm">
-            {{ slide.caption }}
-          </p>
+          <!-- Descrição do Slide -->
+          <Transition name="text-fade" mode="out-in">
+            <p :key="activeSlide.caption" class="lens-caption">
+              {{ activeSlide.caption }}
+            </p>
+          </Transition>
 
-          <!-- Ações Primária e Secundária com Tags Nativas Elegantes -->
-          <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-            <RouterLink
-              v-if="slide.primaryAction"
-              :to="slide.primaryAction.to"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-violet-950/50 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
-            >
-              <span>{{ slide.primaryAction.label }}</span>
-              <ArrowRight :size="16" />
-            </RouterLink>
+          <!-- Ações Primária e Secundária com Estilo Suíço -->
+          <Transition name="text-fade" mode="out-in">
+            <div :key="activeSlide.title + '-actions'" class="lens-actions-row">
+              <RouterLink
+                v-if="activeSlide.primaryAction"
+                :to="activeSlide.primaryAction.to"
+                class="lens-btn-primary"
+              >
+                <span>{{ activeSlide.primaryAction.label }}</span>
+                <ArrowRight :size="16" aria-hidden="true" />
+              </RouterLink>
 
-            <RouterLink
-              v-if="slide.secondaryAction"
-              :to="slide.secondaryAction.to"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base backdrop-blur-md transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
-            >
-              <span>{{ slide.secondaryAction.label }}</span>
-            </RouterLink>
-          </div>
+              <RouterLink
+                v-if="activeSlide.secondaryAction"
+                :to="activeSlide.secondaryAction.to"
+                class="lens-btn-secondary"
+              >
+                <span>{{ activeSlide.secondaryAction.label }}</span>
+              </RouterLink>
+            </div>
+          </Transition>
         </div>
       </div>
     </div>
 
-    <!-- Controlos Inferiores: Indicadores de Barra e Pausa -->
-    <div class="absolute bottom-6 left-0 right-0 z-30 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto flex items-center justify-between pointer-events-none">
-      <!-- Indicadores de Passos com Barras de Progresso -->
-      <div class="flex items-center gap-2 pointer-events-auto">
-        <button
-          v-for="(_, idx) in slides"
-          :key="idx"
-          @click="goToSlide(idx)"
-          class="group relative h-2 transition-all duration-300 rounded-full overflow-hidden cursor-pointer"
-          :class="idx === currentIndex ? 'w-10 bg-white' : 'w-3 bg-white/30 hover:bg-white/50'"
-          :aria-label="`Ir para o diapositivo ${idx + 1}`"
-          :aria-current="idx === currentIndex"
-        >
-          <span class="sr-only">Slide {{ idx + 1 }}</span>
-        </button>
-      </div>
+    <!-- Controles Inferiores do Carousel (Contador Numérico e Setas) -->
+    <div class="lens-controls-bar">
+      <div class="lens-container lens-controls-inner">
+        <!-- Contador Numérico Suíço: 01 / 04 -->
+        <div class="lens-counter" aria-live="polite" aria-atomic="true">
+          <span class="counter-current">{{ pad2(activeSlideIndex + 1) }}</span>
+          <span class="counter-divider" aria-hidden="true">/</span>
+          <span class="counter-total">{{ pad2(totalSlides) }}</span>
+        </div>
 
-      <!-- Controlos de Navegação e Reprodução -->
-      <div class="flex items-center gap-2 pointer-events-auto">
-        <button
-          @click="togglePlay"
-          class="w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white/80 hover:text-white flex items-center justify-center border border-white/10 backdrop-blur-md transition-colors cursor-pointer"
-          :aria-label="isPlaying ? 'Pausar apresentação automática' : 'Retomar apresentação automática'"
-        >
-          <Pause v-if="isPlaying" :size="14" />
-          <Play v-else :size="14" class="ml-0.5" />
-        </button>
+        <!-- Indicadores de Barra (Dots Horizontais) -->
+        <div class="lens-bars" role="tablist" aria-label="Escolher diapositivo">
+          <button
+            v-for="(_, i) in slides"
+            :key="i"
+            type="button"
+            role="tab"
+            class="lens-bar-btn"
+            :class="{ 'is-active': i === activeSlideIndex }"
+            :aria-label="`Ir para diapositivo ${i + 1} de ${totalSlides}`"
+            :aria-selected="i === activeSlideIndex"
+            @click="go(i - currentIndex)"
+          >
+            <span class="bar-fill"></span>
+          </button>
+        </div>
+
+        <!-- Setas de Navegação Manual -->
+        <div class="lens-nav-buttons">
+          <button
+            type="button"
+            class="lens-nav-btn"
+            aria-label="Diapositivo anterior"
+            @click="go(-1)"
+          >
+            <ChevronLeft :size="18" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            class="lens-nav-btn"
+            aria-label="Próximo diapositivo"
+            @click="go(1)"
+          >
+            <ChevronRight :size="18" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.lens-carousel {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.lens-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lens-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.8s ease, transform 1s ease;
+}
+
+.lens-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.lens-layer.is-incoming {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.lens-layer.is-outgoing {
+  opacity: 0;
+  transform: scale(1.04);
+  z-index: 1;
+}
+
+.lens-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lens-scrim-dark {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.4) 0%,
+    rgba(15, 23, 42, 0.65) 50%,
+    rgba(10, 5, 25, 0.92) 100%
+  );
+}
+
+.lens-scrim-editorial {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 80% at 20% 50%,
+    rgba(46, 16, 101, 0.4) 0%,
+    transparent 70%
+  );
+}
+
+.lens-content-wrap {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-bottom: 5.5rem;
+  padding-top: 4rem;
+}
+
+.lens-container {
+  width: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .lens-container {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lens-container {
+    padding: 0 2.5rem;
+  }
+}
+
+.lens-caption-block {
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lens-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: max-content;
+}
+
+.lens-kicker-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background-color: #a855f7;
+  box-shadow: 0 0 8px #a855f7;
+}
+
+.lens-kicker-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f1f5f9;
+}
+
+.lens-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) {
+  .lens-title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lens-title {
+    font-size: 3.85rem;
+  }
+}
+
+.lens-caption {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 42rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 640px) {
+  .lens-caption {
+    font-size: 1.15rem;
+  }
+}
+
+.lens-actions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.5rem;
+}
+
+.lens-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--color-brand-dark);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.lens-btn-primary:hover {
+  background-color: var(--color-brand-subtle);
+  transform: translateY(-2px);
+}
+
+.lens-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.35rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lens-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Controles Inferiores */
+.lens-controls-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 1.25rem 0 1.5rem;
+  background: linear-gradient(to top, rgba(10, 5, 25, 0.9), transparent);
+}
+
+.lens-controls-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.lens-counter {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #e2e8f0;
+}
+
+.counter-current {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.counter-divider {
+  opacity: 0.4;
+}
+
+.counter-total {
+  opacity: 0.6;
+}
+
+.lens-bars {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  max-width: 14rem;
+}
+
+.lens-bar-btn {
+  flex: 1;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 9999px;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.lens-bar-btn:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.lens-bar-btn.is-active {
+  background-color: #a855f7;
+}
+
+.lens-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lens-nav-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lens-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Transições de Texto */
+.text-fade-enter-active,
+.text-fade-leave-active {
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.text-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+</style>

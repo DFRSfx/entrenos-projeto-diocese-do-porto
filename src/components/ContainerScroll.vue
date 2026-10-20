@@ -20,36 +20,12 @@ const updateScroll = () => {
 
   const rect = containerRef.value.getBoundingClientRect()
   const windowHeight = window.innerHeight
-  const totalScrollable = rect.height - windowHeight
-
-  if (totalScrollable <= 0) {
-    ticking = false
-    return
-  }
-
-  // Progresso relativo ao contentor fixo (0 quando o topo atinge o viewport, 1 no fim do percurso)
-  const currentScroll = -rect.top
-  const rawProgress = currentScroll / totalScrollable
-  const p = Math.max(0, Math.min(1, rawProgress))
-  scrollProgress.value = p
-
-  // Associação do Scroll da Página com o Scroll Interno do Tablet
-  // Fase 1 (0 -> 0.18): Rotação e escala 3D do tablet
-  // Fase 2 (0.18 -> 0.92): O tablet fica fixo no ecrã e o scroll da página move o ecrã interno do tablet
-  if (screenRef.value) {
-    const maxScroll = screenRef.value.scrollHeight - screenRef.value.clientHeight
-    if (maxScroll > 0) {
-      if (p <= 0.18) {
-        screenRef.value.scrollTop = 0
-      } else {
-        const innerRaw = Math.min(1, Math.max(0, (p - 0.18) / 0.74))
-        // Curva suave natural (Emil Kowalski spring-ease)
-        const eased = Math.sin((innerRaw * Math.PI) / 2)
-        screenRef.value.scrollTop = Math.round(eased * maxScroll)
-      }
-    }
-  }
-
+  // Calcular o progresso de 0 (quando o contentor entra) a 1 (quando está centrado/rolado)
+  const totalDistance = rect.height - windowHeight * 0.2
+  const currentScroll = windowHeight - rect.top
+  const rawProgress = currentScroll / totalDistance
+  const clamped = Math.max(0, Math.min(1, rawProgress))
+  scrollProgress.value = clamped
   ticking = false
 }
 
@@ -62,67 +38,93 @@ const handleScroll = () => {
   }
 }
 
+// Ao fazer scroll fora do tablet (na janela), mexe também no conteúdo interno do tablet até chegar ao final
+const onWheel = (e: WheelEvent) => {
+  if (isMobile.value || !screenRef.value || !containerRef.value) return
+
+  // Se o cursor já estiver dentro do tablet, o scroll nativo do elemento atua normalmente
+  if (screenRef.value.contains(e.target as Node)) {
+    return
+  }
+
+  const rect = containerRef.value.getBoundingClientRect()
+  const windowHeight = window.innerHeight
+
+  // O tablet está em foco e centrado no viewport
+  const tabletInView = rect.top <= windowHeight * 0.35 && rect.bottom >= windowHeight * 0.55
+
+  if (!tabletInView) return
+
+  const screen = screenRef.value
+  const maxScroll = screen.scrollHeight - screen.clientHeight
+  if (maxScroll <= 0) return
+
+  if (e.deltaY > 0) {
+    // Scroll para baixo: mexe no tablet até atingir o fundo
+    if (screen.scrollTop < maxScroll - 1) {
+      e.preventDefault()
+      screen.scrollTop = Math.min(maxScroll, screen.scrollTop + e.deltaY)
+    }
+  } else if (e.deltaY < 0) {
+    // Scroll para cima: mexe no tablet até atingir o topo
+    if (screen.scrollTop > 1) {
+      e.preventDefault()
+      screen.scrollTop = Math.max(0, screen.scrollTop + e.deltaY)
+    }
+  }
+}
+
 onMounted(() => {
   checkMobile()
   handleScroll()
   window.addEventListener('resize', checkMobile, { passive: true })
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('wheel', onWheel, { passive: false })
 })
 
 onUnmounted(() => {
   window.removeEventListener('resize', checkMobile)
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('wheel', onWheel)
 })
 
-// Rotação 3D: de 20deg a 0deg durante os primeiros 18% do scroll da secção
+// Mapeamento idêntico ao Framer Motion:
+// rotate: mobile [0deg fixo], desktop [20deg -> 0deg]
 const rotateX = computed(() => {
   if (isMobile.value) return '0'
   const p = scrollProgress.value
-  const p3d = Math.min(1, p / 0.18)
-  return (20 * (1 - p3d)).toFixed(2)
+  return (20 * (1 - p)).toFixed(2)
 })
 
-// Escala do Tablet: de 1.04 a 1.0
+// scale: mobile [1 fixo para legibilidade e toque perfeito], desktop [1.05 -> 1]
 const scale = computed(() => {
   if (isMobile.value) return '1'
   const p = scrollProgress.value
-  const p3d = Math.min(1, p / 0.18)
-  return (1.04 - 0.04 * p3d).toFixed(3)
+  return (1.05 - 0.05 * p).toFixed(3)
 })
 
-// Deslocamento do Título no cabeçalho
+// translate: mobile [0px], desktop [0 -> -60px]
 const translateY = computed(() => {
   if (isMobile.value) return '0'
   const p = scrollProgress.value
-  const p3d = Math.min(1, p / 0.18)
-  return (-35 * p3d).toFixed(1)
-})
-
-// Opacidade do Título para focar o tablet durante o scroll profundo
-const headerOpacity = computed(() => {
-  if (isMobile.value) return '1'
-  const p = scrollProgress.value
-  if (p <= 0.18) return '1'
-  const fadeP = Math.min(1, (p - 0.18) / 0.25)
-  return (1 - 0.45 * fadeP).toFixed(2)
+  return (-60 * p).toFixed(1)
 })
 </script>
 
 <template>
   <div ref="containerRef" class="container-scroll-root" :class="{ 'is-mobile': isMobile }">
     <div class="scroll-perspective-wrapper">
-      <!-- Header com animação de subida e foco no scroll -->
+      <!-- Header animado -->
       <div
         class="scroll-header"
         :style="{
-          transform: `translateY(${translateY}px)`,
-          opacity: headerOpacity
+          transform: `translateY(${translateY}px)`
         }"
       >
         <slot name="title"></slot>
       </div>
 
-      <!-- Tablet Mockup Card com Perspetiva 3D e Pinned Scroll Track -->
+      <!-- Tablet Card 3D animado (Desktop) / Moldura Fluida Natural (Mobile) -->
       <div
         class="tablet-mockup-card"
         :style="{
@@ -133,13 +135,9 @@ const headerOpacity = computed(() => {
         <!-- Detalhe da moldura do Tablet: Câmara e Sensores -->
         <div class="tablet-bezel-top" aria-hidden="true">
           <div class="tablet-camera-dot"></div>
-          <span v-if="!isMobile" class="tablet-scroll-sync-pill">
-            <span class="sync-dot"></span>
-            Scroll sincronizado com o website
-          </span>
         </div>
 
-        <!-- Ecrã interno do Tablet associado ao Scroll do Website -->
+        <!-- Ecrã interno do Tablet associado ao scroll -->
         <div ref="screenRef" class="tablet-screen-inner">
           <slot></slot>
         </div>
@@ -162,9 +160,8 @@ const headerOpacity = computed(() => {
 
 @media (min-width: 768px) {
   .container-scroll-root {
-    /* Altura que cria a distância de scroll suficiente para ler todo o tablet */
-    height: 260vh;
-    padding: 0 1.5rem;
+    min-height: 75rem;
+    padding: 3rem 1.5rem 5rem 1.5rem;
   }
 }
 
@@ -179,15 +176,7 @@ const headerOpacity = computed(() => {
 
 @media (min-width: 768px) {
   .scroll-perspective-wrapper {
-    position: sticky;
-    top: 4.25rem;
-    height: calc(100vh - 5.5rem);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    perspective: 1200px;
-    z-index: 20;
+    perspective: 1000px;
   }
 }
 
@@ -196,7 +185,6 @@ const headerOpacity = computed(() => {
   margin: 0 auto;
   text-align: center;
   z-index: 10;
-  transition: opacity 0.2s ease;
 }
 
 /* Moldura do Tablet: Adaptativa para Mobile sem bloqueio de toque */
@@ -218,14 +206,12 @@ const headerOpacity = computed(() => {
 
 @media (min-width: 768px) {
   .tablet-mockup-card {
-    margin-top: 0.25rem;
-    height: calc(100vh - 13.5rem);
-    max-height: 720px;
-    border-radius: 36px;
-    padding: 1rem;
-    border-width: 5px;
-    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
-    will-change: transform;
+    margin-top: -1.5rem;
+    height: 48rem;
+    border-radius: 40px;
+    padding: 1.25rem;
+    border-width: 6px;
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.22);
   }
 }
 
@@ -234,7 +220,6 @@ const headerOpacity = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
   padding-bottom: 0.5rem;
 }
 
@@ -246,38 +231,7 @@ const headerOpacity = computed(() => {
   border-radius: 50%;
 }
 
-.tablet-scroll-sync-pill {
-  position: absolute;
-  right: 0.5rem;
-  top: -0.1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 600;
-  color: #a1a1aa;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 0.15rem 0.55rem;
-  border-radius: 9999px;
-  letter-spacing: 0.02em;
-}
-
-.sync-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 9999px;
-  background-color: #a855f7;
-  box-shadow: 0 0 6px #a855f7;
-  animation: pulseSync 2s infinite ease-in-out;
-}
-
-@keyframes pulseSync {
-  0%, 100% { opacity: 0.4; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.1); }
-}
-
-/* Ecrã de vidro interno: Fluxo contínuo em Mobile e scroll sincronizado em Desktop */
+/* Ecrã de vidro interno: Fluxo contínuo sem aprisionamento de toque em Mobile */
 .tablet-screen-inner {
   height: auto;
   width: 100%;
@@ -295,7 +249,7 @@ const headerOpacity = computed(() => {
     overflow-y: auto;
     border-radius: 24px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(124, 58, 237, 0.35) transparent;
+    scrollbar-color: rgba(124, 58, 237, 0.3) transparent;
   }
 
   .tablet-screen-inner::-webkit-scrollbar {
@@ -303,7 +257,7 @@ const headerOpacity = computed(() => {
   }
 
   .tablet-screen-inner::-webkit-scrollbar-thumb {
-    background-color: rgba(124, 58, 237, 0.35);
+    background-color: rgba(124, 58, 237, 0.3);
     border-radius: 9999px;
   }
 }
