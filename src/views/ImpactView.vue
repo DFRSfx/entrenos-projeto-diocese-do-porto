@@ -2,6 +2,7 @@
 import { RouterLink } from 'vue-router'
 import SectionTitle from '@/components/SectionTitle.vue'
 import OdsGrid from '@/components/OdsGrid.vue'
+import { Badge } from '@/components/ui/badge'
 import { PILOT_METRICS, KIT_ENTRENOS_ELEMENTS, PRIZE_BUDGET_ITEMS } from '@/data/siteContent'
 import {
   TrendingUp,
@@ -48,20 +49,25 @@ const evaluationIndicators = [
 
 <template>
   <div class="impact-page">
-    <!-- Cabeçalho -->
-    <section class="page-hero">
-      <div class="container">
-        <span class="badge-clean">Secções 10, 11, 17 e 18 da Candidatura Oficial · Sermonde</span>
-        <h1 class="page-title">Metas propostas e avaliação do impacto comunitário.</h1>
-        <p class="page-intro">
+    <!-- Cabeçalho Institucional Padronizado -->
+    <header class="bg-slate-50 border-b border-slate-200 py-12 md:py-16">
+      <div class="content-wrap space-y-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <Badge variant="brand">Impacto & Metas</Badge>
+          <Badge variant="outline">Secções 10, 11, 17 e 18 da Candidatura Oficial · Sermonde</Badge>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Metas propostas e avaliação do impacto comunitário.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
           O EntreNós estabelece metas de planeamento transparentes para o piloto de 3 meses em Sermonde, conjugando indicadores de participação nos workshops, avaliação de satisfação e uso responsável de recursos.
         </p>
       </div>
-    </section>
+    </header>
 
     <!-- Metas Quantitativas do Piloto (Secção 10 do PDF) -->
     <section class="goals-section">
-      <div class="container">
+      <div class="content-wrap">
         <SectionTitle
           kicker="Secção 10 do PDF"
           title="Metas Oficiais Propostas para Aprovação (3 Meses)"
@@ -87,7 +93,7 @@ const evaluationIndicators = [
 
     <!-- Indicadores Oficiais de Avaliação (Secção 17 do PDF) -->
     <section class="qualitative-section">
-      <div class="container">
+      <div class="content-wrap">
         <SectionTitle
           kicker="Secção 17 do PDF"
           title="Indicadores de Avaliação de Impacto"
@@ -109,7 +115,7 @@ const evaluationIndicators = [
 
     <!-- Orçamento Oficial do Prémio (Secção 11 do PDF) -->
     <section class="budget-section">
-      <div class="container">
+      <div class="content-wrap">
         <SectionTitle
           kicker="Secção 11 do PDF"
           title="Orçamento Proposto para o Prémio (1.500 €)"
@@ -148,7 +154,7 @@ const evaluationIndicators = [
 
     <!-- Kit EntreNós Oficial (Secções 4, 18 e 19 do PDF) -->
     <section class="kit-section">
-      <div class="container">
+      <div class="content-wrap">
         <div class="card-clean kit-box">
           <div class="kit-header">
             <Package :size="24" class="kit-icon" aria-hidden="true" />
@@ -179,25 +185,6 @@ const evaluationIndicators = [
 <style scoped>
 .impact-page {
   padding-bottom: 4rem;
-}
-
-.page-hero {
-  background-color: var(--color-bg);
-  padding: 3.5rem 0 3rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.page-title {
-  margin-top: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.page-intro {
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: var(--color-ink-light);
-  max-width: 65ch;
-  margin: 0;
 }
 
 .goals-section,

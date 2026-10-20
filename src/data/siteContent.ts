@@ -150,42 +150,42 @@ export const OFFICIAL_SAFETY_RULES: SafetyRule[] = [
     title: 'Espaço Acessível e Seguro',
     description:
       'As atividades realizam-se no Centro Social de Sermonde, com cerca de 80 lugares e plataforma elevatória, adaptando a lotação ao formato de cada sessão.',
-    category: 'espaco'
+    category: 'ESPAÇO'
   },
   {
     id: 2,
     title: 'Salvaguarda e Autorização de Menores',
     description:
       'Os menores de idade participam sob coordenação de adultos de referência e mediante autorização formal dos seus encarregados de educação.',
-    category: 'menores'
+    category: 'MENORES'
   },
   {
     id: 3,
     title: 'Segurança nos Dispositivos Pessoais',
     description:
       'No apoio ao telemóvel, os voluntários não retêm nem solicitam palavras-passe, códigos PIN ou dados bancários, nem configuram operações financeiras.',
-    category: 'dispositivos'
+    category: 'DISPOSITIVOS'
   },
   {
     id: 4,
     title: 'Proteção de Dados e Privacidade (RGPD)',
     description:
       'O responsável pelo tratamento de dados será identificado antes da abertura de inscrições. Serão recolhidos apenas os dados estritamente necessários ao registo e seguros.',
-    category: 'limites'
+    category: 'PROTEÇÃO'
   },
   {
     id: 5,
     title: 'Enquadramento Formal e Seguros',
     description:
       'O enquadramento formal da organização e os seguros de participantes e voluntários serão validados antes do início, não se presumindo cobertura automática.',
-    category: 'seguros'
+    category: 'SEGUROS'
   },
   {
     id: 6,
     title: 'Limites Rígidos de Intervenção',
     description:
       'Os voluntários não gerem dinheiro, não prestam cuidados de saúde nem administram medicação, não substituindo os serviços profissionais existentes.',
-    category: 'limites'
+    category: 'LIMITES'
   }
 ]
 

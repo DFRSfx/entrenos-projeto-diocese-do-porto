@@ -10,7 +10,8 @@ import {
   Clock,
   CalendarCheck,
   AlertCircle,
-  Sparkles,
+  HeartHandshake,
+  Target,
   BookOpen
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
@@ -22,7 +23,7 @@ import { PILOT_METRICS } from '@/data/siteContent'
 // Papel dos Jovens nos Workshops (Secções 1, 8 e 9 do PDF Oficial)
 const youthRoles = [
   {
-    icon: Sparkles,
+    icon: HeartHandshake,
     title: 'Acolhimento Comunitário no Centro Social',
     badge: 'Acolhimento & Logística',
     desc: 'Receber os seniores e vizinhos, apoiar no acesso à sala com a plataforma elevatória, distribuir fichas e criar um ambiente acolhedor e caloroso.'
@@ -86,7 +87,7 @@ const requirements = [
       </div>
     </header>
 
-    <main class="py-6 md:py-10">
+    <main class="py-14 md:py-20">
       <div class="content-wrap space-y-16">
 
         <!-- Papel dos Jovens Voluntários (Secções 1, 8 e 9 do PDF) -->
@@ -159,7 +160,7 @@ const requirements = [
               <div class="p-6 pb-4 bg-gradient-to-br from-violet-50/70 via-slate-50/50 to-white border-b border-slate-100 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900 font-mono">
-                    <Sparkles :size="12" class="text-violet-700" />
+                    <Target :size="12" class="text-violet-700" />
                     <span>Metas do Piloto</span>
                   </span>
                   <span class="text-3xs font-bold uppercase tracking-wider text-slate-600">Secção 10</span>

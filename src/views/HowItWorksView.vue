@@ -12,8 +12,8 @@ import {
   FileText,
   MapPin,
   Calendar,
-  Sparkles,
-  ArrowRight
+  ArrowRight,
+  ArrowDownRight
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -148,75 +148,71 @@ const whatWeDoNot = [
     <main class="py-14 md:py-20">
       <div class="content-wrap space-y-16">
 
-        <!-- Bloco 1: A Distribuição Mensal das Sessões (Secção 3 do PDF) — Anti-Slop Redesign -->
-        <section aria-labelledby="distribution-heading" class="space-y-6">
+        <!-- Bloco 1: Distribuição dos 12 Workshops pelas Entidades Parceiras -->
+        <section aria-labelledby="distribution-heading" class="space-y-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div class="max-w-2xl space-y-1.5">
-              <Badge variant="brand">Secção 3 da Proposta · Modelo Operacional</Badge>
+            <div class="max-w-2xl space-y-2">
+              <Badge variant="brand">Plano das 12 Sessões · Trimestre Piloto</Badge>
               <h2 id="distribution-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Distribuição Proposta dos 12 Workshops
+                Distribuição dos 12 Workshops pelas Entidades
               </h2>
               <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                Quatro workshops por mês ao longo de um trimestre, dinamizados em articulação direta com as entidades de referência da comunidade.
+                4 sessões mensais durante 3 meses no Centro Social de Sermonde, distribuídas de forma equilibrada entre os parceiros locais e o Grupo de Jovens.
               </p>
             </div>
-
-            <!-- Total Counter Capsule -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-violet-50 border border-violet-200/80 text-violet-900 self-start md:self-auto shrink-0 shadow-xs">
-              <Calendar :size="18" class="text-violet-700 shrink-0" />
-              <div class="flex flex-col">
-                <span class="text-3xs font-bold font-mono uppercase tracking-wider text-violet-700">Ciclo Piloto de 3 Meses</span>
-                <span class="text-sm font-extrabold text-violet-950 font-mono">12 Workshops (4/mês)</span>
-              </div>
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-violet-50 border border-violet-200/80 text-violet-900 font-mono text-xs font-semibold shrink-0">
+              <span class="w-2 h-2 rounded-full bg-violet-600 animate-pulse"></span>
+              <span>4 Sessões / Mês · 3 Meses</span>
             </div>
           </div>
 
-          <!-- Grelha Editorial dos 4 Dinamizadores com Logótipos e Pílulas Uniformes -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Cards dos 4 Dinamizadores com Logótipos e Pílulas Padronizadas -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <article
               v-for="item in workshopsDistribution"
               :key="item.entity"
-              class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs hover:border-violet-300 hover:shadow-md transition-all flex flex-col justify-between gap-4 group"
+              class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs hover:border-violet-300 hover:shadow-sm transition-all flex flex-col justify-between"
             >
               <div class="space-y-4">
-                <!-- Cabeçalho com Logótipo e Pílula de Carga -->
-                <div class="flex items-start justify-between gap-2.5">
-                  <div class="w-12 h-12 rounded-xl border border-slate-200/80 bg-slate-50/80 p-1 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
-                    <img
-                      :src="item.logo"
-                      :alt="item.entity"
-                      class="w-full h-full object-contain rounded-lg"
-                    />
+                <!-- Top Row: Logo + Badges Padronizados -->
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl border border-slate-200/80 bg-white p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
+                      <img
+                        :src="item.logo"
+                        :alt="item.entity"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="text-base font-bold text-slate-900 leading-snug">
+                        {{ item.shortName }}
+                      </h3>
+                      <span class="text-xs font-medium text-violet-900 block">
+                        {{ item.area }}
+                      </span>
+                    </div>
                   </div>
 
-                  <div class="text-right">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-violet-100/80 text-violet-900 font-mono">
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900 font-mono">
                       {{ item.sessionsBadge }}
                     </span>
-                    <span class="block text-3xs font-medium text-slate-500 mt-0.5">
+                    <span class="text-3xs font-mono text-slate-600 font-semibold uppercase tracking-wider">
                       {{ item.cadence }}
                     </span>
                   </div>
                 </div>
 
-                <!-- Título e Área Temática -->
-                <div class="space-y-1">
-                  <span class="inline-block text-3xs font-bold uppercase tracking-wider text-violet-700">
-                    {{ item.area }}
-                  </span>
-                  <h3 class="text-base font-bold text-slate-900 leading-snug">
-                    {{ item.entity }}
-                  </h3>
-                </div>
-
-                <!-- Descrição Prática -->
+                <!-- Descrição da Dinâmica -->
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {{ item.description }}
                 </p>
               </div>
 
-              <!-- Rodapé do Cartão com Indicador Local -->
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-500">
+              <!-- Rodapé do Card -->
+              <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-600">
                 <span class="font-medium">Centro Social de Sermonde</span>
                 <span class="font-mono font-bold text-violet-900">Sessões Gratuitas</span>
               </div>
@@ -232,50 +228,129 @@ const whatWeDoNot = [
 
         <Separator />
 
-        <!-- Bloco 2: As 4 Fases do Piloto -->
-        <section aria-labelledby="steps-heading" class="space-y-8">
-          <div>
-            <Badge variant="outline">Metodologia Oficial</Badge>
-            <h2 id="steps-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
+        <!-- Bloco 2: As 4 Fases do Piloto em Escada de Planeamento -->
+        <section aria-labelledby="steps-heading" class="space-y-10">
+          <div class="max-w-3xl space-y-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <Badge variant="outline">Metodologia Oficial</Badge>
+              <Badge variant="secondary">Planeamento em Escada</Badge>
+            </div>
+            <h2 id="steps-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               As 4 Fases de Implementação do Projeto-Piloto
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">
-              Uma estrutura transparente e responsável, desenhada para garantir a segurança dos participantes e a solidez institucional.
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Estrutura sequencial em escada concebida para assegurar rigor operacional, salvaguarda de participantes e avaliação contínua.
             </p>
           </div>
 
-          <!-- Roteiro de Fases em Cartões Numerados -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card
-              v-for="step in steps"
+          <!-- Trilha de Marcos do Planeamento (Timeline Overview Bar) -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/90 text-xs">
+            <div
+              v-for="(step, sIdx) in steps"
               :key="step.number"
-              class="border-slate-200 hover:border-violet-300 transition-all"
+              class="p-2.5 rounded-xl transition-colors flex items-center gap-2.5"
+              :class="sIdx === 2 ? 'bg-violet-100/70 border border-violet-200 text-violet-950 font-semibold' : 'bg-white border border-slate-200/70 text-slate-700'"
             >
-              <CardHeader class="p-6 pb-4 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono font-extrabold text-2xl text-violet-900">{{ step.number }}</span>
-                  <div class="flex items-center gap-1.5">
-                    <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ step.badge }}</Badge>
-                    <Badge variant="outline" class="text-2xs font-mono">{{ step.timing }}</Badge>
+              <div
+                class="w-7 h-7 rounded-lg flex items-center justify-center font-mono text-2xs font-extrabold shrink-0"
+                :class="sIdx === 2 ? 'bg-violet-900 text-white' : 'bg-slate-100 text-slate-800'"
+              >
+                {{ step.number }}
+              </div>
+              <div class="min-w-0">
+                <span class="block text-3xs font-mono font-bold uppercase tracking-wider text-slate-600">{{ step.timing }}</span>
+                <span class="block text-2xs font-bold truncate leading-tight">{{ step.badge }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escada de Fases (Cascata Sequencial de Planeamento) -->
+          <div class="space-y-6 pt-2">
+            <template v-for="(step, sIdx) in steps" :key="step.number">
+              <!-- Conector Visual da Escada (visível a partir da fase 2 em desktop) -->
+              <div
+                v-if="sIdx > 0"
+                class="hidden md:flex items-center gap-3 py-1"
+                :class="sIdx === 1 ? 'md:ml-6 lg:md:ml-10' : sIdx === 2 ? 'md:ml-18 lg:md:ml-26' : 'md:ml-30 lg:md:ml-42'"
+              >
+                <div class="w-8 h-8 rounded-full bg-violet-100/90 border border-violet-200 text-violet-900 flex items-center justify-center shrink-0 shadow-2xs">
+                  <ArrowDownRight :size="16" />
+                </div>
+                <div class="h-px bg-gradient-to-r from-violet-300 via-slate-200 to-transparent w-40"></div>
+                <span class="text-3xs font-mono font-bold uppercase tracking-wider text-slate-600">
+                  Transição de Fase · Degrau 0{{ sIdx + 1 }}
+                </span>
+              </div>
+
+              <!-- Cartão de Fase / Degrau da Escada -->
+              <div
+                class="transition-all"
+                :class="[
+                  sIdx === 0 ? 'md:w-11/12 md:max-w-3xl md:ml-0' : '',
+                  sIdx === 1 ? 'md:w-11/12 md:max-w-3xl md:ml-12 lg:md:ml-16' : '',
+                  sIdx === 2 ? 'md:w-11/12 md:max-w-3xl md:ml-24 lg:md:ml-32' : '',
+                  sIdx === 3 ? 'md:w-11/12 md:max-w-3xl md:ml-36 lg:md:ml-48' : ''
+                ]"
+              >
+                <div
+                  class="rounded-2xl border p-6 sm:p-7 shadow-xs relative overflow-hidden transition-all hover:shadow-md"
+                  :class="sIdx === 2
+                    ? 'border-violet-300 bg-gradient-to-br from-violet-50/60 via-white to-white'
+                    : 'border-slate-200/90 bg-white hover:border-slate-300'"
+                >
+                  <!-- Degrau Accent Bar -->
+                  <div
+                    class="absolute top-0 left-0 bottom-0 w-1.5"
+                    :class="sIdx === 2 ? 'bg-violet-900' : 'bg-slate-300'"
+                  ></div>
+
+                  <!-- Header do Degrau -->
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-xl font-mono font-black text-sm flex items-center justify-center shrink-0 shadow-2xs"
+                        :class="sIdx === 2 ? 'bg-violet-900 text-white' : 'bg-slate-100 text-slate-900 border border-slate-200'"
+                      >
+                        {{ step.number }}
+                      </span>
+                      <div>
+                        <span class="text-3xs font-mono font-extrabold uppercase tracking-wider text-violet-900 block">
+                          Degrau 0{{ sIdx + 1 }} de 04
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                          {{ step.title }}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                      <span class="px-2.5 py-1 rounded-md text-2xs font-mono font-bold bg-violet-100/80 text-violet-900 border border-violet-200/70">
+                        {{ step.badge }}
+                      </span>
+                      <span class="px-2.5 py-1 rounded-md text-2xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                        {{ step.timing }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Descrição do Degrau -->
+                  <p class="text-sm text-slate-600 leading-relaxed pt-4">
+                    {{ step.description }}
+                  </p>
+
+                  <!-- Checklist de Entregáveis / Ações do Degrau -->
+                  <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div
+                      v-for="(detail, dIdx) in step.details"
+                      :key="dIdx"
+                      class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/70 border border-slate-100 text-xs text-slate-700 leading-relaxed"
+                    >
+                      <CheckCircle2 :size="15" class="text-violet-900 shrink-0 mt-0.5" />
+                      <span>{{ detail }}</span>
+                    </div>
                   </div>
                 </div>
-                <CardTitle class="text-lg font-bold text-slate-900">{{ step.title }}</CardTitle>
-                <CardDescription class="text-sm text-slate-600 leading-relaxed">{{ step.description }}</CardDescription>
-              </CardHeader>
-              <Separator />
-              <CardContent class="p-6 py-4">
-                <ul class="space-y-2">
-                  <li
-                    v-for="(detail, dIdx) in step.details"
-                    :key="dIdx"
-                    class="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed"
-                  >
-                    <CheckCircle2 :size="15" class="text-violet-900 shrink-0 mt-0.5" />
-                    <span>{{ detail }}</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+              </div>
+            </template>
           </div>
         </section>
 
@@ -354,7 +429,7 @@ const whatWeDoNot = [
               </Button>
             </RouterLink>
             <RouterLink to="/pedir-apoio">
-              <Button size="lg" variant="outline" class="border-violet-400 text-white hover:bg-violet-800 font-semibold">
+              <Button size="lg" class="bg-violet-950/70 border-2 border-violet-300 text-white hover:bg-violet-800 font-semibold shadow-xs">
                 Sugerir um Familiar Sénior
               </Button>
             </RouterLink>

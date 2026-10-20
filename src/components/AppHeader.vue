@@ -358,13 +358,13 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .logos-lockup {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .custom-brand-link {
@@ -387,11 +387,12 @@ onUnmounted(() => {
 }
 
 .logos-divider {
-  color: var(--color-border);
-  font-weight: 300;
-  font-size: 1.1rem;
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 0.95rem;
   line-height: 1;
   user-select: none;
+  padding: 0 0.1rem;
 }
 
 .brand-gjs {
@@ -408,15 +409,16 @@ onUnmounted(() => {
 }
 
 .gjs-logo-wrapper {
-  width: 2rem;
-  height: 2rem;
+  width: 2.15rem;
+  height: 2.15rem;
   border-radius: 9999px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #f8fafc;
-  border: 1px solid var(--color-border);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .gjs-logo-img {
@@ -432,7 +434,7 @@ onUnmounted(() => {
 }
 
 .gjs-name {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.15;
   color: var(--color-ink);
@@ -440,16 +442,29 @@ onUnmounted(() => {
 }
 
 .gjs-sub {
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   color: var(--color-brand);
   white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-  .gjs-titles {
-    display: none;
+@media (max-width: 380px) {
+  .custom-header-logo-img {
+    height: 1.85rem;
+  }
+  .gjs-logo-wrapper {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+  .gjs-name {
+    font-size: 0.65rem;
+  }
+  .gjs-sub {
+    font-size: 0.52rem;
+  }
+  .logos-lockup {
+    gap: 0.45rem;
   }
 }
 
@@ -551,14 +566,15 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.35rem;
+  height: 2.35rem;
   border-radius: 0.5rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid #e2e8f0;
   background: #ffffff;
   color: var(--color-ink);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 @media (min-width: 1024px) {
@@ -569,6 +585,7 @@ onUnmounted(() => {
 
 .hamburger-btn:hover {
   background-color: var(--color-bg-subtle);
+  border-color: #cbd5e1;
 }
 
 .aside-backdrop {

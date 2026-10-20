@@ -128,7 +128,7 @@ const safetyRules = OFFICIAL_SAFETY_RULES
                 <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-900 font-mono font-bold text-xs flex items-center justify-center">
                   0{{ rule.id }}
                 </span>
-                <Badge variant="outline" class="text-2xs font-mono">{{ rule.category || 'Salvaguarda' }}</Badge>
+                <Badge variant="outline" class="text-2xs font-mono uppercase">{{ rule.category || 'SALVAGUARDA' }}</Badge>
               </div>
               <CardTitle class="text-base font-bold text-slate-900 leading-snug pt-1">
                 {{ rule.title }}
