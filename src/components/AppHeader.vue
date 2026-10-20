@@ -2,7 +2,6 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import {
-  Sparkles,
   Menu,
   X,
   Home,
@@ -36,15 +35,19 @@ const navLinks = [
 const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
 }
+
 const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
 
+// Fechar com Escape para Acessibilidade WCAG
 const onKeyDown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && isMobileMenuOpen.value) closeMobileMenu()
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    closeMobileMenu()
+  }
 }
 
-watch(() => route.fullPath, () => closeMobileMenu())
+// Bloquear scroll do body quando o menu está aberto
 watch(isMobileMenuOpen, (isOpen) => {
   if (typeof document !== 'undefined') {
     document.body.style.overflow = isOpen ? 'hidden' : ''
@@ -122,8 +125,8 @@ onUnmounted(() => {
           </a>
         </div>
 
-        <!-- Navegação Desktop -->
-        <nav class="desktop-nav" aria-label="Navegação principal">
+        <!-- Links de Navegação Desktop -->
+        <nav class="desktop-nav" aria-label="Navegação Principal">
           <ul class="nav-menu">
             <li v-for="link in navLinks" :key="link.to">
               <RouterLink
@@ -153,24 +156,25 @@ onUnmounted(() => {
             class="hamburger-btn"
             :class="{ 'is-active': isMobileMenuOpen }"
             :aria-expanded="isMobileMenuOpen"
-            aria-label="Menu de navegação"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Alternar menu de navegação"
             @click="toggleMobileMenu"
           >
-            <Menu v-if="!isMobileMenuOpen" :size="22" aria-hidden="true" />
-            <X v-else :size="22" aria-hidden="true" />
+            <X v-if="isMobileMenuOpen" :size="22" aria-hidden="true" />
+            <Menu v-else :size="22" aria-hidden="true" />
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Backdrop do Menu Móvel -->
+    <!-- Backdrop do Menu Mobile -->
     <Transition name="fade-backdrop">
       <div
         v-if="isMobileMenuOpen"
         class="aside-backdrop"
-        @click="closeMobileMenu"
         aria-hidden="true"
-      />
+        @click="closeMobileMenu"
+      ></div>
     </Transition>
 
     <!-- Slide-Over Drawer Móvel Acessível -->
@@ -180,24 +184,26 @@ onUnmounted(() => {
       :class="{ 'is-open': isMobileMenuOpen }"
       role="dialog"
       aria-modal="true"
-      aria-label="Menu de navegação"
+      aria-label="Menu principal de navegação móvel"
     >
       <div class="aside-top">
-        <RouterLink to="/" class="aside-brand" @click="closeMobileMenu" title="EntreNós — Início">
-          <img src="/logo1-rect.png" alt="EntreNós" class="aside-logo" />
-        </RouterLink>
+        <img
+          src="/logo1-rect.png"
+          alt="Logótipo EntreNós"
+          class="aside-logo"
+        />
         <button
           type="button"
           class="aside-close"
-          aria-label="Fechar menu"
+          aria-label="Fechar menu de navegação móvel"
           @click="closeMobileMenu"
         >
-          <X :size="18" aria-hidden="true" />
+          <X :size="20" aria-hidden="true" />
         </button>
       </div>
 
-      <nav class="aside-nav" aria-label="Links do menu móvel">
-        <div class="aside-section-title">Navegação</div>
+      <nav class="aside-nav" aria-label="Navegação Móvel">
+        <span class="aside-section-title">Páginas do Projeto</span>
         <RouterLink
           v-for="link in navLinks"
           :key="link.to"
@@ -210,10 +216,10 @@ onUnmounted(() => {
           <span>{{ link.label }}</span>
         </RouterLink>
 
-        <div class="aside-section-title aside-section-demo">Projeto & Dossiê</div>
+        <span class="aside-section-title aside-section-demo">Área de Demonstração & Dossiê</span>
         <RouterLink
           to="/demo"
-          class="aside-item aside-item-demo"
+          class="aside-item"
           :class="{ active: route.path === '/demo' }"
           @click="closeMobileMenu"
         >
@@ -419,23 +425,26 @@ onUnmounted(() => {
   object-fit: contain;
 }
 
-.brand-titles gjs-titles {
+.gjs-titles {
   display: flex;
   flex-direction: column;
+  line-height: 1.15;
 }
 
 .gjs-name {
   font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--color-ink);
+  white-space: nowrap;
 }
 
 .gjs-sub {
   font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-ink-muted);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-brand);
+  white-space: nowrap;
 }
 
 @media (max-width: 640px) {
@@ -611,6 +620,7 @@ onUnmounted(() => {
   height: 2.25rem;
   width: auto;
   object-fit: contain;
+  display: block;
 }
 
 .aside-close {
