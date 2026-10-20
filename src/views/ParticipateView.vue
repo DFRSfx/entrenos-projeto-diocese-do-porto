@@ -41,92 +41,87 @@ const youthRoles = [
   }
 ]
 
-// Requisitos e Salvaguardas dos Jovens (Secções 6 e 13 do PDF Oficial)
+// Requisitos de Participação e Salvaguarda (Secções 6 e 13 do PDF Oficial)
 const requirements = [
-  'Jovens da comunidade e do Grupo de Jovens de Sermonde com vontade de colaborar de forma voluntária',
-  'Menores de 18 anos participam sob supervisão de adultos de referência e mediante autorização prévia por escrito',
-  'Menores não realizam visitas individuais domiciliárias nem assumem responsabilidades de guarda ou tutela',
-  'No apoio digital, é expressamente proibido pedir palavras-passe, códigos PIN ou realizar transações bancárias',
-  'Os voluntários não gerem dinheiro físico nem administram medicamentos ou cuidados clínicos'
+  'Disponibilidade para participar nas sessões mensais aos fins de semana ou horários combinados no Centro Social de Sermonde.',
+  'Postura de escuta ativa, respeito intergeracional e sensibilidade para o ritmo próprio das pessoas seniores.',
+  'Compromisso estrito com as regras de salvaguarda (não manusear dinheiro, códigos bancários nem realizar intervenções ao domicílio).',
+  'Participação na sessão de acolhimento e enquadramento inicial promovida pelo Grupo de Jovens de Sermonde.'
 ]
 </script>
 
 <template>
-  <div class="bg-white min-h-screen">
-    
-    <!-- Hero Editorial: A Força do Voluntariado Jovem -->
-    <header class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
-      <div class="content-wrap">
-        <div class="max-w-3xl space-y-5">
-          <div class="flex items-center gap-2 flex-wrap">
-            <Badge variant="brand">Juventude em Ação</Badge>
-            <Badge variant="outline">Grupo de Jovens de Sermonde</Badge>
-            <Badge variant="secondary">Concurso «Atreve-te a Sonhar!»</Badge>
-          </div>
-          
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            O papel dos jovens na dinâmica dos workshops
-          </h1>
-          
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-            No projeto <strong class="text-slate-900 font-semibold">EntreNós</strong>, os jovens não são meros espetadores: são os anfitriões do Centro Social de Sermonde, os facilitadores do apoio prático ao telemóvel e os construtores de pontes vivas de amizade com as gerações mais experientes.
-          </p>
+  <div class="space-y-16">
+    <!-- Hero com Enquadramento Comunitário -->
+    <header class="bg-slate-50 border-b border-slate-200 py-12 md:py-16">
+      <div class="content-wrap space-y-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <Badge variant="brand">Voluntariado Comunitário</Badge>
+          <Badge variant="secondary">Juventude de Sermonde</Badge>
+          <Badge variant="outline">Pastoral Juvenil & Social</Badge>
+        </div>
+        
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Participar e envolver-se no EntreNós
+        </h1>
+        
+        <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+          O projeto assenta na energia dos jovens de Sermonde em diálogo com as pessoas mais velhas da freguesia, criando laços humanos duradouros através de 12 workshops comunitários gratuitos.
+        </p>
 
-          <div class="flex items-center gap-3 pt-2 flex-wrap">
-            <RouterLink to="/como-funciona">
-              <Button size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-bold gap-2">
-                <BookOpen :size="16" />
-                <span>Ver Metodologia dos 12 Workshops</span>
-              </Button>
-            </RouterLink>
-            <RouterLink to="/seguranca">
-              <Button variant="outline" size="lg" class="font-semibold text-slate-700 gap-2">
-                <ShieldCheck :size="16" />
-                <span>Protocolo de Segurança e Menores</span>
-              </Button>
-            </RouterLink>
-          </div>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <RouterLink to="/como-funciona">
+            <Button size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-semibold inline-flex items-center gap-2">
+              <span>Como Funcionam os Workshops</span>
+              <ArrowRight :size="16" />
+            </Button>
+          </RouterLink>
+          <RouterLink to="/pedir-apoio">
+            <Button variant="outline" size="lg" class="font-semibold text-slate-700 gap-2">
+              <Heart :size="16" class="text-violet-900" />
+              <span>Sugerir Participante Sénior</span>
+            </Button>
+          </RouterLink>
         </div>
       </div>
     </header>
 
-    <!-- Secção Principal: Onde os Jovens Atuam -->
-    <main class="py-14 md:py-20">
-      <div class="content-wrap space-y-14">
+    <main class="py-6 md:py-10">
+      <div class="content-wrap space-y-16">
 
-        <!-- Pilares de Ação Jovem -->
-        <div class="space-y-6">
-          <div class="max-w-2xl">
-            <Badge variant="brand">Funções no Terreno</Badge>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
-              Como os voluntários colaboram em cada sessão
+        <!-- Papel dos Jovens Voluntários (Secções 1, 8 e 9 do PDF) -->
+        <section aria-labelledby="youth-roles-heading" class="space-y-8">
+          <div class="max-w-3xl space-y-2">
+            <Badge variant="brand">Ação Prática</Badge>
+            <h2 id="youth-roles-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              O que fazem os jovens no EntreNós?
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-1">
-              Tarefas práticas, organizadas e enquadradas pela equipa coordenadora no Centro Social.
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Três eixos claros de atuação no terreno durante o trimestre do projeto-piloto no Centro Social de Sermonde.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card
-              v-for="role in youthRoles"
-              :key="role.title"
+              v-for="(role, idx) in youthRoles"
+              :key="idx"
               class="border-slate-200 hover:border-violet-300 transition-all flex flex-col justify-between"
             >
-              <CardHeader class="p-6 pb-4 space-y-3">
-                <div class="w-11 h-11 rounded-lg bg-violet-50 text-violet-900 flex items-center justify-center border border-violet-100">
-                  <component :is="role.icon" :size="22" />
+              <CardHeader class="p-6 pb-3 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-lg bg-violet-100 text-violet-900 flex items-center justify-center shrink-0">
+                    <component :is="role.icon" :size="20" />
+                  </div>
+                  <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ role.badge }}</Badge>
                 </div>
-                <div>
-                  <Badge variant="secondary" class="text-2xs font-mono font-bold mb-2">{{ role.badge }}</Badge>
-                  <CardTitle class="text-base font-bold text-slate-900 leading-snug">{{ role.title }}</CardTitle>
-                </div>
+                <CardTitle class="text-base font-bold text-slate-900 leading-snug">{{ role.title }}</CardTitle>
               </CardHeader>
-              <CardContent class="p-6 pt-0 text-sm text-slate-600 leading-relaxed">
+              <CardContent class="p-6 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {{ role.desc }}
               </CardContent>
             </Card>
           </div>
-        </div>
+        </section>
 
         <Separator />
 
@@ -157,44 +152,98 @@ const requirements = [
             </ul>
           </div>
 
-          <!-- Metas Propostas do Piloto -->
+          <!-- Metas Propostas do Piloto — Editorial Targets Showcase (Anti-Slop Redesign) -->
           <div class="lg:col-span-5">
-            <Card class="border-slate-300 shadow-sm bg-slate-50/50">
-              <CardHeader class="p-6 pb-3 space-y-2">
-                <Badge variant="brand">Metas Oficiais do Piloto</Badge>
-                <CardTitle class="text-lg font-bold text-slate-900">
+            <div class="rounded-2xl border border-slate-200/90 bg-white shadow-sm overflow-hidden flex flex-col justify-between">
+              <!-- Top Accent & Kicker -->
+              <div class="p-6 pb-4 bg-gradient-to-br from-violet-50/70 via-slate-50/50 to-white border-b border-slate-100 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900 font-mono">
+                    <Sparkles :size="12" class="text-violet-700" />
+                    <span>Metas do Piloto</span>
+                  </span>
+                  <span class="text-3xs font-bold uppercase tracking-wider text-slate-600">Secção 10</span>
+                </div>
+                
+                <h3 class="text-lg font-bold text-slate-900 leading-snug">
                   Planeamento para 3 Meses
-                </CardTitle>
-                <CardDescription class="text-xs text-slate-600">
-                  Indicadores de referência da Secção 10 da proposta submetida à Diocese.
-                </CardDescription>
-              </CardHeader>
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Indicadores de referência da candidatura submetida à Diocese do Porto.
+                </p>
 
-              <Separator />
+                <!-- 2 KPIs Principais de Destaque -->
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                  <div class="p-3 rounded-xl bg-white border border-violet-100 shadow-2xs">
+                    <span class="block text-2xl font-black text-violet-950 font-mono leading-none">12</span>
+                    <span class="text-2xs font-bold text-slate-700 block mt-1">Workshops</span>
+                    <span class="text-3xs text-slate-600">4 sessões / mês</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-violet-100 shadow-2xs">
+                    <span class="block text-2xl font-black text-violet-950 font-mono leading-none">120</span>
+                    <span class="text-2xs font-bold text-slate-700 block mt-1">Presenças</span>
+                    <span class="text-3xs text-slate-600">Mínimo planeado</span>
+                  </div>
+                </div>
+              </div>
 
-              <CardContent class="p-6 py-4 space-y-3 text-xs text-slate-700">
-                <div class="flex items-center justify-between py-1 border-b border-slate-200">
-                  <span class="font-medium">Workshops planeados</span>
-                  <span class="font-bold font-mono text-violet-900">12 sessões no total</span>
+              <!-- Lista Estruturada de Metas Operacionais -->
+              <div class="p-5 space-y-2.5 bg-white text-xs">
+                <!-- Meta 1: Participantes Únicos -->
+                <div class="p-2.5 rounded-xl bg-slate-50/70 border border-slate-100 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-violet-100/70 text-violet-800 flex items-center justify-center shrink-0">
+                      <Users :size="15" />
+                    </div>
+                    <div>
+                      <span class="font-bold text-slate-900 block leading-tight">Participantes Únicos</span>
+                      <span class="text-3xs text-slate-600">Envolvimento geral</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-mono font-bold text-violet-900 text-2xs shadow-2xs">
+                    ≥ 20 pessoas <span class="text-slate-600 font-normal ml-1">(≥ 10 idosos)</span>
+                  </span>
                 </div>
-                <div class="flex items-center justify-between py-1 border-b border-slate-200">
-                  <span class="font-medium">Presenças acumuladas (mínimo)</span>
-                  <span class="font-bold font-mono text-violet-900">120 presenças</span>
+
+                <!-- Meta 2: Oficinas de Telemóvel -->
+                <div class="p-2.5 rounded-xl bg-slate-50/70 border border-slate-100 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-sky-100/70 text-sky-800 flex items-center justify-center shrink-0">
+                      <Smartphone :size="15" />
+                    </div>
+                    <div>
+                      <span class="font-bold text-slate-900 block leading-tight">Apoio ao Smartphone</span>
+                      <span class="text-3xs text-slate-600">Inclusão digital sénior</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-mono font-bold text-sky-950 text-2xs shadow-2xs">
+                    3 oficinas <span class="text-slate-600 font-normal ml-1">(1 por mês)</span>
+                  </span>
                 </div>
-                <div class="flex items-center justify-between py-1 border-b border-slate-200">
-                  <span class="font-medium">Participantes únicos envolvidos</span>
-                  <span class="font-bold font-mono text-violet-900">≥ 20 pessoas (≥ 10 idosos)</span>
+
+                <!-- Meta 3: Continuidade Relacional -->
+                <div class="p-2.5 rounded-xl bg-slate-50/70 border border-slate-100 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-rose-100/70 text-rose-800 flex items-center justify-center shrink-0">
+                      <Heart :size="15" />
+                    </div>
+                    <div>
+                      <span class="font-bold text-slate-900 block leading-tight">Continuidade Relacional</span>
+                      <span class="text-3xs text-slate-600">Vínculo intergeracional</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-mono font-bold text-rose-950 text-2xs shadow-2xs">
+                    ≥ 5 idosos <span class="text-slate-600 font-normal ml-1">(em 3+ sessões)</span>
+                  </span>
                 </div>
-                <div class="flex items-center justify-between py-1 border-b border-slate-200">
-                  <span class="font-medium">Oficinas de telemóvel dedicadas</span>
-                  <span class="font-bold font-mono text-violet-900">3 oficinas (1/mês)</span>
-                </div>
-                <div class="flex items-center justify-between py-1">
-                  <span class="font-medium">Continuidade de participantes</span>
-                  <span class="font-bold font-mono text-violet-900">≥ 5 idosos em 3+ sessões</span>
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+
+              <!-- Rodapé de Acompanhamento -->
+              <div class="px-5 py-3 bg-slate-50/80 border-t border-slate-100 text-3xs text-slate-600 flex items-center justify-between">
+                <span>Avaliação contínua por sessão</span>
+                <span class="font-semibold text-violet-900">Centro Social</span>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -224,9 +273,9 @@ const requirements = [
                     <ArrowRight :size="14" class="ml-1" />
                   </Button>
                 </RouterLink>
-                <RouterLink to="/pedir-apoio">
-                  <Button variant="ghost" size="sm" class="text-violet-900 font-semibold">
-                    <span>Informações de Participação</span>
+                <RouterLink to="/como-funciona">
+                  <Button variant="ghost" size="sm" class="font-semibold text-violet-900">
+                    <span>Metodologia dos Workshops</span>
                   </Button>
                 </RouterLink>
               </div>
@@ -236,6 +285,5 @@ const requirements = [
 
       </div>
     </main>
-
   </div>
 </template>

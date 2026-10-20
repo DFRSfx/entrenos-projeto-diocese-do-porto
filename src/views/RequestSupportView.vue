@@ -44,39 +44,48 @@ import { SITE_INFO, REGISTRATION_CHANNELS } from '@/data/siteContent'
               Todas as atividades do <strong class="text-slate-900 font-semibold">EntreNós</strong> são gratuitas e abertas a todas as idades, tendo as pessoas idosas de Sermonde como público-alvo principal. Consulta as modalidades de acesso e os canais de inscrição planeados para o projeto-piloto.
             </p>
 
-            <div class="flex items-center gap-3 pt-2 flex-wrap">
-              <RouterLink to="/como-funciona">
-                <Button size="lg" class="bg-violet-900 hover:bg-violet-950 text-white font-bold gap-2">
-                  <span>Conhecer os 12 Workshops</span>
-                  <ArrowRight :size="16" />
-                </Button>
-              </RouterLink>
-              <RouterLink to="/seguranca">
-                <Button variant="outline" size="lg" class="font-semibold text-slate-700">
-                  <span>Salvaguarda & Segurança</span>
-                </Button>
-              </RouterLink>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+                <MapPin :size="16" class="text-violet-900" />
+                <span>Centro Social de Sermonde</span>
+              </div>
+              <span class="text-slate-300 hidden sm:inline">|</span>
+              <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+                <Calendar :size="16" class="text-violet-900" />
+                <span>12 Workshops no Trimestre</span>
+              </div>
+              <span class="text-slate-300 hidden sm:inline">|</span>
+              <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+                <ShieldCheck :size="16" class="text-violet-900" />
+                <span>Inscrições 100% Gratuitas</span>
+              </div>
             </div>
           </div>
 
           <div class="lg:col-span-4">
-            <Card class="border-violet-200 bg-violet-50/50 shadow-xs">
-              <CardHeader class="p-5 pb-3">
-                <div class="flex items-center gap-2 text-violet-900 font-bold text-sm">
-                  <MapPin :size="18" />
-                  <span>Espaço das Atividades</span>
-                </div>
-                <CardTitle class="text-lg font-bold text-slate-900 pt-1">
-                  Centro Social de Sermonde
+            <Card class="border-violet-200 bg-violet-50/50 shadow-sm">
+              <CardHeader class="p-6 pb-3 space-y-2">
+                <Badge variant="brand">Acesso Simplificado</Badge>
+                <CardTitle class="text-lg font-bold text-slate-900">
+                  Sem Barreiras Tecnológicas
                 </CardTitle>
-                <CardDescription class="text-xs text-slate-600">
-                  Rua da Igreja, Sermonde · Vila Nova de Gaia
+                <CardDescription class="text-xs text-slate-600 leading-relaxed">
+                  Para respeitar quem não utiliza internet, a inscrição pode ser feita presencialmente ou por indicação da família e vizinhos.
                 </CardDescription>
               </CardHeader>
-              <CardContent class="p-5 pt-0 space-y-2 text-xs text-slate-600">
-                <p>• Espaço cedido pela Junta de Freguesia de Sermonde</p>
-                <p>• Capacidade aproximada para 80 pessoas</p>
-                <p>• Equipado com plataforma elevatória para acessibilidade total</p>
+              <CardContent class="p-6 pt-0 text-xs text-slate-600 space-y-2">
+                <div class="flex items-center gap-2 text-slate-700">
+                  <CheckCircle2 :size="14" class="text-violet-900 shrink-0" />
+                  <span>Espaço acessível com plataforma elevatória</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-700">
+                  <CheckCircle2 :size="14" class="text-violet-900 shrink-0" />
+                  <span>Apoio passo a passo sem pressas</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-700">
+                  <CheckCircle2 :size="14" class="text-violet-900 shrink-0" />
+                  <span>Dinâmicas com música e cultura local</span>
+                </div>
               </CardContent>
             </Card>
           </div>
@@ -85,85 +94,40 @@ import { SITE_INFO, REGISTRATION_CHANNELS } from '@/data/siteContent'
       </div>
     </header>
 
-    <!-- Secção Principal: Princípios de Participação & 4 Canais Previstos -->
     <main class="py-14 md:py-20">
-      <div class="content-wrap space-y-12">
+      <div class="content-wrap space-y-16">
 
-        <!-- Bloco de Princípios de Acesso -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card class="border-slate-200">
-            <CardContent class="p-6 space-y-2">
-              <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
-                <CheckCircle2 :size="22" />
-              </div>
-              <h3 class="text-base font-bold text-slate-900">Entrada Totalmente Gratuita</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Nenhum participante paga para participar nos workshops ou receber apoio nas sessões digitais de telemóvel.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card class="border-slate-200">
-            <CardContent class="p-6 space-y-2">
-              <div class="w-10 h-10 rounded-lg bg-violet-50 text-violet-900 flex items-center justify-center font-bold">
-                <Calendar :size="22" />
-              </div>
-              <h3 class="text-base font-bold text-slate-900">Inscrição Prévia Preferencial</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                A inscrição antes de cada sessão é preferencial para organizar os materiais e assegurar a lotação confortável da sala.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card class="border-slate-200">
-            <CardContent class="p-6 space-y-2">
-              <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-800 flex items-center justify-center font-bold">
-                <Users :size="22" />
-              </div>
-              <h3 class="text-base font-bold text-slate-900">Acesso Livre no Próprio Dia</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                A comparência no próprio dia da sessão é permitida mediante existência de lugares livres e registo à entrada.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Separator />
-
-        <!-- Os 4 Canais de Inscrição Oficiais Previstos (Secção 7 do PDF) -->
-        <div class="space-y-6">
-          <div>
-            <Badge variant="brand">Secção 7 da Proposta</Badge>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
-              Canais Oficiais de Inscrição e Sinalização Previstos
+        <!-- 3 Canais de Inscrição Planeados (Secção 5 e 8 do PDF) -->
+        <div class="space-y-8">
+          <div class="max-w-3xl space-y-2">
+            <Badge variant="brand">Canais Previstos</Badge>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Como chegar até aos workshops
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">
-              De acordo com o plano oficial do projeto, serão disponibilizados quatro pontos de contacto de proximidade na freguesia para facilitar a inscrição dos seniores e famílias.
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Três vias simples e humanas, desenhadas para garantir que nenhum sénior de Sermonde fica de fora por motivos de exclusão digital.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card
               v-for="channel in REGISTRATION_CHANNELS"
-              :key="channel.id"
-              class="border-slate-200 hover:border-violet-300 transition-all"
+              :key="channel.title"
+              class="border-slate-200 hover:border-violet-300 transition-all flex flex-col justify-between"
             >
-              <CardHeader class="p-5 pb-3">
-                <div class="flex items-center justify-between gap-2">
-                  <CardTitle class="text-base font-bold text-slate-900">
-                    {{ channel.title }}
-                  </CardTitle>
+              <CardHeader class="p-6 pb-3 space-y-3">
+                <div class="flex items-center justify-between">
+                  <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ channel.badge }}</Badge>
+                  <span class="text-2xs font-mono text-slate-400 font-bold">Via Oficial</span>
                 </div>
-                <CardDescription class="text-xs text-slate-600 pt-1">
-                  {{ channel.description }}
-                </CardDescription>
+                <CardTitle class="text-lg font-bold text-slate-900 leading-snug">{{ channel.title }}</CardTitle>
               </CardHeader>
-              <CardFooter class="p-5 pt-0">
-                <div class="flex items-center gap-1.5 text-xs font-mono font-medium text-violet-900 bg-violet-50 px-2.5 py-1 rounded-md">
-                  <Clock :size="13" />
-                  <span>{{ channel.status }}</span>
+              <CardContent class="p-6 pt-0 space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p>{{ channel.description }}</p>
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">
+                  {{ channel.note }}
                 </div>
-              </CardFooter>
+              </CardContent>
             </Card>
           </div>
 
@@ -183,26 +147,57 @@ import { SITE_INFO, REGISTRATION_CHANNELS } from '@/data/siteContent'
 
         <Separator />
 
-        <!-- Enquadramento do Acompanhamento Individual Complementar (Secção 14 do PDF) -->
-        <Card class="border-slate-200 bg-slate-50/60">
-          <CardHeader class="p-6 pb-3">
-            <div class="flex items-center gap-2">
-              <Badge variant="secondary">Secção 14 do Documento</Badge>
-              <span class="text-xs font-mono text-slate-500 font-semibold">Âmbito Complementar</span>
+        <!-- Enquadramento do Acompanhamento Individual Complementar (Secção 14 do PDF) — Anti-Slop Redesign -->
+        <article class="rounded-2xl border border-violet-200/90 bg-gradient-to-br from-violet-50/60 via-white to-slate-50/70 p-6 sm:p-8 shadow-xs space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-violet-100 pb-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900 font-mono">
+                <ShieldCheck :size="13" class="text-violet-700" />
+                <span>Secção 14 da Candidatura</span>
+              </span>
+              <span class="text-xs font-semibold text-violet-800/80">Salvaguarda e Limites Operacionais</span>
             </div>
-            <CardTitle class="text-xl font-bold text-slate-900 pt-1">
+            <span class="text-2xs font-mono text-slate-600 font-semibold">Piloto de 3 Meses</span>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
               Acompanhamento Individual Complementar
-            </CardTitle>
-          </CardHeader>
-          <CardContent class="p-6 pt-0 space-y-3 text-sm text-slate-700 leading-relaxed">
-            <p>
-              O núcleo do piloto do EntreNós assenta nos <strong>12 workshops intergeracionais no Centro Social de Sermonde</strong>. Qualquer acompanhamento individual posterior a pessoas em situação de maior vulnerabilidade tem caráter meramente complementar.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+              O coração e a prioridade absoluta do EntreNós assentam nos <strong>12 workshops intergeracionais no Centro Social de Sermonde</strong>. O acompanhamento individualizado a pessoas em situação de particular fragilidade é uma vertente meramente complementar e estritamente condicionada.
             </p>
-            <p>
-              Esse acompanhamento dependerá sempre de condições próprias, avaliação de segurança, autorização formal e procedimentos específicos definidos antes do arranque, não se apresentando nesta fase como um serviço de assistência domiciliar ou clínico operacional.
-            </p>
-          </CardContent>
-        </Card>
+          </div>
+
+          <!-- 2 Blocos Editoriais de Clarificação: O Núcleo vs As Condições de Salvaguarda -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <!-- Bloco 1: O Núcleo do Projeto -->
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-2">
+              <div class="flex items-center gap-2 text-violet-900 font-bold text-sm">
+                <div class="w-7 h-7 rounded-lg bg-violet-100 text-violet-900 flex items-center justify-center shrink-0">
+                  <Church :size="15" />
+                </div>
+                <span>Foco Central: Sessões Coletivas</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                As atividades desenvolvem-se no espaço coletivo acessível do Centro Social, garantindo convivência comunitária segura, acompanhamento de dinamizadores qualificados e ambiente de entreajuda.
+              </p>
+            </div>
+
+            <!-- Bloco 2: Condições de Salvaguarda para Acompanhamento Complementar -->
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-2">
+              <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+                <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+                  <AlertCircle :size="15" />
+                </div>
+                <span>Critérios Estritos de Salvaguarda</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Qualquer eventual apoio complementar dependerá sempre de avaliação de segurança, autorização formal da família/tutor e procedimentos prévios — <strong>não constituindo serviço clínico ou de apoio domiciliário comercial</strong>.
+              </p>
+            </div>
+          </div>
+        </article>
 
       </div>
     </main>
