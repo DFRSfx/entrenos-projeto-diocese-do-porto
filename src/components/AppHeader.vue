@@ -1,26 +1,25 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import {
   Menu,
   X,
   ArrowRight,
-  ExternalLink,
+  ArrowUpRight,
   ChevronRight,
-  Layers,
-  HeartHandshake,
-  Monitor
+  Sparkles
 } from 'lucide-vue-next'
 import { SITE_INFO } from '@/data/siteContent'
 import logoGjs from '@/assets/grupodejovens.png'
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
+const isScrolled = ref(false)
 
 const desktopNavLinks = [
   { label: 'Início', to: '/' },
   { label: 'O Projeto', to: '/como-funciona' },
-  { label: 'Demo', to: '/demo' }
+  { label: 'Demo', to: '/demo', badge: 'Piloto' }
 ]
 
 const toggleMobileMenu = () => {
@@ -43,17 +42,26 @@ const onKeyDown = (e: KeyboardEvent) => {
   }
 }
 
+const onScroll = () => {
+  if (typeof window !== 'undefined') {
+    isScrolled.value = window.scrollY > 12
+  }
+}
+
 watch(
   () => route.fullPath,
   () => closeMobileMenu()
 )
 
 onMounted(() => {
+  onScroll()
   window.addEventListener('keydown', onKeyDown)
+  window.addEventListener('scroll', onScroll, { passive: true })
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeyDown)
+  window.removeEventListener('scroll', onScroll)
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
   }
@@ -61,18 +69,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header role="banner" class="site-header">
-    <!-- Barra de Navegação Principal (Sleek, Moderna e com Logótipo em Destaque) -->
+  <header role="banner" class="site-header" :class="{ 'is-scrolled': isScrolled }">
     <div class="main-bar">
       <div class="container main-bar-inner">
-        <!-- Logótipos Co-Branded: EntreNós + Grupo de Jovens -->
+        <!-- COLUNA 1 (Esquerda): Logótipos Co-Branded com Hierarquia Corrigida -->
         <div class="logos-lockup">
           <RouterLink
             to="/"
             class="custom-brand-link"
-            @click="closeMobileMenu"
             aria-label="EntreNós — Voltar à página inicial"
             title="Página Inicial — EntreNós"
+            @click="closeMobileMenu"
           >
             <img
               src="/logo1-rect.png"
@@ -81,9 +88,8 @@ onUnmounted(() => {
             />
           </RouterLink>
 
-          <div class="logos-divider" aria-hidden="true">
-            <span>+</span>
-          </div>
+          <!-- Divisória Vertical Institucional (substitui o '+' solto) -->
+          <span class="logos-divider" aria-hidden="true"></span>
 
           <a
             :href="SITE_INFO.gjsUrl"
@@ -91,7 +97,7 @@ onUnmounted(() => {
             rel="noopener noreferrer"
             class="brand-item brand-gjs"
             aria-label="Grupo de Jovens de Sermonde (abre num novo separador)"
-            title="Visitar página do Grupo de Jovens de Sermonde (abre num novo separador)"
+            title="Visitar página do Grupo de Jovens de Sermonde"
           >
             <div class="gjs-logo-wrapper">
               <img
@@ -101,13 +107,17 @@ onUnmounted(() => {
               />
             </div>
             <div class="brand-titles gjs-titles">
-              <span class="gjs-name">Grupo de Jovens</span>
+              <span class="gjs-label">Promotor</span>
+              <span class="gjs-name">
+                Grupo de Jovens
+                <ArrowUpRight :size="11" class="gjs-ext-icon" aria-hidden="true" />
+              </span>
               <span class="gjs-sub">DE SERMONDE</span>
             </div>
           </a>
         </div>
 
-        <!-- Links de Navegação Desktop com animação original de sublinhado -->
+        <!-- COLUNA 2 (Centro Exato): Navegação Principal -->
         <nav class="desktop-nav" aria-label="Navegação Principal">
           <ul class="nav-menu">
             <li v-for="link in desktopNavLinks" :key="link.to">
@@ -118,19 +128,22 @@ onUnmounted(() => {
                 :aria-current="route.path === link.to ? 'page' : undefined"
               >
                 <span>{{ link.label }}</span>
+                <span v-if="link.badge" class="nav-item-badge">{{ link.badge }}</span>
               </RouterLink>
             </li>
           </ul>
         </nav>
 
-        <!-- Ações do Cabeçalho -->
+        <!-- COLUNA 3 (Direita): CTA & Menu Mobile -->
         <div class="header-actions">
           <RouterLink
             to="/participar"
             class="header-pill-cta"
+            :class="{ 'cta-active': route.path === '/participar' }"
             aria-label="Participar no projeto ou voluntariado"
           >
             <span class="cta-text">Participar</span>
+            <ArrowRight :size="15" class="cta-icon" aria-hidden="true" />
           </RouterLink>
 
           <!-- Botão Hambúrguer Mobile -->
@@ -142,20 +155,21 @@ onUnmounted(() => {
             :aria-label="isMobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
             @click="toggleMobileMenu"
           >
-            <Menu v-if="!isMobileMenuOpen" :size="24" aria-hidden="true" />
-            <X v-else :size="24" aria-hidden="true" />
+            <Menu v-if="!isMobileMenuOpen" :size="22" aria-hidden="true" />
+            <X v-else :size="22" aria-hidden="true" />
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Gaveta Mobile / Overlay Drawer -->
+  
+  <Teleport to="body">
     <Transition name="fade">
       <div
         v-if="isMobileMenuOpen"
         class="mobile-backdrop"
-        @click="closeMobileMenu"
         aria-hidden="true"
+        @click="closeMobileMenu"
       ></div>
     </Transition>
 
@@ -168,12 +182,20 @@ onUnmounted(() => {
         aria-modal="true"
         aria-label="Menu móvel"
       >
+        <!-- Topo do Drawer com Co-Branding Completo -->
         <div class="mobile-drawer-header">
-          <div class="mobile-drawer-brand">
-            <img src="/logo1-rect.png" alt="Logótipo EntreNós" class="drawer-logo" />
-            <div class="drawer-brand-sub">
-              <span>Diocese do Porto · Sermonde</span>
-            </div>
+          <div class="mobile-drawer-logos">
+            <RouterLink to="/" class="drawer-brand-link" @click="closeMobileMenu">
+              <img src="/logo1-rect.png" alt="Logótipo EntreNós" class="drawer-logo-main" />
+            </RouterLink>
+            <span class="drawer-logos-divider" aria-hidden="true"></span>
+            <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer" class="drawer-gjs-link">
+              <img :src="logoGjs" alt="Grupo de Jovens de Sermonde" class="drawer-logo-gjs" />
+              <div class="drawer-gjs-text">
+                <span class="drawer-gjs-title">Grupo de Jovens</span>
+                <span class="drawer-gjs-sub">DE SERMONDE</span>
+              </div>
+            </a>
           </div>
           <button
             type="button"
@@ -181,7 +203,7 @@ onUnmounted(() => {
             aria-label="Fechar menu móvel"
             @click="closeMobileMenu"
           >
-            <X :size="22" aria-hidden="true" />
+            <X :size="20" aria-hidden="true" />
           </button>
         </div>
 
@@ -211,7 +233,7 @@ onUnmounted(() => {
               >
                 <div class="link-label-group">
                   <span class="link-main">O Projeto</span>
-                  <span class="link-desc">Os 12 workshops e as 4 entidades</span>
+                  <span class="link-desc">Os 12 workshops e as entidades locais</span>
                 </div>
                 <ChevronRight :size="18" class="link-chevron" aria-hidden="true" />
               </RouterLink>
@@ -239,20 +261,22 @@ onUnmounted(() => {
               class="mobile-cta-btn"
               @click="closeMobileMenu"
             >
+              <Sparkles :size="16" aria-hidden="true" />
               <span>Participar / Voluntariado</span>
               <ArrowRight :size="18" aria-hidden="true" />
             </RouterLink>
           </div>
 
           <div class="mobile-drawer-footer">
-            <p class="drawer-footer-title">Candidatura Oficial</p>
+            <p class="drawer-footer-title">Candidatura Oficial · 2026</p>
             <p class="drawer-footer-sub">
-              Concurso «Atreve-te a Sonhar!» 2026 · Pastoral Social da Diocese do Porto
+              Concurso «Atreve-te a Sonhar!» · Pastoral Social da Diocese do Porto
             </p>
           </div>
         </nav>
       </div>
     </Transition>
+  </Teleport>
   </header>
 </template>
 
@@ -262,67 +286,87 @@ onUnmounted(() => {
   top: 0;
   z-index: 50;
   width: 100%;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(226, 232, 240, 1);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
 }
 
 .main-bar {
-  padding: 0.9rem 0;
+  padding: 0.65rem 0;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .main-bar {
-    padding: 1.05rem 0;
+    padding: 0.75rem 0;
   }
 }
 
+/* Grelha de 3 Colunas em Desktop para garantir que a navegação fica 100% centrada */
 .main-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
+@media (min-width: 768px) {
+  .main-bar-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   Logótipos Co-Branded
+   ========================================================================== */
 .logos-lockup {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 1rem;
+  justify-self: start;
 }
 
 .custom-brand-link {
   display: flex;
   align-items: center;
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .custom-brand-link:hover {
-  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
-/* Logótipo do EntreNós Ampliado com Clareza e Destaque */
+/* Aumentado e com multiply para fundir qualquer caixa branca do PNG com o header */
 .custom-header-logo-img {
-  height: 2.85rem;
+  height: 4.5rem;
   width: auto;
   object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
 }
 
 @media (min-width: 640px) {
   .custom-header-logo-img {
-    height: 3.25rem;
+    height: 5.2rem;
   }
 }
 
+/* Divisória Vertical Fina e Elegante */
 .logos-divider {
-  color: #cbd5e1;
-  font-weight: 400;
-  font-size: 1.15rem;
-  line-height: 1;
-  user-select: none;
-  padding: 0 0.15rem;
+  width: 1px;
+  height: 2.75rem;
+  background-color: #e2e8f0;
+  flex-shrink: 0;
 }
 
 .brand-gjs {
@@ -331,24 +375,27 @@ onUnmounted(() => {
   gap: 0.6rem;
   text-decoration: none;
   color: inherit;
-  transition: opacity 0.2s ease;
+  padding: 0.25rem 0.45rem 0.25rem 0.25rem;
+  border-radius: 0.65rem;
+  transition: background-color 0.2s ease;
 }
 
 .brand-gjs:hover {
-  opacity: 0.85;
+  background-color: #f8fafc;
 }
 
 .gjs-logo-wrapper {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 3.2rem;
+  height: 3.2rem;
   border-radius: 9999px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
 }
 
 .gjs-logo-img {
@@ -360,35 +407,60 @@ onUnmounted(() => {
 .brand-titles {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .gjs-titles {
   display: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 900px) {
   .gjs-titles {
     display: flex;
   }
 }
 
+.gjs-label {
+  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  font-weight: 700;
+}
+
 .gjs-name {
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #1e1b4b;
 }
 
-.gjs-sub {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--color-brand);
-  letter-spacing: 0.05em;
+.gjs-ext-icon {
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-/* Navegação Desktop com Sublinhado Animado Original */
+.brand-gjs:hover .gjs-ext-icon {
+  color: var(--color-brand);
+  transform: translate(1px, -1px);
+}
+
+.gjs-sub {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-brand);
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   Navegação Desktop Centrada
+   ========================================================================== */
 .desktop-nav {
   display: none;
+  justify-self: center;
 }
 
 @media (min-width: 768px) {
@@ -401,15 +473,17 @@ onUnmounted(() => {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.75rem;
   margin: 0;
   padding: 0;
 }
 
 .nav-item {
   position: relative;
-  display: inline-block;
-  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #475569;
   text-decoration: none;
@@ -420,7 +494,7 @@ onUnmounted(() => {
 .nav-item::after {
   content: '';
   position: absolute;
-  bottom: 0;
+  bottom: -2px;
   left: 0;
   width: 100%;
   height: 2.5px;
@@ -445,31 +519,64 @@ onUnmounted(() => {
   font-weight: 700;
 }
 
-/* Ações e Botão Pill CTA */
+.nav-item-badge {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-subtle);
+  color: var(--color-brand-dark);
+  border: 1px solid var(--color-brand-border);
+}
+
+/* ==========================================================================
+   Ações e Botão Pill CTA
+   ========================================================================== */
 .header-actions {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  justify-self: end;
 }
 
 .header-pill-cta {
   display: inline-flex;
   align-items: center;
-  padding: 0.62rem 1.4rem;
+  gap: 0.45rem;
+  padding: 0.6rem 1.25rem;
   border-radius: 9999px;
   background: var(--color-brand);
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.25);
-  transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.22);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease;
 }
 
 .header-pill-cta:hover {
-  background: var(--color-brand-light);
+  background: var(--color-brand-dark);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(76, 29, 149, 0.35);
+  box-shadow: 0 6px 16px rgba(76, 29, 149, 0.32);
+}
+
+.header-pill-cta.cta-active {
+  background: #1e1b4b;
+  box-shadow: 0 0 0 3px var(--color-brand-border);
+}
+
+.cta-icon {
+  transition: transform 0.2s ease;
+}
+
+.header-pill-cta:hover .cta-icon {
+  transform: translateX(2px);
 }
 
 .mobile-menu-btn {
@@ -495,12 +602,15 @@ onUnmounted(() => {
   background: #f1f5f9;
 }
 
-/* Drawer Mobile */
+/* ==========================================================================
+   Drawer Mobile Redenhido
+   ========================================================================== */
 .mobile-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.5);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   z-index: 998;
 }
 
@@ -509,12 +619,12 @@ onUnmounted(() => {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(85vw, 360px);
+  width: min(90vw, 380px);
   background: #ffffff;
   z-index: 999;
   display: flex;
   flex-direction: column;
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  box-shadow: -15px 0 35px rgba(0, 0, 0, 0.18);
   overflow-y: auto;
 }
 
@@ -522,44 +632,99 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem 1.5rem;
+  padding: 1.15rem 1.25rem;
   border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+  gap: 0.75rem;
 }
 
-.mobile-drawer-brand {
+.mobile-drawer-logos {
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
-.drawer-logo {
-  height: 2.25rem;
+.drawer-brand-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.drawer-logo-main {
+  height: 2.8rem;
   width: auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
-.drawer-brand-sub {
-  font-size: 0.65rem;
-  font-family: var(--font-mono);
+.drawer-logos-divider {
+  width: 1px;
+  height: 2rem;
+  background-color: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.drawer-gjs-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.drawer-logo-gjs {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.drawer-gjs-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.drawer-gjs-title {
+  font-size: 0.7rem;
   font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
+  color: #1e1b4b;
+  white-space: nowrap;
+}
+
+.drawer-gjs-sub {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--color-brand);
+  letter-spacing: 0.05em;
 }
 
 .drawer-close-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem;
-  border-radius: 0.375rem;
-  background: #f8fafc;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
   border: 1px solid #e2e8f0;
-  color: #64748b;
+  color: #475569;
   cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.drawer-close-btn:hover {
+  background: #f1f5f9;
 }
 
 .mobile-nav-content {
-  padding: 1.5rem;
+  padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -571,19 +736,19 @@ onUnmounted(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
 .mobile-nav-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1rem;
   border-radius: 0.75rem;
   text-decoration: none;
   color: #1e293b;
   background: #f8fafc;
-  border: 1px solid transparent;
+  border: 1px solid #e2e8f0;
   transition: all 0.2s ease;
 }
 
@@ -596,6 +761,7 @@ onUnmounted(() => {
 .link-label-group {
   display: flex;
   flex-direction: column;
+  gap: 0.1rem;
 }
 
 .link-main {
@@ -610,10 +776,11 @@ onUnmounted(() => {
 
 .link-chevron {
   color: #94a3b8;
+  flex-shrink: 0;
 }
 
 .mobile-drawer-cta {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 }
 
 .mobile-cta-btn {
@@ -622,18 +789,23 @@ onUnmounted(() => {
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.85rem;
+  padding: 0.9rem;
   border-radius: 9999px;
   background: var(--color-brand);
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
+  box-shadow: 0 4px 14px rgba(76, 29, 149, 0.25);
+  transition: background-color 0.2s ease;
+}
+
+.mobile-cta-btn:hover {
+  background: var(--color-brand-dark);
 }
 
 .mobile-drawer-footer {
   margin-top: auto;
-  padding-top: 2rem;
+  padding-top: 2.5rem;
   text-align: center;
 }
 
@@ -648,29 +820,8 @@ onUnmounted(() => {
 
 .drawer-footer-sub {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: #64748b;
   line-height: 1.4;
   margin: 0;
-}
-
-/* Transições */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-.drawer-enter-active,
-.drawer-leave-active {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.drawer-enter-from,
-.drawer-leave-to {
-  transform: translateX(100%);
 }
 </style>

@@ -6,33 +6,46 @@ import {
   ChevronRight,
   Mail,
   MapPin,
-  Heart,
-  ShieldCheck,
-  Church
+  Church,
+  Landmark,
+  Users,
+  ArrowUp
 } from 'lucide-vue-next'
 import { SITE_INFO } from '@/data/siteContent'
+
+const currentYear = new Date().getFullYear()
+
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 </script>
 
 <template>
   <footer role="contentinfo" class="site-footer">
+    <!-- Linha de brilho superior subtil para separar do fundo claro da página -->
+    <div class="footer-top-glow" aria-hidden="true"></div>
+
     <div class="container footer-inner">
       <!-- Grelha Principal do Rodapé (4 Colunas) -->
       <div class="footer-main-grid">
         <!-- Coluna 1: Identidade e Enquadramento da Candidatura -->
         <div class="footer-col brand-col">
-          <RouterLink to="/" class="footer-brand" aria-label="EntreNós — Início">
-            <img
-              src="/logo1-rect.png"
-              alt="Logótipo EntreNós"
-              class="footer-logo-img"
-            />
+          <RouterLink to="/" class="footer-brand" aria-label="EntreNós — Voltar ao Início">
+            <div class="footer-logo-badge">
+              <img
+                src="/logo1-rect.png"
+                alt="Logótipo EntreNós"
+                class="footer-logo-img"
+                loading="lazy"
+              />
+            </div>
           </RouterLink>
 
           <p class="brand-desc">
             Candidatura à 4.ª edição do concurso <em>«Atreve-te a Sonhar!»</em>, promovido pelo Secretariado da Pastoral Social da Diocese do Porto.
           </p>
 
-          <div class="brand-tags">
+          <div class="brand-tags" aria-label="Palavras-chave institucionais">
             <span class="tag-item">Diocese do Porto</span>
             <span class="tag-item">Paróquia de Sermonde</span>
             <span class="tag-item">Grupo de Jovens</span>
@@ -47,18 +60,20 @@ import { SITE_INFO } from '@/data/siteContent'
               class="pdf-link"
               title="Abrir o dossiê oficial da candidatura em PDF (8 páginas)"
             >
-              <FileText :size="18" class="link-icon" aria-hidden="true" />
+              <div class="pdf-icon-box" aria-hidden="true">
+                <FileText :size="18" class="link-icon" />
+              </div>
               <div class="pdf-info">
                 <span class="pdf-title">Dossiê da Proposta Oficial</span>
                 <span class="pdf-meta">8 páginas · 21 secções · PDF</span>
               </div>
-              <ExternalLink :size="13" class="link-ext" aria-hidden="true" />
+              <ExternalLink :size="14" class="link-ext" aria-hidden="true" />
             </a>
           </div>
         </div>
 
         <!-- Coluna 2: Navegação Rápida do Projeto -->
-        <div class="footer-col">
+        <nav class="footer-col" aria-label="Navegação do Projeto">
           <h2 class="footer-col-title">O Projeto</h2>
           <ul class="footer-links-list">
             <li>
@@ -86,17 +101,23 @@ import { SITE_INFO } from '@/data/siteContent'
               </RouterLink>
             </li>
           </ul>
-        </div>
+        </nav>
 
         <!-- Coluna 3: Entidades Envolvidas e Comunidade -->
         <div class="footer-col">
           <h2 class="footer-col-title">Comunidade Local</h2>
           <ul class="footer-links-list">
             <li>
-              <span class="footer-entity-item">
+              <a
+                href="https://paroquia.sermonde.pt"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+              >
                 <Church :size="14" class="entity-icon" aria-hidden="true" />
                 <span>Paróquia de São Pedro de Sermonde</span>
-              </span>
+                <ExternalLink :size="11" class="link-ext-subtle" aria-hidden="true" />
+              </a>
             </li>
             <li>
               <a
@@ -105,22 +126,22 @@ import { SITE_INFO } from '@/data/siteContent'
                 rel="noopener noreferrer"
                 class="footer-link"
               >
-                <ChevronRight :size="14" class="link-arrow" aria-hidden="true" />
+                <Users :size="14" class="entity-icon" aria-hidden="true" />
                 <span>Grupo de Jovens de Sermonde</span>
                 <ExternalLink :size="11" class="link-ext-subtle" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <span class="footer-entity-item">
-                <Heart :size="14" class="entity-icon" aria-hidden="true" />
-                <span>Centro Social de Sermonde</span>
-              </span>
-            </li>
-            <li>
-              <span class="footer-entity-item">
-                <ShieldCheck :size="14" class="entity-icon" aria-hidden="true" />
-                <span>Pastoral Social · Diocese do Porto</span>
-              </span>
+              <a
+                href="https://jf-sermonde.pt"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+              >
+                <Landmark :size="14" class="entity-icon" aria-hidden="true" />
+                <span>Junta de Freguesia de Sermonde</span>
+                <ExternalLink :size="11" class="link-ext-subtle" aria-hidden="true" />
+              </a>
             </li>
           </ul>
         </div>
@@ -128,13 +149,28 @@ import { SITE_INFO } from '@/data/siteContent'
         <!-- Coluna 4: Contacto e Localização em Sermonde -->
         <div class="footer-col">
           <h2 class="footer-col-title">Contacto Paroquial</h2>
-          <div class="contact-details">
+          <address class="contact-details">
             <div class="contact-entry">
               <MapPin :size="16" class="contact-icon" aria-hidden="true" />
               <div>
-                <span class="entry-title">Paróquia de Sermonde</span>
-                <span class="entry-sub">Largo da Igreja, Sermonde</span>
-                <span class="entry-sub">Vila Nova de Gaia, Portugal</span>
+                <a
+                  href="https://paroquia.sermonde.pt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="entry-title-link"
+                >
+                  Paróquia de Sermonde
+                </a>
+                <a
+                  href="https://maps.google.com/?q=Igreja+Paroquial+de+Sermonde,+Vila+Nova+de+Gaia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-link"
+                  title="Ver localização no Google Maps"
+                >
+                  <span class="entry-sub">Largo da Igreja, Sermonde</span>
+                  <span class="entry-sub">Vila Nova de Gaia, Portugal</span>
+                </a>
               </div>
             </div>
 
@@ -149,10 +185,10 @@ import { SITE_INFO } from '@/data/siteContent'
             </div>
 
             <div class="parish-seal">
-              <span class="seal-icon">✦</span>
-              <span>«Atreve-te a Sonhar!» 2026</span>
+              <span class="seal-icon" aria-hidden="true">✦</span>
+              <span>«Atreve-te a Sonhar!» {{ currentYear }}</span>
             </div>
-          </div>
+          </address>
         </div>
       </div>
 
@@ -160,16 +196,28 @@ import { SITE_INFO } from '@/data/siteContent'
       <div class="footer-bottom">
         <div class="bottom-legal">
           <p class="copyright-line">
-            © 2026 Projeto EntreNós · Grupo de Jovens de Sermonde. Concurso «Atreve-te a Sonhar!».
+            © {{ currentYear }} Projeto EntreNós · Grupo de Jovens de Sermonde. Concurso «Atreve-te a Sonhar!».
           </p>
           <p class="ethics-line">
             Iniciativa de cariz estritamente comunitário e voluntário. Não recolhemos dados comerciais nem intermediamos pagamentos.
           </p>
         </div>
 
-        <div class="bottom-badges">
-          <span class="bottom-badge">Sermonde, Vila Nova de Gaia</span>
-          <span class="bottom-badge diocesan-seal">Diocese do Porto</span>
+        <div class="bottom-right-actions">
+          <div class="bottom-badges">
+            <span class="bottom-badge">Sermonde, Vila Nova de Gaia</span>
+            <span class="bottom-badge diocesan-seal">Diocese do Porto</span>
+          </div>
+
+          <button
+            type="button"
+            class="scroll-top-btn"
+            aria-label="Voltar ao topo da página"
+            title="Voltar ao topo"
+            @click="scrollToTop"
+          >
+            <ArrowUp :size="15" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </div>
@@ -178,11 +226,29 @@ import { SITE_INFO } from '@/data/siteContent'
 
 <style scoped>
 .site-footer {
+  position: relative;
   background-color: #0b0718;
   color: #94a3b8;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 4.5rem 0 2rem;
+  padding: 4.5rem 0 2.25rem;
   font-size: 0.875rem;
+  overflow: hidden;
+}
+
+/* Linha luminosa de destaque no topo do rodapé */
+.footer-top-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(80%, 48rem);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 85, 247, 0.55) 50%,
+    transparent 100%
+  );
 }
 
 .footer-inner {
@@ -206,7 +272,7 @@ import { SITE_INFO } from '@/data/siteContent'
 
 @media (min-width: 1024px) {
   .footer-main-grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+    grid-template-columns: 1.55fr 0.95fr 1.15fr 1.15fr;
     gap: 2.5rem;
   }
 }
@@ -221,15 +287,31 @@ import { SITE_INFO } from '@/data/siteContent'
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  width: max-content;
+}
+
+.footer-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-brand:hover .footer-logo-badge {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.2);
 }
 
 .footer-logo-img {
-  height: 2.25rem;
+  height: 2.1rem;
   width: auto;
   object-fit: contain;
-  background-color: #ffffff;
-  padding: 0.25rem 0.65rem;
-  border-radius: 0.5rem;
+  display: block;
 }
 
 .brand-desc {
@@ -237,6 +319,7 @@ import { SITE_INFO } from '@/data/siteContent'
   line-height: 1.6;
   color: #cbd5e1;
   max-width: 22rem;
+  margin: 0;
 }
 
 .brand-tags {
@@ -253,60 +336,82 @@ import { SITE_INFO } from '@/data/siteContent'
   letter-spacing: 0.05em;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e2e8f0;
 }
 
 .footer-pdf-card {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .pdf-link {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.5rem;
-  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.65rem;
+  background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #ffffff;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .pdf-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(168, 85, 247, 0.12);
+  border-color: rgba(168, 85, 247, 0.35);
+  transform: translateY(-1px);
+}
+
+.pdf-icon-box {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.45rem;
+  background-color: rgba(168, 85, 247, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .link-icon {
-  color: #a855f7;
-  flex-shrink: 0;
+  color: #c084fc;
 }
 
 .pdf-info {
   display: flex;
   flex-direction: column;
+  gap: 0.1rem;
 }
 
 .pdf-title {
   font-size: 0.8125rem;
+  font-weight: 600;
   color: #ffffff;
 }
 
 .pdf-meta {
   font-size: 0.6875rem;
+  font-family: var(--font-mono);
   color: #94a3b8;
 }
 
 .link-ext {
-  margin-left: auto;
+  margin-left: 0.35rem;
   opacity: 0.6;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pdf-link:hover .link-ext {
+  opacity: 1;
+  transform: translate(1px, -1px);
 }
 
 .footer-col-title {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
+  font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #ffffff;
@@ -319,14 +424,14 @@ import { SITE_INFO } from '@/data/siteContent'
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #94a3b8;
+  gap: 0.5rem;
+  color: #cbd5e1;
   text-decoration: none;
   font-size: 0.875rem;
   transition: color 0.2s ease, transform 0.2s ease;
@@ -334,32 +439,39 @@ import { SITE_INFO } from '@/data/siteContent'
 
 .footer-link:hover {
   color: #ffffff;
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
-.link-arrow {
-  color: #a855f7;
+.footer-link.router-link-exact-active {
+  color: #e9d5ff;
+  font-weight: 600;
 }
 
-.link-ext-subtle {
-  opacity: 0.5;
-  margin-left: 0.2rem;
-}
-
-.footer-entity-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #cbd5e1;
-  font-size: 0.875rem;
-}
-
+.link-arrow,
 .entity-icon {
   color: #a855f7;
   flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.footer-link:hover .link-arrow {
+  transform: translateX(2px);
+}
+
+.link-ext-subtle {
+  opacity: 0.55;
+  margin-left: 0.15rem;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-link:hover .link-ext-subtle {
+  opacity: 1;
+  transform: translate(1px, -1px);
 }
 
 .contact-details {
+  font-style: normal;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -377,35 +489,60 @@ import { SITE_INFO } from '@/data/siteContent'
   margin-top: 0.2rem;
 }
 
-.entry-title {
+.entry-title,
+.entry-title-link {
   display: block;
   font-size: 0.875rem;
+  font-weight: 600;
   color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 0.1rem;
+  transition: color 0.2s ease;
+}
+
+.entry-title-link:hover {
+  color: #d8b4fe;
+}
+
+.map-link {
+  text-decoration: none;
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.map-link:hover .entry-sub {
+  color: #e2e8f0;
+  text-decoration: underline;
 }
 
 .entry-sub {
   display: block;
   font-size: 0.8125rem;
   color: #94a3b8;
+  line-height: 1.45;
+  transition: color 0.2s ease;
 }
 
 .mail-link {
   color: #cbd5e1;
   text-decoration: none;
+  font-size: 0.8125rem;
   transition: color 0.2s ease;
 }
 
 .mail-link:hover {
-  color: #ffffff;
+  color: #d8b4fe;
+  text-decoration: underline;
 }
 
 .parish-seal {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding-top: 0.5rem;
+  padding-top: 0.65rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.8125rem;
+  font-weight: 500;
   color: #cbd5e1;
 }
 
@@ -444,7 +581,14 @@ import { SITE_INFO } from '@/data/siteContent'
 .ethics-line {
   margin: 0;
   font-size: 0.75rem;
-  color: #64748b;
+  color: #94a3b8;
+}
+
+.bottom-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .bottom-badges {
@@ -460,12 +604,33 @@ import { SITE_INFO } from '@/data/siteContent'
   padding: 0.25rem 0.6rem;
   border-radius: 0.25rem;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #94a3b8;
+  color: #cbd5e1;
 }
 
 .diocesan-seal {
   background-color: rgba(168, 85, 247, 0.15);
   color: #d8b4fe;
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+}
+
+.scroll-top-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scroll-top-btn:hover {
+  background-color: rgba(168, 85, 247, 0.2);
+  border-color: rgba(168, 85, 247, 0.4);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 </style>

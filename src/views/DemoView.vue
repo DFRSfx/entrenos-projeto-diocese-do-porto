@@ -65,9 +65,8 @@ const filteredActivities = computed<DemoActivity[]>(() => {
         </div>
       </template>
 
-      <!-- Conteúdo Interno do Tablet -->
-      <div class="tablet-os-container">
-        <!-- Barra de Status do Sistema Operativo do Tablet -->
+      <!-- Barra de Status do Sistema Operativo do Tablet (Sempre fixa no topo do ecrã do Tablet) -->
+      <template #statusbar>
         <header class="tablet-status-bar" aria-hidden="true">
           <span class="status-time">10:30</span>
           <div class="status-center-label">
@@ -79,7 +78,10 @@ const filteredActivities = computed<DemoActivity[]>(() => {
             <Battery :size="15" />
           </div>
         </header>
+      </template>
 
+      <!-- Conteúdo Interno do Tablet -->
+      <div class="tablet-os-container">
         <!-- Corpo do Dashboard dentro do Tablet -->
         <div class="tablet-body">
           <!-- Disclaimer RGPD & Piloto -->
@@ -296,7 +298,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .demo-page {
   background-color: transparent;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip; /* CRÍTICO: 'clip' mantém o position: sticky do tablet ativo! */
 }
 
 .demo-scroll-title-box {
@@ -376,12 +378,10 @@ const filteredActivities = computed<DemoActivity[]>(() => {
    ========================================================================== */
 .tablet-os-container {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
   background-color: #f8fafc;
-  border-radius: inherit;
-  overflow: hidden;
 }
 
 .tablet-status-bar {
@@ -398,6 +398,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   color: var(--color-ink-muted);
   user-select: none;
   flex-shrink: 0;
+  z-index: 25;
 }
 
 .status-center-label {
@@ -420,8 +421,6 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 }
 
 .tablet-body {
-  flex: 1;
-  overflow-y: auto;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -843,6 +842,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
    ========================================================================== */
 .activities-wrapper {
   margin-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 .activities-list {
