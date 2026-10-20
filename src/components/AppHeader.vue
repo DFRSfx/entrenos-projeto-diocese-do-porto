@@ -102,7 +102,7 @@ onUnmounted(() => {
             <div class="gjs-logo-wrapper">
               <img
                 :src="logoGjs"
-                alt="Grupo de Jovens de Sermonde"
+                alt="Logótipo Grupo de Jovens de Sermonde"
                 class="gjs-logo-img"
               />
             </div>
@@ -213,7 +213,8 @@ onUnmounted(() => {
               <RouterLink
                 to="/"
                 class="mobile-nav-link"
-                :class="{ active: route.path === '/' }"
+                :class="{ active: route.path === '/' }
+                "
                 @click="closeMobileMenu"
               >
                 <div class="link-label-group">
@@ -626,6 +627,7 @@ onUnmounted(() => {
   flex-direction: column;
   box-shadow: -15px 0 35px rgba(0, 0, 0, 0.18);
   overflow-y: auto;
+  will-change: transform;
 }
 
 .mobile-drawer-header {
@@ -823,5 +825,54 @@ onUnmounted(() => {
   color: #64748b;
   line-height: 1.4;
   margin: 0;
+}
+
+/* ==========================================================================
+   Transições do Menu Mobile (Slide da direita para a esquerda)
+   ========================================================================== */
+.drawer-enter-active {
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.drawer-leave-active {
+  transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+  transform: translateX(100%);
+}
+
+.drawer-enter-to,
+.drawer-leave-from {
+  transform: translateX(0);
+}
+
+/* Transições do Backdrop */
+.fade-enter-active {
+  transition: opacity 0.25s ease;
+}
+
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-to,
+.fade-leave-from {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-enter-active,
+  .drawer-leave-active,
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: none !important;
+  }
 }
 </style>
