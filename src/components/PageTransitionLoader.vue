@@ -29,7 +29,7 @@ const displayTitle = computed(() => {
 
         <!-- Textos Editoriais -->
         <div class="loader-text-group">
-          <span class="loader-kicker">EntreNós · Acesso Universal</span>
+          <span class="loader-kicker">EntreNós</span>
           <h2 class="loader-title">
             A abrir {{ displayTitle }}...
           </h2>
