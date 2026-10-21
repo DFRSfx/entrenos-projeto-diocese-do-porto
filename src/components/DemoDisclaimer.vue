@@ -39,12 +39,22 @@ withDefaults(defineProps<Props>(), {
 .demo-disclaimer {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.85rem;
   background-color: var(--color-brand-subtle);
   border: 1px solid var(--color-brand-border);
-  border-radius: 1rem;
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 2rem;
+  border-radius: 0.85rem;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .demo-disclaimer {
+    gap: 1rem;
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
+  }
 }
 
 .disclaimer-icon {
@@ -57,12 +67,13 @@ withDefaults(defineProps<Props>(), {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .disclaimer-title-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
   flex-wrap: wrap;
 }
 
@@ -87,6 +98,7 @@ withDefaults(defineProps<Props>(), {
   background-color: #ffffff;
   color: var(--color-brand-dark);
   border: 1px solid var(--color-brand-border);
+  white-space: nowrap;
 }
 
 .disclaimer-text {

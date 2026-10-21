@@ -119,17 +119,24 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 
           <!-- Fluxo de Validação e Fases dos Workshops -->
           <div class="pipeline-section">
-            <h3 class="pipeline-title">Fases do Ciclo de Workshops</h3>
+            <div class="pipeline-header-wrap">
+              <h3 class="pipeline-title">Fases do Ciclo de Workshops</h3>
+              <span class="pipeline-total-badge">12 Workshops no Piloto</span>
+            </div>
             <div class="pipeline-grid">
               <div
-                v-for="cat in DEMO_STATUS_CATEGORIES"
+                v-for="(cat, idx) in DEMO_STATUS_CATEGORIES"
                 :key="cat.status"
                 class="pipeline-card"
               >
                 <div class="pipeline-card-head">
-                  <span class="pipeline-count">{{ cat.count }}</span>
-                  <span class="pipeline-status">{{ cat.status }}</span>
+                  <div class="pipeline-count-wrap">
+                    <span class="pipeline-count">{{ cat.count }}</span>
+                    <span class="pipeline-count-unit">{{ cat.count === 1 ? 'workshop' : 'workshops' }}</span>
+                  </div>
+                  <span class="pipeline-step-badge">Fase 0{{ idx + 1 }}</span>
                 </div>
+                <h4 class="pipeline-status-title">{{ cat.status }}</h4>
                 <p class="pipeline-desc">{{ cat.description }}</p>
               </div>
             </div>
@@ -382,6 +389,8 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   flex-direction: column;
   background-color: #f8fafc;
+  container-type: inline-size;
+  container-name: tablet;
 }
 
 .tablet-status-bar {
@@ -391,7 +400,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.25rem;
+  padding: 0 0.85rem;
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
@@ -401,16 +410,30 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   z-index: 25;
 }
 
+@media (min-width: 640px) {
+  .tablet-status-bar {
+    padding: 0 1.25rem;
+  }
+}
+
 .status-center-label {
   display: flex;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.75rem;
   color: var(--color-brand-dark);
+  min-width: 0;
+}
+
+.status-center-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .status-shield {
   color: var(--color-brand);
+  flex-shrink: 0;
 }
 
 .status-icons {
@@ -418,18 +441,21 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   align-items: center;
   gap: 0.5rem;
   color: var(--color-ink-muted);
+  flex-shrink: 0;
 }
 
 .tablet-body {
-  padding: 1.25rem;
+  padding: 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  box-sizing: border-box;
 }
 
 @media (min-width: 640px) {
   .tablet-body {
     padding: 1.75rem;
+    gap: 1.5rem;
   }
 }
 
@@ -500,18 +526,42 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 480px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .stats-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 480px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 720px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 960px) {
+  .stats-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -519,17 +569,19 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   background-color: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  padding: 1.25rem;
+  padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .stat-header {
   display: flex;
   align-items: baseline;
   gap: 0.35rem;
+  flex-wrap: wrap;
 }
 
 .stat-current {
@@ -567,12 +619,20 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 }
 
 /* ==========================================================================
-   Pipeline de Status
+   Pipeline de Status (Fases do Ciclo de Workshops)
    ========================================================================== */
 .pipeline-section {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+.pipeline-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .pipeline-title {
@@ -582,46 +642,128 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   margin: 0;
 }
 
+.pipeline-total-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
 .pipeline-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: 1fr;
   gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 480px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 720px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 960px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .pipeline-card {
   background-color: #ffffff;
   border: 1px solid var(--color-border);
-  border-radius: 0.65rem;
+  border-radius: 0.75rem;
   padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.5rem;
   min-width: 0;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pipeline-card:hover {
+  border-color: var(--color-brand-border);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.05);
 }
 
 .pipeline-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pipeline-count-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
 }
 
 .pipeline-count {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 800;
+  line-height: 1;
   color: var(--color-brand-dark);
 }
 
-.pipeline-status {
-  font-size: 0.75rem;
+.pipeline-count-unit {
+  font-size: 0.6875rem;
   font-weight: 700;
-  font-family: var(--font-sans);
   color: var(--color-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pipeline-step-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-brand);
+  background-color: var(--color-brand-subtle);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.pipeline-status-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.35;
+  margin: 0;
 }
 
 .pipeline-desc {
   font-size: 0.75rem;
   color: var(--color-ink-muted);
-  line-height: 1.4;
+  line-height: 1.45;
   margin: 0;
 }
 
@@ -685,13 +827,25 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   box-sizing: border-box;
 }
 
-@media (min-width: 480px) {
+@media (min-width: 500px) {
   .demo-partners-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
+  .demo-partners-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 500px) {
+  .demo-partners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container tablet (min-width: 820px) {
   .demo-partners-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -792,13 +946,14 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.85rem 1.5rem;
 }
 
 .filter-group {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .filter-label {
@@ -812,6 +967,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .filter-chips {
   display: flex;
   gap: 0.35rem;
+  flex-wrap: wrap;
 }
 
 .filter-chip {
@@ -854,6 +1010,12 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 @media (min-width: 768px) {
   .activities-list {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container tablet (min-width: 680px) {
+  .activities-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
