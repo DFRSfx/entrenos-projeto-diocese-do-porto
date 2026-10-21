@@ -81,7 +81,7 @@ onUnmounted(() => {
             @click="closeMobileMenu"
           >
             <img
-              src="/logo1-rect.png"
+              src="/logo1-rect-transparent.png"
               alt="Logótipo EntreNós"
               class="custom-header-logo-img"
             />
@@ -185,7 +185,7 @@ onUnmounted(() => {
         <div class="mobile-drawer-header">
           <div class="mobile-drawer-logos">
             <RouterLink to="/" class="drawer-brand-link" @click="closeMobileMenu">
-              <img src="/logo1-rect.png" alt="Logótipo EntreNós" class="drawer-logo-main" />
+              <img src="/logo1-rect-transparent.png" alt="Logótipo EntreNós" class="drawer-logo-main" />
             </RouterLink>
             <span class="drawer-logos-divider" aria-hidden="true"></span>
             <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer" class="drawer-gjs-link">
