@@ -11,8 +11,7 @@ import {
   MapPin,
   Calendar,
   AlertCircle,
-  Clock,
-  Sparkles
+  Clock
 } from 'lucide-vue-next'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'

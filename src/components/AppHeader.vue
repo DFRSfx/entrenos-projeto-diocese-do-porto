@@ -6,8 +6,7 @@ import {
   X,
   ArrowRight,
   ArrowUpRight,
-  ChevronRight,
-  Sparkles
+  ChevronRight
 } from 'lucide-vue-next'
 import { SITE_INFO } from '@/data/siteContent'
 import logoGjs from '@/assets/grupodejovens.png'
@@ -262,7 +261,7 @@ onUnmounted(() => {
               class="mobile-cta-btn"
               @click="closeMobileMenu"
             >
-              <Sparkles :size="16" aria-hidden="true" />
+              <ArrowRight :size="16" aria-hidden="true" />
               <span>Participar / Voluntariado</span>
               <ArrowRight :size="18" aria-hidden="true" />
             </RouterLink>

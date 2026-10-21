@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SectionTitle from '@/components/SectionTitle.vue'
 import { ODS_ITEMS } from '@/data/siteContent'
-import { Leaf, HeartHandshake, Users, Recycle, Sparkles, Quote } from 'lucide-vue-next'
+import { Leaf, HeartHandshake, Users, Recycle, Quote } from 'lucide-vue-next'
 
 // Imagens Oficiais das ODS fornecidas em assets/ods
 import ods03 from '@/assets/ods/03.png'

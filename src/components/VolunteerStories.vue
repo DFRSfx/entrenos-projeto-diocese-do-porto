@@ -5,8 +5,7 @@ import {
   Quote,
   ChevronLeft,
   ChevronRight,
-  ArrowRight,
-  Sparkles,
+  ArrowRight
   FileText,
   BookmarkCheck
 } from 'lucide-vue-next'

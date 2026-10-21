@@ -9,7 +9,6 @@ import {
   AlertTriangle,
   ArrowRight,
   Clock,
-  Sparkles,
   MapPin,
   Heart,
   ChevronRight,
