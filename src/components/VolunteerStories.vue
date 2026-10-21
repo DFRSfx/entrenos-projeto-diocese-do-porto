@@ -5,7 +5,7 @@ import {
   Quote,
   ChevronLeft,
   ChevronRight,
-  ArrowRight
+  ArrowRight,
   FileText,
   BookmarkCheck
 } from 'lucide-vue-next'
@@ -127,7 +127,7 @@ onUnmounted(() => {
       <div class="header-box">
         <div class="kicker-wrap">
           <span class="kicker-dot" aria-hidden="true"></span>
-          <span class="kicker-label">Dossiê Oficial · Princípios da Candidatura</span>
+          <span class="kicker-label">Dossier Oficial · Princípios da Candidatura</span>
         </div>
         <h2 id="testimonials-title" class="section-title">
           A voz e a visão do Grupo de Jovens de Sermonde.
@@ -211,7 +211,7 @@ onUnmounted(() => {
         :key="index"
         type="button"
         class="carousel-dot"
-        :class="{ active: activeDot === index }"
+        :class="{ active: activeDot === index } "
         :aria-label="`Ver grupo de citações ${index + 1}`"
         :aria-selected="activeDot === index"
         role="tab"
@@ -279,7 +279,7 @@ onUnmounted(() => {
 }
 
 .kicker-label {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -369,7 +369,7 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-sans);
   font-size: 0.725rem;
   font-weight: 700;
   color: #4c1d95;

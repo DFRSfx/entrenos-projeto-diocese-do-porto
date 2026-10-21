@@ -77,7 +77,7 @@ withDefaults(defineProps<Props>(), {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;

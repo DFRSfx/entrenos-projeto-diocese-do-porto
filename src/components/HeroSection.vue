@@ -151,28 +151,27 @@ const commitments = [
 }
 
 .hero-title {
-  margin-bottom: 1.25rem;
-  color: var(--color-ink);
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.18;
   letter-spacing: -0.03em;
-  line-height: 1.12;
+  color: var(--color-ink);
+  margin-top: 0;
+  margin-bottom: 1.25rem;
 }
 
 .hero-intro {
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
   line-height: 1.6;
-  color: var(--color-ink-light);
-  margin-bottom: 1.75rem;
+  color: var(--color-ink-muted);
+  margin-bottom: 1.5rem;
   max-width: 58ch;
-}
-
-.hero-intro strong {
-  color: var(--color-ink);
 }
 
 .hero-commitments {
   list-style: none;
   padding: 0;
-  margin: 0 0 2rem 0;
+  margin: 0 0 1.75rem 0;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -188,14 +187,14 @@ const commitments = [
 }
 
 .check-icon {
-  color: var(--color-primary);
+  color: var(--color-success);
   flex-shrink: 0;
 }
 
 .hero-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
   width: 100%;
 }
 
@@ -273,7 +272,7 @@ const commitments = [
 }
 
 .editorial-caption-meta {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--color-ink-muted);
   font-weight: 600;

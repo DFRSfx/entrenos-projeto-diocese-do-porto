@@ -113,7 +113,7 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
             <CardContent class="p-6 py-4 space-y-3">
               <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <span>Secções da Proposta Oficial</span>
-                <span class="font-mono">21 Secções</span>
+                <span class="font-bold">21 Secções</span>
               </div>
 
               <div class="max-h-[260px] overflow-y-auto space-y-1.5 pr-2 divide-y divide-slate-100 custom-scrollbar">
@@ -122,7 +122,7 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
                   :key="item.num"
                   class="flex items-center gap-2.5 py-1.5 text-xs text-slate-700"
                 >
-                  <span class="font-mono font-bold text-violet-950 w-5 shrink-0">{{ item.num }}.</span>
+                  <span class="font-bold text-violet-950 w-5 shrink-0">{{ item.num }}.</span>
                   <span class="truncate">{{ item.title }}</span>
                 </div>
               </div>

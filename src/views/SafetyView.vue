@@ -125,10 +125,10 @@ const safetyRules = OFFICIAL_SAFETY_RULES
           >
             <CardHeader class="p-6 pb-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-900 font-mono font-bold text-xs flex items-center justify-center">
+                <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-900 font-bold text-xs flex items-center justify-center">
                   0{{ rule.id }}
                 </span>
-                <Badge variant="outline" class="text-2xs font-mono uppercase">{{ rule.category || 'SALVAGUARDA' }}</Badge>
+                <Badge variant="outline" class="text-2xs uppercase">{{ rule.category || 'SALVAGUARDA' }}</Badge>
               </div>
               <CardTitle class="text-base font-bold text-slate-900 leading-snug pt-1">
                 {{ rule.title }}

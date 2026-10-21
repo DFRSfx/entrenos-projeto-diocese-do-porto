@@ -146,7 +146,7 @@ import { ArrowRight } from 'lucide-vue-next'
 }
 
 .craft-kicker-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;

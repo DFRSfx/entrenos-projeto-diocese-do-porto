@@ -149,17 +149,22 @@ const laudatoPillars = [
   border-bottom: 1px solid var(--color-border);
 }
 
-@media (min-width: 768px) {
-  .ods-section {
-    padding: 6.5rem 0;
+.ods-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .ods-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-.ods-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3.5rem;
+@media (min-width: 1024px) {
+  .ods-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .ods-card {
@@ -168,26 +173,24 @@ const laudatoPillars = [
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease;
+  transition: var(--transition-smooth);
   display: flex;
   flex-direction: column;
 }
 
 .ods-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(142, 60, 204, 0.35);
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.08);
+  border-color: var(--color-border-dark);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
 }
 
 .ods-color-bar {
-  height: 5px;
+  height: 6px;
   width: 100%;
 }
 
 .ods-card-body {
-  padding: 2rem 1.75rem;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -196,7 +199,7 @@ const laudatoPillars = [
 .ods-logo-container {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   margin-bottom: 1.5rem;
   height: 120px;
 }
@@ -217,7 +220,7 @@ const laudatoPillars = [
 .ods-badge {
   display: inline-block;
   align-self: flex-start;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.2rem 0.6rem;
@@ -362,50 +365,37 @@ const laudatoPillars = [
 }
 
 .laudato-pillar-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
-  padding: 1.25rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.laudato-pillar-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px -4px rgba(6, 95, 70, 0.08);
-  border-color: #a7f3d0;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #d1fae5;
 }
 
 .laudato-pillar-icon-box {
-  width: 2.5rem;
-  height: 2.5rem;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 0.5rem;
   border-radius: 0.5rem;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.laudato-pillar-icon {
-  color: #059669;
-}
-
 .laudato-pillar-title {
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #0f172a;
-  line-height: 1.3;
-  margin: 0 0 0.35rem 0;
+  color: #064e3b;
+  margin: 0 0 0.25rem 0;
 }
 
 .laudato-pillar-desc {
   font-size: 0.8125rem;
-  color: #475569;
-  line-height: 1.5;
+  line-height: 1.45;
+  color: #374151;
   margin: 0;
 }
 </style>

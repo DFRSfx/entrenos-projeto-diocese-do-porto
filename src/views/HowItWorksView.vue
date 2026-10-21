@@ -113,19 +113,19 @@ const boundaries = {
         <!-- Indicadores Rápidos: Grid harmonizada com alturas consistentes em mobile -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2 sm:pt-4">
           <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-            <span class="block text-2xl sm:text-3xl font-black text-violet-950 font-mono">12</span>
+            <span class="block text-2xl sm:text-3xl font-black text-violet-950">12</span>
             <span class="text-xs text-slate-600 font-medium mt-1 leading-snug">Workshops no Total</span>
           </div>
           <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-            <span class="block text-2xl sm:text-3xl font-black text-violet-950 font-mono">3 Meses</span>
+            <span class="block text-2xl sm:text-3xl font-black text-violet-950">3 Meses</span>
             <span class="text-xs text-slate-600 font-medium mt-1 leading-snug">Duração do Piloto</span>
           </div>
           <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-            <span class="block text-2xl sm:text-3xl font-black text-violet-950 font-mono">4</span>
+            <span class="block text-2xl sm:text-3xl font-black text-violet-950">4</span>
             <span class="text-xs text-slate-600 font-medium mt-1 leading-snug">Entidades Locais</span>
           </div>
           <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-            <span class="block text-2xl sm:text-3xl font-black text-violet-950 font-mono">100%</span>
+            <span class="block text-2xl sm:text-3xl font-black text-violet-950">100%</span>
             <span class="text-xs text-slate-600 font-medium mt-1 leading-snug">Gratuito & Acessível</span>
           </div>
         </div>
@@ -135,28 +135,28 @@ const boundaries = {
     <div class="py-4 sm:py-8 md:py-12">
       <div class="content-wrap space-y-12 sm:space-y-16">
 
-        <!-- BLOCO 1: As 4 Entidades Parceiras e os 12 Workshops com Logótipos Reais -->
-        <section aria-labelledby="partners-grid-heading" class="space-y-6 sm:space-y-8">
+        <!-- BLOCO 1: As 4 Entidades Parceiras & Distribuição dos 12 Workshops -->
+        <section aria-labelledby="partners-heading" class="space-y-6 sm:space-y-8">
           <div class="max-w-3xl space-y-2">
-            <Badge variant="brand">Cooperação Comunitária</Badge>
-            <h2 id="partners-grid-heading" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Os 12 Workshops e as 4 Entidades Dinamizadoras
+            <Badge variant="brand">Rede Comunitária</Badge>
+            <h2 id="partners-heading" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+              4 Parceiros Locais · 12 Workshops Temáticos
             </h2>
             <p class="text-slate-600 text-xs sm:text-sm md:text-base leading-relaxed">
-              Cada entidade parceira dinamiza 3 workshops temáticos no Centro Social de Sermonde, totalizando 12 sessões gratuitas abertas à comunidade ao longo de 3 meses.
+              Cada entidade parceira traz a sua identidade própria ao Centro Social de Sermonde, totalizando 12 sessões com acolhimento, música, tradições e desbloqueio do telemóvel.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Grelha das 4 Entidades Parceiras com layout estável em mobile -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <article
               v-for="(item, idx) in partnerWorkshops"
               :key="idx"
-              class="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs hover:border-violet-300 hover:shadow-md transition-all flex flex-col justify-between gap-5 sm:gap-6"
+              class="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-xs transition-shadow flex flex-col justify-between gap-4"
             >
-              <div class="space-y-4">
-                <!-- Top Row: Logótipo Oficial à esquerda + Badge de Workshops à direita (Zero Aperto) -->
+              <div class="space-y-3.5">
+                <!-- Topo do Card: Logótipo + Badge de Workshops -->
                 <div class="flex items-center justify-between gap-3">
-                  <!-- Contentor do Logótipo com Moldura Limpa -->
                   <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-xl border border-slate-200/80 bg-white p-2 flex items-center justify-center shrink-0 shadow-2xs">
                     <img
                       :src="item.logo"
@@ -167,7 +167,7 @@ const boundaries = {
 
                   <!-- Badge de Workshops protegido com whitespace-nowrap -->
                   <div class="flex items-center gap-2 shrink-0">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-violet-100 text-violet-900 font-mono border border-violet-200/80 whitespace-nowrap shadow-2xs">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-violet-100 text-violet-900 border border-violet-200/80 whitespace-nowrap shadow-2xs">
                       {{ item.badge }}
                     </span>
                   </div>
@@ -202,7 +202,7 @@ const boundaries = {
                   <span class="whitespace-nowrap">Sermonde</span>
                   <span class="hidden sm:inline text-slate-400">&middot; Centro Social</span>
                 </span>
-                <span class="text-2xs font-mono font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded whitespace-nowrap shrink-0 border border-violet-100/60">
+                <span class="text-2xs font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded whitespace-nowrap shrink-0 border border-violet-100/60">
                   1 Sessão / Mês
                 </span>
               </div>
@@ -231,7 +231,7 @@ const boundaries = {
               :key="idx"
               class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/60 shadow-2xs text-xs"
             >
-              <span class="w-6 h-6 rounded-md bg-violet-950 text-white font-mono font-bold flex items-center justify-center text-3xs shrink-0">
+              <span class="w-6 h-6 rounded-md bg-violet-950 text-white font-bold flex items-center justify-center text-3xs shrink-0">
                 {{ phase.number }}
               </span>
               <div class="min-w-0">
@@ -257,7 +257,7 @@ const boundaries = {
               <!-- Indicador de Descida em Degrau (Desktop) -->
               <div
                 v-if="idx > 0"
-                class="hidden md:flex items-center gap-2 -mt-3 mb-2 text-violet-800 text-xs font-mono font-bold select-none"
+                class="hidden md:flex items-center gap-2 -mt-3 mb-2 text-violet-800 text-xs font-bold select-none"
                 aria-hidden="true"
               >
                 <ArrowDownRight :size="16" class="text-violet-700 animate-pulse" />
@@ -269,10 +269,10 @@ const boundaries = {
                 <!-- Cabeçalho da Fase: Número + Timing à esquerda, Badge de Estado à direita (Sem Redundâncias nem Quebras) -->
                 <div class="flex items-center justify-between gap-2.5">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-violet-950 text-white font-mono font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs shrink-0">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-violet-950 text-white font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs shrink-0">
                       {{ phase.number }}
                     </span>
-                    <span class="text-xs font-mono font-bold text-violet-900 bg-violet-100 px-2.5 py-0.5 rounded-md whitespace-nowrap">
+                    <span class="text-xs font-bold text-violet-900 bg-violet-100 px-2.5 py-0.5 rounded-md whitespace-nowrap">
                       {{ phase.timing }}
                     </span>
                   </div>
@@ -328,7 +328,7 @@ const boundaries = {
             <div class="p-5 sm:p-8 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3 sm:space-y-4">
               <div class="flex items-center gap-2">
                 <CheckCircle2 :size="20" class="text-emerald-800 shrink-0" />
-                <h3 class="text-base sm:text-lg font-bold text-emerald-950">
+                <h3 class="text-base sm:lg font-bold text-emerald-950">
                   O que os Workshops Incluem
                 </h3>
               </div>
@@ -439,7 +439,7 @@ const boundaries = {
   background-color: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #f1f5f9;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -448,37 +448,44 @@ const boundaries = {
 
 .cta-title {
   color: #ffffff !important;
-  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.18;
+  line-height: 1.2;
   margin: 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) {
+  .cta-title {
+    font-size: 2.25rem;
+  }
 }
 
 .cta-description {
-  color: #e2e8f0;
-  font-size: clamp(0.875rem, 1.8vw, 1.125rem);
+  color: #e2e8f0 !important;
+  font-size: 0.95rem;
   line-height: 1.6;
   margin: 0;
-  max-width: 38rem;
+}
+
+@media (min-width: 640px) {
+  .cta-description {
+    font-size: 1.05rem;
+  }
 }
 
 .cta-actions-group {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 0.75rem;
-  padding-top: 0.75rem;
   width: 100%;
+  margin-top: 0.5rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 480px) {
   .cta-actions-group {
     flex-direction: row;
-    align-items: center;
     justify-content: center;
-    gap: 1rem;
     width: auto;
   }
 }
@@ -488,56 +495,42 @@ const boundaries = {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.65rem;
-  border-radius: 9999px;
   background-color: #ffffff;
   color: #2e1065;
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 0.875rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
   text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-  width: 100%;
-}
-
-@media (min-width: 640px) {
-  .cta-btn-primary {
-    width: auto;
-  }
 }
 
 .cta-btn-primary:hover {
-  background-color: #f5f3ff;
+  background-color: #faf5ff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
 .cta-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 1.65rem;
-  border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.1);
   color: #ffffff;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(8px);
-  width: 100%;
-}
-
-@media (min-width: 640px) {
-  .cta-btn-secondary {
-    width: auto;
-  }
 }
 
 .cta-btn-secondary:hover {
   background-color: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.4);
   transform: translateY(-2px);
 }
 </style>
+

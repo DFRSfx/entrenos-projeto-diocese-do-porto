@@ -150,7 +150,7 @@ const budgetAllocation = [
               <CardHeader class="p-6 pb-4 space-y-4">
                 <div class="flex items-center justify-between">
                   <Badge variant="brand">Entidade Proponente</Badge>
-                  <span class="text-2xs font-mono text-slate-500 font-bold uppercase">Fundação Comunitária</span>
+                  <span class="text-2xs text-slate-500 font-bold uppercase">Fundação Comunitária</span>
                 </div>
                 <div class="flex items-center gap-4">
                   <div class="w-14 h-14 rounded-full border border-slate-200 bg-slate-50 p-1 flex items-center justify-center shrink-0 shadow-xs">
@@ -253,8 +253,8 @@ const budgetAllocation = [
             >
               <CardHeader class="p-5 pb-3 space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono font-bold text-xl text-violet-900">{{ phase.number }}</span>
-                  <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ phase.badge }}</Badge>
+                  <span class="font-bold text-xl text-violet-900">{{ phase.number }}</span>
+                  <Badge variant="secondary" class="text-2xs font-bold">{{ phase.badge }}</Badge>
                 </div>
                 <CardTitle class="text-base font-bold text-slate-900 leading-snug">{{ phase.title }}</CardTitle>
               </CardHeader>
@@ -285,8 +285,8 @@ const budgetAllocation = [
               <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-violet-50 border border-violet-200/80 text-violet-900 shadow-xs">
                 <Banknote :size="20" class="text-violet-700 shrink-0" />
                 <div class="flex flex-col">
-                  <span class="text-3xs font-bold font-mono uppercase tracking-wider text-violet-700">Dotação Total</span>
-                  <span class="text-xl font-extrabold text-violet-950 font-mono leading-tight">1.500 €</span>
+                  <span class="text-3xs font-bold uppercase tracking-wider text-violet-700">Dotação Total</span>
+                  <span class="text-xl font-extrabold text-violet-950 leading-tight">1.500 €</span>
                 </div>
               </div>
             </div>
@@ -296,7 +296,7 @@ const budgetAllocation = [
           <div class="space-y-3 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
             <div class="flex items-center justify-between text-xs text-slate-600 font-medium">
               <span class="font-bold text-slate-900">Distribuição Proporcional do Investimento</span>
-              <span class="text-violet-900 font-mono font-bold">100% Execução Direta</span>
+              <span class="text-violet-900 font-bold">100% Execução Direta</span>
             </div>
             
             <div class="h-3.5 w-full bg-slate-100 rounded-full overflow-hidden flex gap-0.5" role="progressbar" aria-label="Distribuição do orçamento">
@@ -313,7 +313,7 @@ const budgetAllocation = [
               <div v-for="item in budgetAllocation" :key="item.phase" class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" :style="{ backgroundColor: item.color }"></span>
                 <span class="font-medium text-slate-700">{{ item.shortName }}:</span>
-                <span class="font-bold text-slate-900 font-mono">{{ item.amount }} ({{ item.percent }})</span>
+                <span class="font-bold text-slate-900">{{ item.amount }} ({{ item.percent }})</span>
               </div>
             </div>
           </div>
@@ -342,7 +342,7 @@ const budgetAllocation = [
               </div>
 
               <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-violet-100">
-                <span class="text-2xl sm:text-3xl font-extrabold text-violet-900 font-mono">{{ budgetAllocation[0].amount }}</span>
+                <span class="text-2xl sm:text-3xl font-extrabold text-violet-900">{{ budgetAllocation[0].amount }}</span>
                 <span class="text-xs font-semibold text-violet-700/80">{{ budgetAllocation[0].percent }} do total</span>
               </div>
             </div>
@@ -366,8 +366,8 @@ const budgetAllocation = [
                   </div>
 
                   <div class="text-right shrink-0">
-                    <span class="text-base font-bold font-mono text-slate-900 block leading-tight">{{ item.amount }}</span>
-                    <span class="text-3xs font-mono font-medium text-slate-600">{{ item.percent }}</span>
+                    <span class="text-base font-bold text-slate-900 block leading-tight">{{ item.amount }}</span>
+                    <span class="text-3xs font-medium text-slate-600">{{ item.percent }}</span>
                   </div>
                 </div>
 

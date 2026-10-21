@@ -161,122 +161,120 @@ onUnmounted(() => {
       </div>
     </div>
 
-  
-  <Teleport to="body">
-    <Transition name="fade">
-      <div
-        v-if="isMobileMenuOpen"
-        class="mobile-backdrop"
-        aria-hidden="true"
-        @click="closeMobileMenu"
-      ></div>
-    </Transition>
+    <Teleport to="body">
+      <Transition name="fade">
+        <div
+          v-if="isMobileMenuOpen"
+          class="mobile-backdrop"
+          aria-hidden="true"
+          @click="closeMobileMenu"
+        ></div>
+      </Transition>
 
-    <Transition name="drawer">
-      <div
-        v-if="isMobileMenuOpen"
-        id="mobile-nav-drawer"
-        class="mobile-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menu móvel"
-      >
-        <!-- Topo do Drawer com Co-Branding Completo -->
-        <div class="mobile-drawer-header">
-          <div class="mobile-drawer-logos">
-            <RouterLink to="/" class="drawer-brand-link" @click="closeMobileMenu">
-              <img src="/logo1-rect-transparent.png" alt="Logótipo EntreNós" class="drawer-logo-main" />
-            </RouterLink>
-            <span class="drawer-logos-divider" aria-hidden="true"></span>
-            <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer" class="drawer-gjs-link">
-              <img :src="logoGjs" alt="Grupo de Jovens de Sermonde" class="drawer-logo-gjs" />
-              <div class="drawer-gjs-text">
-                <span class="drawer-gjs-title">Grupo de Jovens</span>
-                <span class="drawer-gjs-sub">DE SERMONDE</span>
-              </div>
-            </a>
-          </div>
-          <button
-            type="button"
-            class="drawer-close-btn"
-            aria-label="Fechar menu móvel"
-            @click="closeMobileMenu"
-          >
-            <X :size="20" aria-hidden="true" />
-          </button>
-        </div>
-
-        <nav class="mobile-nav-content" aria-label="Navegação Móvel">
-          <ul class="mobile-nav-list">
-            <li>
-              <RouterLink
-                to="/"
-                class="mobile-nav-link"
-                :class="{ active: route.path === '/' }
-                "
-                @click="closeMobileMenu"
-              >
-                <div class="link-label-group">
-                  <span class="link-main">Início</span>
-                  <span class="link-desc">Página principal e proposta global</span>
-                </div>
-                <ChevronRight :size="18" class="link-chevron" aria-hidden="true" />
+      <Transition name="drawer">
+        <div
+          v-if="isMobileMenuOpen"
+          id="mobile-nav-drawer"
+          class="mobile-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu móvel"
+        >
+          <!-- Topo do Drawer com Co-Branding Completo -->
+          <div class="mobile-drawer-header">
+            <div class="mobile-drawer-logos">
+              <RouterLink to="/" class="drawer-brand-link" @click="closeMobileMenu">
+                <img src="/logo1-rect-transparent.png" alt="Logótipo EntreNós" class="drawer-logo-main" />
               </RouterLink>
-            </li>
-
-            <li>
-              <RouterLink
-                to="/como-funciona"
-                class="mobile-nav-link"
-                :class="{ active: route.path === '/como-funciona' }"
-                @click="closeMobileMenu"
-              >
-                <div class="link-label-group">
-                  <span class="link-main">O Projeto</span>
-                  <span class="link-desc">Os 12 workshops e as entidades locais</span>
+              <span class="drawer-logos-divider" aria-hidden="true"></span>
+              <a :href="SITE_INFO.gjsUrl" target="_blank" rel="noopener noreferrer" class="drawer-gjs-link">
+                <img :src="logoGjs" alt="Grupo de Jovens de Sermonde" class="drawer-logo-gjs" />
+                <div class="drawer-gjs-text">
+                  <span class="drawer-gjs-title">Grupo de Jovens</span>
+                  <span class="drawer-gjs-sub">DE SERMONDE</span>
                 </div>
-                <ChevronRight :size="18" class="link-chevron" aria-hidden="true" />
-              </RouterLink>
-            </li>
-
-            <li>
-              <RouterLink
-                to="/demo"
-                class="mobile-nav-link"
-                :class="{ active: route.path === '/demo' }"
-                @click="closeMobileMenu"
-              >
-                <div class="link-label-group">
-                  <span class="link-main">Área de Demonstração</span>
-                  <span class="link-desc">Consola interativa do piloto em tablet</span>
-                </div>
-                <ChevronRight :size="18" class="link-chevron" aria-hidden="true" />
-              </RouterLink>
-            </li>
-          </ul>
-
-          <div class="mobile-drawer-cta">
-            <RouterLink
-              to="/participar"
-              class="mobile-cta-btn"
+              </a>
+            </div>
+            <button
+              type="button"
+              class="drawer-close-btn"
+              aria-label="Fechar menu móvel"
               @click="closeMobileMenu"
             >
-              <ArrowRight :size="16" aria-hidden="true" />
-              <span>Participar / Voluntariado</span>
-              <ArrowRight :size="18" aria-hidden="true" />
-            </RouterLink>
+              <X :size="20" aria-hidden="true" />
+            </button>
           </div>
 
-          <div class="mobile-drawer-footer">
-            <p class="drawer-footer-title">Candidatura Oficial · 2026</p>
-            <p class="drawer-footer-sub">
-              Concurso «Atreve-te a Sonhar!» · Pastoral Social da Diocese do Porto
-            </p>
-          </div>
-        </nav>
-      </div>
-    </Transition>
-  </Teleport>
+          <nav class="mobile-nav-content" aria-label="Navegação Móvel">
+            <ul class="mobile-nav-list">
+              <li>
+                <RouterLink
+                  to="/"
+                  class="mobile-nav-link"
+                  :class="{ active: route.path === '/' }"
+                  @click="closeMobileMenu"
+                >
+                  <div class="link-label-group">
+                    <span class="link-main">Início</span>
+                    <span class="link-desc">Página principal e proposta global</span>
+                  </div>
+                  <ChevronRight :size="18" class="link-chevron" aria-hidden="true" />
+                </RouterLink>
+              </li>
+
+              <li>
+                <RouterLink
+                  to="/como-funciona"
+                  class="mobile-nav-link"
+                  :class="{ active: route.path === '/como-funciona' }"
+                  @click="closeMobileMenu"
+                >
+                  <div class="link-label-group">
+                    <span class="link-main">O Projeto</span>
+                    <span class="link-desc">Os 12 workshops e as entidades locais</span>
+                  </div>
+                  <ChevronRight :size="18" class="link-chevron" aria-hidden="true" />
+                </RouterLink>
+              </li>
+
+              <li>
+                <RouterLink
+                  to="/demo"
+                  class="mobile-nav-link"
+                  :class="{ active: route.path === '/demo' }"
+                  @click="closeMobileMenu"
+                >
+                  <div class="link-label-group">
+                    <span class="link-main">Área de Demonstração</span>
+                    <span class="link-desc">Consola interativa do piloto em tablet</span>
+                  </div>
+                  <ChevronRight :size="18" class="link-chevron" aria-hidden="true" />
+                </RouterLink>
+              </li>
+            </ul>
+
+            <div class="mobile-drawer-cta">
+              <RouterLink
+                to="/participar"
+                class="mobile-cta-btn"
+                @click="closeMobileMenu"
+              >
+                <ArrowRight :size="16" aria-hidden="true" />
+                <span>Participar / Voluntariado</span>
+                <ArrowRight :size="18" aria-hidden="true" />
+              </RouterLink>
+            </div>
+
+            <div class="mobile-drawer-footer">
+              <p class="drawer-footer-title">Candidatura Oficial · 2026</p>
+              <p class="drawer-footer-sub">
+                Concurso «Atreve-te a Sonhar!» · Pastoral Social da Diocese do Porto
+              </p>
+            </div>
+          </nav>
+        </div>
+      </Transition>
+    </Teleport>
   </header>
 </template>
 
@@ -448,7 +446,7 @@ onUnmounted(() => {
 
 .gjs-label {
   font-size: 0.62rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #64748b;
@@ -546,7 +544,7 @@ onUnmounted(() => {
 }
 
 .nav-item-badge {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.625rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -845,7 +843,7 @@ onUnmounted(() => {
 }
 
 .drawer-footer-title {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -893,19 +891,5 @@ onUnmounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-}
-
-.fade-enter-to,
-.fade-leave-from {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drawer-enter-active,
-  .drawer-leave-active,
-  .fade-enter-active,
-  .fade-leave-active {
-    transition: none !important;
-  }
 }
 </style>

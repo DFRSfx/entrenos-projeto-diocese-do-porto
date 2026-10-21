@@ -317,7 +317,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   border: 1px solid var(--color-brand-border);
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-brand-dark);
@@ -392,7 +392,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   align-items: center;
   justify-content: space-between;
   padding: 0 1.25rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-ink-muted);
@@ -475,7 +475,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   color: #065f46;
   font-size: 0.75rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   width: max-content;
 }
 
@@ -542,7 +542,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .stat-target {
   font-size: 0.8125rem;
   color: var(--color-ink-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .stat-label {
@@ -614,7 +614,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .pipeline-status {
   font-size: 0.75rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--color-ink-muted);
 }
 
@@ -667,7 +667,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 }
 
 .demo-partners-badge {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 700;
   padding: 0.2rem 0.5rem;
@@ -804,7 +804,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 .filter-label {
   font-size: 0.75rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--color-ink-muted);
   text-transform: uppercase;
 }
@@ -890,7 +890,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 700;
   padding: 0.15rem 0.5rem;
@@ -911,7 +911,7 @@ const filteredActivities = computed<DemoActivity[]>(() => {
 }
 
 .format-badge {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 600;
   padding: 0.15rem 0.5rem;

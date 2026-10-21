@@ -11,7 +11,8 @@ import { ShieldCheck } from 'lucide-vue-next'
         id="metrics-heading"
         kicker="Metas do Projeto-Piloto"
         title="O impacto que queremos criar nos primeiros 3 meses"
-        subtitle="Metas de planeamento submetidas à Diocese do Porto: quatro workshops por mês no Centro Social de Sermonde, promovendo participação ativa e aprendizagem recíproca."\n      />
+        subtitle="Metas de planeamento submetidas à Diocese do Porto: quatro workshops por mês no Centro Social de Sermonde, promovendo participação ativa e aprendizagem recíproca."
+      />
 
       <!-- Grelha Editorial com Réguas Tipográficas — 6 Indicadores Oficiais -->
       <div class="metrics-ledger">
@@ -129,7 +130,7 @@ import { ShieldCheck } from 'lucide-vue-next'
 }
 
 .ledger-unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;

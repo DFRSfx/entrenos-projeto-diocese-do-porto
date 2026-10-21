@@ -123,7 +123,7 @@ const displayTitle = computed(() => {
 
 .loader-kicker {
   display: inline-block;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   color: #6d28d9;

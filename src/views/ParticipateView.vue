@@ -165,7 +165,7 @@ const seniorRegistrationSteps = [
                     <div class="w-10 h-10 rounded-lg bg-violet-100 text-violet-900 flex items-center justify-center shrink-0">
                       <component :is="role.icon" :size="20" />
                     </div>
-                    <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ role.badge }}</Badge>
+                    <Badge variant="secondary" class="text-2xs font-bold">{{ role.badge }}</Badge>
                   </div>
                   <CardTitle class="text-base font-bold text-slate-900 leading-snug">{{ role.title }}</CardTitle>
                 </CardHeader>
@@ -209,7 +209,7 @@ const seniorRegistrationSteps = [
               <div class="rounded-2xl border border-slate-200/90 bg-white shadow-sm overflow-hidden flex flex-col justify-between">
                 <div class="p-6 pb-4 bg-gradient-to-br from-violet-50/70 via-slate-50/50 to-white border-b border-slate-100 space-y-2">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900 font-mono">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900">
                       <Target :size="12" class="text-violet-700" />
                       <span>Metas do Piloto</span>
                     </span>
@@ -225,12 +225,12 @@ const seniorRegistrationSteps = [
 
                   <div class="grid grid-cols-2 gap-2.5 pt-2">
                     <div class="p-3 rounded-xl bg-white border border-violet-100 shadow-2xs">
-                      <span class="block text-2xl font-black text-violet-950 font-mono leading-none">12</span>
+                      <span class="block text-2xl font-black text-violet-950 leading-none">12</span>
                       <span class="text-2xs font-bold text-slate-700 block mt-1">Workshops</span>
                       <span class="text-3xs text-slate-600">4 sessões / mês</span>
                     </div>
                     <div class="p-3 rounded-xl bg-white border border-violet-100 shadow-2xs">
-                      <span class="block text-2xl font-black text-violet-950 font-mono leading-none">120</span>
+                      <span class="block text-2xl font-black text-violet-950 leading-none">120</span>
                       <span class="text-2xs font-bold text-slate-700 block mt-1">Presenças</span>
                       <span class="text-3xs text-slate-600">Mínimo planeado</span>
                     </div>
@@ -248,7 +248,7 @@ const seniorRegistrationSteps = [
                         <span class="text-3xs text-slate-600">Envolvimento geral</span>
                       </div>
                     </div>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-mono font-bold text-violet-900 text-2xs shadow-2xs">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-bold text-violet-900 text-2xs shadow-2xs">
                       &ge; 20 pessoas <span class="text-slate-600 font-normal ml-1">(&ge; 10 idosos)</span>
                     </span>
                   </div>
@@ -263,7 +263,7 @@ const seniorRegistrationSteps = [
                         <span class="text-3xs text-slate-600">Inclusão digital sénior</span>
                       </div>
                     </div>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-mono font-bold text-sky-950 text-2xs shadow-2xs">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200/80 font-bold text-sky-950 text-2xs shadow-2xs">
                       3 oficinas <span class="text-slate-600 font-normal ml-1">(1 por mês)</span>
                     </span>
                   </div>
@@ -331,7 +331,7 @@ const seniorRegistrationSteps = [
                   <div class="w-10 h-10 rounded-lg bg-violet-100 text-violet-900 flex items-center justify-center shrink-0">
                     <component :is="step.icon" :size="20" />
                   </div>
-                  <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ step.channel }}</Badge>
+                  <Badge variant="secondary" class="text-2xs font-bold">{{ step.channel }}</Badge>
                   <CardTitle class="text-base font-bold text-slate-900">{{ step.title }}</CardTitle>
                 </CardHeader>
                 <CardContent class="p-6 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">

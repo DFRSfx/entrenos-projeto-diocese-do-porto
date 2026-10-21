@@ -437,7 +437,7 @@ onUnmounted(() => {
 }
 
 .lens-kicker-text {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -499,103 +499,108 @@ onUnmounted(() => {
 
 @media (min-width: 640px) {
   .lens-title {
-    font-size: 2.85rem;
-    line-height: 1.1;
+    font-size: 2.35rem;
   }
 }
 
 @media (min-width: 1024px) {
   .lens-title {
-    font-size: 3.75rem;
+    font-size: 3rem;
   }
 }
 
 .lens-caption {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   line-height: 1.5;
-  color: #cbd5e1;
-  max-width: 42rem;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  color: #e2e8f0;
   margin: 0;
+  max-width: 42rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-@media (min-width: 380px) {
+@media (min-width: 480px) {
   .lens-caption {
-    font-size: 0.9rem;
-    line-height: 1.52;
+    font-size: 0.975rem;
   }
 }
 
 @media (min-width: 640px) {
   .lens-caption {
-    font-size: 1.125rem;
+    font-size: 1.05rem;
     line-height: 1.6;
   }
 }
 
 .lens-actions-row {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  padding-top: 0.25rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .lens-actions-row {
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
 }
 
 .lens-btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.6rem 1.15rem;
-  border-radius: 9999px;
   background-color: #ffffff;
-  color: var(--color-brand-dark);
-  font-size: 0.85rem;
+  color: #3b0764;
   font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 9999px;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .lens-btn-primary {
+    font-size: 0.95rem;
+    padding: 0.85rem 1.5rem;
+    gap: 0.5rem;
+  }
 }
 
 .lens-btn-primary:hover {
-  background-color: var(--color-brand-subtle);
+  background-color: #f5f3ff;
   transform: translateY(-2px);
 }
 
 .lens-btn-secondary {
   display: inline-flex;
   align-items: center;
-  padding: 0.6rem 1.1rem;
-  border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   color: #ffffff;
-  font-size: 0.85rem;
   font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 9999px;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .lens-btn-secondary {
+    font-size: 0.95rem;
+    padding: 0.85rem 1.5rem;
+  }
 }
 
 .lens-btn-secondary:hover {
   background-color: rgba(255, 255, 255, 0.25);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-@media (min-width: 640px) {
-  .lens-actions-row {
-    gap: 0.85rem;
-    padding-top: 0.5rem;
-  }
-
-  .lens-btn-primary {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9375rem;
-    gap: 0.5rem;
-  }
-
-  .lens-btn-secondary {
-    padding: 0.75rem 1.35rem;
-    font-size: 0.9375rem;
-  }
+  border-color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* Controles Inferiores */
@@ -621,7 +626,7 @@ onUnmounted(() => {
 }
 
 .lens-counter {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
   display: flex;

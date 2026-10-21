@@ -116,8 +116,8 @@ import { SITE_INFO, REGISTRATION_CHANNELS } from '@/data/siteContent'
             >
               <CardHeader class="p-6 pb-3 space-y-3">
                 <div class="flex items-center justify-between">
-                  <Badge variant="secondary" class="text-2xs font-mono font-bold">{{ channel.badge }}</Badge>
-                  <span class="text-2xs font-mono text-slate-400 font-bold">Via Oficial</span>
+                  <Badge variant="secondary" class="text-2xs font-bold">{{ channel.badge }}</Badge>
+                  <span class="text-2xs text-slate-400 font-bold">Via Oficial</span>
                 </div>
                 <CardTitle class="text-lg font-bold text-slate-900 leading-snug">{{ channel.title }}</CardTitle>
               </CardHeader>
@@ -150,13 +150,13 @@ import { SITE_INFO, REGISTRATION_CHANNELS } from '@/data/siteContent'
         <article class="rounded-2xl border border-violet-200/90 bg-gradient-to-br from-violet-50/60 via-white to-slate-50/70 p-6 sm:p-8 shadow-xs space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-violet-100 pb-4">
             <div class="flex items-center gap-2.5 flex-wrap">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900 font-mono">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-2xs font-extrabold bg-violet-100 text-violet-900">
                 <ShieldCheck :size="13" class="text-violet-700" />
                 <span>Secção 14 da Candidatura</span>
               </span>
               <span class="text-xs font-semibold text-violet-800/80">Salvaguarda e Limites Operacionais</span>
             </div>
-            <span class="text-2xs font-mono text-slate-600 font-semibold">Piloto de 3 Meses</span>
+            <span class="text-2xs text-slate-600 font-semibold">Piloto de 3 Meses</span>
           </div>
 
           <div class="space-y-2">

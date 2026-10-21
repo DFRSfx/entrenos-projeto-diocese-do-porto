@@ -355,7 +355,7 @@ const scrollToTop = () => {
 }
 
 .tag-item {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -441,7 +441,7 @@ const scrollToTop = () => {
 
 .pdf-meta {
   font-size: 0.6875rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: #64748b;
 }
 
@@ -460,7 +460,7 @@ const scrollToTop = () => {
 .footer-col-title {
   font-size: 0.8125rem;
   font-weight: 800;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #4c1d95;
@@ -662,7 +662,7 @@ const scrollToTop = () => {
 }
 
 .bottom-badge {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 600;
   padding: 0.25rem 0.6rem;
