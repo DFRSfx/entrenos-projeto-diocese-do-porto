@@ -40,7 +40,7 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
 <template>
   <section class="py-16 md:py-24 bg-slate-50 border-y border-slate-200" aria-labelledby="overview-heading">
     <div class="content-wrap">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-start">
         
         <!-- Coluna Esquerda: A Essência do Projeto -->
         <div class="lg:col-span-7 space-y-6">
@@ -85,14 +85,15 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
         <!-- Coluna Direita: Cartão do Documento PDF Oficial da Proposta -->
         <div class="lg:col-span-5">
           <Card class="border-2 border-slate-200 shadow-md bg-white rounded-2xl overflow-hidden sticky top-28">
-            <CardHeader class="p-6 pb-4 bg-gradient-to-br from-violet-50 via-white to-slate-50 border-b border-slate-100">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-violet-950 text-white">
-                  <FileText :size="13" />
-                  <span>Dossiê da Candidatura</span>
+            <CardHeader class="p-5 sm:p-6 pb-4 bg-gradient-to-br from-violet-50/70 via-white to-slate-50 border-b border-slate-100">
+              <div class="flex items-center justify-between gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-950 text-white shadow-2xs whitespace-nowrap shrink-0">
+                  <FileText :size="13" class="text-violet-300 shrink-0" />
+                  <span><span class="hidden sm:inline">Dossier de </span>Candidatura</span>
                 </span>
-                <span class="text-2xs font-semibold text-slate-500 uppercase tracking-wider">
-                  8 Páginas &middot; PDF Oficial
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 whitespace-nowrap shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span>8 páginas · <strong class="font-semibold text-slate-700">PDF<span class="hidden xl:inline"> Oficial</span></strong></span>
                 </span>
               </div>
 
@@ -108,7 +109,7 @@ const dossierSections = DOSSIER_SECTIONS_FINAL
 
             <Separator />
 
-            <!-- Índice Oficial do Dossiê (21 Secções) -->
+            <!-- Índice Oficial do Dossier (21 Secções) -->
             <CardContent class="p-6 py-4 space-y-3">
               <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <span>Secções da Proposta Oficial</span>
