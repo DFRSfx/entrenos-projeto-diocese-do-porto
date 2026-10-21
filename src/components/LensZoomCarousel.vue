@@ -177,10 +177,13 @@ onUnmounted(() => {
     <div class="lens-content-wrap">
       <div class="lens-container">
         <div class="lens-caption-block">
-          <!-- Tag de Edição e Localização -->
+          <!-- Tag de Edição e Localização em formato de Pill elegante -->
           <div class="lens-kicker-row">
             <span class="lens-kicker-dot"></span>
-            <span class="lens-kicker-text">Concurso «Atreve-te a Sonhar!» · 4.ª Edição · Sermonde</span>
+            <span class="lens-kicker-text">
+              <span class="kicker-mobile">«Atreve-te a Sonhar!» · 4.ª Edição</span>
+              <span class="kicker-desktop">Concurso «Atreve-te a Sonhar!» · 4.ª Edição · Sermonde</span>
+            </span>
           </div>
 
           <!-- Título com Transição Suave -->
@@ -351,7 +354,6 @@ onUnmounted(() => {
   position: relative;
   z-index: 10;
   width: 100%;
-  /* margin-top: auto empurra para o fundo com espaço livre, sem cortar o topo quando apertado */
   margin-top: auto;
   padding-top: 1.25rem;
   padding-bottom: 1rem;
@@ -400,6 +402,7 @@ onUnmounted(() => {
   max-width: 48rem;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.65rem;
 }
 
@@ -412,12 +415,16 @@ onUnmounted(() => {
 .lens-kicker-row {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
   gap: 0.45rem;
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
   background-color: rgba(15, 23, 42, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  max-width: 100%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .lens-kicker-dot {
@@ -441,6 +448,14 @@ onUnmounted(() => {
   text-overflow: ellipsis;
 }
 
+.kicker-mobile {
+  display: inline;
+}
+
+.kicker-desktop {
+  display: none;
+}
+
 @media (min-width: 640px) {
   .lens-kicker-row {
     padding: 0.35rem 0.85rem;
@@ -449,6 +464,14 @@ onUnmounted(() => {
 
   .lens-kicker-text {
     font-size: 0.72rem;
+  }
+
+  .kicker-mobile {
+    display: none;
+  }
+
+  .kicker-desktop {
+    display: inline;
   }
 }
 
