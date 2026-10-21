@@ -166,7 +166,7 @@ const scrollToTop = () => {
                   class="map-link"
                   title="Ver localização no Google Maps"
                 >
-                  <span class="entry-sub">Largo da Igreja, Sermonde</span>
+                  <span class="entry-sub">R. Igreja, 4415-106 Sermonde</span>
                   <span class="entry-sub">Vila Nova de Gaia, Portugal</span>
                 </a>
               </div>

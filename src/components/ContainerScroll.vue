@@ -7,15 +7,41 @@ const screenRef = ref<HTMLElement | null>(null)
 const contentMoverRef = ref<HTMLElement | null>(null)
 
 const isMobile = ref(false)
-const headerNaturalHeight = ref(240)
+const windowHeight = ref(800)
+const navHeight = ref(108) // Altura dinâmica da barra de navegação superior
+const headerNaturalHeight = ref(240) // Altura dinâmica do texto do cabeçalho
 const entryProgress = ref(0) // 0 a 1 (animação de entrada do título e docking do tablet)
 const internalScrollY = ref(0) // Píxeis que o conteúdo interno do tablet já deslizou
 const maxInternalScroll = ref(0) // Total de píxeis que o conteúdo interno pode deslizar
 const totalTrackHeight = ref(1200)
 
+// Folgas ergonómicas entre navbar, tablet e fundo do ecrã
+const topGap = computed(() => (isMobile.value ? 10 : 16))
+const bottomGap = computed(() => (isMobile.value ? 14 : 20))
+// Espaço generoso e elegante entre o texto introdutório e o início da moldura do tablet
+const headerGap = computed(() => (isMobile.value ? 32 : 48))
+
+// Ponto sticky exato: o tablet estaciona logo abaixo da navbar com folga de segurança
+const stickyTop = computed(() => navHeight.value + topGap.value)
+
+// Altura do tablet calculada para que a base NUNCA seja cortada em qualquer resolução
+const tabletHeight = computed(() => {
+  const available = windowHeight.value - (navHeight.value + topGap.value + bottomGap.value)
+  const maxCap = isMobile.value ? 850 : 760
+  return Math.max(380, Math.min(available, maxCap))
+})
+
 const entryAnimationDistance = computed(() => {
   return isMobile.value ? 220 : 260
 })
+
+const measureNav = () => {
+  if (typeof document === 'undefined') return
+  const siteHeader = document.querySelector('header.site-header')
+  if (siteHeader) {
+    navHeight.value = Math.round(siteHeader.getBoundingClientRect().height)
+  }
+}
 
 const measureHeader = () => {
   if (!headerRef.value) return
@@ -29,7 +55,9 @@ const measureHeader = () => {
 
 const measureLayout = () => {
   if (typeof window === 'undefined') return
+  windowHeight.value = window.innerHeight
   isMobile.value = window.innerWidth < 768
+  measureNav()
   measureHeader()
 
   if (!screenRef.value || !contentMoverRef.value) {
@@ -44,7 +72,7 @@ const measureLayout = () => {
 
   // Altura total da secção = Altura do ecrã + distância da animação de entrada + scroll interno do tablet + margem final
   totalTrackHeight.value =
-    window.innerHeight + entryAnimationDistance.value + maxInternalScroll.value + 60
+    windowHeight.value + entryAnimationDistance.value + maxInternalScroll.value + 80
 }
 
 let ticking = false
@@ -57,10 +85,9 @@ const updateScroll = () => {
 
   const rect = containerRef.value.getBoundingClientRect()
   const entryPx = entryAnimationDistance.value
-  const stickyTop = isMobile.value ? 60 : 76
 
-  // Quantos píxeis o utilizador já rolou dentro desta secção
-  const scrolledIntoSection = -rect.top + stickyTop
+  // Quantos píxeis o utilizador já rolou dentro desta secção (inicia perfeitamente a 0 no scroll topo)
+  const scrolledIntoSection = Math.max(0, -rect.top + navHeight.value)
 
   // FASE 1: Rola os primeiros entryPx -> alinha o tablet direito (0deg) e recolhe o título suavemente
   const rawEntry = scrolledIntoSection / entryPx
@@ -87,6 +114,7 @@ const handleResize = () => {
 }
 
 let resizeObserver: ResizeObserver | null = null
+let navObserver: ResizeObserver | null = null
 
 onMounted(async () => {
   await nextTick()
@@ -95,6 +123,16 @@ onMounted(async () => {
 
   window.addEventListener('resize', handleResize, { passive: true })
   window.addEventListener('scroll', handleScroll, { passive: true })
+
+  // Observa alterações de dimensões na barra de navegação do site
+  const siteHeader = document.querySelector('header.site-header')
+  if (siteHeader) {
+    navObserver = new ResizeObserver(() => {
+      measureLayout()
+      updateScroll()
+    })
+    navObserver.observe(siteHeader)
+  }
 
   // Recalcula dinamicamente quando os workshops forem filtrados pelo utilizador
   if (contentMoverRef.value) {
@@ -110,6 +148,7 @@ onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
   window.removeEventListener('scroll', handleScroll)
   resizeObserver?.disconnect()
+  navObserver?.disconnect()
 })
 
 // Rotação suave 3D até ficar 100% alinhado
@@ -128,17 +167,19 @@ const scale = computed(() => {
 })
 
 const translateY = computed(() => {
-  return (-50 * entryProgress.value).toFixed(1)
+  return (-35 * entryProgress.value).toFixed(1)
 })
 
 const headerOpacity = computed(() => {
-  return Math.max(0, 1 - entryProgress.value * 1.25)
+  return Math.max(0, 1 - entryProgress.value * 1.3)
 })
 
-// O cabeçalho encolhe dinamicamente até 0px para o tablet ocupar o topo da área sticky sem empurrar a base para fora
+// Recolhe do gap inicial (+48px desktop / +32px mobile) até -headerNaturalHeight
 const headerMarginBottom = computed(() => {
   const h = headerNaturalHeight.value || 240
-  return `${-Math.round(h * entryProgress.value)}px`
+  const gap = headerGap.value
+  const val = Math.round(gap * (1 - entryProgress.value) - h * entryProgress.value)
+  return `${val}px`
 })
 
 // Progresso da barra de scroll visual do tablet (0% a 100%)
@@ -155,9 +196,12 @@ const scrollBarThumbTop = computed(() => {
     :class="{ 'is-mobile': isMobile }"
     :style="{ height: `${totalTrackHeight}px` }"
   >
-    <!-- Contentor Sticky que mantém o Tablet estacionado no ecrã com a base 100% visível em todas as resoluções -->
-    <div class="scroll-perspective-wrapper">
-      <!-- Header com animação de subida e desvanecimento -->
+    <!-- Contentor Sticky com topo dinâmico para nunca ficar sob a barra de navegação -->
+    <div
+      class="scroll-perspective-wrapper"
+      :style="{ top: `${stickyTop}px` }"
+    >
+      <!-- Header com animação de subida, desvanecimento e espaço generoso até ao tablet -->
       <div
         ref="headerRef"
         class="scroll-header"
@@ -165,16 +209,17 @@ const scrollBarThumbTop = computed(() => {
           transform: `translateY(${translateY}px)`,
           opacity: headerOpacity,
           marginBottom: headerMarginBottom,
-          pointerEvents: entryProgress > 0.7 ? 'none' : 'auto'
+          pointerEvents: entryProgress > 0.6 ? 'none' : 'auto'
         }"
       >
         <slot name="title"></slot>
       </div>
 
-      <!-- Moldura do Tablet com dimensões adaptadas ao ecrã para nunca cortar na base -->
+      <!-- Moldura do Tablet com altura e topo adaptados para nunca cortar nem no topo nem na base -->
       <div
         class="tablet-mockup-card"
         :style="{
+          height: `${tabletHeight}px`,
           transform: `rotateX(${rotateX}deg) scale(${scale})`,
           transformOrigin: 'top center'
         }"
@@ -220,20 +265,20 @@ const scrollBarThumbTop = computed(() => {
 </template>
 
 <style scoped>
-/* Contentor Raiz do Percurso de Scroll */
+/* Contentor Raiz do Percurso de Scroll com folga superior graciosa */
 .container-scroll-root {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   position: relative;
-  padding: 1rem 0.75rem 2rem 0.75rem;
+  padding: 1.5rem 0.75rem 2.5rem 0.75rem;
   width: 100%;
 }
 
 @media (min-width: 768px) {
   .container-scroll-root {
-    padding: 1.5rem 1.5rem 3rem 1.5rem;
+    padding: 2.25rem 1.5rem 3.5rem 1.5rem;
   }
 }
 
@@ -242,7 +287,6 @@ const scrollBarThumbTop = computed(() => {
   width: 100%;
   max-width: 1200px;
   position: sticky;
-  top: 3.75rem; /* ~60px, folga visual abaixo da Navbar móvel */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -252,7 +296,6 @@ const scrollBarThumbTop = computed(() => {
 
 @media (min-width: 768px) {
   .scroll-perspective-wrapper {
-    top: 4.75rem; /* ~76px, folga visual abaixo da Navbar desktop */
     perspective: 1200px;
   }
 }
@@ -265,14 +308,11 @@ const scrollBarThumbTop = computed(() => {
   will-change: transform, opacity, margin-bottom;
 }
 
-/* Moldura do Tablet: Dimensões calculadas para a base NUNCA ser cortada pelo fundo do ecrã */
+/* Moldura do Tablet: Dimensões calculadas para nunca cortar nem no topo nem na base */
 .tablet-mockup-card {
   max-width: 1100px;
   margin-top: 0;
   width: 100%;
-  /* Em Mobile: top é 3.75rem (60px) + margem inferior de 1rem (16px) = 4.75rem */
-  height: calc(100vh - 4.75rem);
-  height: calc(100dvh - 4.75rem);
   background-color: #1e1e24;
   border: 3px solid #52525b;
   border-radius: 22px;
@@ -288,9 +328,6 @@ const scrollBarThumbTop = computed(() => {
 
 @media (min-width: 768px) {
   .tablet-mockup-card {
-    /* Em Desktop: top é 4.75rem (76px) + margem inferior de 1.5rem (24px) = 6.25rem */
-    height: min(calc(100vh - 6.25rem), 46rem);
-    height: min(calc(100dvh - 6.25rem), 46rem);
     border-radius: 36px;
     padding: 0.85rem;
     border-width: 5px;
