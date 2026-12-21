@@ -15,7 +15,7 @@ export const SITE_INFO = {
   name: 'EntreNós',
   tagline: 'Encontros e workshops intergeracionais em Sermonde',
   group: 'Grupo de Jovens de Sermonde',
-  gjsUrl: 'https://paroquia.sermonde.pt/grupodejovens',
+  gjsUrl: 'https://grupojovens.sermonde.pt',
   parish: 'Paróquia de Sermonde (São Pedro)',
   parishName: 'Paróquia de Sermonde (São Pedro)',
   church: 'Igreja Paroquial de Sermonde',
@@ -36,7 +36,7 @@ export const SITE_INFO = {
     pastoralSocial: 'https://pastoralsocial.pt',
     parish: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111',
     maps: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd247bfcaf9e2753:0xa4005dea4606d5e9?sa=X&ved=1t:8290&ictx=111',
-    gjs: 'https://paroquia.sermonde.pt/grupodejovens'
+    gjs: 'https://grupojovens.sermonde.pt'
   }
 }
 
