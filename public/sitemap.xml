@@ -5,31 +5,23 @@
   <!-- Página Inicial -->
   <url>
     <loc>https://www.projetoentrenos.pt/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Como Funciona o Apoio -->
+  <!-- Como Funciona o Projeto -->
   <url>
     <loc>https://www.projetoentrenos.pt/como-funciona</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Inscrição e Candidatura de Voluntários -->
+  <!-- Participar (Voluntariado e Inscrições) -->
   <url>
     <loc>https://www.projetoentrenos.pt/participar</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Sinalização e Pedido de Apoio a Idosos -->
-  <url>
-    <loc>https://www.projetoentrenos.pt/pedir-apoio</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -37,32 +29,8 @@
   <!-- Consola e Simulação Demonstrativa do Piloto -->
   <url>
     <loc>https://www.projetoentrenos.pt/demo</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Salvaguarda e Segurança Comunitária -->
-  <url>
-    <loc>https://www.projetoentrenos.pt/seguranca</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Metas, Indicadores e ODS de Impacto -->
-  <url>
-    <loc>https://www.projetoentrenos.pt/impacto</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Sobre o Projeto, Sermonde e Concurso Diocesano -->
-  <url>
-    <loc>https://www.projetoentrenos.pt/sobre</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
